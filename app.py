@@ -11,6 +11,7 @@ import streamlit as st
 from interview_english.fiszki import Karta, do_powtorki, ocen
 from interview_english.materialy import POZIOMY, TEMATY, cwiczenia, do_poziomu, wczytaj
 from interview_english.baza import polacz, wczytaj_karty, zapisz_karte, zapisz_odpowiedz
+from interview_english.rozmowa import ocen_odpowiedz, ulozona_rozmowa
 from interview_english.quiz import losuj_pytania, sprawdz
 
 st.set_page_config(page_title="Interview English", layout="centered")
@@ -52,6 +53,10 @@ st.markdown(f"""<style>
   .karta .pl {{ font-size: 1.7rem; font-weight: 600; color: {m["tekst"]}; margin: .3rem 0 0; }}
   .karta .en {{ font-size: 1.5rem; font-weight: 600; color: {m["akcent"]}; margin: 1rem 0 .2rem; }}
   .karta .zasada {{ color: {m["tekst"]}; margin: .4rem 0 .6rem; line-height: 1.5; }}
+  .zwrot {{ display: inline-block; border: 1px solid {m["linia"]}; border-radius: 4px; padding: .05rem .45rem;
+            margin: .15rem .2rem; font-size: .9rem; color: {m["tekst"]}; }}
+  .zwrot.ok {{ border-color: #2e9e6a; color: #2e9e6a; }}
+  .stTextArea textarea {{ font-size: 1.05rem; background: {m["panel"]}; color: {m["tekst"]}; }}
   .karta .ex {{ color: {m["przygaszony"]}; font-style: italic; margin: 0; }}
   .stButton button, [data-testid="stFormSubmitButton"] button {{ background: {m["panel"]}; color: {m["tekst"]}; border-color: {m["linia"]}; width: 100%; }}
   .stButton button:hover {{ border-color: {m["akcent"]}; color: {m["akcent"]}; }}
@@ -93,6 +98,7 @@ slowka = do_poziomu(wczytaj("slowka"), poziom)
 zdania = do_poziomu(wczytaj("zdania"), poziom)
 gramatyka = do_poziomu(wczytaj("gramatyka"), poziom)
 tematy = wczytaj("tematy").set_index("temat")
+pytania = do_poziomu(wczytaj("pytania"), poziom)
 
 if "karty" not in st.session_state:
     st.session_state.karty = wczytaj_karty(con)
@@ -238,8 +244,68 @@ def quiz() -> None:
             q.nr += 1
             st.rerun()
 
+ETYKIETY_ETAPOW = {"powitanie": "Powitanie", "o sobie": "O sobie", "doswiadczenie": "Doświadczenie",
+                   "techniczne": "Pytanie techniczne", "behawioralne": "Pytanie o zachowanie", "zakonczenie": "Zakończenie"}
 
-z_slowka, z_zdania, z_gramatyka, z_quiz = st.tabs(["Słówka", "Zdania", "Gramatyka", "Quiz"])
+
+def probna_rozmowa() -> None:
+    q = st.session_state
+    if "r_pytania" not in q:
+        st.markdown("Kilka pytań w kolejności jak na prawdziwej rozmowie. Odpowiadaj pełnymi zdaniami, "
+                    "najlepiej najpierw na głos, potem wpisz lub podyktuj (mikrofon na klawiaturze telefonu). "
+                    "Po każdej odpowiedzi zobaczysz wzór i zwroty, których warto użyć.")
+        if st.button("Zacznij rozmowę", key="r_start"):
+            q.r_pytania = ulozona_rozmowa(pytania, random.Random())
+            q.r_nr, q.r_ocena = 0, None
+            st.rerun()
+        return
+
+    if q.r_nr >= len(q.r_pytania):
+        st.markdown('<p class="wynik-ok">Koniec rozmowy. Thank you for your time!</p>', unsafe_allow_html=True)
+        if st.button("Nowa rozmowa", key="r_nowa"):
+            del q.r_pytania
+            st.rerun()
+        return
+
+    p = q.r_pytania[q.r_nr]
+    st.markdown(f'<div class="karta"><span class="kat">Pytanie {q.r_nr + 1} z {len(q.r_pytania)} · '
+                f'{ETYKIETY_ETAPOW[p["etap"]]}</span><p class="pl">{p["pytanie"]}</p></div>', unsafe_allow_html=True)
+    with st.expander("Nie rozumiem pytania / podpowiedź"):
+        st.markdown(f'*{p["tlumaczenie"]}*  \n{p["wskazowka"]}')
+
+    if q.r_ocena is None:
+        with st.form(f"r{q.r_nr}", border=False):
+            odp = st.text_area("Twoja odpowiedź po angielsku", height=160)
+            if st.form_submit_button("Wyślij odpowiedź", width="stretch"):
+                q.r_ocena = ocen_odpowiedz(odp, p["zwroty"])
+                wszystkie = len(q.r_ocena.uzyte) + len(q.r_ocena.brakujace)
+                zapisz_odpowiedz(con, f"rozmowa:{p['pytanie']}", "rozmowa", 2 * len(q.r_ocena.uzyte) >= wszystkie)
+                st.rerun()
+        return
+
+    o = q.r_ocena
+    if o.slowa < (5 if p["etap"] == "powitanie" else 15):
+        dlugosc = "za krótko, spróbuj rozwinąć odpowiedź o przykład"
+    elif o.slowa > 150 and p["etap"] != "o sobie":
+        dlugosc = "dość długo, na rozmowie lepiej krócej i konkretnie"
+    else:
+        dlugosc = "dobra długość"
+    st.markdown(f"**{o.slowa} słów**: {dlugosc}")
+    uzyte = "".join(f'<span class="zwrot ok">{z}</span>' for z in o.uzyte)
+    brak = "".join(f'<span class="zwrot">{z}</span>' for z in o.brakujace)
+    if uzyte:
+        st.markdown(f'Użyte zwroty: {uzyte}', unsafe_allow_html=True)
+    if brak:
+        st.markdown(f'Spróbuj użyć: {brak}', unsafe_allow_html=True)
+    st.markdown(f'<div class="karta"><span class="kat">Przykładowa odpowiedź</span>'
+                f'<p class="zasada">{p["wzor"]}</p></div>', unsafe_allow_html=True)
+    if st.button("Następne pytanie", key="r_dalej", width="stretch"):
+        q.r_nr += 1
+        q.r_ocena = None
+        st.rerun()
+
+
+z_slowka, z_zdania, z_gramatyka, z_quiz, z_rozmowa = st.tabs(["Słówka", "Zdania", "Gramatyka", "Quiz", "Rozmowa"])
 with z_slowka:
     talia("slowka", slowka, "slowo", "tlumaczenie", "slowo", "przyklad")
 with z_zdania:
@@ -248,3 +314,5 @@ with z_gramatyka:
     lekcja_gramatyki()
 with z_quiz:
     quiz()
+with z_rozmowa:
+    probna_rozmowa()
