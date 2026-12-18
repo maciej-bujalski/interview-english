@@ -2,10 +2,13 @@
 
 from datetime import date
 
+import random
+
 import streamlit as st
 
 from interview_english.fiszki import Karta, do_powtorki, ocen, wczytaj_slowka
 from interview_english.postepy import wczytaj, zapisz
+from interview_english.quiz import losuj_pytania, sprawdz
 
 st.set_page_config(page_title="Interview English", layout="centered")
 
@@ -42,10 +45,26 @@ st.markdown(f"""<style>
   .karta .pl {{ font-size: 1.7rem; font-weight: 600; color: {m["tekst"]}; margin: .3rem 0 0; }}
   .karta .en {{ font-size: 1.5rem; font-weight: 600; color: {m["akcent"]}; margin: 1rem 0 .2rem; }}
   .karta .ex {{ color: {m["przygaszony"]}; font-style: italic; margin: 0; }}
-  .stButton button {{ background: {m["panel"]}; color: {m["tekst"]}; border-color: {m["linia"]}; width: 100%; }}
+  .stButton button, [data-testid="stFormSubmitButton"] button {{ background: {m["panel"]}; color: {m["tekst"]}; border-color: {m["linia"]}; width: 100%; }}
   .stButton button:hover {{ border-color: {m["akcent"]}; color: {m["akcent"]}; }}
   [data-testid="stButtonGroup"] button {{ background: {m["panel"]}; color: {m["tekst"]}; border-color: {m["linia"]}; }}
   [data-testid="stButtonGroup"] button[kind$="Active"] {{ border-color: {m["akcent"]}; color: {m["akcent"]}; }}
+  .wynik-ok {{ color: #2e9e6a; font-weight: 600; }}
+  .wynik-zle {{ color: #c98500; font-weight: 600; }}
+  .stTextInput input {{ font-size: 1.1rem; background: {m["panel"]}; color: {m["tekst"]}; }}
+  .stTabs [data-baseweb="tab"] p {{ font-size: 1rem; }}
+  /* telefon: mniejsze kafle i karta, przyciski ocen 2 x 2 */
+  @media (max-width: 640px) {{
+    .block-container {{ padding: 1rem 1rem 3rem; }}
+    .kafle div {{ padding: .5rem .6rem; font-size: .75rem; }}
+    .kafle b {{ font-size: 1.25rem; }}
+    .karta {{ padding: 1.1rem 1.2rem; }}
+    .karta .pl {{ font-size: 1.4rem; }}
+    .karta .en {{ font-size: 1.25rem; }}
+    [data-testid="stHorizontalBlock"]:has(.stButton) {{ flex-wrap: wrap; gap: .5rem; }}
+    [data-testid="stHorizontalBlock"]:has(.stButton) > div {{ flex: 1 1 calc(50% - .5rem) !important; min-width: calc(50% - .5rem) !important; }}
+    .stButton button, [data-testid="stFormSubmitButton"] button {{ min-height: 3rem; }}
+  }}
 </style>""", unsafe_allow_html=True)
 
 # --- dane ---
@@ -59,36 +78,89 @@ karty: dict[str, Karta] = st.session_state.karty
 
 kategorie = st.pills("Kategoria", sorted(slowka["kategoria"].unique()), selection_mode="multi")
 wybrane = slowka[slowka["kategoria"].isin(kategorie)] if kategorie else slowka
-kolejka = do_powtorki([karty[s] for s in wybrane["slowo"]], dzis)
+zakladka_fiszki, zakladka_quiz = st.tabs(["Fiszki", "Quiz"])
 
-nowe = sum(k.termin is None for k in kolejka)
-opanowane = sum(karty[s].interwal >= 21 for s in wybrane["slowo"])
-st.markdown(f'<div class="kafle"><div><b>{len(kolejka) - nowe}</b>do powtórki dziś</div>'
-            f'<div><b>{nowe}</b>nowe</div><div><b>{opanowane} / {len(wybrane)}</b>opanowane (21+ dni)</div></div>',
-            unsafe_allow_html=True)
 
-if not kolejka:
-    st.markdown("Na dziś wszystko powtórzone. Wróć jutro albo wybierz inną kategorię.")
-    st.stop()
+def fiszki() -> None:
+    kolejka = do_powtorki([karty[s] for s in wybrane["slowo"]], dzis)
 
-# najpierw zaległe powtórki, potem nowe słowa
-kolejka.sort(key=lambda k: (k.termin is None, k.termin or dzis))
-karta = kolejka[0]
-wiersz = slowka.set_index("slowo").loc[karta.slowo]
+    nowe = sum(k.termin is None for k in kolejka)
+    opanowane = sum(karty[s].interwal >= 21 for s in wybrane["slowo"])
+    st.markdown(f'<div class="kafle"><div><b>{len(kolejka) - nowe}</b>do powtórki dziś</div>'
+                f'<div><b>{nowe}</b>nowe</div><div><b>{opanowane} / {len(wybrane)}</b>opanowane (21+ dni)</div></div>',
+                unsafe_allow_html=True)
 
-odpowiedz = (f'<p class="en">{karta.slowo}</p><p class="ex">{wiersz["przyklad"]}</p>'
-             if st.session_state.odkryta else "")
-st.markdown(f'<div class="karta"><span class="kat">{wiersz["kategoria"]}</span>'
-            f'<p class="pl">{wiersz["tlumaczenie"]}</p>{odpowiedz}</div>', unsafe_allow_html=True)
+    if not kolejka:
+        st.markdown("Na dziś wszystko powtórzone. Wróć jutro albo wybierz inną kategorię.")
+        return
 
-if not st.session_state.odkryta:
-    if st.button("Pokaż odpowiedź"):
-        st.session_state.odkryta = True
-        st.rerun()
-else:
-    for kolumna, (opis, ocena) in zip(st.columns(len(OCENY)), OCENY):
-        if kolumna.button(opis):
-            karty[karta.slowo] = ocen(karta, ocena, dzis)
-            zapisz({s: k for s, k in karty.items() if k.termin is not None})
-            st.session_state.odkryta = False
+    # najpierw zaległe powtórki, potem nowe słowa
+    kolejka.sort(key=lambda k: (k.termin is None, k.termin or dzis))
+    karta = kolejka[0]
+    wiersz = slowka.set_index("slowo").loc[karta.slowo]
+
+    odpowiedz = (f'<p class="en">{karta.slowo}</p><p class="ex">{wiersz["przyklad"]}</p>'
+                 if st.session_state.odkryta else "")
+    st.markdown(f'<div class="karta"><span class="kat">{wiersz["kategoria"]}</span>'
+                f'<p class="pl">{wiersz["tlumaczenie"]}</p>{odpowiedz}</div>', unsafe_allow_html=True)
+
+    if not st.session_state.odkryta:
+        if st.button("Pokaż odpowiedź"):
+            st.session_state.odkryta = True
             st.rerun()
+    else:
+        for kolumna, (opis, ocena) in zip(st.columns(len(OCENY)), OCENY):
+            if kolumna.button(opis, width="stretch"):
+                karty[karta.slowo] = ocen(karta, ocena, dzis)
+                zapisz({s: k for s, k in karty.items() if k.termin is not None})
+                st.session_state.odkryta = False
+                st.rerun()
+
+
+TRYBY = {"Po angielsku (PL → EN)": "pl_en", "Uzupełnij lukę": "luki"}
+
+
+def quiz() -> None:
+    q = st.session_state
+    if "pytania" not in q:
+        tryb = st.radio("Rodzaj", list(TRYBY), horizontal=True)
+        ile = st.select_slider("Liczba pytań", [5, 10, 20], value=10)
+        if st.button("Zacznij quiz"):
+            q.pytania = losuj_pytania(wybrane, TRYBY[tryb], ile, random.Random())
+            q.nr, q.dobre, q.ostatnia = 0, 0, None
+            st.rerun()
+        return
+
+    if q.ostatnia:
+        dobra, poprawna = q.ostatnia
+        if dobra:
+            st.markdown(f'<p class="wynik-ok">Dobrze: {poprawna}</p>', unsafe_allow_html=True)
+        else:
+            st.markdown(f'<p class="wynik-zle">Źle. Poprawnie: {poprawna}</p>', unsafe_allow_html=True)
+
+    if q.nr >= len(q.pytania):
+        st.markdown(f'<div class="karta"><span class="kat">Wynik</span>'
+                    f'<p class="pl">{q.dobre} / {len(q.pytania)}</p></div>', unsafe_allow_html=True)
+        if st.button("Nowy quiz"):
+            del q.pytania
+            st.rerun()
+        return
+
+    p = q.pytania[q.nr]
+    podpowiedz = f'<p class="ex">{p.podpowiedz}</p>' if p.podpowiedz else ""
+    st.markdown(f'<div class="karta"><span class="kat">Pytanie {q.nr + 1} z {len(q.pytania)}</span>'
+                f'<p class="pl">{p.tresc}</p>{podpowiedz}</div>', unsafe_allow_html=True)
+    with st.form(f"pytanie{q.nr}", clear_on_submit=True, border=False):
+        odp = st.text_input("Twoja odpowiedź po angielsku", autocomplete="off")
+        if st.form_submit_button("Sprawdź", width="stretch"):
+            dobra = sprawdz(odp, p.odpowiedz)
+            q.dobre += dobra
+            q.ostatnia = (dobra, f"{p.podpowiedz or p.tresc} → {p.odpowiedz}")
+            q.nr += 1
+            st.rerun()
+
+
+with zakladka_fiszki:
+    fiszki()
+with zakladka_quiz:
+    quiz()

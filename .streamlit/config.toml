@@ -2,3 +2,6 @@
 base = "dark"
 primaryColor = "#3987e5"
 font = "sans serif"
+
+[server]
+address = "0.0.0.0"
