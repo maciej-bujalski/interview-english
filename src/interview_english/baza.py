@@ -50,8 +50,11 @@ CREATE TABLE IF NOT EXISTS moje (
 def polacz(sciezka: str | Path | None = None) -> duckdb.DuckDBPyConnection:
     token = os.environ.get("MOTHERDUCK_TOKEN") or os.environ.get("motherduck_token")
     if sciezka is None and token:
-        con = duckdb.connect(f"md:?motherduck_token={token}")
-        con.execute(f"CREATE DATABASE IF NOT EXISTS {BAZA_W_CHMURZE}; USE {BAZA_W_CHMURZE}")
+        # najpierw upewniamy się, że baza istnieje, potem łączymy się od razu z nią:
+        # kursory (osobne na każdą sesję) dziedziczą bazę z adresu, ale nie z polecenia USE
+        with duckdb.connect(f"md:?motherduck_token={token}") as start:
+            start.execute(f"CREATE DATABASE IF NOT EXISTS {BAZA_W_CHMURZE}")
+        con = duckdb.connect(f"md:{BAZA_W_CHMURZE}?motherduck_token={token}")
     else:
         con = duckdb.connect(str(sciezka or PLIK))
     con.execute(SCHEMAT)
