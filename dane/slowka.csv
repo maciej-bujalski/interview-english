@@ -1,0 +1,50 @@
+slowo,tlumaczenie,przyklad,kategoria
+data warehouse,hurtownia danych,We load all sales data into the data warehouse every night.,ETL
+query,zapytanie,This query returns the top ten customers by revenue.,SQL
+missing values,brakujące dane,I replaced missing values with the median.,Python
+to deploy a model,wdrożyć model,We deployed the model to production in March.,Python
+to join tables,łączyć tabele,I joined the orders table with the customers table.,SQL
+aggregation,agregacja,The report uses daily aggregation of parcel volumes.,SQL
+window function,funkcja okna,I used a window function to rank deliveries by time.,SQL
+index,indeks,Adding an index made the query ten times faster.,SQL
+duplicate rows,zduplikowane wiersze,I removed duplicate rows before loading the data.,SQL
+subquery,podzapytanie,The subquery filters out inactive users.,SQL
+data pipeline,potok danych,I built a data pipeline that runs every hour.,ETL
+to schedule,zaplanować (uruchamianie),The job is scheduled to run at midnight.,ETL
+data source,źródło danych,We have three data sources: an API and two databases.,ETL
+to transform,przekształcać,dbt transforms raw data into clean tables.,ETL
+data quality,jakość danych,I added tests to check data quality.,ETL
+incremental load,ładowanie przyrostowe,An incremental load processes only new records.,ETL
+schema,schemat,The schema changed and the pipeline failed.,ETL
+dataframe,ramka danych,I loaded the CSV file into a pandas dataframe.,Python
+to clean data,czyścić dane,Most of my time goes into cleaning data.,Python
+library,biblioteka,Pandas is the library I use most often.,Python
+feature,cecha (zmienna w modelu),Distance to the nearest locker was the most important feature.,Python
+to train a model,trenować model,I trained the model on two years of data.,Python
+accuracy,dokładność,The model reached 87 percent accuracy.,Python
+overfitting,przeuczenie,Cross-validation helped us avoid overfitting.,Python
+forecast,prognoza,The forecast was off by less than five percent.,Python
+dashboard,pulpit (raport),I built a dashboard for the sales team.,BI
+stakeholder,interesariusz,I meet with stakeholders every week to collect requirements.,BI
+insight,wniosek (spostrzeżenie),The main insight was that most returns come from one region.,BI
+KPI,kluczowy wskaźnik,Delivery time is our main KPI.,BI
+trend,trend,The chart shows an upward trend in orders.,BI
+to filter,filtrować,Users can filter the report by region.,BI
+measure,miara,I wrote a DAX measure for year-over-year growth.,BI
+to visualise,wizualizować,I visualised the results on a map.,BI
+strength,mocna strona,My biggest strength is attention to detail.,HR
+weakness,słaba strona,One weakness is that I sometimes take on too much.,HR
+to be responsible for,odpowiadać za,I was responsible for preparing monthly reports.,HR
+to improve,poprawić,I improved the report loading time by half.,HR
+deadline,termin,We finished the project before the deadline.,HR
+to collaborate,współpracować,I collaborate closely with the IT team.,HR
+challenge,wyzwanie,The biggest challenge was poor data quality.,HR
+achievement,osiągnięcie,My biggest achievement was automating the reporting.,HR
+to take ownership,brać odpowiedzialność,I like to take ownership of my projects.,HR
+career change,zmiana ścieżki zawodowej,I am looking for a career change into data engineering.,HR
+How is it going?,Jak leci?,Hi! How is it going?,small talk
+Nice to meet you,Miło mi cię poznać,Nice to meet you too.,small talk
+Could you repeat that?,Czy możesz powtórzyć?,Sorry could you repeat that please?,small talk
+Let me think,Pozwól mi pomyśleć,That is a good question. Let me think.,small talk
+in other words,innymi słowy,In other words the data was not reliable.,small talk
+to be honest,szczerze mówiąc,To be honest I have not used Spark in production.,small talk
