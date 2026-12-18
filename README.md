@@ -30,6 +30,8 @@ Trzy poziomy (A2, B1, B2), a w nich:
 - **Wymowa i nagrania**: przycisk „Posłuchaj” przy słówkach, zdaniach, pytaniach i wzorach (synteza mowy przeglądarki,
   bez kosztów) oraz nagrywanie własnej odpowiedzi do odsłuchania.
 
+- **Zdania** i **gramatyka**: 202 zdania (praca, technika, rozmowa, codzienne) i 257 ćwiczeń, min. 15 na temat.
+
 Słówka i zdania powtarzane są metodą SM-2 (spaced repetition).
 
 ![Fiszki](docs/fiszki.jpg)
@@ -47,6 +49,20 @@ uv run python -m interview_english.eksport   # dane do Power BI
 
 Aplikacja nasłuchuje w sieci lokalnej, więc na telefonie i tablecie w tym samym Wi-Fi
 otwiera się pod adresem `http://<adres-komputera>:8501`.
+
+## Na telefonie i tablecie
+
+Aplikacja działa w przeglądarce, więc nie trzeba niczego pobierać ze sklepu.
+
+1. Wdrożenie (raz): [share.streamlit.io](https://share.streamlit.io) → Create app → repo `maciej-bujalski/interview-english`,
+   gałąź `main`, plik `app.py`. Powstaje adres w stylu `https://<nazwa>.streamlit.app`.
+2. Android (Chrome): otwórz adres → menu ⋮ → **Dodaj do ekranu głównego**.
+3. iPhone / iPad (Safari): otwórz adres → przycisk Udostępnij → **Do ekranu początkowego**.
+4. Komputer (Chrome / Edge): otwórz adres → ikona instalacji w pasku adresu albo zakładka w ulubionych.
+
+Darmowe aplikacje na Streamlit Cloud usypiają po kilku dniach bez użycia; wtedy wystarczy kliknąć „Yes, get this app back up”.
+Żeby postępy były wspólne dla wszystkich urządzeń i nie znikały, w Settings → Secrets wpisz `MOTHERDUCK_TOKEN`
+(darmowe konto MotherDuck).
 
 ## Jak działa
 

@@ -28,5 +28,5 @@ def test_pliki_materialow_sa_poprawne():
     gram = wczytaj("gramatyka")
     assert set(gram["temat"]) <= set(TEMATY)
     assert gram["zdanie"].str.contains("____").all()
-    assert (gram.groupby("temat").size() >= 5).all()
+    assert (gram.groupby("temat").size() >= 12).all()
     assert wczytaj("tematy")["temat"].tolist() == list(TEMATY)

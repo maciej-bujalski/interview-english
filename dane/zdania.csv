@@ -119,3 +119,85 @@ Jestem przyzwyczajony do wczesnego wstawania.,I'm used to getting up early.,codz
 "Kiedyś grałem w piłkę, ale już nie gram.","I used to play football, but I don't anymore.",codzienne,B1
 Nie musisz tego robić dzisiaj.,You don't have to do it today.,codzienne,A2
 Powinieneś odpocząć.,You should get some rest.,codzienne,A2
+"Dziękuję za maila, odpowiem do końca dnia.","Thank you for your email, I'll reply by the end of the day.",praca,B1
+W załączniku przesyłam raport za marzec.,Please find attached the report for March.,praca,B1
+Czy możemy przełożyć spotkanie na czwartek?,Can we move the meeting to Thursday?,praca,A2
+"Przepraszam za opóźnienie, miałem problem z danymi.","Sorry for the delay, I had a problem with the data.",praca,A2
+"Daj znać, jeśli masz jakieś pytania.",Let me know if you have any questions.,praca,A2
+Sprawdzę to i odezwę się jutro.,I'll check it and get back to you tomorrow.,praca,B1
+Czy możesz udostępnić ekran?,Can you share your screen?,praca,A2
+Chyba nie słychać mnie dobrze.,I don't think you can hear me well.,praca,A2
+Zrobię to do piątku.,I'll have it done by Friday.,praca,B1
+Kto jest za to odpowiedzialny?,Who is responsible for this?,praca,A2
+Nie mam dostępu do tej tabeli.,I don't have access to this table.,praca,A2
+Zadanie zajmie mi około dwóch dni.,The task will take me about two days.,praca,B1
+Musimy ustalić priorytety na ten tydzień.,We need to set priorities for this week.,praca,B1
+Pracuję teraz nad czymś pilnym.,I'm working on something urgent right now.,praca,A2
+"Czy to jest pilne, czy może poczekać?",Is it urgent or can it wait?,praca,A2
+"Zgadzam się, to dobry pomysł.","I agree, that's a good idea.",praca,A2
+Mam inne zdanie na ten temat.,I have a different opinion on this.,praca,B1
+"Wyniki są lepsze, niż się spodziewaliśmy.",The results are better than we expected.,praca,B1
+Sprzedaż wzrosła o dziesięć procent w porównaniu z zeszłym rokiem.,Sales increased by ten percent compared to last year.,praca,B1
+Liczba zwrotów lekko spadła w drugim kwartale.,The number of returns fell slightly in the second quarter.,praca,B2
+Ten wykres pokazuje wyraźny trend wzrostowy.,This chart shows a clear upward trend.,praca,B1
+"Główny wniosek jest taki, że klienci wolą paczkomaty.",The main conclusion is that customers prefer parcel lockers.,praca,B1
+"Proponuję, żebyśmy zaczęli od małego testu.",I suggest that we start with a small test.,praca,B2
+Moim zdaniem powinniśmy poczekać na więcej danych.,"In my opinion, we should wait for more data.",praca,B1
+"Nie jestem pewien, czy dane są aktualne.",I'm not sure if the data is up to date.,praca,B1
+"Zadanie się nie powiodło, bo zmienił się format pliku.",The job failed because the file format changed.,techniczne,B1
+"Dodałem test, który sprawdza duplikaty.",I added a test that checks for duplicates.,techniczne,B1
+To zapytanie działa za wolno na dużych danych.,This query is too slow on large data.,techniczne,B1
+"Przepisałem kod, żeby był bardziej czytelny.",I rewrote the code to make it more readable.,techniczne,B1
+Model ma dokładność osiemdziesięciu procent na zbiorze testowym.,The model has eighty percent accuracy on the test set.,techniczne,B1
+Najważniejszą cechą okazała się odległość od paczkomatu.,The most important feature turned out to be the distance to the locker.,techniczne,B2
+Dane są odświeżane codziennie o szóstej rano.,The data is refreshed every day at six in the morning.,techniczne,B1
+Wdrożyliśmy zmianę na produkcję wczoraj wieczorem.,We deployed the change to production last night.,techniczne,B1
+Musimy uzgodnić jedną definicję aktywnego klienta.,We need to agree on one definition of an active customer.,techniczne,B2
+Średni czas dostawy to dwa dni.,The average delivery time is two days.,techniczne,A2
+Korelacja nie oznacza przyczynowości.,Correlation doesn't mean causation.,techniczne,B2
+Ten pipeline pobiera dane z API co godzinę.,This pipeline gets data from the API every hour.,techniczne,B1
+Zapisałem wyniki w tabeli partycjonowanej po dacie.,I saved the results in a table partitioned by date.,techniczne,B2
+Raport pokazuje sprzedaż według regionów.,The report shows sales by region.,techniczne,A2
+Przed wdrożeniem kod przechodzi przegląd.,"Before deployment, the code goes through a review.",techniczne,B1
+"Opowiem o projekcie, z którego jestem najbardziej dumny.",I'll tell you about the project I'm most proud of.,rozmowa,B1
+Moim największym osiągnięciem była automatyzacja raportów.,My biggest achievement was automating the reports.,rozmowa,B1
+Uczę się szybko i lubię nowe wyzwania.,I learn quickly and I like new challenges.,rozmowa,A2
+"Szukam pracy, w której będę mógł się rozwijać.",I'm looking for a job where I can grow.,rozmowa,B1
+Moim celem jest zostać inżynierem danych.,My goal is to become a data engineer.,rozmowa,A2
+Pracuję w branży finansowej od pięciu lat.,I have worked in the financial sector for five years.,rozmowa,B1
+"Najpierw zadałbym kilka pytań, żeby zrozumieć problem.","First, I would ask a few questions to understand the problem.",rozmowa,B1
+"To trudne pytanie, ale spróbuję odpowiedzieć.","That's a difficult question, but I'll try to answer.",rozmowa,B1
+"Nie pracowałem z tym narzędziem, ale chętnie się nauczę.","I haven't worked with this tool, but I'm happy to learn.",rozmowa,B1
+Co jest największym wyzwaniem dla zespołu w tym roku?,What is the biggest challenge for the team this year?,rozmowa,B1
+Jak mierzycie sukces na tym stanowisku?,How do you measure success in this role?,rozmowa,B2
+"Dziękuję, to była dla mnie świetna okazja.","Thank you, it was a great opportunity for me.",rozmowa,A2
+Jak minął ci dzień?,How was your day?,codzienne,A2
+Co słychać?,What's new?,codzienne,A2
+Miłego weekendu!,Have a nice weekend!,codzienne,A2
+Na zdrowie! (po kichnięciu),Bless you!,codzienne,A2
+Nie ma za co.,You're welcome.,codzienne,A2
+Nic nie szkodzi.,That's all right.,codzienne,A2
+"Przepraszam, nie usłyszałem.","Sorry, I didn't catch that.",codzienne,B1
+Co masz na myśli?,What do you mean?,codzienne,A2
+Jak to się mówi po angielsku?,How do you say that in English?,codzienne,A2
+Czy mogę prosić o rachunek?,"Could I have the bill, please?",codzienne,A2
+Poproszę stolik dla dwóch osób.,"A table for two, please.",codzienne,A2
+Gdzie jest najbliższa apteka?,Where is the nearest pharmacy?,codzienne,A2
+Jak dojść do dworca?,How do I get to the station?,codzienne,A2
+O której odjeżdża następny pociąg?,What time does the next train leave?,codzienne,A2
+Zamówiłem to tydzień temu i nadal nie dotarło.,I ordered it a week ago and it still hasn't arrived.,codzienne,B1
+Chciałbym zwrócić ten produkt.,I'd like to return this product.,codzienne,A2
+Boli mnie głowa od rana.,I've had a headache since this morning.,codzienne,B1
+Muszę umówić się do dentysty.,I need to make an appointment with the dentist.,codzienne,B1
+W wolnym czasie lubię jeździć na rowerze.,In my free time I like cycling.,codzienne,A2
+Ostatnio czytam dużo książek po angielsku.,Recently I've been reading a lot of books in English.,codzienne,B1
+Planujemy wyjechać za granicę latem.,We're planning to go abroad in the summer.,codzienne,B1
+"Gdybym miał więcej wolnego, nauczyłbym się grać na gitarze.","If I had more free time, I would learn to play the guitar.",codzienne,B1
+"Mieszkam z dala od centrum, więc dojeżdżam pociągiem.","I live far from the centre, so I commute by train.",codzienne,B1
+Kiedyś mieszkałem w Krakowie.,I used to live in Kraków.,codzienne,B1
+Właśnie wróciłem z urlopu.,I've just come back from holiday.,codzienne,B1
+Nie mogłem zasnąć wczoraj w nocy.,I couldn't sleep last night.,codzienne,A2
+To zależy od pogody.,It depends on the weather.,codzienne,A2
+"Szczerze mówiąc, wolę zostać w domu.","To be honest, I'd rather stay at home.",codzienne,B1
+"Kiedy byłem młodszy, grałem w koszykówkę.","When I was younger, I played basketball.",codzienne,A2
+Ta książka została napisana dwadzieścia lat temu.,This book was written twenty years ago.,codzienne,B1
