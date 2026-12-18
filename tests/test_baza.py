@@ -29,3 +29,12 @@ def test_historia_odpowiedzi(con):
     assert list(h["slowo"]) == ["query", "index"]
     assert list(h["dobra"]) == [True, False]
     assert h["ocena"].isna().tolist() == [False, True]
+
+
+def test_moje_odpowiedzi_ostatnia_wersja_wygrywa(con):
+    from interview_english.baza import moje_odpowiedzi, zapisz_moja
+
+    zapisz_moja(con, "Tell me about yourself.", "v1", czas=datetime(2026, 12, 18, 9))
+    zapisz_moja(con, "Tell me about yourself.", "v2", czas=datetime(2026, 12, 18, 10))
+    zapisz_moja(con, "Why us?", "bo tak", czas=datetime(2026, 12, 18, 11))
+    assert moje_odpowiedzi(con) == {"Tell me about yourself.": "v2", "Why us?": "bo tak"}

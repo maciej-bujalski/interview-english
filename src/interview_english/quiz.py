@@ -63,3 +63,16 @@ def losuj_pytania(slowka: pd.DataFrame, tryb: str, ile: int, los: random.Random)
         pytania = [Pytanie(z, w.slowo, w.tlumaczenie) for w in slowka.itertuples()
                    if (z := luka(w.przyklad, w.slowo))]
     return los.sample(pytania, min(ile, len(pytania)))
+
+
+def pytania_nieregularne(czasowniki: pd.DataFrame, ile: int, los: random.Random) -> list[Pytanie]:
+    """Podaj II i III formę: odpowiedź "built built". Gdy formy mają warianty (learnt/learned), każda para jest dobra."""
+    pytania = []
+    for w in czasowniki.itertuples():
+        pasty, imieslowy = w.past.split("/"), w.participle.split("/")
+        if len(pasty) == len(imieslowy):  # warianty w parach: learnt-learnt, learned-learned
+            wersje = [f"{a} {b}" for a, b in zip(pasty, imieslowy)]
+        else:  # be: was/were + been
+            wersje = [f"{a} {b}" for a in pasty for b in imieslowy]
+        pytania.append(Pytanie(f"{w.bezokolicznik} ({w.tlumaczenie})", " / ".join(wersje), "II i III forma"))
+    return los.sample(pytania, min(ile, len(pytania)))

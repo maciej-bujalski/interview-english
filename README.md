@@ -8,10 +8,12 @@ Trzy poziomy (A2, B1, B2), a w nich:
   strona bierna, mowa zależna, czasowniki modalne, przyimki, słowotwórstwo;
   przy każdym temacie krótka zasada po polsku,
 - **Słuchanie**: dyktando, zdanie czytane przez syntezator (normalnie lub wolniej), porównanie słowo po słowie,
-- **Quiz**: PL → EN, luki w zdaniach i powtórka własnych słabych słów,
+- **Quiz**: PL → EN, luki w zdaniach, powtórka własnych słabych słów i 72 czasowniki nieregularne,
 - **Rozmowa**: próbna rozmowa rekrutacyjna (35 pytań w 6 etapach: powitanie, o sobie, doświadczenie, techniczne,
   behawioralne, zakończenie). Po odpowiedzi: liczba słów, użyte i brakujące zwroty, przykładowa odpowiedź,
   opcjonalnie korekta przez model Claude (błędy z wyjaśnieniem po polsku, wersja naturalniejsza, szacowany poziom),
+- **Rozmowa z AI-rekruterem**: swobodny czat (data analyst / engineer / scientist, InPost / Allegro), pytania dopasowane
+  do odpowiedzi, na końcu ocena po polsku; zapisywanie własnych przygotowanych odpowiedzi do nauki na pamięć,
 - **Postępy**: seria dni, cel dzienny, wykres aktywności z 30 dni, najtrudniejsze słowa, dzienny limit nowych kart,
 - **Wymowa i nagrania**: przycisk „Posłuchaj” przy słówkach, zdaniach, pytaniach i wzorach (synteza mowy przeglądarki,
   bez kosztów) oraz nagrywanie własnej odpowiedzi do odsłuchania.
@@ -40,6 +42,7 @@ otwiera się pod adresem `http://<adres-komputera>:8501`.
 - `src/interview_english/rozmowa.py`: układanie rozmowy (po jednym pytaniu z każdego etapu) i ocena odpowiedzi
 - `src/interview_english/korekta.py`: korekta odpowiedzi przez Anthropic API ze strukturą wyniku w Pydantic
   (włącza się, gdy ustawiony jest `ANTHROPIC_API_KEY`)
+- `src/interview_english/rekruter.py`: rozmowa z AI w roli rekrutera
 - `src/interview_english/wymowa.py`: przycisk odsłuchu (Web Speech API)
 - `src/interview_english/statystyki.py`: seria dni, aktywność dzienna (`generate_series` + `LEFT JOIN`), słabe słowa, limit nowych
 - `src/interview_english/dyktando.py`: porównanie zapisu ze wzorem (`difflib.SequenceMatcher` na słowach)

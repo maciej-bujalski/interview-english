@@ -32,6 +32,11 @@ CREATE TABLE IF NOT EXISTS odpowiedzi (
     dobra BOOLEAN,
     ocena INTEGER      -- tylko fiszki: 1, 3, 4, 5
 );
+CREATE TABLE IF NOT EXISTS moje (
+    czas TIMESTAMP,
+    pytanie VARCHAR,
+    tekst VARCHAR      -- moja przygotowana odpowiedź; każda wersja zostaje w historii
+);
 """
 
 
@@ -62,3 +67,14 @@ def zapisz_odpowiedz(con: duckdb.DuckDBPyConnection, slowo: str, tryb: str, dobr
 
 def historia(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
     return con.execute("SELECT * FROM odpowiedzi ORDER BY czas").df()
+
+
+def zapisz_moja(con: duckdb.DuckDBPyConnection, pytanie: str, tekst: str, czas: datetime | None = None) -> None:
+    con.execute("INSERT INTO moje VALUES (?, ?, ?)", [czas or datetime.now(), pytanie, tekst])
+
+
+def moje_odpowiedzi(con: duckdb.DuckDBPyConnection) -> dict[str, str]:
+    """Najnowsza wersja mojej odpowiedzi na każde pytanie."""
+    wiersze = con.execute("""
+        SELECT pytanie, arg_max(tekst, czas) FROM moje GROUP BY pytanie ORDER BY pytanie""").fetchall()
+    return dict(wiersze)

@@ -55,3 +55,23 @@ def test_sprawdz_bez_literowek_dla_gramatyki():
 def test_sprawdz_akceptuje_kilka_wersji_rozdzielonych_ukosnikiem():
     assert sprawdz("I'm", "I am / I'm", literowki=False)
     assert sprawdz("i am", "I am / I'm", literowki=False)
+
+
+def test_pytania_z_czasownikow_nieregularnych():
+    from interview_english.quiz import pytania_nieregularne
+
+    df = pd.DataFrame({"bezokolicznik": ["build", "learn"], "past": ["built", "learnt/learned"],
+                       "participle": ["built", "learnt/learned"], "tlumaczenie": ["budować", "uczyć się"],
+                       "poziom": ["A2", "A2"]})
+    pytania = {p.tresc: p for p in pytania_nieregularne(df, 5, random.Random(1))}
+    p = pytania["build (budować)"]
+    assert sprawdz("built built", p.odpowiedz, literowki=False)
+    assert sprawdz("learned learned", pytania["learn (uczyć się)"].odpowiedz, literowki=False)
+    assert not sprawdz("builded built", p.odpowiedz, literowki=False)
+
+
+def test_plik_nieregularnych():
+    from interview_english.materialy import wczytaj
+
+    df = wczytaj("nieregularne")
+    assert df["bezokolicznik"].is_unique and df.notna().all().all() and len(df) >= 60

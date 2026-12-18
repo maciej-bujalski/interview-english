@@ -13,13 +13,14 @@ import streamlit.components.v1 as components
 
 from interview_english.fiszki import Karta, do_powtorki, ocen
 from interview_english.materialy import POZIOMY, TEMATY, cwiczenia, do_poziomu, wczytaj
-from interview_english.baza import polacz, wczytaj_karty, zapisz_karte, zapisz_odpowiedz
+from interview_english.baza import moje_odpowiedzi, polacz, wczytaj_karty, zapisz_karte, zapisz_moja, zapisz_odpowiedz
 from interview_english.korekta import popraw
 from interview_english.wymowa import przycisk_html
+from interview_english import rekruter
 from interview_english.rozmowa import ocen_odpowiedz, ulozona_rozmowa
 from interview_english.statystyki import dzienne, nowe_dzisiaj, podsumowanie, slabe, wyniki_gramatyki
 from interview_english.dyktando import porownaj
-from interview_english.quiz import losuj_pytania, sprawdz
+from interview_english.quiz import losuj_pytania, pytania_nieregularne, sprawdz
 
 st.set_page_config(page_title="Interview English", layout="centered")
 
@@ -249,7 +250,8 @@ def lekcja_gramatyki() -> None:
             st.rerun()
 
 
-TRYBY = {"Po angielsku (PL → EN)": "pl_en", "Uzupełnij lukę": "luki", "Moje słabe słowa (PL → EN)": "slabe"}
+TRYBY = {"Po angielsku (PL → EN)": "pl_en", "Uzupełnij lukę": "luki", "Moje słabe słowa (PL → EN)": "slabe",
+         "Czasowniki nieregularne": "nieregularne"}
 
 
 def quiz() -> None:
@@ -260,6 +262,11 @@ def quiz() -> None:
         ile = st.select_slider("Liczba pytań", [5, 10, 20], value=10)
         if st.button("Zacznij quiz"):
             q.tryb = TRYBY[tryb]
+            if q.tryb == "nieregularne":
+                czasowniki = do_poziomu(wczytaj("nieregularne"), poziom)
+                q.pytania = pytania_nieregularne(czasowniki, ile, random.Random())
+                q.nr, q.dobre, q.ostatnia = 0, 0, None
+                st.rerun()
             if q.tryb == "slabe":
                 # słowa, w których było najwięcej błędów (z fiszek i quizu)
                 q.tryb = "pl_en"
@@ -293,12 +300,13 @@ def quiz() -> None:
     st.markdown(f'<div class="karta"><span class="kat">Pytanie {q.nr + 1} z {len(q.pytania)}</span>'
                 f'<p class="pl">{p.tresc}</p>{podpowiedz}</div>', unsafe_allow_html=True)
     with st.form(f"pytanie{q.nr}", clear_on_submit=True, border=False):
-        odp = st.text_input("Twoja odpowiedź po angielsku", autocomplete="off")
+        etykieta = "Wpisz II i III formę, np. built built" if q.tryb == "nieregularne" else "Twoja odpowiedź po angielsku"
+        odp = st.text_input(etykieta, autocomplete="off")
         if st.form_submit_button("Sprawdź", width="stretch"):
-            dobra = sprawdz(odp, p.odpowiedz)
+            dobra = sprawdz(odp, p.odpowiedz, literowki=q.tryb != "nieregularne")
             q.dobre += dobra
             zapisz_odpowiedz(con, p.odpowiedz, q.tryb, dobra)
-            q.ostatnia = (dobra, f"{p.podpowiedz or p.tresc} → {p.odpowiedz}")
+            q.ostatnia = (dobra, f"{p.podpowiedz if q.tryb == 'luki' else p.tresc} → {p.odpowiedz}")
             q.nr += 1
             st.rerun()
 
@@ -339,6 +347,12 @@ def probna_rozmowa() -> None:
         st.markdown("Kilka pytań w kolejności jak na prawdziwej rozmowie. Odpowiadaj pełnymi zdaniami, "
                     "najlepiej najpierw na głos, potem wpisz lub podyktuj (mikrofon na klawiaturze telefonu). "
                     "Po każdej odpowiedzi zobaczysz wzór i zwroty, których warto użyć.")
+        moje = moje_odpowiedzi(con)
+        if moje:
+            with st.expander(f"Moje przygotowane odpowiedzi ({len(moje)}): ucz się ich na głos"):
+                for i, (pyt, tekst) in enumerate(moje.items()):
+                    st.markdown(f"**{pyt}**  \n{tekst}")
+                    posluchaj(tekst)
         if st.button("Zacznij rozmowę", key="r_start"):
             q.r_pytania = ulozona_rozmowa(pytania, random.Random())
             q.r_nr, q.r_ocena = 0, None
@@ -356,6 +370,10 @@ def probna_rozmowa() -> None:
     st.markdown(f'<div class="karta"><span class="kat">Pytanie {q.r_nr + 1} z {len(q.r_pytania)} · '
                 f'{ETYKIETY_ETAPOW[p["etap"]]}</span><p class="pl">{p["pytanie"]}</p></div>', unsafe_allow_html=True)
     posluchaj(p["pytanie"])
+    moja = moje_odpowiedzi(con).get(p["pytanie"])
+    if moja and q.r_ocena is None:
+        with st.expander("Moja przygotowana odpowiedź (spróbuj najpierw bez niej)"):
+            st.markdown(moja)
     with st.expander("Nie rozumiem pytania / podpowiedź"):
         st.markdown(f'*{p["tlumaczenie"]}*  \n{p["wskazowka"]}')
 
@@ -389,9 +407,65 @@ def probna_rozmowa() -> None:
     st.markdown(f'<div class="karta"><span class="kat">Przykładowa odpowiedź</span>'
                 f'<p class="zasada">{p["wzor"]}</p></div>', unsafe_allow_html=True)
     posluchaj(p["wzor"])
+    wersje = {"moją odpowiedź": q.r_tekst}
+    if q.get("r_korekta") and not isinstance(q.r_korekta, str):
+        wersje = {"poprawioną wersję": q.r_korekta.poprawiona, "naturalną wersję": q.r_korekta.naturalniej}
+    for nazwa, tekst in wersje.items():
+        if tekst.strip() and st.button(f"Zapisz {nazwa} do nauki", key=f"zap{q.r_nr}{nazwa}", width="stretch"):
+            zapisz_moja(con, p["pytanie"], tekst)
+            st.toast("Zapisano. Znajdziesz ją na początku zakładki Rozmowa.")
     if st.button("Następne pytanie", key="r_dalej", width="stretch"):
         q.r_nr += 1
         q.r_ocena = None
+        st.rerun()
+
+
+def rozmowa_z_ai() -> None:
+    """Swobodna rozmowa: AI w roli rekrutera zadaje pytania i reaguje na odpowiedzi, na końcu ocena po polsku."""
+    q = st.session_state
+    klient = klient_ai()
+    if "ai_historia" not in q:
+        rola = st.selectbox("Stanowisko", ["Data analyst", "Data engineer", "Data scientist"], key="ai_rola")
+        firma = st.selectbox("Firma", ["InPost", "Allegro", "a Polish e-commerce company"], key="ai_firma")
+        st.caption("Odpowiadaj pełnymi zdaniami. Możesz dyktować (mikrofon na klawiaturze). Kliknij „Zakończ i oceń”, gdy skończysz.")
+        if st.button("Zacznij rozmowę z rekruterem", key="ai_start", width="stretch"):
+            q.ai_historia, q.ai_koniec = [], False
+            with st.spinner("Rekruter dołącza..."):
+                try:
+                    powitanie = rekruter.odpowiedz([], rola, firma, poziom, klient)
+                except Exception:
+                    powitanie = "(Brak połączenia z AI. Sprawdź klucz API i spróbuj jeszcze raz.)"
+                q.ai_historia.append({"role": "assistant", "content": powitanie})
+            st.rerun()
+        return
+
+    for w in q.ai_historia:
+        with st.chat_message("user" if w["role"] == "user" else "assistant"):
+            st.markdown(w["content"] if w["content"] != rekruter.PROSBA_O_OCENE else "*Zakończ i oceń*")
+    if q.ai_historia and q.ai_historia[-1]["role"] == "assistant" and not q.ai_historia[-1]["content"].startswith("("):
+        posluchaj(q.ai_historia[-1]["content"])
+
+    def dalej(tekst: str) -> None:
+        q.ai_historia.append({"role": "user", "content": tekst})
+        with st.spinner("Rekruter myśli..."):
+            try:
+                tekst_ai = rekruter.odpowiedz(q.ai_historia, q.ai_rola, q.ai_firma, poziom, klient)
+            except Exception:
+                tekst_ai = "(Brak połączenia z AI. Spróbuj jeszcze raz za chwilę.)"
+        q.ai_historia.append({"role": "assistant", "content": tekst_ai})
+
+    if not q.ai_koniec:
+        tekst = st.chat_input("Twoja odpowiedź po angielsku")
+        if tekst:
+            zapisz_odpowiedz(con, "rozmowa_ai", "rozmowa_ai", True)
+            dalej(tekst)
+            st.rerun()
+        if len(q.ai_historia) > 2 and st.button("Zakończ i oceń", key="ai_ocena", width="stretch"):
+            q.ai_koniec = True
+            dalej(rekruter.PROSBA_O_OCENE)
+            st.rerun()
+    if st.button("Nowa rozmowa z AI", key="ai_nowa", width="stretch"):
+        del q.ai_historia
         st.rerun()
 
 
@@ -484,7 +558,12 @@ with z_sluchanie:
 with z_quiz:
     quiz()
 with z_rozmowa:
-    probna_rozmowa()
+    if klient_ai() is not None and st.segmented_control(
+            "Tryb", ["Pytania z bazy", "Rozmowa z AI-rekruterem"], default="Pytania z bazy",
+            key="tryb_rozmowy", label_visibility="collapsed") == "Rozmowa z AI-rekruterem":
+        rozmowa_z_ai()
+    else:
+        probna_rozmowa()
 with z_postepy:
     postepy()
 # ustawienia zapamiętane w adresie, żeby przetrwały odświeżenie strony
