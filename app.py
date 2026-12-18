@@ -7,10 +7,13 @@ import os
 import random
 
 import streamlit as st
+import streamlit.components.v1 as components
 
 from interview_english.fiszki import Karta, do_powtorki, ocen
 from interview_english.materialy import POZIOMY, TEMATY, cwiczenia, do_poziomu, wczytaj
 from interview_english.baza import polacz, wczytaj_karty, zapisz_karte, zapisz_odpowiedz
+from interview_english.korekta import popraw
+from interview_english.wymowa import przycisk_html
 from interview_english.rozmowa import ocen_odpowiedz, ulozona_rozmowa
 from interview_english.quiz import losuj_pytania, sprawdz
 
@@ -57,6 +60,8 @@ st.markdown(f"""<style>
             margin: .15rem .2rem; font-size: .9rem; color: {m["tekst"]}; }}
   .zwrot.ok {{ border-color: #2e9e6a; color: #2e9e6a; }}
   .stTextArea textarea {{ font-size: 1.05rem; background: {m["panel"]}; color: {m["tekst"]}; }}
+  .karta ul.bledy {{ padding-left: 1.1rem; margin: .5rem 0; color: {m["tekst"]}; }}
+  .karta ul.bledy li {{ margin-bottom: .45rem; }}
   .karta .ex {{ color: {m["przygaszony"]}; font-style: italic; margin: 0; }}
   .stButton button, [data-testid="stFormSubmitButton"] button {{ background: {m["panel"]}; color: {m["tekst"]}; border-color: {m["linia"]}; width: 100%; }}
   .stButton button:hover {{ border-color: {m["akcent"]}; color: {m["akcent"]}; }}
@@ -85,14 +90,31 @@ st.markdown(f"""<style>
 def baza():
     # Na Streamlit Cloud token MotherDuck jest w Secrets; lokalnie bez tokenu używany jest plik dane/nauka.duckdb
     try:
-        if "MOTHERDUCK_TOKEN" in st.secrets:
-            os.environ["MOTHERDUCK_TOKEN"] = st.secrets["MOTHERDUCK_TOKEN"]
+        for klucz in ("MOTHERDUCK_TOKEN", "ANTHROPIC_API_KEY"):
+            if klucz in st.secrets:
+                os.environ[klucz] = st.secrets[klucz]
     except FileNotFoundError:
         pass
     return polacz()
 
 
 con = baza()
+
+
+@st.cache_resource
+def klient_ai():
+    """Klient Anthropic albo None, gdy nie ustawiono klucza (wtedy korekta AI jest ukryta)."""
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        return None
+    import anthropic
+
+    return anthropic.Anthropic()
+
+
+def posluchaj(tekst: str) -> None:
+    components.html(przycisk_html(tekst, m["tekst"], m["linia"]), height=42)
+
+
 dzis = date.today()
 slowka = do_poziomu(wczytaj("slowka"), poziom)
 zdania = do_poziomu(wczytaj("zdania"), poziom)
@@ -148,6 +170,7 @@ def talia(nazwa: str, df, klucz: str, przod: str, tyl: str, opis: str | None) ->
             st.session_state[f"odkryta_{nazwa}"] = True
             st.rerun()
     else:
+        posluchaj(wiersz[tyl] if tyl != klucz else karta.slowo)
         for kolumna, (etykieta, ocena) in zip(st.columns(len(OCENY)), OCENY):
             if kolumna.button(etykieta, width="stretch", key=f"{nazwa}_{ocena}"):
                 nowa = ocen(karta, ocena, dzis)
@@ -248,6 +271,33 @@ ETYKIETY_ETAPOW = {"powitanie": "Powitanie", "o sobie": "O sobie", "doswiadczeni
                    "techniczne": "Pytanie techniczne", "behawioralne": "Pytanie o zachowanie", "zakonczenie": "Zakończenie"}
 
 
+def korekta_ai(pytanie: str) -> None:
+    q = st.session_state
+    klient = klient_ai()
+    if klient is None or not q.r_tekst.strip():
+        return
+    if q.r_korekta is None:
+        if st.button("Popraw moją odpowiedź (AI)", key=f"ai{q.r_nr}", width="stretch"):
+            with st.spinner("Sprawdzam odpowiedź..."):
+                try:
+                    q.r_korekta = popraw(pytanie, q.r_tekst, klient) or "brak"
+                except Exception:  # brak sieci, limit, zły klucz: aplikacja działa dalej bez korekty
+                    q.r_korekta = "błąd"
+            st.rerun()
+        return
+    k = q.r_korekta
+    if isinstance(k, str):
+        st.markdown("Nie udało się teraz sprawdzić odpowiedzi. Spróbuj później.")
+        return
+    bledy = "".join(f'<li><s>{b.oryginal}</s> → <b>{b.poprawka}</b><br><small>{b.wyjasnienie}</small></li>'
+                    for b in k.bledy) or "<li>Bez błędów, świetnie!</li>"
+    st.markdown(f'<div class="karta"><span class="kat">Korekta AI · poziom odpowiedzi {k.poziom}</span>'
+                f'<ul class="bledy">{bledy}</ul><p class="zasada"><b>Poprawnie:</b> {k.poprawiona}</p>'
+                f'<p class="zasada"><b>Naturalniej:</b> {k.naturalniej}</p><p class="ex">{k.wskazowka}</p></div>',
+                unsafe_allow_html=True)
+    posluchaj(k.naturalniej)
+
+
 def probna_rozmowa() -> None:
     q = st.session_state
     if "r_pytania" not in q:
@@ -270,14 +320,17 @@ def probna_rozmowa() -> None:
     p = q.r_pytania[q.r_nr]
     st.markdown(f'<div class="karta"><span class="kat">Pytanie {q.r_nr + 1} z {len(q.r_pytania)} · '
                 f'{ETYKIETY_ETAPOW[p["etap"]]}</span><p class="pl">{p["pytanie"]}</p></div>', unsafe_allow_html=True)
+    posluchaj(p["pytanie"])
     with st.expander("Nie rozumiem pytania / podpowiedź"):
         st.markdown(f'*{p["tlumaczenie"]}*  \n{p["wskazowka"]}')
 
     if q.r_ocena is None:
+        st.audio_input("Nagraj odpowiedź na głos i odsłuchaj się (opcjonalnie)", key=f"nagranie{q.r_nr}")
         with st.form(f"r{q.r_nr}", border=False):
             odp = st.text_area("Twoja odpowiedź po angielsku", height=160)
             if st.form_submit_button("Wyślij odpowiedź", width="stretch"):
                 q.r_ocena = ocen_odpowiedz(odp, p["zwroty"])
+                q.r_tekst, q.r_korekta = odp, None
                 wszystkie = len(q.r_ocena.uzyte) + len(q.r_ocena.brakujace)
                 zapisz_odpowiedz(con, f"rozmowa:{p['pytanie']}", "rozmowa", 2 * len(q.r_ocena.uzyte) >= wszystkie)
                 st.rerun()
@@ -297,8 +350,10 @@ def probna_rozmowa() -> None:
         st.markdown(f'Użyte zwroty: {uzyte}', unsafe_allow_html=True)
     if brak:
         st.markdown(f'Spróbuj użyć: {brak}', unsafe_allow_html=True)
+    korekta_ai(p["pytanie"])
     st.markdown(f'<div class="karta"><span class="kat">Przykładowa odpowiedź</span>'
                 f'<p class="zasada">{p["wzor"]}</p></div>', unsafe_allow_html=True)
+    posluchaj(p["wzor"])
     if st.button("Następne pytanie", key="r_dalej", width="stretch"):
         q.r_nr += 1
         q.r_ocena = None
