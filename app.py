@@ -168,7 +168,11 @@ def baza():
     return polacz()
 
 
-con = baza()
+# Jedno połączenie z bazą na cały serwer, ale każda sesja (karta przeglądarki) dostaje własny kursor:
+# DuckDB nie pozwala dwóm wątkom naraz używać tego samego połączenia (ResourceInUseException).
+if "con" not in st.session_state:
+    st.session_state.con = baza().cursor()
+con = st.session_state.con
 
 
 @st.cache_resource
