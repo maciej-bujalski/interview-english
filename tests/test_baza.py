@@ -1,0 +1,31 @@
+from datetime import date, datetime
+
+import pytest
+
+from interview_english.baza import historia, polacz, wczytaj_karty, zapisz_karte, zapisz_odpowiedz
+from interview_english.fiszki import Karta
+
+
+@pytest.fixture
+def con():
+    return polacz(":memory:")
+
+
+def test_karta_zapis_odczyt_i_nadpisanie(con):
+    zapisz_karte(con, Karta("query", 1, 1, 2.5, date(2026, 12, 19)))
+    zapisz_karte(con, Karta("query", 2, 6, 2.36, date(2026, 12, 25)))
+    assert wczytaj_karty(con) == {"query": Karta("query", 2, 6, 2.36, date(2026, 12, 25))}
+
+
+def test_pusta_baza(con):
+    assert wczytaj_karty(con) == {}
+    assert historia(con).empty
+
+
+def test_historia_odpowiedzi(con):
+    zapisz_odpowiedz(con, "query", "fiszki", True, ocena=4, czas=datetime(2026, 12, 18, 20, 0))
+    zapisz_odpowiedz(con, "index", "luki", False, czas=datetime(2026, 12, 18, 20, 1))
+    h = historia(con)
+    assert list(h["slowo"]) == ["query", "index"]
+    assert list(h["dobra"]) == [True, False]
+    assert h["ocena"].isna().tolist() == [False, True]

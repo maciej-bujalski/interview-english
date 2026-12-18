@@ -2,12 +2,13 @@
 
 from datetime import date
 
+import os
 import random
 
 import streamlit as st
 
 from interview_english.fiszki import Karta, do_powtorki, ocen, wczytaj_slowka
-from interview_english.postepy import wczytaj, zapisz
+from interview_english.baza import polacz, wczytaj_karty, zapisz_karte, zapisz_odpowiedz
 from interview_english.quiz import losuj_pytania, sprawdz
 
 st.set_page_config(page_title="Interview English", layout="centered")
@@ -68,10 +69,22 @@ st.markdown(f"""<style>
 </style>""", unsafe_allow_html=True)
 
 # --- dane ---
+@st.cache_resource
+def baza():
+    # Na Streamlit Cloud token MotherDuck jest w Secrets; lokalnie bez tokenu używany jest plik dane/nauka.duckdb
+    try:
+        if "MOTHERDUCK_TOKEN" in st.secrets:
+            os.environ["MOTHERDUCK_TOKEN"] = st.secrets["MOTHERDUCK_TOKEN"]
+    except FileNotFoundError:
+        pass
+    return polacz()
+
+
+con = baza()
 slowka = wczytaj_slowka()
 dzis = date.today()
 if "karty" not in st.session_state:
-    zapisane = wczytaj()
+    zapisane = wczytaj_karty(con)
     st.session_state.karty = {s: zapisane.get(s, Karta(s)) for s in slowka["slowo"]}
     st.session_state.odkryta = False
 karty: dict[str, Karta] = st.session_state.karty
@@ -112,7 +125,8 @@ def fiszki() -> None:
         for kolumna, (opis, ocena) in zip(st.columns(len(OCENY)), OCENY):
             if kolumna.button(opis, width="stretch"):
                 karty[karta.slowo] = ocen(karta, ocena, dzis)
-                zapisz({s: k for s, k in karty.items() if k.termin is not None})
+                zapisz_karte(con, karty[karta.slowo])
+                zapisz_odpowiedz(con, karta.slowo, "fiszki", ocena >= 3, ocena)
                 st.session_state.odkryta = False
                 st.rerun()
 
@@ -126,7 +140,8 @@ def quiz() -> None:
         tryb = st.radio("Rodzaj", list(TRYBY), horizontal=True)
         ile = st.select_slider("Liczba pytań", [5, 10, 20], value=10)
         if st.button("Zacznij quiz"):
-            q.pytania = losuj_pytania(wybrane, TRYBY[tryb], ile, random.Random())
+            q.tryb = TRYBY[tryb]
+            q.pytania = losuj_pytania(wybrane, q.tryb, ile, random.Random())
             q.nr, q.dobre, q.ostatnia = 0, 0, None
             st.rerun()
         return
@@ -155,6 +170,7 @@ def quiz() -> None:
         if st.form_submit_button("Sprawdź", width="stretch"):
             dobra = sprawdz(odp, p.odpowiedz)
             q.dobre += dobra
+            zapisz_odpowiedz(con, p.odpowiedz, q.tryb, dobra)
             q.ostatnia = (dobra, f"{p.podpowiedz or p.tresc} → {p.odpowiedz}")
             q.nr += 1
             st.rerun()

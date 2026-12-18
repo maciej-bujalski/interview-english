@@ -1,0 +1,64 @@
+"""Baza DuckDB: stan fiszek i historia wszystkich odpowiedzi.
+
+Lokalnie plik dane/nauka.duckdb. Gdy ustawiony jest MOTHERDUCK_TOKEN, ta sama baza w chmurze (MotherDuck),
+dzięki czemu telefon, tablet i komputer widzą te same postępy.
+"""
+
+import os
+from dataclasses import astuple
+from datetime import datetime
+from pathlib import Path
+
+import duckdb
+import pandas as pd
+
+from interview_english.fiszki import Karta
+
+PLIK = Path(__file__).resolve().parents[2] / "dane" / "nauka.duckdb"
+BAZA_W_CHMURZE = "interview_english"
+
+SCHEMAT = """
+CREATE TABLE IF NOT EXISTS karty (
+    slowo VARCHAR PRIMARY KEY,
+    powtorzenia INTEGER,
+    interwal INTEGER,
+    latwosc DOUBLE,
+    termin DATE
+);
+CREATE TABLE IF NOT EXISTS odpowiedzi (
+    czas TIMESTAMP,
+    slowo VARCHAR,
+    tryb VARCHAR,      -- fiszki / pl_en / luki
+    dobra BOOLEAN,
+    ocena INTEGER      -- tylko fiszki: 1, 3, 4, 5
+);
+"""
+
+
+def polacz(sciezka: str | Path | None = None) -> duckdb.DuckDBPyConnection:
+    if sciezka is None and os.environ.get("MOTHERDUCK_TOKEN"):
+        con = duckdb.connect("md:")
+        con.execute(f"CREATE DATABASE IF NOT EXISTS {BAZA_W_CHMURZE}; USE {BAZA_W_CHMURZE}")
+    else:
+        con = duckdb.connect(str(sciezka or PLIK))
+    con.execute(SCHEMAT)
+    return con
+
+
+def zapisz_karte(con: duckdb.DuckDBPyConnection, karta: Karta) -> None:
+    con.execute("INSERT OR REPLACE INTO karty VALUES (?, ?, ?, ?, ?)", list(astuple(karta)))
+
+
+def wczytaj_karty(con: duckdb.DuckDBPyConnection) -> dict[str, Karta]:
+    wiersze = con.execute("SELECT slowo, powtorzenia, interwal, latwosc, termin FROM karty").fetchall()
+    return {w[0]: Karta(*w) for w in wiersze}
+
+
+def zapisz_odpowiedz(con: duckdb.DuckDBPyConnection, slowo: str, tryb: str, dobra: bool,
+                     ocena: int | None = None, czas: datetime | None = None) -> None:
+    con.execute("INSERT INTO odpowiedzi VALUES (?, ?, ?, ?, ?)",
+                [czas or datetime.now(), slowo, tryb, dobra, ocena])
+
+
+def historia(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
+    return con.execute("SELECT * FROM odpowiedzi ORDER BY czas").df()
