@@ -48,8 +48,9 @@ CREATE TABLE IF NOT EXISTS moje (
 
 
 def polacz(sciezka: str | Path | None = None) -> duckdb.DuckDBPyConnection:
-    if sciezka is None and os.environ.get("MOTHERDUCK_TOKEN"):
-        con = duckdb.connect("md:")
+    token = os.environ.get("MOTHERDUCK_TOKEN") or os.environ.get("motherduck_token")
+    if sciezka is None and token:
+        con = duckdb.connect(f"md:?motherduck_token={token}")
         con.execute(f"CREATE DATABASE IF NOT EXISTS {BAZA_W_CHMURZE}; USE {BAZA_W_CHMURZE}")
     else:
         con = duckdb.connect(str(sciezka or PLIK))
