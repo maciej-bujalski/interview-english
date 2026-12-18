@@ -1,11 +1,9 @@
 [project]
 name = "interview-english"
 version = "0.1.0"
-description = "Add your description here"
+description = "Nauka angielskiego pod rozmowy rekrutacyjne w danych"
 readme = "README.md"
-authors = [
-    { name = "Maciej Bujalski" }
-]
+authors = [{ name = "Maciej Bujalski" }]
 requires-python = ">=3.13"
 dependencies = [
     "duckdb>=2.0.1",
