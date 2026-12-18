@@ -1,0 +1,60 @@
+"""Statystyki nauki liczone w SQL na tabeli odpowiedzi: seria dni, aktywność dzienna, słabe słowa."""
+
+from datetime import date, timedelta
+
+import duckdb
+import pandas as pd
+
+
+def _dni_z_nauka(con: duckdb.DuckDBPyConnection) -> set[date]:
+    return {w[0] for w in con.execute("SELECT DISTINCT CAST(czas AS DATE) FROM odpowiedzi").fetchall()}
+
+
+def seria(con: duckdb.DuckDBPyConnection, dzis: date) -> int:
+    """Ile dni z rzędu była nauka. Jeśli dziś jeszcze nie, seria liczy się do wczoraj (jeszcze nie przepadła)."""
+    dni = _dni_z_nauka(con)
+    dzien = dzis if dzis in dni else dzis - timedelta(days=1)
+    licznik = 0
+    while dzien in dni:
+        licznik += 1
+        dzien -= timedelta(days=1)
+    return licznik
+
+
+def nowe_dzisiaj(con: duckdb.DuckDBPyConnection, tryb: str, dzis: date) -> int:
+    """Ile kart w danym trybie było dziś ćwiczonych pierwszy raz (do dziennego limitu nowych)."""
+    return con.execute("""
+        SELECT COUNT(*) FROM (
+            SELECT slowo FROM odpowiedzi WHERE tryb = ? GROUP BY slowo HAVING CAST(MIN(czas) AS DATE) = ?
+        )""", [tryb, dzis]).fetchone()[0]
+
+
+def slabe(con: duckdb.DuckDBPyConnection, ile: int = 15) -> pd.DataFrame:
+    """Słowa z największą liczbą błędów (bez zdań, gramatyki i rozmowy)."""
+    return con.execute("""
+        SELECT slowo, COUNT(*) FILTER (WHERE NOT dobra) AS bledy, COUNT(*) AS proby
+        FROM odpowiedzi
+        WHERE slowo NOT LIKE '%:%'
+        GROUP BY slowo HAVING bledy > 0
+        ORDER BY bledy DESC, bledy / proby DESC, slowo
+        LIMIT ?""", [ile]).df()
+
+
+def dzienne(con: duckdb.DuckDBPyConnection, dzis: date, dni: int = 30) -> pd.DataFrame:
+    """Odpowiedzi i dobre odpowiedzi dla każdego z ostatnich `dni` dni (także dni bez nauki = 0)."""
+    od = dzis - timedelta(days=dni - 1)
+    return con.execute("""
+        SELECT CAST(d.dzien AS DATE) AS dzien,
+               COUNT(o.czas) AS odpowiedzi, COUNT(o.czas) FILTER (WHERE o.dobra) AS dobre
+        FROM generate_series(CAST(? AS DATE), CAST(? AS DATE), INTERVAL 1 DAY) AS d(dzien)
+        LEFT JOIN odpowiedzi o ON CAST(o.czas AS DATE) = CAST(d.dzien AS DATE)
+        GROUP BY ALL ORDER BY dzien""", [od, dzis]).df()
+
+
+def podsumowanie(con: duckdb.DuckDBPyConnection, dzis: date) -> dict:
+    d = dzienne(con, dzis, 7)
+    return {
+        "seria": seria(con, dzis),
+        "dzis": int(d["odpowiedzi"].iloc[-1]),
+        "skutecznosc_7d": d["dobre"].sum() / d["odpowiedzi"].sum() if d["odpowiedzi"].sum() else None,
+    }

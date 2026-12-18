@@ -1,0 +1,54 @@
+from datetime import date, datetime
+
+import pytest
+
+from interview_english.baza import polacz, zapisz_odpowiedz
+from interview_english.statystyki import dzienne, nowe_dzisiaj, podsumowanie, seria, slabe
+
+DZIS = date(2026, 12, 18)
+
+
+@pytest.fixture
+def con():
+    con = polacz(":memory:")
+    wpisy = [
+        (datetime(2026, 12, 15, 9), "query", "fiszki", True),
+        (datetime(2026, 12, 16, 9), "query", "fiszki", True),
+        (datetime(2026, 12, 17, 9), "index", "pl_en", False),
+        (datetime(2026, 12, 17, 9, 5), "index", "luki", False),
+        (datetime(2026, 12, 18, 8), "index", "fiszki", True),
+        (datetime(2026, 12, 18, 8, 1), "KPI", "fiszki", True),
+        (datetime(2026, 12, 18, 8, 2), "zdania:Hi", "zdania", False),
+    ]
+    for czas, slowo, tryb, dobra in wpisy:
+        zapisz_odpowiedz(con, slowo, tryb, dobra, czas=czas)
+    return con
+
+
+def test_seria_liczy_dni_pod_rzad_do_dzis(con):
+    assert seria(con, DZIS) == 4  # 15, 16, 17, 18
+
+
+def test_seria_gdy_dzis_jeszcze_nic_liczy_do_wczoraj(con):
+    assert seria(con, date(2026, 12, 19)) == 4
+    assert seria(con, date(2026, 12, 21)) == 0
+
+
+def test_nowe_dzisiaj_liczy_pierwsze_odpowiedzi_w_trybie(con):
+    assert nowe_dzisiaj(con, "fiszki", DZIS) == 2  # KPI i index (index wcześniej tylko w quizie)
+    assert nowe_dzisiaj(con, "fiszki", date(2026, 12, 16)) == 0  # query było już 15.
+    assert nowe_dzisiaj(con, "zdania", DZIS) == 1
+
+
+def test_slabe_slowa(con):
+    s = slabe(con, ile=5)
+    assert s.iloc[0]["slowo"] == "index"
+    assert s.iloc[0]["bledy"] == 2
+
+
+def test_dzienne_i_podsumowanie(con):
+    d = dzienne(con, DZIS, dni=7)
+    assert len(d) == 7 and d["odpowiedzi"].sum() == 7
+    p = podsumowanie(con, DZIS)
+    assert p["dzis"] == 3 and p["seria"] == 4
+    assert p["skutecznosc_7d"] == pytest.approx(4 / 7)

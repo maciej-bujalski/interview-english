@@ -6,6 +6,8 @@ from datetime import date
 import os
 import random
 
+import altair as alt
+
 import streamlit as st
 import streamlit.components.v1 as components
 
@@ -15,6 +17,8 @@ from interview_english.baza import polacz, wczytaj_karty, zapisz_karte, zapisz_o
 from interview_english.korekta import popraw
 from interview_english.wymowa import przycisk_html
 from interview_english.rozmowa import ocen_odpowiedz, ulozona_rozmowa
+from interview_english.statystyki import dzienne, nowe_dzisiaj, podsumowanie, slabe
+from interview_english.dyktando import porownaj
 from interview_english.quiz import losuj_pytania, sprawdz
 
 st.set_page_config(page_title="Interview English", layout="centered")
@@ -38,6 +42,9 @@ poziom = srodek.segmented_control("Poziom", POZIOMY, key="poziom", label_visibil
 ciemny = prawa.toggle("Tryb ciemny", key="ciemny")
 st.query_params["motyw"] = "ciemny" if ciemny else "jasny"
 st.query_params["poziom"] = poziom
+for klucz, domyslna in (("limit_nowych", 10), ("cel_dzienny", 50)):
+    if klucz not in st.session_state:
+        st.session_state[klucz] = int(st.query_params.get(klucz, domyslna))
 m = MOTYWY["ciemny" if ciemny else "jasny"]
 
 st.markdown(f"""<style>
@@ -60,6 +67,11 @@ st.markdown(f"""<style>
             margin: .15rem .2rem; font-size: .9rem; color: {m["tekst"]}; }}
   .zwrot.ok {{ border-color: #2e9e6a; color: #2e9e6a; }}
   .stTextArea textarea {{ font-size: 1.05rem; background: {m["panel"]}; color: {m["tekst"]}; }}
+  table.lista {{ border-collapse: collapse; width: 100%; font-size: .92rem; }}
+  table.lista td, table.lista th {{ border: none; border-bottom: 1px solid {m["linia"]}; padding: .4rem .3rem; text-align: left; color: {m["tekst"]}; }}
+  table.lista th {{ color: {m["przygaszony"]}; font-weight: 500; }}
+  table.lista .prawo {{ text-align: right; font-variant-numeric: tabular-nums; }}
+  .karta .en .zle {{ color: #c98500; text-decoration: underline; }}
   .karta ul.bledy {{ padding-left: 1.1rem; margin: .5rem 0; color: {m["tekst"]}; }}
   .karta ul.bledy li {{ margin-bottom: .45rem; }}
   .karta .ex {{ color: {m["przygaszony"]}; font-style: italic; margin: 0; }}
@@ -111,8 +123,8 @@ def klient_ai():
     return anthropic.Anthropic()
 
 
-def posluchaj(tekst: str) -> None:
-    components.html(przycisk_html(tekst, m["tekst"], m["linia"]), height=42)
+def posluchaj(tekst: str, tempo: float = 0.9) -> None:
+    components.html(przycisk_html(tekst, m["tekst"], m["linia"], tempo), height=42)
 
 
 dzis = date.today()
@@ -138,15 +150,20 @@ def talia(nazwa: str, df, klucz: str, przod: str, tyl: str, opis: str | None) ->
     # w bazie zdania mają przedrostek "zdania:", słówka zostają bez niego (zgodność z etapem 3)
     id_karty = (lambda k: k) if nazwa == "slowka" else (lambda k: f"{nazwa}:{k}")
     stan = {k: replace(karty.get(id_karty(k), Karta(k)), slowo=k) for k in df.index}
-    kolejka = do_powtorki(list(stan.values()), dzis)
+    do_nauki = do_powtorki(list(stan.values()), dzis)
+    zalegle = [k for k in do_nauki if k.termin is not None]
+    # SM-2 działa najlepiej z kilkoma nowymi kartami dziennie: reszta nowych czeka na kolejne dni
+    tryb = "fiszki" if nazwa == "slowka" else nazwa
+    wolne = max(0, st.session_state.limit_nowych - nowe_dzisiaj(con, tryb, dzis))
+    nowe = [k for k in do_nauki if k.termin is None][:wolne]
+    kolejka = zalegle + nowe
 
-    nowe = sum(k.termin is None for k in kolejka)
     opanowane = sum(k.interwal >= 21 for k in stan.values())
-    st.markdown(f'<div class="kafle"><div><b>{len(kolejka) - nowe}</b>do powtórki dziś</div>'
-                f'<div><b>{nowe}</b>nowe</div><div><b>{opanowane} / {len(df)}</b>opanowane (21+ dni)</div></div>',
+    st.markdown(f'<div class="kafle"><div><b>{len(zalegle)}</b>do powtórki dziś</div>'
+                f'<div><b>{len(nowe)}</b>nowe na dziś</div><div><b>{opanowane} / {len(df)}</b>opanowane (21+ dni)</div></div>',
                 unsafe_allow_html=True)
     if not kolejka:
-        st.markdown("Na dziś wszystko powtórzone. Wróć jutro, wybierz inną kategorię albo wyższy poziom.")
+        st.markdown("Na dziś wszystko zrobione. Wróć jutro albo zwiększ limit nowych kart w zakładce Postępy.")
         return
 
     # najpierw zaległe powtórki, potem nowe
@@ -222,7 +239,7 @@ def lekcja_gramatyki() -> None:
             st.rerun()
 
 
-TRYBY = {"Po angielsku (PL → EN)": "pl_en", "Uzupełnij lukę": "luki"}
+TRYBY = {"Po angielsku (PL → EN)": "pl_en", "Uzupełnij lukę": "luki", "Moje słabe słowa (PL → EN)": "slabe"}
 
 
 def quiz() -> None:
@@ -233,7 +250,15 @@ def quiz() -> None:
         ile = st.select_slider("Liczba pytań", [5, 10, 20], value=10)
         if st.button("Zacznij quiz"):
             q.tryb = TRYBY[tryb]
+            if q.tryb == "slabe":
+                # słowa, w których było najwięcej błędów (z fiszek i quizu)
+                q.tryb = "pl_en"
+                wybrane = slowka[slowka["slowo"].isin(slabe(con, ile)["slowo"])]
             q.pytania = losuj_pytania(wybrane, q.tryb, ile, random.Random())
+            if not q.pytania:
+                del q.pytania
+                st.markdown("Nie ma jeszcze słów z błędami. Poćwicz fiszki albo quiz.")
+                return
             q.nr, q.dobre, q.ostatnia = 0, 0, None
             st.rerun()
         return
@@ -360,14 +385,94 @@ def probna_rozmowa() -> None:
         st.rerun()
 
 
-z_slowka, z_zdania, z_gramatyka, z_quiz, z_rozmowa = st.tabs(["Słówka", "Zdania", "Gramatyka", "Quiz", "Rozmowa"])
+def dyktando() -> None:
+    """Słuchanie: zdanie czytane przez syntezator, zapisujesz co słyszysz, porównanie słowo po słowie."""
+    q = st.session_state
+    pula = [(w.en, w.pl) for w in zdania.itertuples()] + [(w.przyklad, f"Słówko: {w.slowo} = {w.tlumaczenie}") for w in slowka.itertuples()]
+    if "d_zdanie" not in q or q.get("d_poziom") != poziom:
+        q.d_zdanie, q.d_wynik, q.d_poziom = random.choice(pula), None, poziom
+        q.d_nr = q.get("d_nr", 0) + 1
+    tekst, pl = q.d_zdanie
+
+    st.markdown("Posłuchaj zdania (możesz kilka razy) i zapisz je po angielsku.")
+    a, b = st.columns(2)
+    with a:
+        posluchaj(tekst, 0.9)
+    with b:
+        components.html(przycisk_html(tekst, m["tekst"], m["linia"], 0.65).replace("Posłuchaj", "Wolniej"), height=42)
+
+    if q.d_wynik is None:
+        with st.form(f"d{q.d_nr}", clear_on_submit=True, border=False):
+            wpisane = st.text_input("Co słyszysz?", autocomplete="off")
+            if st.form_submit_button("Sprawdź", width="stretch"):
+                q.d_wynik = porownaj(wpisane, tekst)
+                zapisz_odpowiedz(con, f"dyktando:{tekst}", "dyktando", q.d_wynik.trafnosc >= 0.9)
+                st.rerun()
+        return
+
+    w = q.d_wynik
+    slowa = " ".join(s if ok else f'<span class="zle">{s}</span>' for s, ok in w.slowa)
+    st.markdown(f'<div class="karta"><span class="kat">Trafność {w.trafnosc:.0%}</span>'
+                f'<p class="en">{slowa}</p><p class="ex">{pl}</p></div>', unsafe_allow_html=True)
+    if st.button("Następne zdanie", key="d_dalej", width="stretch"):
+        del q.d_zdanie
+        st.rerun()
+
+
+def postepy() -> None:
+    p = podsumowanie(con, dzis)
+    cel = st.session_state.cel_dzienny
+    skut = "–" if p["skutecznosc_7d"] is None else f'{p["skutecznosc_7d"]:.0%}'
+    opanowane = sum(1 for k, v in karty.items() if ":" not in k and v.interwal >= 21)
+    st.markdown(f'<div class="kafle"><div><b>{p["seria"]}</b>dni z rzędu</div>'
+                f'<div><b>{p["dzis"]} / {cel}</b>odpowiedzi dziś</div>'
+                f'<div><b>{skut}</b>dobrych (7 dni)</div></div>', unsafe_allow_html=True)
+    st.progress(min(1.0, p["dzis"] / cel), text="Cel na dziś osiągnięty!" if p["dzis"] >= cel else "Cel dzienny")
+    st.markdown(f"Opanowane słówka: **{opanowane}** z {len(wczytaj('slowka'))}")
+
+    d = dzienne(con, dzis, 30)
+    d["dzien"] = d["dzien"].astype(str)
+    wykres = alt.Chart(d).mark_bar(color=m["akcent"], cornerRadiusEnd=2, size=7).encode(
+        x=alt.X("dzien:T", title=None, axis=alt.Axis(format="%d.%m", labelColor=m["przygaszony"], grid=False)),
+        y=alt.Y("odpowiedzi:Q", title="odpowiedzi", axis=alt.Axis(labelColor=m["przygaszony"],
+                titleColor=m["przygaszony"], gridColor=m["linia"])),
+        tooltip=[alt.Tooltip("dzien:T", title="dzień", format="%d.%m.%Y"),
+                 alt.Tooltip("odpowiedzi:Q"), alt.Tooltip("dobre:Q")],
+    ).properties(height=220, title=alt.Title("Ostatnie 30 dni", color=m["tekst"], anchor="start")
+    ).configure_view(stroke=None).configure(background="transparent")
+    st.altair_chart(wykres, use_container_width=True)
+
+    s = slabe(con, 15)
+    if len(s):
+        st.markdown("**Słowa, które sprawiają najwięcej problemów**")
+        s = s.merge(wczytaj("slowka")[["slowo", "tlumaczenie"]], on="slowo", how="left")
+        wiersze = "".join(f"<tr><td>{w.slowo}</td><td>{w.tlumaczenie}</td><td class='prawo'>{w.bledy} / {w.proby}</td></tr>"
+                          for w in s.itertuples())
+        st.markdown(f'<table class="lista"><tr><th>słowo</th><th>znaczenie</th><th class="prawo">błędy</th></tr>'
+                    f'{wiersze}</table>', unsafe_allow_html=True)
+        st.caption("Poćwicz je w zakładce Quiz → „Moje słabe słowa”.")
+
+    st.markdown("**Ustawienia**")
+    st.slider("Nowe karty dziennie (słówka i zdania osobno)", 0, 30, key="limit_nowych")
+    st.slider("Cel dzienny (liczba odpowiedzi)", 10, 200, step=10, key="cel_dzienny")
+
+
+z_slowka, z_zdania, z_gramatyka, z_sluchanie, z_quiz, z_rozmowa, z_postepy = st.tabs(
+    ["Słówka", "Zdania", "Gramatyka", "Słuchanie", "Quiz", "Rozmowa", "Postępy"])
 with z_slowka:
     talia("slowka", slowka, "slowo", "tlumaczenie", "slowo", "przyklad")
 with z_zdania:
     talia("zdania", zdania, "en", "pl", "en", None)
 with z_gramatyka:
     lekcja_gramatyki()
+with z_sluchanie:
+    dyktando()
 with z_quiz:
     quiz()
 with z_rozmowa:
     probna_rozmowa()
+with z_postepy:
+    postepy()
+# ustawienia zapamiętane w adresie, żeby przetrwały odświeżenie strony
+st.query_params["limit_nowych"] = st.session_state.limit_nowych
+st.query_params["cel_dzienny"] = st.session_state.cel_dzienny
