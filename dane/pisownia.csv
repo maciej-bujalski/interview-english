@@ -1,0 +1,104 @@
+typ,zadanie,tlumaczenie,odpowiedz,wskazowka,poziom
+slowo,necessary,konieczny,necessary,"jedno c, dwa s: ne-ce-ssary",B1
+slowo,accommodation,zakwaterowanie,accommodation,dwa c i dwa m,B1
+slowo,receive,otrzymać,receive,po c jest ei: rec-ei-ve,B1
+slowo,believe,wierzyć,believe,i przed e (poza po c): bel-ie-ve,A2
+slowo,business,"biznes, firma",business,"bus-i-ness, czyta się „biznes”",A2
+slowo,separate,oddzielny,separate,w środku a: sep-a-rate,B1
+slowo,definitely,zdecydowanie,definitely,od „finite”: defin-i-tely,B1
+slowo,environment,środowisko,environment,ukryte n: enviro-n-ment,B1
+slowo,government,rząd,government,ukryte n: gover-n-ment,B1
+slowo,address,adres,address,dwa d i dwa s,A2
+slowo,successful,udany,successful,"dwa c, dwa s, jedno l na końcu",B1
+slowo,recommend,polecać,recommend,"jedno c, dwa m",B1
+slowo,beginning,początek,beginning,podwójne n przed -ing,A2
+slowo,until,aż do,until,jedno l na końcu,A2
+slowo,tomorrow,jutro,tomorrow,"jedno m, dwa r",A2
+slowo,Wednesday,środa,Wednesday,"ukryte d: We-d-nesday, wielka litera",A2
+slowo,February,luty,February,"ukryte r: Feb-r-uary, wielka litera",A2
+slowo,knowledge,wiedza,knowledge,nieme k na początku i d przed g,B1
+slowo,guarantee,gwarancja,guarantee,"u po g, na końcu ee",B1
+slowo,colleague,współpracownik,colleague,"dwa l, na końcu -ague",B1
+slowo,schedule,harmonogram,schedule,"sch-, na końcu -dule",B1
+slowo,queue,kolejka,queue,q-ueue: po q cztery samogłoski,B1
+slowo,analyse,analizować (UK),analyse,"UK: -yse, US: analyze",B1
+slowo,analysis,analiza,analysis,y w środku: anal-y-sis,B1
+slowo,occurred,wystąpił,occurred,dwa c i dwa r,B2
+slowo,maintenance,"utrzymanie, konserwacja",maintenance,maint-e-nance (nie maintain-ance),B2
+slowo,independent,niezależny,independent,"na końcu -ent, nie -ant",B1
+slowo,experience,doświadczenie,experience,"exper-i-ence, na końcu -ence",A2
+slowo,achieve,osiągnąć,achieve,ie: ach-ie-ve,B1
+slowo,weird,dziwny,weird,wyjątek: ei bez c,B1
+slowo,foreign,zagraniczny,foreign,ei i nieme g: for-eig-n,B1
+slowo,height,wysokość,height,ei + ght,B1
+slowo,length,długość,length,ng + th,B1
+slowo,strength,"siła, mocna strona",strength,str + ength,B1
+slowo,weakness,słabość,weakness,ea + ness,A2
+slowo,responsible,odpowiedzialny,responsible,"na końcu -ible, nie -able",B1
+slowo,available,dostępny,available,na końcu -able,A2
+slowo,convenient,wygodny,convenient,conven-ie-nt,B1
+slowo,opportunity,okazja,opportunity,dwa p,B1
+slowo,immediately,natychmiast,immediately,"dwa m, immediate + ly",B1
+slowo,probably,prawdopodobnie,probably,probab-ly (nie probly),A2
+slowo,actually,właściwie,actually,actual + ly = dwa l,A2
+slowo,finally,w końcu,finally,final + ly = dwa l,A2
+slowo,really,naprawdę,really,real + ly = dwa l,A2
+slowo,truly,"naprawdę, szczerze",truly,wyjątek: true → truly (bez e),B1
+slowo,argument,"kłótnia, argument",argument,argue traci e: arg-u-ment,B1
+slowo,embarrassed,zawstydzony,embarrassed,dwa r i dwa s,B2
+slowo,thorough,dokładny,thorough,th + orough,B2
+slowo,through,przez,through,thr + ough,A2
+slowo,though,chociaż,though,th + ough (bez r),B1
+slowo,thought,"myśl, pomyślał",thought,th + ought,A2
+slowo,which,który,which,nie mylić z witch (czarownica),A2
+slowo,whether,czy (jeśli),whether,nie mylić z weather (pogoda),B1
+slowo,their,ich,their,their = ich; there = tam; they're = they are,A2
+slowo,its,jego (o rzeczy),its,its = jego; it's = it is,A2
+slowo,lose,"zgubić, przegrać",lose,lose (zgubić) ≠ loose (luźny),A2
+slowo,affect,wpływać (czasownik),affect,"affect = czasownik, effect = skutek",B2
+slowo,effect,"efekt, skutek",effect,effect = rzeczownik,B1
+slowo,advice,rada (rzeczownik),advice,"advice = rada, advise = radzić",B1
+slowo,practise,ćwiczyć (UK),practise,"UK: practise (czasownik), practice (rzeczownik)",B1
+slowo,database,baza danych,database,jedno słowo,A2
+slowo,dashboard,pulpit,dashboard,jedno słowo,A2
+slowo,pipeline,pipeline,pipeline,jedno słowo,B1
+slowo,query,zapytanie,query,q + uery,A2
+slowo,column,kolumna,column,nieme n na końcu,A2
+slowo,algorithm,algorytm,algorithm,-rithm (bez y),B1
+slowo,statistics,statystyka,statistics,st-a-t-i-stics,B1
+slowo,accuracy,dokładność,accuracy,"dwa c, jedno r",B1
+slowo,requirement,wymaganie,requirement,req-ui-rement,B1
+slowo,customer,klient,customer,cust-o-mer,A2
+reg,stop + ed,zatrzymał,stopped,krótka sylaba spółgłoska-samogłoska-spółgłoska: podwój ostatnią literę,A2
+reg,plan + ing,planując,planning,podwajasz n: plan → planning,A2
+reg,run + ing,biegając,running,podwajasz n: run → running,A2
+reg,get + ing,dostając,getting,podwajasz t: get → getting,A2
+reg,big + er,większy,bigger,podwajasz g: big → bigger,A2
+reg,prefer + ed,wolał,preferred,akcent na końcu (preFER): podwajasz r,B1
+reg,visit + ed,odwiedził,visited,akcent na początku (VISit): nie podwajasz,B1
+reg,open + ing,otwierając,opening,akcent na początku (OPen): nie podwajasz,B1
+reg,travel + ing,podróżując,travelling,"UK: travelling (dwa l), US: traveling",B1
+reg,make + ing,robiąc,making,nieme e na końcu znika przed -ing,A2
+reg,write + ing,pisząc,writing,"e znika, t się nie podwaja",A2
+reg,use + ing,używając,using,e znika przed -ing,A2
+reg,manage + ment,zarządzanie,management,przed spółgłoską (-ment) e zostaje,B1
+reg,care + ful,ostrożny,careful,-ful ma jedno l,A2
+reg,use + ful,przydatny,useful,-ful ma jedno l,A2
+reg,hope + ful,pełen nadziei,hopeful,"-ful ma jedno l, e zostaje",B1
+reg,study + ed,uczył się,studied,spółgłoska + y → ied,A2
+reg,try + ed,próbował,tried,spółgłoska + y → ied,A2
+reg,play + ed,grał,played,samogłoska + y: y zostaje,A2
+reg,company + s,firmy,companies,spółgłoska + y → ies,A2
+reg,day + s,dni,days,samogłoska + y: tylko s,A2
+reg,happy + ness,szczęście,happiness,y → i przed końcówką,B1
+reg,easy + ly,łatwo,easily,y → i przed -ly,A2
+reg,box + s,pudełka,boxes,"po x, s, sh, ch dodajesz -es",A2
+reg,analysis + liczba mnoga,analizy,analyses,-is → -es: analysis → analyses,B2
+reg,criterion + liczba mnoga,kryteria,criteria,-on → -a,B2
+reg,child + liczba mnoga,dzieci,children,nieregularna liczba mnoga,A2
+reg,person + liczba mnoga,ludzie,people,nieregularna liczba mnoga,A2
+reg,responsible + ity,odpowiedzialność,responsibility,-ible → -ibility,B2
+reg,possible + ity,możliwość,possibility,-ible → -ibility,B1
+reg,begin + er,początkujący,beginner,akcent na końcu (beGIN): podwajasz n,B1
+reg,occur + ed,wystąpił,occurred,akcent na końcu (ocCUR): podwajasz r,B2
+reg,necessary + ly,koniecznie,necessarily,y → i: necessarily,B2

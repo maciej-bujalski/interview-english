@@ -3,6 +3,7 @@
 from dataclasses import replace
 from datetime import date
 
+import html
 import os
 import random
 
@@ -21,6 +22,7 @@ from interview_english.rozmowa import ocen_odpowiedz, ulozona_rozmowa
 from interview_english.statystyki import dzienne, nowe_dzisiaj, podsumowanie, slabe, wyniki_gramatyki
 from interview_english.czytanie import oceniaj, podswietl, wczytaj_teksty
 from interview_english.dyktando import porownaj
+from interview_english.pisownia import litery, poprawnie
 from interview_english.egzamin import ZALICZENIE, uloz_egzamin
 from interview_english.quiz import losuj_pytania, pytania_nieregularne, sprawdz
 
@@ -93,6 +95,8 @@ st.markdown(f"""<style>
   .karta .zasada {{ color: {m["tekst"]}; margin: .4rem 0 .6rem; line-height: 1.6; }}
   .karta .ex {{ color: {m["przygaszony"]}; font-style: italic; margin: .3rem 0 0; font-family: Literata, Georgia, serif; }}
   .karta .zdanie {{ font-family: Literata, Georgia, serif; font-size: 1.35rem; line-height: 1.5; color: {m["tekst"]}; margin: .6rem 0 .3rem; }}
+  .karta .zdanie .zbedna {{ color: {m["zle"]}; text-decoration: line-through; }}
+  .karta .zdanie .brak {{ color: {m["na_zakreslaczu"]}; background: {m["zakreslacz"]}; border-radius: 2px; padding: 0 1px; }}
   .karta .zdanie .zle {{ color: {m["zle"]}; text-decoration: underline wavy; }}
   .karta ul.bledy {{ padding-left: 1.1rem; margin: .5rem 0; color: {m["tekst"]}; }}
   .karta ul.bledy li {{ margin-bottom: .45rem; }}
@@ -598,6 +602,122 @@ def test_rozdzialu(r: str, slowka_r) -> None:
             st.rerun()
 
 
+def litery_html(wpisane: str, wzor: str) -> str:
+    klasy = {"ok": "", "zbedna": "zbedna", "brak": "brak"}
+    return "".join(f'<span class="{klasy[s]}">{html.escape(z)}</span>' if s != "ok" else html.escape(z)
+                   for z, s in litery(wpisane, wzor))
+
+
+def pisownia() -> None:
+    """Pisanie bez błędów: słowa ze słuchu (z powtórkami SM-2), reguły pisowni i pisanie całych zdań."""
+    tryb = st.segmented_control("Ćwiczenie", ["Słowa ze słuchu", "Reguły", "Pisanie zdań"], default="Słowa ze słuchu",
+                                key="pis_tryb", label_visibility="collapsed") or "Słowa ze słuchu"
+    dane_pis = do_poziomu(wczytaj("pisownia"), poziom)
+    st.caption("Tu każda litera się liczy: bez tolerancji literówek, wielkie litery też mają znaczenie.")
+    if tryb == "Słowa ze słuchu":
+        pisownia_slowa(dane_pis[dane_pis["typ"] == "slowo"])
+    elif tryb == "Reguły":
+        pisownia_reguly(dane_pis[dane_pis["typ"] == "reg"])
+    else:
+        pisanie_zdan()
+
+
+def pisownia_slowa(df) -> None:
+    q = st.session_state
+    df = df.set_index("odpowiedz")
+    stan = {s: replace(karty.get(f"pisownia:{s}", Karta(s)), slowo=s) for s in df.index}
+    do_nauki = do_powtorki(list(stan.values()), dzis)
+    zalegle = [k for k in do_nauki if k.termin is not None]
+    wolne = max(0, q.limit_nowych - nowe_dzisiaj(con, "pisownia", dzis))
+    kolejka = zalegle + [k for k in do_nauki if k.termin is None][:wolne]
+    opanowane = sum(k.interwal >= 21 for k in stan.values())
+    st.markdown(f'<div class="kafle"><div><b>{len(zalegle)}</b>do powtórki</div><div><b>{len(kolejka) - len(zalegle)}</b>nowe na dziś</div>'
+                f'<div><b>{opanowane} / {len(df)}</b>opanowane</div></div>', unsafe_allow_html=True)
+    if not kolejka and "ps_wynik" not in q:
+        st.markdown("Na dziś wszystko. Wróć jutro albo poćwicz reguły i pisanie zdań.")
+        return
+
+    if "ps_wynik" in q:  # po odpowiedzi: pokaż litery i regułę, dopiero potem następne słowo
+        slowo, wpisane, dobra = q.ps_wynik
+        w = df.loc[slowo]
+        st.markdown(f'<div class="karta"><span class="kat">{"Dobrze" if dobra else "Twoja pisownia"}</span>'
+                    f'<p class="zdanie">{litery_html(wpisane, slowo)}</p>'
+                    f'<p class="en">{slowo}</p><p class="ex">{w["wskazowka"]}</p></div>', unsafe_allow_html=True)
+        if st.button("Następne słowo", key="ps_dalej", width="stretch"):
+            del q.ps_wynik
+            st.rerun()
+        return
+
+    karta = sorted(kolejka, key=lambda k: (k.termin is None, k.termin or dzis))[0]
+    w = df.loc[karta.slowo]
+    st.markdown(f'<div class="karta"><span class="kat">Posłuchaj i napisz</span><p class="pl">{w["tlumaczenie"]}</p></div>',
+                unsafe_allow_html=True)
+    posluchaj(karta.slowo, 0.8)
+    with st.form(f"ps_{karta.slowo}", clear_on_submit=True, border=False):
+        wpisane = st.text_input("Napisz to słowo po angielsku", autocomplete="off")
+        if st.form_submit_button("Sprawdź", width="stretch"):
+            dobra = poprawnie(wpisane, karta.slowo)
+            nowa = ocen(karta, 4 if dobra else 1, dzis)
+            klucz = f"pisownia:{karta.slowo}"
+            karty[klucz] = replace(nowa, slowo=klucz)
+            zapisz_karte(con, karty[klucz])
+            zapisz_odpowiedz(con, klucz, "pisownia", dobra)
+            q.ps_wynik = (karta.slowo, wpisane, dobra)
+            st.rerun()
+
+
+def pisownia_reguly(df) -> None:
+    q = st.session_state
+    if "pr_wiersz" not in q:
+        q.pr_wiersz, q.pr_wynik = df.sample(1).iloc[0].to_dict(), None
+    w = q.pr_wiersz
+    st.markdown(f'<div class="karta"><span class="kat">Połącz i napisz poprawnie</span><p class="pl">{w["zadanie"]}</p>'
+                f'<p class="ex">{w["tlumaczenie"]}</p></div>', unsafe_allow_html=True)
+    if q.pr_wynik is None:
+        with st.form(f"pr_{w['zadanie']}", clear_on_submit=True, border=False):
+            wpisane = st.text_input("Gotowe słowo", autocomplete="off")
+            if st.form_submit_button("Sprawdź", width="stretch"):
+                dobra = poprawnie(wpisane, w["odpowiedz"])
+                zapisz_odpowiedz(con, f"pisownia_reg:{w['odpowiedz']}", "pisownia_reg", dobra)
+                q.pr_wynik = (wpisane, dobra)
+                st.rerun()
+        return
+    wpisane, dobra = q.pr_wynik
+    st.markdown(f'<p class="{"wynik-ok" if dobra else "wynik-zle"}">{"Dobrze" if dobra else "Jeszcze nie"}</p>'
+                f'<div class="karta"><p class="zdanie">{litery_html(wpisane, w["odpowiedz"])}</p>'
+                f'<p class="en">{w["odpowiedz"]}</p><p class="ex">{w["wskazowka"]}</p></div>', unsafe_allow_html=True)
+    if st.button("Następne", key="pr_dalej", width="stretch"):
+        del q.pr_wiersz
+        st.rerun()
+
+
+def pisanie_zdan() -> None:
+    """Tłumaczenie całego zdania na piśmie: tu ćwiczysz szyk, przedimki i końcówki, nie tylko pojedyncze słowa."""
+    q = st.session_state
+    if "pz_zdanie" not in q:
+        q.pz_zdanie, q.pz_wynik = zdania.sample(1).iloc[0].to_dict(), None
+    z = q.pz_zdanie
+    st.markdown(f'<div class="karta"><span class="kat">Napisz po angielsku</span><p class="pl">{z["pl"]}</p></div>',
+                unsafe_allow_html=True)
+    if q.pz_wynik is None:
+        with st.form(f"pz_{z['en']}", clear_on_submit=True, border=False):
+            wpisane = st.text_area("Twoje zdanie", height=90)
+            if st.form_submit_button("Sprawdź", width="stretch"):
+                w = porownaj(wpisane, z["en"])
+                zapisz_odpowiedz(con, f"pisanie:{z['en']}", "pisanie", w.trafnosc == 1.0)
+                q.pz_wynik = (wpisane, w)
+                st.rerun()
+        return
+    wpisane, w = q.pz_wynik
+    slowa = " ".join(s if ok else f'<span class="zle">{s}</span>' for s, ok in w.slowa)
+    st.markdown(f'<div class="karta"><span class="kat">Trafność {w.trafnosc:.0%}. Podkreślone słowa są źle albo ich brakuje</span>'
+                f'<p class="zdanie">{slowa}</p><p class="ex">Ty: {html.escape(wpisane)}</p></div>', unsafe_allow_html=True)
+    st.caption("Twoje zdanie może być dobre, nawet jeśli różni się od wzoru. Porównaj je i zdecyduj sam, a gdy masz klucz AI, sprawdź je w zakładce Rozmowa.")
+    if st.button("Następne zdanie", key="pz_dalej", width="stretch"):
+        del q.pz_zdanie
+        st.rerun()
+
+
 def dyktando() -> None:
     """Słuchanie: zdanie czytane przez syntezator, zapisujesz co słyszysz, porównanie słowo po słowie."""
     q = st.session_state
@@ -759,12 +879,14 @@ _p = podsumowanie(con, dzis)
 st.markdown(f'<p class="pasek">Seria: <b>{_p["seria"]}</b> dni · dziś <b>{_p["dzis"]}</b> / {st.session_state.cel_dzienny} odpowiedzi</p>',
             unsafe_allow_html=True)
 
-z_kurs, z_czytanie, z_slowka, z_zdania, z_gramatyka, z_sluchanie, z_quiz, z_rozmowa, z_egzamin, z_postepy = st.tabs(
-    ["Kurs", "Czytanie", "Słówka", "Zdania", "Gramatyka", "Słuchanie", "Quiz", "Rozmowa", "Egzamin", "Postępy"])
+z_kurs, z_czytanie, z_pisownia, z_slowka, z_zdania, z_gramatyka, z_sluchanie, z_quiz, z_rozmowa, z_egzamin, z_postepy = st.tabs(
+    ["Kurs", "Czytanie", "Pisownia", "Słówka", "Zdania", "Gramatyka", "Słuchanie", "Quiz", "Rozmowa", "Egzamin", "Postępy"])
 with z_kurs:
     kurs()
 with z_czytanie:
     czytanie()
+with z_pisownia:
+    pisownia()
 with z_slowka:
     talia("slowka", slowka, "slowo", "tlumaczenie", "slowo", "przyklad")
 with z_zdania:
