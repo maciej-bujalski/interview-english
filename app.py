@@ -842,7 +842,8 @@ def dyktando() -> None:
 def czytanie() -> None:
     """Teksty z życia i z pracy: czytasz (albo słuchasz), odpowiadasz na pytania, wynik trafia do historii."""
     q = st.session_state
-    teksty = [t for t in wczytaj_teksty() if POZIOMY.index(t["poziom"]) <= POZIOMY.index(poziom)]
+    teksty = sorted((t for t in wczytaj_teksty() if POZIOMY.index(t["poziom"]) <= POZIOMY.index(poziom)),
+                    key=lambda t: POZIOMY.index(t["poziom"]))
     najlepsze_cz = najlepsze(con, "czytanie")
 
     def etykieta(i: int) -> str:

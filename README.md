@@ -2,7 +2,7 @@
 
 Aplikacja do nauki angielskiego pod rozmowy rekrutacyjne na stanowiska analityka danych, inżyniera danych i data scientista.
 Trzy poziomy (A2, B1, B2), a w nich:
-- **Czytanie**: 12 tekstów z życia i z pracy (A2–B2) z pytaniami do zrozumienia, słowniczkiem i odsłuchem,
+- **Czytanie**: 30 tekstów z życia i z pracy (A2–B2) z pytaniami do zrozumienia, słowniczkiem i odsłuchem,
 - **Pisownia**: 70 słów, w których najczęściej robi się błędy (necessary, receive, Wednesday...) ze słuchu i z powtórkami SM-2,
   33 ćwiczenia z reguł (stop → stopped, study → studied, make → making) i pisanie całych zdań; błędne litery podświetlone,
 - **Egzamin poziomu**: 20 zadań z całego poziomu (słówka, gramatyka, słowa w zdaniu), zaliczenie od 80%;
@@ -11,7 +11,7 @@ Trzy poziomy (A2, B1, B2), a w nich:
   praca, finanse, phrasal verbs, technologia, społeczeństwo) i techniczna (10 rozdziałów: bazy danych, SQL, Python,
   statystyka, ML, inżynieria danych, BI, logistyka i e-commerce, praca w zespole IT, rekrutacja). Postęp każdego rozdziału,
   nauka fiszkami i test na zaliczenie (80%),
-- **Słówka** (466): SQL, Python, ETL, BI, HR, praca, codzienne (phrasal verbs, łączniki), small talk,
+- **Słówka** (930): SQL, Python, ETL, BI, HR, praca, codzienne (phrasal verbs, łączniki), small talk,
 - **Zdania** (120): całe zdania z rozmowy rekrutacyjnej, wyjaśnienia techniczne i życie codzienne, do powiedzenia na głos,
 - **Gramatyka** (16 tematów, 142 ćwiczenia): czasy, pytania, przedimki, stopniowanie, gerund/bezokolicznik, tryby warunkowe,
   strona bierna, mowa zależna, czasowniki modalne, przyimki, słowotwórstwo;

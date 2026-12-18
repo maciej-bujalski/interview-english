@@ -800,5 +800,1113 @@
     "poprawna": 1
    }
   ]
+ },
+ {
+  "id": "a2-email",
+  "tytul": "An email to a colleague",
+  "poziom": "A2",
+  "temat": "praca",
+  "tekst": "Hi Marta,\n\nThanks for your message. I'm sorry I didn't reply yesterday, I was out of the office all day. I checked the sales report this morning and I think there is a small mistake in the March numbers. The total for the north region looks too high.\n\nCould you check it before the meeting on Thursday? If you are busy, I can do it myself. Just let me know.\n\nBest regards,\nPiotr",
+  "slowniczek": [
+   [
+    "to reply",
+    "odpowiedzieć"
+   ],
+   [
+    "out of the office",
+    "poza biurem"
+   ],
+   [
+    "mistake",
+    "błąd"
+   ],
+   [
+    "region",
+    "region"
+   ],
+   [
+    "let me know",
+    "daj mi znać"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "Why didn't Piotr reply yesterday?",
+    "odpowiedzi": [
+     "He was ill",
+     "He was out of the office",
+     "He forgot",
+     "He was on holiday"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What is the problem with the report?",
+    "odpowiedzi": [
+     "It is late",
+     "A total looks too high",
+     "It has no charts",
+     "It is in the wrong language"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What does Piotr offer?",
+    "odpowiedzi": [
+     "To cancel the meeting",
+     "To check it himself",
+     "To call the manager",
+     "To write a new report"
+    ],
+    "poprawna": 1
+   }
+  ]
+ },
+ {
+  "id": "a2-pogoda",
+  "tytul": "Talking about the weather",
+  "poziom": "A2",
+  "temat": "codzienne",
+  "tekst": "In Britain, people talk about the weather all the time. It's a safe topic: everyone has an opinion, and nobody gets angry. A typical conversation at a bus stop sounds like this: 'Lovely day, isn't it?' 'Yes, it's beautiful. Much better than yesterday.'\n\nIf you work with British colleagues, you will often hear the weather at the start of a call. 'How's the weather in Poland?' is not a real question about the weather. It's a friendly way to start talking. A short, simple answer is perfect: 'It's cold but sunny here. How about you?'",
+  "slowniczek": [
+   [
+    "safe topic",
+    "bezpieczny temat"
+   ],
+   [
+    "opinion",
+    "opinia"
+   ],
+   [
+    "typical",
+    "typowy"
+   ],
+   [
+    "colleagues",
+    "współpracownicy"
+   ],
+   [
+    "friendly",
+    "przyjazny"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "Why do British people talk about the weather?",
+    "odpowiedzi": [
+     "They love science",
+     "It's a safe topic",
+     "It changes every hour",
+     "They have nothing else to do"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What is the real purpose of 'How's the weather in Poland?'",
+    "odpowiedzi": [
+     "To get exact information",
+     "To start a friendly conversation",
+     "To plan a trip",
+     "To test your English"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What kind of answer is best?",
+    "odpowiedzi": [
+     "A long, detailed one",
+     "Short and simple, with a question back",
+     "No answer",
+     "A joke about Britain"
+    ],
+    "poprawna": 1
+   }
+  ]
+ },
+ {
+  "id": "a2-lekarz",
+  "tytul": "At the doctor's",
+  "poziom": "A2",
+  "temat": "codzienne",
+  "tekst": "Last Monday I woke up with a sore throat and a high temperature. I called the clinic and the receptionist gave me an appointment for eleven o'clock.\n\nThe doctor asked me about my symptoms. I told her that my throat hurt and I felt very tired. She checked my temperature and listened to my chest. 'It's a virus,' she said. 'You don't need antibiotics. Drink a lot of water, rest, and take paracetamol if you have a fever.'\n\nShe also gave me three days of sick leave. I stayed in bed, watched films and drank a lot of tea with honey. By Thursday I felt much better.",
+  "slowniczek": [
+   [
+    "sore throat",
+    "ból gardła"
+   ],
+   [
+    "appointment",
+    "wizyta"
+   ],
+   [
+    "symptoms",
+    "objawy"
+   ],
+   [
+    "rest",
+    "odpoczynek, odpoczywać"
+   ],
+   [
+    "sick leave",
+    "zwolnienie lekarskie"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "What was wrong with the writer?",
+    "odpowiedzi": [
+     "A broken leg",
+     "A sore throat and high temperature",
+     "A toothache",
+     "Back pain"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What did the doctor say?",
+    "odpowiedzi": [
+     "Take antibiotics",
+     "It's a virus, rest and drink water",
+     "Go to hospital",
+     "Go back to work"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "When did the writer feel better?",
+    "odpowiedzi": [
+     "On Monday",
+     "On Tuesday",
+     "By Thursday",
+     "After two weeks"
+    ],
+    "poprawna": 2
+   }
+  ]
+ },
+ {
+  "id": "a2-hobby",
+  "tytul": "My favourite hobby",
+  "poziom": "A2",
+  "temat": "codzienne",
+  "tekst": "I started running three years ago. At first I could only run for five minutes, and I was very tired after that. But I didn't give up. I ran three times a week, a little longer each time.\n\nNow I run about twenty kilometres a week. I usually run in the park near my house early in the morning, when it's quiet. Running helps me to think. I often solve problems from work when I'm running.\n\nLast year I took part in my first half marathon. It was hard, but when I finished I was really proud. Next year I want to try a full marathon.",
+  "slowniczek": [
+   [
+    "at first",
+    "na początku"
+   ],
+   [
+    "to give up",
+    "poddać się"
+   ],
+   [
+    "quiet",
+    "cicho, spokojnie"
+   ],
+   [
+    "to take part in",
+    "wziąć udział w"
+   ],
+   [
+    "proud",
+    "dumny"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "How long could the writer run at first?",
+    "odpowiedzi": [
+     "Five minutes",
+     "One hour",
+     "Twenty kilometres",
+     "Half a marathon"
+    ],
+    "poprawna": 0
+   },
+   {
+    "pytanie": "Why does the writer like running in the morning?",
+    "odpowiedzi": [
+     "It's warmer",
+     "It's quiet",
+     "The park is closed later",
+     "Friends run then"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What is the writer's plan for next year?",
+    "odpowiedzi": [
+     "Stop running",
+     "Run a full marathon",
+     "Start cycling",
+     "Run every day"
+    ],
+    "poprawna": 1
+   }
+  ]
+ },
+ {
+  "id": "a2-mieszkanie",
+  "tytul": "Looking for a flat",
+  "poziom": "A2",
+  "temat": "codzienne",
+  "tekst": "When Ola got a new job in Warsaw, she needed a flat quickly. She looked at websites every evening. Most flats in the city centre were too expensive, so she started looking in other districts.\n\nAfter two weeks she found a small one-bedroom flat near a metro station. It was on the fourth floor, with a balcony and a new kitchen. The rent was a bit high, but the landlord was friendly and the flat was only twenty minutes from her office.\n\nShe signed the contract the same day. Now she walks to the metro every morning, and she doesn't need a car.",
+  "slowniczek": [
+   [
+    "district",
+    "dzielnica"
+   ],
+   [
+    "one-bedroom flat",
+    "mieszkanie z jedną sypialnią"
+   ],
+   [
+    "rent",
+    "czynsz"
+   ],
+   [
+    "landlord",
+    "właściciel mieszkania"
+   ],
+   [
+    "to sign",
+    "podpisać"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "Why didn't Ola rent a flat in the centre?",
+    "odpowiedzi": [
+     "It was too noisy",
+     "It was too expensive",
+     "There were no flats",
+     "Her office was far away"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What was good about the flat she found?",
+    "odpowiedzi": [
+     "It was very cheap",
+     "It was near the metro and her office",
+     "It had a garden",
+     "It was on the ground floor"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "How does Ola get to work now?",
+    "odpowiedzi": [
+     "By car",
+     "By bike",
+     "By metro",
+     "On foot only"
+    ],
+    "poprawna": 2
+   }
+  ]
+ },
+ {
+  "id": "a2-sklep",
+  "tytul": "Returning a product",
+  "poziom": "A2",
+  "temat": "codzienne",
+  "tekst": "Customer: Hi, I bought these headphones last week, but the left side doesn't work.\nShop assistant: Oh, I'm sorry to hear that. Do you have the receipt?\nCustomer: Yes, here it is.\nShop assistant: Thank you. Would you like a new pair or your money back?\nCustomer: A new pair, please. I really like this model.\nShop assistant: No problem. Let me check if we have it in stock. Yes, we have one more. Here you are.\nCustomer: Great, thank you very much!",
+  "slowniczek": [
+   [
+    "headphones",
+    "słuchawki"
+   ],
+   [
+    "receipt",
+    "paragon"
+   ],
+   [
+    "money back",
+    "zwrot pieniędzy"
+   ],
+   [
+    "in stock",
+    "na stanie"
+   ],
+   [
+    "Here you are",
+    "proszę (podając coś)"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "What is wrong with the headphones?",
+    "odpowiedzi": [
+     "They are too big",
+     "The left side doesn't work",
+     "They are the wrong colour",
+     "They are too expensive"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What does the assistant ask for?",
+    "odpowiedzi": [
+     "An ID card",
+     "The receipt",
+     "The box",
+     "A phone number"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What does the customer choose?",
+    "odpowiedzi": [
+     "Money back",
+     "A different model",
+     "A new pair of the same model",
+     "Nothing"
+    ],
+    "poprawna": 2
+   }
+  ]
+ },
+ {
+  "id": "b1-feedback",
+  "tytul": "How to give feedback at work",
+  "poziom": "B1",
+  "temat": "praca",
+  "tekst": "Giving feedback is one of the most useful skills at work, but many people avoid it because they are afraid of sounding rude. In English-speaking companies, feedback is usually direct but polite.\n\nA simple structure works well. First, describe what happened, not the person: 'The report was sent without the summary', not 'You are careless'. Then explain the impact: 'The managers didn't have time to read all the details.' Finally, suggest what to do next time: 'Could you add a short summary at the top?'\n\nIt's also important to give positive feedback, and to be specific. 'Great job' is nice, but 'The chart on page two made the trend really clear' is much more useful.",
+  "slowniczek": [
+   [
+    "to avoid",
+    "unikać"
+   ],
+   [
+    "rude",
+    "niegrzeczny"
+   ],
+   [
+    "polite",
+    "uprzejmy"
+   ],
+   [
+    "impact",
+    "wpływ, skutek"
+   ],
+   [
+    "specific",
+    "konkretny"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "Why do many people avoid giving feedback?",
+    "odpowiedzi": [
+     "They have no time",
+     "They are afraid of sounding rude",
+     "Managers don't allow it",
+     "It's not useful"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What should you describe first?",
+    "odpowiedzi": [
+     "The person",
+     "What happened",
+     "Your feelings",
+     "The company rules"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "Which positive feedback is better, according to the text?",
+    "odpowiedzi": [
+     "'Great job'",
+     "A specific comment about what was good",
+     "No feedback",
+     "Feedback only once a year"
+    ],
+    "poprawna": 1
+   }
+  ]
+ },
+ {
+  "id": "b1-spotkanie",
+  "tytul": "A difficult meeting",
+  "poziom": "B1",
+  "temat": "praca",
+  "tekst": "The meeting started badly. The sales director said the new dashboard was 'completely wrong' because it showed fewer orders than his team's spreadsheet. Everyone looked at Tomek, who had built it.\n\nTomek stayed calm. 'Thanks for raising this,' he said. 'Can we look at one week together?' They compared the numbers line by line. After ten minutes it was clear: the spreadsheet counted cancelled orders, and the dashboard didn't.\n\nIn the end they agreed on one definition of an order, and Tomek added a filter so users could include or exclude cancellations. The director even thanked him. 'Next time,' Tomek thought, 'I'll agree the definitions before I build anything.'",
+  "slowniczek": [
+   [
+    "director",
+    "dyrektor"
+   ],
+   [
+    "spreadsheet",
+    "arkusz kalkulacyjny"
+   ],
+   [
+    "to raise",
+    "poruszyć (temat)"
+   ],
+   [
+    "line by line",
+    "linijka po linijce"
+   ],
+   [
+    "definition",
+    "definicja"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "Why did the director say the dashboard was wrong?",
+    "odpowiedzi": [
+     "It was too slow",
+     "It showed fewer orders than his spreadsheet",
+     "It had no colours",
+     "It was in English"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What was the real reason for the difference?",
+    "odpowiedzi": [
+     "A bug in the dashboard",
+     "The spreadsheet counted cancelled orders",
+     "Missing data from one week",
+     "A wrong date filter"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What lesson did Tomek learn?",
+    "odpowiedzi": [
+     "Never show dashboards to directors",
+     "Agree definitions before building",
+     "Use spreadsheets instead",
+     "Work alone"
+    ],
+    "poprawna": 1
+   }
+  ]
+ },
+ {
+  "id": "b1-zdalnie",
+  "tytul": "Remote work: pros and cons",
+  "poziom": "B1",
+  "temat": "praca",
+  "tekst": "Since 2020, millions of office workers have discovered that they can do their job from home. For many, it has been a positive change: no commuting, more time with family and a quieter place to concentrate.\n\nHowever, remote work also has disadvantages. Some people feel lonely and miss chatting with colleagues. Others find it difficult to separate work from private life, and end up checking emails late in the evening. Junior employees may learn more slowly, because they can't simply ask the person sitting next to them.\n\nThat's why many companies now choose a hybrid model, with two or three days in the office. It seems to combine the best of both worlds, although finding the right balance is not always easy.",
+  "slowniczek": [
+   [
+    "to concentrate",
+    "skupić się"
+   ],
+   [
+    "disadvantages",
+    "wady"
+   ],
+   [
+    "lonely",
+    "samotny"
+   ],
+   [
+    "to separate",
+    "oddzielić"
+   ],
+   [
+    "hybrid model",
+    "model hybrydowy"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "What is one advantage of remote work?",
+    "odpowiedzi": [
+     "More meetings",
+     "No commuting",
+     "Higher salaries",
+     "Bigger offices"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "Why may junior employees learn more slowly at home?",
+    "odpowiedzi": [
+     "They have worse computers",
+     "They can't easily ask colleagues",
+     "They work fewer hours",
+     "They don't get training"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What do many companies choose now?",
+    "odpowiedzi": [
+     "Only office work",
+     "Only remote work",
+     "A hybrid model",
+     "A four-day week"
+    ],
+    "poprawna": 2
+   }
+  ]
+ },
+ {
+  "id": "b1-dane-osobowe",
+  "tytul": "Why your data matters",
+  "poziom": "B1",
+  "temat": "dane",
+  "tekst": "Every time you shop online, use a loyalty card or open an app, you leave data behind. Companies use this data to recommend products, set prices and plan deliveries. When it is used well, it makes services faster and more convenient.\n\nBut personal data is also sensitive. In the European Union, the GDPR gives people the right to know what data a company stores about them and to ask for it to be deleted. Companies must protect this data and report serious leaks.\n\nFor data analysts, this means one simple rule: only use the data you really need. Remove names and addresses when you can, and never share customer data in emails or spreadsheets that are not secure.",
+  "slowniczek": [
+   [
+    "loyalty card",
+    "karta lojalnościowa"
+   ],
+   [
+    "convenient",
+    "wygodny"
+   ],
+   [
+    "sensitive",
+    "wrażliwy"
+   ],
+   [
+    "right",
+    "prawo"
+   ],
+   [
+    "leaks",
+    "wycieki"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "How do companies use customer data, according to the text?",
+    "odpowiedzi": [
+     "Only for advertising",
+     "To recommend products, set prices and plan deliveries",
+     "To sell it to banks",
+     "They don't use it"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What right does the GDPR give people?",
+    "odpowiedzi": [
+     "To get free products",
+     "To know what data is stored and ask for deletion",
+     "To see other customers' data",
+     "To change prices"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What is the rule for data analysts?",
+    "odpowiedzi": [
+     "Use as much data as possible",
+     "Only use the data you really need",
+     "Share data by email",
+     "Keep all names and addresses"
+    ],
+    "poprawna": 1
+   }
+  ]
+ },
+ {
+  "id": "b1-nauka",
+  "tytul": "How adults learn languages",
+  "poziom": "B1",
+  "temat": "codzienne",
+  "tekst": "Many adults believe they are too old to learn a language well. Research shows this is not true. Adults often learn faster than children at the beginning, because they understand grammar rules and can use smart strategies.\n\nThe secret is regular practice. Fifteen minutes every day is much more effective than two hours once a week, because the brain needs repetition to move words into long-term memory. Spaced repetition apps use this idea: they show you a word again just before you are likely to forget it.\n\nIt also helps to use the language for something you care about. If you like football, read football news in English. If you want a new job, practise real interview questions. Motivation is the fuel that keeps you going when progress feels slow.",
+  "slowniczek": [
+   [
+    "research",
+    "badania"
+   ],
+   [
+    "strategies",
+    "strategie"
+   ],
+   [
+    "repetition",
+    "powtarzanie"
+   ],
+   [
+    "long-term memory",
+    "pamięć długotrwała"
+   ],
+   [
+    "fuel",
+    "paliwo"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "What does research say about adults learning languages?",
+    "odpowiedzi": [
+     "They can't learn well",
+     "They often learn faster at the beginning",
+     "They need to live abroad",
+     "They should start with children's books"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "Why is daily practice better?",
+    "odpowiedzi": [
+     "It's cheaper",
+     "The brain needs repetition",
+     "Teachers prefer it",
+     "It's easier to plan"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What does spaced repetition do?",
+    "odpowiedzi": [
+     "Shows words in random order",
+     "Shows a word just before you forget it",
+     "Shows only new words",
+     "Translates whole texts"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What keeps you going when progress is slow?",
+    "odpowiedzi": [
+     "Expensive courses",
+     "Motivation",
+     "Grammar books",
+     "Long lessons"
+    ],
+    "poprawna": 1
+   }
+  ]
+ },
+ {
+  "id": "b1-reklamacja",
+  "tytul": "A customer complaint",
+  "poziom": "B1",
+  "temat": "logistyka",
+  "tekst": "Dear Customer Service,\n\nI am writing to complain about my order number 48213. The parcel was supposed to arrive on Monday, but it was only delivered to the parcel locker on Friday. When I opened it, I noticed that the box was damaged and one of the glasses inside was broken.\n\nI have attached two photos of the damaged items. I would be grateful if you could send a replacement or refund the cost of the broken glass. I have been a loyal customer for several years and I hope this can be solved quickly.\n\nI look forward to hearing from you.\n\nYours faithfully,\nJan Nowak",
+  "slowniczek": [
+   [
+    "to complain",
+    "złożyć skargę"
+   ],
+   [
+    "supposed to",
+    "miał (zgodnie z planem)"
+   ],
+   [
+    "damaged",
+    "uszkodzony"
+   ],
+   [
+    "replacement",
+    "wymiana, zamiennik"
+   ],
+   [
+    "refund",
+    "zwrot pieniędzy"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "What was the first problem?",
+    "odpowiedzi": [
+     "The parcel was late",
+     "The price was wrong",
+     "The address was wrong",
+     "The parcel was lost"
+    ],
+    "poprawna": 0
+   },
+   {
+    "pytanie": "What was broken?",
+    "odpowiedzi": [
+     "The parcel locker",
+     "One of the glasses",
+     "The phone",
+     "Nothing"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What does Jan ask for?",
+    "odpowiedzi": [
+     "A discount on the next order",
+     "A replacement or a refund",
+     "A new courier",
+     "An apology only"
+    ],
+    "poprawna": 1
+   }
+  ]
+ },
+ {
+  "id": "b2-metryki",
+  "tytul": "Choosing the right metric",
+  "poziom": "B2",
+  "temat": "dane",
+  "tekst": "One of the most common mistakes in analytics is measuring what is easy rather than what matters. A delivery company might celebrate the fact that ninety-five percent of parcels arrive on time, while customers keep complaining. The reason? 'On time' was defined as 'within three days', but customers had been promised next-day delivery.\n\nA good metric is closely linked to the outcome the business actually cares about, it is easy to explain, and it is hard to game. If a team is rewarded only for the number of parcels delivered, couriers may rush and damage more of them. That is why mature organisations combine a main metric with a few 'guardrail' metrics, such as complaints or damage rate, which warn them when improvements in one area cause problems elsewhere.",
+  "slowniczek": [
+   [
+    "to celebrate",
+    "świętować"
+   ],
+   [
+    "outcome",
+    "wynik, rezultat"
+   ],
+   [
+    "to game",
+    "oszukiwać (system)"
+   ],
+   [
+    "to rush",
+    "spieszyć się"
+   ],
+   [
+    "guardrail",
+    "zabezpieczenie (bariera)"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "Why were customers complaining despite 95% 'on time'?",
+    "odpowiedzi": [
+     "The couriers were rude",
+     "'On time' was defined differently from what was promised",
+     "Lockers were full",
+     "Prices increased"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "Which is NOT a feature of a good metric, according to the text?",
+    "odpowiedzi": [
+     "Linked to the real outcome",
+     "Easy to explain",
+     "Easy to game",
+     "Hard to manipulate"
+    ],
+    "poprawna": 2
+   },
+   {
+    "pytanie": "What are 'guardrail' metrics for?",
+    "odpowiedzi": [
+     "To replace the main metric",
+     "To warn when improvements cause problems elsewhere",
+     "To reward couriers",
+     "To make dashboards prettier"
+    ],
+    "poprawna": 1
+   }
+  ]
+ },
+ {
+  "id": "b2-negocjacje",
+  "tytul": "Negotiating your salary",
+  "poziom": "B2",
+  "temat": "rekrutacja",
+  "tekst": "Many candidates accept the first offer they receive, simply because talking about money feels uncomfortable. Yet employers usually expect some negotiation, and a polite, well-prepared request rarely damages the relationship.\n\nPreparation is everything. Research typical salaries for the role in your city, using job boards and salary reports, and decide on a realistic range before the conversation. When you are asked about your expectations, give a range whose lower end you would genuinely be happy with, and justify it with concrete skills rather than personal needs.\n\nRemember that salary is not the only thing you can negotiate. Remote days, a training budget, an earlier performance review or extra holiday can be easier for a company to offer, and may matter just as much to you.",
+  "slowniczek": [
+   [
+    "uncomfortable",
+    "niezręczny"
+   ],
+   [
+    "to damage",
+    "zaszkodzić"
+   ],
+   [
+    "realistic",
+    "realistyczny"
+   ],
+   [
+    "genuinely",
+    "naprawdę"
+   ],
+   [
+    "to justify",
+    "uzasadnić"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "Why do many candidates accept the first offer?",
+    "odpowiedzi": [
+     "It's always the best",
+     "Talking about money feels uncomfortable",
+     "Employers don't allow negotiation",
+     "They don't need money"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "How should you justify your salary range?",
+    "odpowiedzi": [
+     "With personal needs",
+     "With concrete skills",
+     "With what friends earn",
+     "You shouldn't justify it"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What else can you negotiate, according to the text?",
+    "odpowiedzi": [
+     "Only the job title",
+     "Remote days, training, an earlier review or holiday",
+     "The company's strategy",
+     "Your manager"
+    ],
+    "poprawna": 1
+   }
+  ]
+ },
+ {
+  "id": "b2-automatyzacja",
+  "tytul": "Automation in warehouses",
+  "poziom": "B2",
+  "temat": "logistyka",
+  "tekst": "Walk into a modern warehouse and you may see more robots than people. Shelves move by themselves to the workers who pick the products, and algorithms decide where each item should be stored so that the most popular ones are closest to the packing stations.\n\nThis automation has dramatically increased the number of orders a warehouse can handle, especially during peak periods such as Black Friday. However, it has not made humans unnecessary. People are still needed for tasks that require flexibility, such as handling unusual items, solving problems and maintaining the machines.\n\nThe skills required are changing, though. Warehouse staff increasingly work alongside software, read dashboards and react to alerts. For data professionals, warehouses have become one of the most interesting places to work, because every decision can be measured and optimised.",
+  "slowniczek": [
+   [
+    "to pick",
+    "kompletować, wybierać (towar)"
+   ],
+   [
+    "packing stations",
+    "stanowiska pakowania"
+   ],
+   [
+    "dramatically",
+    "znacznie, drastycznie"
+   ],
+   [
+    "unnecessary",
+    "niepotrzebny"
+   ],
+   [
+    "alongside",
+    "obok, razem z"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "How do algorithms help in modern warehouses?",
+    "odpowiedzi": [
+     "They replace all workers",
+     "They decide where items are stored",
+     "They deliver parcels",
+     "They set salaries"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What are people still needed for?",
+    "odpowiedzi": [
+     "Only for packing",
+     "Tasks that need flexibility and maintenance",
+     "Nothing",
+     "Driving the robots"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "Why are warehouses interesting for data professionals?",
+    "odpowiedzi": [
+     "They are quiet",
+     "Every decision can be measured and optimised",
+     "They pay the most",
+     "They don't use data"
+    ],
+    "poprawna": 1
+   }
+  ]
+ },
+ {
+  "id": "b2-ab",
+  "tytul": "What an A/B test can and can't tell you",
+  "poziom": "B2",
+  "temat": "dane",
+  "tekst": "An A/B test is the closest thing analysts have to a scientific experiment. Users are randomly split into two groups; one sees the current version of a page, the other a new version, and the results are compared. Because the groups are random, any significant difference can be attributed to the change itself.\n\nStill, A/B tests are often misused. Stopping a test as soon as the result looks good, running many variants at once without adjusting for it, or measuring a metric that is too far from the change can all lead to false conclusions. And some questions simply cannot be tested: you cannot randomly assign customers to receive worse service for six months.\n\nGood analysts therefore treat A/B tests as one tool among many, and are honest about uncertainty. Saying 'the effect is probably between one and three percent' is less exciting than 'sales went up two percent', but it is far more useful.",
+  "slowniczek": [
+   [
+    "randomly",
+    "losowo"
+   ],
+   [
+    "to attribute",
+    "przypisać"
+   ],
+   [
+    "misused",
+    "źle używany"
+   ],
+   [
+    "variants",
+    "warianty"
+   ],
+   [
+    "uncertainty",
+    "niepewność"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "Why can a difference in an A/B test be attributed to the change?",
+    "odpowiedzi": [
+     "Because the groups are random",
+     "Because the test is long",
+     "Because managers agree",
+     "Because the metric is simple"
+    ],
+    "poprawna": 0
+   },
+   {
+    "pytanie": "Which is a common misuse of A/B tests?",
+    "odpowiedzi": [
+     "Using random groups",
+     "Stopping the test as soon as results look good",
+     "Measuring a relevant metric",
+     "Being honest about uncertainty"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What does the author recommend?",
+    "odpowiedzi": [
+     "Always report one exact number",
+     "Be honest about uncertainty",
+     "Avoid A/B tests",
+     "Test everything for six months"
+    ],
+    "poprawna": 1
+   }
+  ]
+ },
+ {
+  "id": "b2-praca-zmiany",
+  "tytul": "The four-day work week",
+  "poziom": "B2",
+  "temat": "spoleczenstwo",
+  "tekst": "Several countries and companies have experimented with a four-day work week without reducing pay. The results so far have been surprisingly positive: in many trials, productivity stayed the same or even improved, while employees reported less stress and fewer sick days.\n\nCritics point out that the model does not suit every industry. Hospitals, shops and delivery services need staff every day, and simply compressing the same work into fewer days can increase pressure rather than reduce it. There is also a risk that meetings and emails expand to fill the remaining time.\n\nSupporters argue that the experiment forces companies to ask a useful question: which tasks actually create value? Cutting unnecessary meetings and automating routine reporting, they say, would benefit any organisation, whether or not it adopts a shorter week.",
+  "slowniczek": [
+   [
+    "productivity",
+    "wydajność"
+   ],
+   [
+    "trials",
+    "próby, eksperymenty"
+   ],
+   [
+    "to compress",
+    "skompresować, ścisnąć"
+   ],
+   [
+    "to expand",
+    "rozrastać się"
+   ],
+   [
+    "to adopt",
+    "przyjąć, wprowadzić"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "What happened to productivity in many trials?",
+    "odpowiedzi": [
+     "It fell sharply",
+     "It stayed the same or improved",
+     "Nobody measured it",
+     "It doubled"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What is one criticism of the four-day week?",
+    "odpowiedzi": [
+     "It is too cheap",
+     "It does not suit every industry",
+     "Workers don't like it",
+     "It is illegal"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What useful question does the experiment force companies to ask?",
+    "odpowiedzi": [
+     "How to pay less",
+     "Which tasks actually create value",
+     "How to hire more people",
+     "Where to build offices"
+    ],
+    "poprawna": 1
+   }
+  ]
+ },
+ {
+  "id": "b2-prezentacja",
+  "tytul": "Presenting to senior management",
+  "poziom": "B2",
+  "temat": "praca",
+  "tekst": "Presenting analysis to senior managers is very different from presenting it to other analysts. Executives have little time and many decisions to make, so they want the conclusion first and the method only if they ask.\n\nA useful approach is to start with one sentence that answers the question: 'We recommend opening forty new lockers in these three districts, which should reduce average delivery time by half a day.' Then support it with two or three key numbers and one clear chart. Keep the details in an appendix, ready for follow-up questions.\n\nAbove all, be prepared to be interrupted. A manager who challenges your numbers is not necessarily disagreeing; they may simply be testing how confident you are. Answer calmly, admit what you don't know, and offer to follow up.",
+  "slowniczek": [
+   [
+    "executives",
+    "członkowie zarządu"
+   ],
+   [
+    "to recommend",
+    "rekomendować"
+   ],
+   [
+    "appendix",
+    "załącznik, aneks"
+   ],
+   [
+    "to be interrupted",
+    "być przerywanym"
+   ],
+   [
+    "to challenge",
+    "kwestionować"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "What do senior managers want first?",
+    "odpowiedzi": [
+     "The method",
+     "The conclusion",
+     "The raw data",
+     "A long introduction"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "Where should the details go?",
+    "odpowiedzi": [
+     "At the beginning",
+     "In an appendix",
+     "In the email subject",
+     "Nowhere"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What might a manager be doing when challenging your numbers?",
+    "odpowiedzi": [
+     "Trying to fire you",
+     "Testing how confident you are",
+     "Showing they don't understand",
+     "Ending the meeting"
+    ],
+    "poprawna": 1
+   }
+  ]
  }
 ]
