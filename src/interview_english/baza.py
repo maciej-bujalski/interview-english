@@ -104,3 +104,13 @@ def najlepsze(con: duckdb.DuckDBPyConnection, rodzaj: str) -> dict[str, float]:
     """Najlepszy wynik (odsetek) dla każdego zakresu, np. rozdziału albo tekstu."""
     return dict(con.execute("""
         SELECT zakres, MAX(dobre / wszystkie) FROM wyniki WHERE rodzaj = ? GROUP BY zakres""", [rodzaj]).fetchall())
+
+
+def kursor(con: duckdb.DuckDBPyConnection) -> duckdb.DuckDBPyConnection:
+    """Osobny kursor dla sesji, ustawiony na tę samą bazę co połączenie główne.
+
+    W MotherDuck nowy kursor startuje w domyślnej bazie konta, więc bez USE nie widzi tabel aplikacji."""
+    baza = con.execute("SELECT current_database()").fetchone()[0]
+    k = con.cursor()
+    k.execute(f'USE "{baza}"')
+    return k

@@ -51,3 +51,11 @@ def test_wyniki_testow(con):
     from interview_english.baza import najlepsze
 
     assert najlepsze(con, "rozdzial") == {"T2": 0.9}
+
+
+def test_kursor_sesji_widzi_tabele(tmp_path):
+    from interview_english.baza import kursor
+
+    glowne = polacz(tmp_path / "x.duckdb")
+    k = kursor(glowne)
+    assert wczytaj_karty(k) == {}

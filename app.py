@@ -15,7 +15,7 @@ from streamlit_mic_recorder import mic_recorder
 
 from interview_english.fiszki import Karta, do_powtorki, ocen
 from interview_english.materialy import POZIOMY, TEMATY, cwiczenia, do_poziomu, postep_rozdzialow, wczytaj
-from interview_english.baza import moje_odpowiedzi, najlepsze, polacz, wyniki, zapisz_wynik, wczytaj_karty, zapisz_karte, zapisz_moja, zapisz_odpowiedz
+from interview_english.baza import kursor, moje_odpowiedzi, najlepsze, polacz, wyniki, zapisz_wynik, wczytaj_karty, zapisz_karte, zapisz_moja, zapisz_odpowiedz
 from interview_english.korekta import popraw
 from interview_english.wymowa import przycisk_html
 from interview_english import rekruter
@@ -171,7 +171,7 @@ def baza():
 # Jedno połączenie z bazą na cały serwer, ale każda sesja (karta przeglądarki) dostaje własny kursor:
 # DuckDB nie pozwala dwóm wątkom naraz używać tego samego połączenia (ResourceInUseException).
 if "con" not in st.session_state:
-    st.session_state.con = baza().cursor()
+    st.session_state.con = kursor(baza())
 con = st.session_state.con
 
 
