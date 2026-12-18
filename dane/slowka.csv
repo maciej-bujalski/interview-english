@@ -90,3 +90,128 @@ to prioritise,ustalać priorytety,I prioritise tasks by business impact.,praca,B
 feedback,informacja zwrotna,I asked my manager for feedback.,praca,A2
 team player,osoba pracująca dobrze w zespole,I am a team player.,praca,B1
 to manage,"zarządzać, dać radę",I managed a small project.,praca,B1
+primary key,klucz główny,Every table should have a primary key.,SQL,B1
+foreign key,klucz obcy,The order table has a foreign key to customers.,SQL,B1
+to filter out,odfiltrować,I filtered out test accounts.,SQL,B1
+to group by,grupować według,I grouped sales by region.,SQL,A2
+NULL value,wartość NULL (pusta),NULL values can break your averages.,SQL,B1
+common table expression,wspólne wyrażenie tablicowe (CTE),A common table expression makes long queries easier to read.,SQL,B2
+execution plan,plan wykonania,The execution plan showed a full table scan.,SQL,B2
+stored procedure,procedura składowana,The stored procedure refreshes the tables every night.,SQL,B2
+view,widok,I created a view for the reporting team.,SQL,B1
+to rank,"nadawać rangi, szeregować",I ranked products by sales.,SQL,B1
+running total,suma narastająca,The report shows a running total of revenue.,SQL,B2
+row,wiersz,The table has ten million rows.,SQL,A2
+column,kolumna,I added a new column with the delivery date.,SQL,A2
+to install a package,zainstalować pakiet,I installed the package with uv.,Python,A2
+virtual environment,środowisko wirtualne,Each project has its own virtual environment.,Python,B1
+function,funkcja,I wrote a function that cleans the addresses.,Python,A2
+loop,pętla,Avoid loops in pandas; use vectorised operations.,Python,B1
+unit test,test jednostkowy,Every function has a unit test.,Python,B1
+to debug,"debugować, szukać błędu",I spent an hour debugging the script.,Python,B1
+to refactor,"refaktoryzować, przepisać kod",I refactored the code to make it faster.,Python,B2
+to automate,automatyzować,I automated the weekly report with Python.,Python,B1
+script,skrypt,The script runs every morning.,Python,A2
+outlier,wartość odstająca,We removed outliers before training the model.,Python,B1
+distribution,rozkład,The distribution of delivery times is skewed.,Python,B2
+correlation,korelacja,There is a strong correlation between distance and delivery time.,Python,B1
+regression,regresja,I used linear regression as a baseline.,Python,B1
+classification,klasyfikacja,Churn prediction is a classification problem.,Python,B1
+training set,zbiór treningowy,The training set contains two years of data.,Python,B1
+test set,zbiór testowy,We evaluated the model on the test set.,Python,B1
+prediction,"predykcja, przewidywanie",The predictions are updated every day.,Python,B1
+baseline,punkt odniesienia,The model beats the baseline by twenty percent.,Python,B2
+hyperparameters,hiperparametry,I tuned the hyperparameters with cross-validation.,Python,B2
+feature engineering,inżynieria cech,Most of the improvement came from feature engineering.,Python,B2
+cross-validation,walidacja krzyżowa,Cross-validation gives a more reliable score.,Python,B2
+bias,"obciążenie, stronniczość",We checked the model for bias against small towns.,Python,B2
+orchestration,orkiestracja (sterowanie zadaniami),We use Airflow for orchestration.,ETL,B2
+batch processing,przetwarzanie wsadowe,Most of our jobs use batch processing.,ETL,B2
+real-time,w czasie rzeczywistym,The tracking data arrives in real time.,ETL,B1
+streaming,strumieniowanie,Parcel events come through a streaming platform.,ETL,B2
+raw data,surowe dane,We keep the raw data for one year.,ETL,A2
+data lake,jezioro danych,Files land in the data lake first.,ETL,B1
+cloud,chmura,We moved the warehouse to the cloud.,ETL,A2
+to migrate,"migrować, przenosić",We migrated the database to the cloud.,ETL,B1
+data model,model danych,I designed a star schema data model.,ETL,B1
+fact table,tabela faktów,The fact table stores every delivery.,ETL,B2
+dimension table,tabela wymiarów,The dimension table describes the lockers.,ETL,B2
+to monitor,monitorować,We monitor the pipelines with alerts.,ETL,B1
+failure,"awaria, niepowodzenie","After a failure, the job restarts automatically.",ETL,B1
+to scale,skalować,The pipeline scales to millions of events.,ETL,B2
+version control,kontrola wersji,All our SQL is in version control.,ETL,B1
+API,interfejs programistyczny (API),We download the data from a public API.,ETL,A2
+lineage,pochodzenie danych (lineage),dbt shows the lineage of every model.,ETL,B2
+report,raport,The report is sent every Monday.,BI,A2
+chart,wykres,A line chart shows the trend best.,BI,A2
+to drill down,zejść do szczegółów,Users can drill down from region to city.,BI,B2
+slicer,fragmentator (filtr w Power BI),I added a slicer for the date.,BI,B2
+year-over-year,rok do roku,Sales grew ten percent year-over-year.,BI,B1
+revenue,przychód,Revenue increased in the last quarter.,BI,B1
+quarter,kwartał,The results for the first quarter were strong.,BI,A2
+to present,prezentować,I presented the results to the board.,BI,A2
+conclusion,wniosek,The main conclusion is simple.,BI,B1
+decision-making,podejmowanie decyzji,Dashboards support decision-making.,BI,B2
+ad hoc analysis,analiza doraźna,I do many ad hoc analyses for managers.,BI,B2
+requirements gathering,zbieranie wymagań,Requirements gathering takes a lot of time.,BI,B2
+background,"doświadczenie, wykształcenie",My background is in economics.,HR,B1
+degree,"dyplom, stopień",I have a master's degree in finance.,HR,A2
+to graduate,ukończyć studia,I graduated in 2018.,HR,A2
+position,stanowisko,I applied for the data engineer position.,HR,A2
+goal,cel,My goal is to become a data engineer.,HR,A2
+motivated,zmotywowany,I am highly motivated to learn new tools.,HR,B1
+to learn quickly,szybko się uczyć,I learn quickly and I like new challenges.,HR,A2
+to handle,"radzić sobie z, obsługiwać",I can handle large data sets.,HR,B1
+to solve problems,rozwiązywać problemy,I enjoy solving problems with data.,HR,A2
+conflict,konflikt,We solved the conflict by talking openly.,HR,B1
+to lead,"prowadzić, kierować",I led a project with three people.,HR,B1
+mentor,mentor,I was a mentor for two junior analysts.,HR,B1
+career path,ścieżka kariery,Data engineering is my next step on my career path.,HR,B2
+long-term,długoterminowy,In the long term I want to lead a team.,HR,B1
+hybrid,hybrydowy,I prefer a hybrid model of work.,praca,A2
+contract,umowa,I would prefer a contract of employment.,praca,A2
+probation period,okres próbny,The probation period is three months.,praca,B1
+gross,brutto,The salary is fifteen thousand gross.,praca,B1
+net,netto,How much is that net?,praca,B1
+recruiter,rekruter,The recruiter called me yesterday.,praca,A2
+hiring manager,menedżer zatrudniający,The second interview is with the hiring manager.,praca,B1
+technical interview,rozmowa techniczna,The technical interview includes SQL tasks.,praca,A2
+home assignment,zadanie domowe (rekrutacyjne),I have one week to finish the home assignment.,praca,B1
+to negotiate,negocjować,I want to negotiate the salary.,praca,B2
+colleague,współpracownik,My colleagues often ask me for help with SQL.,praca,A2
+department,dział,I work in the finance department.,praca,A2
+workload,obciążenie pracą,The workload is high at the end of the month.,praca,B1
+overtime,nadgodziny,I sometimes work overtime.,praca,B1
+to resign,złożyć wypowiedzenie,I will resign after I sign the new contract.,praca,B2
+to keep in touch,utrzymywać kontakt,Let's keep in touch.,codzienne,B1
+to look forward to,nie móc się doczekać,I look forward to hearing from you.,codzienne,B1
+to run out of,skończyć się (czegoś),We ran out of time.,codzienne,B1
+to put off,odkładać,Don't put off learning English.,codzienne,B2
+to turn down,odrzucić (ofertę),I turned down the offer because of the salary.,codzienne,B2
+to catch up,nadrobić,I need to catch up on my emails.,codzienne,B1
+to get used to,przyzwyczaić się,I got used to working remotely.,codzienne,B1
+by the way,przy okazji,"By the way, do you use dbt?",codzienne,A2
+on the other hand,z drugiej strony,"On the other hand, it is more expensive.",codzienne,B1
+as far as I know,o ile wiem,"As far as I know, the data is updated daily.",codzienne,B1
+it depends,to zależy,It depends on the size of the data.,codzienne,A2
+in my opinion,moim zdaniem,"In my opinion, the simpler solution is better.",codzienne,A2
+I'd rather,wolałbym,I'd rather use Python for this.,codzienne,B1
+to be about to,zaraz coś zrobić,I was about to call you.,codzienne,B2
+weather,pogoda,The weather is terrible today.,codzienne,A2
+weekend,weekend,What did you do at the weekend?,codzienne,A2
+hobby,hobby,My hobby is cycling.,codzienne,A2
+to go abroad,wyjechać za granicę,I want to go abroad next summer.,codzienne,A2
+appointment,umówione spotkanie (np. u lekarza),I have a doctor's appointment at five.,codzienne,B1
+to apologise,przeprosić,I apologise for the delay.,codzienne,B1
+to suggest,zaproponować,I suggest a short call tomorrow.,codzienne,B1
+to remind,przypomnieć (komuś),Can you remind me about the meeting?,codzienne,B1
+to mention,wspomnieć,You mentioned a new project.,codzienne,B1
+to explain,wyjaśnić,Could you explain it again?,codzienne,A2
+Have a nice weekend!,Miłego weekendu!,"Thanks, have a nice weekend!",small talk,A2
+What do you do?,Czym się zajmujesz?,"So, what do you do?",small talk,A2
+Sounds good,Brzmi dobrze,Tomorrow at ten? Sounds good.,small talk,A2
+That makes sense,To ma sens,"OK, that makes sense.",small talk,A2
+I see,Rozumiem,"I see, thank you for explaining.",small talk,A2
+Good point,Słuszna uwaga,"Good point, I didn't think about that.",small talk,B1
+I'm not sure I follow,"Nie jestem pewien, czy nadążam","Sorry, I'm not sure I follow.",small talk,B1
+What do you mean by,Co masz na myśli mówiąc,What do you mean by real time?,small talk,B1

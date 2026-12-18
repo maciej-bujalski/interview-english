@@ -8,8 +8,23 @@ import pandas as pd
 DANE = Path(__file__).resolve().parents[2] / "dane"
 POZIOMY = ("A2", "B1", "B2")
 TEMATY = (
-    "Present Simple", "Present Continuous", "Past Simple", "Present Perfect", "Future",
-    "Past Continuous", "Conditionals", "Passive", "Modal verbs", "Prepositions", "Słowotwórstwo",
+    # kolejność nauki: od podstaw do B2
+    "Present Simple",
+    "Present Continuous",
+    "Past Simple",
+    "Question forms",
+    "Articles",
+    "Prepositions",
+    "Comparatives",
+    "Future",
+    "Present Perfect",
+    "Past Continuous",
+    "Modal verbs",
+    "Gerund and infinitive",
+    "Conditionals",
+    "Passive",
+    "Reported speech",
+    "Słowotwórstwo",
 )
 
 

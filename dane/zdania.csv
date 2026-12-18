@@ -39,3 +39,83 @@ Właśnie skończyłem pracę.,I have just finished work.,codzienne,B1
 Zgadzam się z tobą tylko częściowo.,I only partly agree with you.,codzienne,B2
 Warto było spróbować.,It was worth trying.,codzienne,B2
 "Gdybym wiedział wcześniej, przyszedłbym.","If I had known earlier, I would have come.",codzienne,B2
+"Mam wykształcenie ekonomiczne, ale zawsze lubiłem liczby i programowanie.","I have a background in economics, but I have always liked numbers and programming.",rozmowa,B1
+Obecnie pracuję jako analityk danych w banku.,I currently work as a data analyst at a bank.,rozmowa,A2
+Moja praca polega głównie na przygotowywaniu raportów i analiz.,My job is mainly about preparing reports and analyses.,rozmowa,B1
+Codziennie piszę zapytania SQL do hurtowni danych.,Every day I write SQL queries against the data warehouse.,rozmowa,B1
+Po godzinach uczę się inżynierii danych i buduję własne projekty.,After work I learn data engineering and build my own projects.,rozmowa,B1
+Mój projekt pokazuje dostępność paczkomatów w Polsce.,My project shows the availability of parcel lockers in Poland.,rozmowa,B1
+Dane pobieram z publicznego API i zapisuję w DuckDB.,I download the data from a public API and store it in DuckDB.,rozmowa,B1
+Do transformacji danych użyłem dbt.,I used dbt for data transformations.,rozmowa,B1
+Model przewiduje zapotrzebowanie na energię na następny dzień.,The model predicts energy demand for the next day.,rozmowa,B1
+Błąd prognozy spadł o dwadzieścia procent w porównaniu z prostym modelem.,The forecast error dropped by twenty percent compared to a simple model.,rozmowa,B2
+Wyniki pokazałem w raporcie Power BI.,I showed the results in a Power BI report.,rozmowa,A2
+"Cały kod jest na GitHubie, mogę go pokazać.","All the code is on GitHub, I can show it to you.",rozmowa,A2
+Najtrudniejsze było połączenie danych z różnych źródeł.,The hardest part was combining data from different sources.,rozmowa,B1
+"Nauczyłem się, że jakość danych jest ważniejsza niż model.",I learnt that data quality is more important than the model.,rozmowa,B1
+"Gdybym robił to jeszcze raz, zacząłbym od testów.","If I did it again, I would start with tests.",rozmowa,B2
+"Pracowałem pod presją czasu, ale zdążyłem przed terminem.","I worked under time pressure, but I finished before the deadline.",rozmowa,B1
+"Lubię pracować w zespole, ale potrafię też pracować samodzielnie.","I like working in a team, but I can also work independently.",rozmowa,B1
+"Kiedy czegoś nie wiem, pytam albo szukam w dokumentacji.","When I don't know something, I ask or I look it up in the documentation.",rozmowa,B1
+"Zawsze sprawdzam liczby, zanim wyślę raport.",I always check the numbers before I send a report.,rozmowa,A2
+Chciałbym rozwijać się w kierunku inżynierii danych.,I would like to develop towards data engineering.,rozmowa,B1
+Za pięć lat widzę siebie jako doświadczonego inżyniera danych.,In five years I see myself as an experienced data engineer.,rozmowa,B1
+"Interesuje mnie logistyka, bo tam dane mają realny wpływ.",I'm interested in logistics because data has a real impact there.,rozmowa,B1
+Mój angielski jest komunikatywny i ciągle go poprawiam.,My English is communicative and I keep improving it.,rozmowa,B1
+"Przepraszam, mój angielski jest trochę zardzewiały.","Sorry, my English is a bit rusty.",rozmowa,B1
+Czy mógłby Pan mówić trochę wolniej?,"Could you speak a bit more slowly, please?",rozmowa,A2
+"Nie jestem pewien, czy dobrze zrozumiałem pytanie.",I'm not sure I understood the question correctly.,rozmowa,B1
+Pozwolę sobie podać przykład.,Let me give you an example.,rozmowa,B1
+"Dobre pytanie, nigdy się nad tym nie zastanawiałem.","Good question, I have never thought about it.",rozmowa,B1
+"Nie znam tego narzędzia, ale używałem podobnego.","I don't know this tool, but I have used a similar one.",rozmowa,B1
+Jaki jest stos technologiczny w zespole?,What is the tech stack in the team?,rozmowa,B1
+Ile osób jest w zespole?,How many people are there in the team?,rozmowa,A2
+Jak wygląda proces wdrożenia nowej osoby?,What does the onboarding process look like?,rozmowa,B2
+Czy jest możliwość pracy hybrydowej?,Is it possible to work in a hybrid model?,rozmowa,B1
+Kiedy mogę spodziewać się odpowiedzi?,When can I expect to hear from you?,rozmowa,B1
+"Bardzo dziękuję, to była miła rozmowa.","Thank you very much, it was a pleasant conversation.",rozmowa,A2
+"Indeks przyspiesza wyszukiwanie, ale spowalnia zapis.","An index speeds up reading, but slows down writing.",techniczne,B2
+Funkcja okna liczy wartość dla każdego wiersza bez grupowania.,A window function calculates a value for each row without grouping.,techniczne,B2
+LEFT JOIN zwraca wszystkie wiersze z lewej tabeli.,A LEFT JOIN returns all rows from the left table.,techniczne,B1
+"Usunąłem duplikaty, zanim załadowałem dane.",I removed duplicates before I loaded the data.,techniczne,B1
+Brakujące wartości uzupełniłem medianą.,I filled the missing values with the median.,techniczne,B1
+Podzieliłem dane na zbiór treningowy i testowy.,I split the data into a training set and a test set.,techniczne,B1
+"Model był przeuczony, więc uprościłem go.","The model was overfitting, so I simplified it.",techniczne,B2
+Pipeline uruchamia się codziennie o szóstej rano.,The pipeline runs every day at six in the morning.,techniczne,B1
+"Jeśli zadanie się nie powiedzie, dostajemy alert.","If a job fails, we get an alert.",techniczne,B1
+Ładowanie przyrostowe przetwarza tylko nowe rekordy.,An incremental load processes only new records.,techniczne,B2
+Dane są przechowywane w formacie Parquet.,The data is stored in Parquet format.,techniczne,B1
+Każda zmiana w kodzie przechodzi przegląd.,Every change in the code goes through a review.,techniczne,B1
+Testy uruchamiają się automatycznie przy każdym commicie.,Tests run automatically on every commit.,techniczne,B1
+Ta miara liczy sprzedaż rok do roku.,This measure calculates year-over-year sales.,techniczne,B1
+Raport odświeża się automatycznie co godzinę.,The report refreshes automatically every hour.,techniczne,B1
+Wstaję zwykle o siódmej i idę pobiegać.,I usually get up at seven and go for a run.,codzienne,A2
+W zeszłym roku byłem w Hiszpanii na wakacjach.,Last year I went to Spain on holiday.,codzienne,A2
+Nie widziałem cię od wieków!,I haven't seen you for ages!,codzienne,B1
+Co robiłeś w ten weekend?,What did you do at the weekend?,codzienne,A2
+Właśnie miałem do ciebie dzwonić.,I was just about to call you.,codzienne,B2
+Czy możesz mi pomóc z tym?,Can you help me with this?,codzienne,A2
+"Nie ma problemu, chętnie pomogę.","No problem, I'm happy to help.",codzienne,A2
+Ile to kosztuje?,How much does it cost?,codzienne,A2
+Chciałbym zarezerwować stolik na dwie osoby.,I'd like to book a table for two.,codzienne,A2
+Czy mogę zapłacić kartą?,Can I pay by card?,codzienne,A2
+"Zgubiłem się, czy może mi Pan pokazać drogę?","I'm lost, could you show me the way?",codzienne,A2
+Pociąg ma opóźnienie dwadzieścia minut.,The train is twenty minutes late.,codzienne,A2
+"Gdybym miał więcej czasu, czytałbym więcej książek.","If I had more time, I would read more books.",codzienne,B1
+"Żałuję, że nie uczyłem się angielskiego wcześniej.",I wish I had learnt English earlier.,codzienne,B2
+"Jestem zmęczony, bo pracowałem cały dzień.",I'm tired because I have been working all day.,codzienne,B1
+Mieszkam tu od trzech lat.,I have lived here for three years.,codzienne,B1
+"Kiedy przyjechałem, spotkanie już się zaczęło.","When I arrived, the meeting had already started.",codzienne,B2
+"Powiedział, że zadzwoni jutro.",He said he would call tomorrow.,codzienne,B2
+"Zapytała mnie, gdzie pracuję.",She asked me where I worked.,codzienne,B2
+Muszę przestać pić tyle kawy.,I need to stop drinking so much coffee.,codzienne,B1
+Nie mogę się doczekać wakacji.,I can't wait for the holidays.,codzienne,A2
+Lepiej późno niż wcale.,Better late than never.,codzienne,A2
+"Im więcej ćwiczę, tym łatwiej mi mówić.","The more I practise, the easier it is to speak.",codzienne,B2
+Ten dom został zbudowany sto lat temu.,This house was built a hundred years ago.,codzienne,B1
+"Jeśli będzie ładna pogoda, pojedziemy nad jezioro.","If the weather is nice, we will go to the lake.",codzienne,A2
+Wolałbym zostać dziś w domu.,I'd rather stay at home today.,codzienne,B1
+Jestem przyzwyczajony do wczesnego wstawania.,I'm used to getting up early.,codzienne,B2
+"Kiedyś grałem w piłkę, ale już nie gram.","I used to play football, but I don't anymore.",codzienne,B1
+Nie musisz tego robić dzisiaj.,You don't have to do it today.,codzienne,A2
+Powinieneś odpocząć.,You should get some rest.,codzienne,A2

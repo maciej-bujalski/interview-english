@@ -58,3 +58,11 @@ def podsumowanie(con: duckdb.DuckDBPyConnection, dzis: date) -> dict:
         "dzis": int(d["odpowiedzi"].iloc[-1]),
         "skutecznosc_7d": d["dobre"].sum() / d["odpowiedzi"].sum() if d["odpowiedzi"].sum() else None,
     }
+
+
+def wyniki_gramatyki(con: duckdb.DuckDBPyConnection) -> dict[str, tuple[int, int]]:
+    """Temat gramatyki → (dobre, wszystkie) ze wszystkich ćwiczeń."""
+    wiersze = con.execute("""
+        SELECT replace(slowo, 'gramatyka:', ''), COUNT(*) FILTER (WHERE dobra), COUNT(*)
+        FROM odpowiedzi WHERE tryb = 'gramatyka' GROUP BY 1""").fetchall()
+    return {t: (d, w) for t, d, w in wiersze}

@@ -17,7 +17,7 @@ from interview_english.baza import polacz, wczytaj_karty, zapisz_karte, zapisz_o
 from interview_english.korekta import popraw
 from interview_english.wymowa import przycisk_html
 from interview_english.rozmowa import ocen_odpowiedz, ulozona_rozmowa
-from interview_english.statystyki import dzienne, nowe_dzisiaj, podsumowanie, slabe
+from interview_english.statystyki import dzienne, nowe_dzisiaj, podsumowanie, slabe, wyniki_gramatyki
 from interview_english.dyktando import porownaj
 from interview_english.quiz import losuj_pytania, sprawdz
 
@@ -67,6 +67,8 @@ st.markdown(f"""<style>
             margin: .15rem .2rem; font-size: .9rem; color: {m["tekst"]}; }}
   .zwrot.ok {{ border-color: #2e9e6a; color: #2e9e6a; }}
   .stTextArea textarea {{ font-size: 1.05rem; background: {m["panel"]}; color: {m["tekst"]}; }}
+  .stApp .pasek {{ color: {m["przygaszony"]}; font-size: .88rem; margin: .2rem 0 0; }}
+  .stApp .pasek b {{ color: {m["tekst"]}; }}
   table.lista {{ border-collapse: collapse; width: 100%; font-size: .92rem; }}
   table.lista td, table.lista th {{ border: none; border-bottom: 1px solid {m["linia"]}; padding: .4rem .3rem; text-align: left; color: {m["tekst"]}; }}
   table.lista th {{ color: {m["przygaszony"]}; font-weight: 500; }}
@@ -202,7 +204,15 @@ def talia(nazwa: str, df, klucz: str, przod: str, tyl: str, opis: str | None) ->
 def lekcja_gramatyki() -> None:
     q = st.session_state
     dostepne = [t for t in TEMATY if t in set(gramatyka["temat"])]
-    temat = st.selectbox("Temat", dostepne, key="temat")
+    wyniki = wyniki_gramatyki(con)
+
+    def etykieta(t: str) -> str:
+        if t not in wyniki:
+            return t
+        dobre, wszystkie = wyniki[t]
+        return f"{t}  ·  {dobre / wszystkie:.0%} dobrych"
+
+    temat = st.selectbox("Temat (po kolei od podstaw)", dostepne, key="temat", format_func=etykieta)
     info = tematy.loc[temat]
     st.markdown(f'<div class="karta"><span class="kat">{temat} · {info["poziom"]}</span>'
                 f'<p class="zasada">{info["zasada"]}</p><p class="ex">{info["przyklad"]}</p></div>',
@@ -456,6 +466,10 @@ def postepy() -> None:
     st.slider("Nowe karty dziennie (słówka i zdania osobno)", 0, 30, key="limit_nowych")
     st.slider("Cel dzienny (liczba odpowiedzi)", 10, 200, step=10, key="cel_dzienny")
 
+
+_p = podsumowanie(con, dzis)
+st.markdown(f'<p class="pasek">Seria: <b>{_p["seria"]}</b> dni · dziś <b>{_p["dzis"]}</b> / {st.session_state.cel_dzienny} odpowiedzi</p>',
+            unsafe_allow_html=True)
 
 z_slowka, z_zdania, z_gramatyka, z_sluchanie, z_quiz, z_rozmowa, z_postepy = st.tabs(
     ["Słówka", "Zdania", "Gramatyka", "Słuchanie", "Quiz", "Rozmowa", "Postępy"])

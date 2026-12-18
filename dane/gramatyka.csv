@@ -72,3 +72,72 @@ Słowotwórstwo,B2,This solution is not ____ for big data.,suitable,SUIT
 Słowotwórstwo,B2,We need to ____ the process.,simplify,SIMPLE
 Słowotwórstwo,B2,"The results were ____ , so we checked them again.",inconsistent,CONSISTENT
 Słowotwórstwo,B2,Good ____ with stakeholders is key.,communication,COMMUNICATE
+Articles,A2,I wrote ____ SQL query to find duplicates.,an,a/an/the
+Articles,A2,____ report I sent yesterday had an error.,The,a/an/the
+Articles,A2,She is ____ data engineer.,a,a/an/the
+Articles,A2,It took me ____ hour to fix the bug.,an,a/an/the
+Articles,A2,Can you send me ____ file we talked about?,the,a/an/the
+Articles,A2,I work for ____ international company.,an,a/an/the
+Comparatives,A2,The new pipeline is ____ than the old one.,faster,fast
+Comparatives,A2,This is the ____ important KPI.,most,much/many
+Comparatives,A2,Python is ____ than Excel for big data.,better,good
+Comparatives,A2,The results were ____ than we expected.,worse,bad
+Comparatives,B1,This model is more reliable ____ the previous one.,than,than/as
+Comparatives,B1,The query is not as fast ____ I hoped.,as,than/as
+Comparatives,B1,It was the ____ project I have ever done.,hardest,hard
+Gerund and infinitive,B1,I enjoy ____ problems with data.,solving,solve
+Gerund and infinitive,B1,I decided ____ Spark this year.,to learn,learn
+Gerund and infinitive,B1,We need ____ the pipeline.,to fix,fix
+Gerund and infinitive,B1,I'm good at ____ complex things.,explaining,explain
+Gerund and infinitive,B1,She avoided ____ manual work.,doing,do
+Gerund and infinitive,B1,I'm interested in ____ at InPost.,working,work
+Gerund and infinitive,B1,I'd like ____ more about the team.,to know,know
+Gerund and infinitive,B2,I finished ____ the report at midnight.,writing,write
+Question forms,A2,How long ____ you worked with SQL?,have,do/have/did
+Question forms,A2,What tools ____ you use in your last job?,did,do/did/have
+Question forms,A2,____ you work with Python every day?,Do,do/does/are
+Question forms,A2,Where ____ the data stored?,is,is/does
+Question forms,A2,Why ____ you want to change your job?,do,do/are
+Question forms,B1,"Who ____ the dashboard? (pytanie o podmiot, przeszłość)",built,build
+Question forms,B1,What ____ you doing when the error appeared?,were,was/were/did
+Reported speech,B2,"He said that the data ____ ready. (""The data is ready."")",was,be
+Reported speech,B2,"She said she ____ send the report. (""I will send..."")",would,will/would
+Reported speech,B2,"The manager asked me where I ____ . (""Where do you work?"")",worked,work
+Reported speech,B2,"They told us the job ____ failed. (""The job has failed."")",had,have/had
+Reported speech,B2,"He asked if I ____ Python. (""Do you know Python?"")",knew,know
+Present Simple,A2,My team ____ in Kraków.,works,work
+Present Simple,A2,How often ____ the job run?,does,do/does
+Present Continuous,A2,I ____ for a new job at the moment.,am looking / I'm looking,look
+Present Continuous,A2,She ____ not working today.,is,be
+Past Simple,A2,When ____ you start learning Python?,did,do
+Past Simple,A2,We ____ the data from three sources.,took,take
+Past Simple,A2,I ____ my manager about the problem.,told,tell
+Present Perfect,B1,How long ____ you lived in Warsaw?,have,have/has
+Present Perfect,B1,I have ____ finished the analysis.,just,just/yet
+Present Perfect,B1,Have you finished the report ____ ?,yet,just/yet
+Present Perfect,B1,I ____ been to London twice.,have,have/has
+Future,A2,The meeting ____ start at ten.,will,will
+Future,B1,I think it ____ rain tomorrow.,will,will / going to
+Future,B1,Look at the error log! The job is ____ to fail.,going,will / going to
+Past Continuous,B1,"While I ____ the report, my manager called.",was writing,write
+Past Continuous,B1,They were ____ the server when it crashed.,updating,update
+Conditionals,B1,"If you ____ the cache, the query is faster.",use,use
+Conditionals,B1,What would you do if the pipeline ____ at night?,failed,fail
+Conditionals,B2,"If I had studied IT, I ____ have become a developer.",would,would
+Passive,B1,The report is ____ every Monday.,sent,send
+Passive,B1,These dashboards were ____ by our team.,built,build
+Passive,B2,The data is ____ cleaned at the moment.,being,be
+Modal verbs,B1,You ____ not share customer data.,must,must/have to
+Modal verbs,B1,You don't ____ to come to the office every day.,have,must/have
+Modal verbs,B2,He ____ have forgotten about the meeting. (pewnie zapomniał),must,must/can't
+Prepositions,A2,I'm responsible ____ data quality.,for,for/of
+Prepositions,A2,It depends ____ the data.,on,on/of
+Prepositions,A2,I'm looking forward ____ hearing from you.,to,to/for
+Prepositions,A2,I'm not familiar ____ Kafka.,with,with/to
+Słowotwórstwo,B2,We need a ____ solution for millions of rows.,scalable,SCALE
+Słowotwórstwo,B2,The ____ of the project took six months.,implementation,IMPLEMENT
+Słowotwórstwo,B2,He is very ____ about data.,knowledgeable,KNOWLEDGE
+Słowotwórstwo,B2,The old system was ____ and slow.,inefficient,EFFICIENT
+Słowotwórstwo,B2,There was a ____ increase in sales.,significant,SIGNIFY
+Słowotwórstwo,B2,Our main ____ is the delivery time.,measurement,MEASURE
+Słowotwórstwo,B2,The ____ between the teams was excellent.,cooperation,COOPERATE

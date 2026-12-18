@@ -52,3 +52,12 @@ def test_dzienne_i_podsumowanie(con):
     p = podsumowanie(con, DZIS)
     assert p["dzis"] == 3 and p["seria"] == 4
     assert p["skutecznosc_7d"] == pytest.approx(4 / 7)
+
+
+def test_wyniki_gramatyki():
+    from interview_english.statystyki import wyniki_gramatyki
+
+    con = polacz(":memory:")
+    for dobra in (True, True, False):
+        zapisz_odpowiedz(con, "gramatyka:Passive", "gramatyka", dobra)
+    assert wyniki_gramatyki(con) == {"Passive": (2, 3)}
