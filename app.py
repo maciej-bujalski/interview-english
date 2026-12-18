@@ -11,6 +11,7 @@ import altair as alt
 
 import streamlit as st
 import streamlit.components.v1 as components
+from streamlit_mic_recorder import mic_recorder
 
 from interview_english.fiszki import Karta, do_powtorki, ocen
 from interview_english.materialy import POZIOMY, TEMATY, cwiczenia, do_poziomu, postep_rozdzialow, wczytaj
@@ -22,6 +23,8 @@ from interview_english.rozmowa import ocen_odpowiedz, ulozona_rozmowa
 from interview_english.statystyki import dzienne, nowe_dzisiaj, podsumowanie, slabe, wyniki_gramatyki
 from interview_english.czytanie import oceniaj, podswietl, wczytaj_teksty
 from interview_english.dyktando import porownaj
+from interview_english.korektor import oznacz, sprawdz_tekst
+from interview_english.mowa import ocen_wymowe, rozpoznaj, sekundy, slowa_na_minute
 from interview_english.pisownia import litery, poprawnie
 from interview_english.egzamin import ZALICZENIE, uloz_egzamin
 from interview_english.quiz import losuj_pytania, pytania_nieregularne, sprawdz
@@ -368,6 +371,39 @@ ETYKIETY_ETAPOW = {"powitanie": "Powitanie", "o sobie": "O sobie", "doswiadczeni
                    "techniczne": "Pytanie techniczne", "behawioralne": "Pytanie o zachowanie", "zakonczenie": "Zakończenie"}
 
 
+@st.cache_data(ttl=3600, show_spinner=False)
+def uwagi_jezykowe(tekst: str):
+    import httpx
+
+    return sprawdz_tekst(tekst, httpx)
+
+
+def sprawdz_gramatyke(tekst: str, klucz: str) -> None:
+    """Darmowa korekta gramatyki i pisowni (LanguageTool). Tekst idzie na ich serwer, więc tylko na żądanie."""
+    if not tekst.strip():
+        return
+    if not st.session_state.get(f"lt_{klucz}"):
+        if st.button("Sprawdź gramatykę i pisownię (za darmo)", key=f"ltb_{klucz}", width="stretch"):
+            st.session_state[f"lt_{klucz}"] = True
+            st.rerun()
+        return
+    try:
+        with st.spinner("Sprawdzam..."):
+            uwagi = uwagi_jezykowe(tekst)
+    except Exception:
+        st.markdown('<p class="wynik-zle">Sprawdzanie jest chwilowo niedostępne (brak sieci albo limit zapytań). Spróbuj za minutę.</p>',
+                    unsafe_allow_html=True)
+        return
+    if not uwagi:
+        st.markdown('<p class="wynik-ok">Nie znalazłem błędów gramatyki ani pisowni.</p>', unsafe_allow_html=True)
+        return
+    lista = "".join(f"<li><s>{html.escape(u.fragment)}</s> → <b>{html.escape(', '.join(u.propozycje) or '?')}</b>"
+                    f"<br><small>{html.escape(u.komunikat)}</small></li>" for u in uwagi)
+    st.markdown(f'<div class="karta"><span class="kat">Znalezione błędy: {len(uwagi)}</span>'
+                f'<p class="zasada">{oznacz(tekst, uwagi)}</p><ul class="bledy">{lista}</ul></div>', unsafe_allow_html=True)
+    st.caption("Sprawdza LanguageTool. Nie wyłapie wszystkiego i czasem się myli, ale błędy typu he go / he have znajdzie.")
+
+
 def korekta_ai(pytanie: str) -> None:
     q = st.session_state
     klient = klient_ai()
@@ -432,9 +468,19 @@ def probna_rozmowa() -> None:
         st.markdown(f'*{p["tlumaczenie"]}*  \n{p["wskazowka"]}')
 
     if q.r_ocena is None:
-        st.audio_input("Nagraj odpowiedź na głos i odsłuchaj się (opcjonalnie)", key=f"nagranie{q.r_nr}")
+        st.markdown("Odpowiedz głosem: kliknij, mów, kliknij jeszcze raz. Tekst pojawi się niżej i możesz go poprawić.")
+        nagranie = mic_recorder("Mów (nagrywanie)", "Zakończ", just_once=True, format="wav", key=f"mic_r{q.r_nr}")
+        if nagranie:
+            with st.spinner("Rozpoznaję mowę..."):
+                tekst = rozpoznaj(nagranie)
+            if tekst:
+                q[f"r_glos{q.r_nr}"] = (tekst, sekundy(nagranie))
+            else:
+                st.markdown('<p class="wynik-zle">Nie udało się rozpoznać. Mów wyraźniej, bliżej mikrofonu, i spróbuj jeszcze raz.</p>',
+                            unsafe_allow_html=True)
+        glos = q.get(f"r_glos{q.r_nr}")
         with st.form(f"r{q.r_nr}", border=False):
-            odp = st.text_area("Twoja odpowiedź po angielsku", height=160)
+            odp = st.text_area("Twoja odpowiedź po angielsku", value=glos[0] if glos else "", height=160)
             if st.form_submit_button("Wyślij odpowiedź", width="stretch"):
                 q.r_ocena = ocen_odpowiedz(odp, p["zwroty"])
                 q.r_tekst, q.r_korekta = odp, None
@@ -451,12 +497,18 @@ def probna_rozmowa() -> None:
     else:
         dlugosc = "dobra długość"
     st.markdown(f"**{o.slowa} słów**: {dlugosc}")
+    glos = q.get(f"r_glos{q.r_nr}")
+    if glos:
+        tempo = slowa_na_minute(glos[0], glos[1])
+        uwaga = "spokojnie, ale możesz mówić trochę płynniej" if tempo < 90 else "dobre tempo rozmowy" if tempo <= 160 else "szybko, zwolnij trochę"
+        st.markdown(f"Mówiłeś **{glos[1]:.0f} s**, tempo **{tempo} słów na minutę**: {uwaga}.")
     uzyte = "".join(f'<span class="zwrot ok">{z}</span>' for z in o.uzyte)
     brak = "".join(f'<span class="zwrot">{z}</span>' for z in o.brakujace)
     if uzyte:
         st.markdown(f'Użyte zwroty: {uzyte}', unsafe_allow_html=True)
     if brak:
         st.markdown(f'Spróbuj użyć: {brak}', unsafe_allow_html=True)
+    sprawdz_gramatyke(q.r_tekst, f"r{q.r_nr}")
     korekta_ai(p["pytanie"])
     st.markdown(f'<div class="karta"><span class="kat">Przykładowa odpowiedź</span>'
                 f'<p class="zasada">{p["wzor"]}</p></div>', unsafe_allow_html=True)
@@ -712,9 +764,44 @@ def pisanie_zdan() -> None:
     slowa = " ".join(s if ok else f'<span class="zle">{s}</span>' for s, ok in w.slowa)
     st.markdown(f'<div class="karta"><span class="kat">Trafność {w.trafnosc:.0%}. Podkreślone słowa są źle albo ich brakuje</span>'
                 f'<p class="zdanie">{slowa}</p><p class="ex">Ty: {html.escape(wpisane)}</p></div>', unsafe_allow_html=True)
-    st.caption("Twoje zdanie może być dobre, nawet jeśli różni się od wzoru. Porównaj je i zdecyduj sam, a gdy masz klucz AI, sprawdź je w zakładce Rozmowa.")
+    st.caption("Twoje zdanie może być dobre, nawet jeśli różni się od wzoru. Sprawdź je poniżej pod kątem gramatyki.")
+    sprawdz_gramatyke(wpisane, f"pz_{z['en']}")
     if st.button("Następne zdanie", key="pz_dalej", width="stretch"):
         del q.pz_zdanie
+        st.rerun()
+
+
+def czytaj_na_glos() -> None:
+    """Wymowa: czytasz zdanie na głos, rozpoznawanie mowy zapisuje, co usłyszało. Słowa, których nie zrozumiało, ćwicz."""
+    q = st.session_state
+    if "w_zdanie" not in q:
+        pula = [(w.en, w.pl) for w in zdania.itertuples()] + [(w.przyklad, w.tlumaczenie) for w in slowka.itertuples()]
+        q.w_zdanie, q.w_wynik = random.choice(pula), None
+        q.w_nr = q.get("w_nr", 0) + 1
+    tekst, pl = q.w_zdanie
+    st.markdown(f'<div class="karta"><span class="kat">Przeczytaj na głos</span><p class="zdanie">{tekst}</p>'
+                f'<p class="ex">{pl}</p></div>', unsafe_allow_html=True)
+    posluchaj(tekst)
+    nagranie = mic_recorder("Czytaj (nagrywanie)", "Zakończ", just_once=True, format="wav", key=f"mic_w{q.w_nr}")
+    if nagranie:
+        with st.spinner("Słucham..."):
+            rozpoznane = rozpoznaj(nagranie)
+        if rozpoznane is None:
+            st.markdown('<p class="wynik-zle">Nic nie usłyszałem. Mów wyraźnie, bliżej mikrofonu.</p>', unsafe_allow_html=True)
+        else:
+            w = ocen_wymowe(rozpoznane, tekst)
+            q.w_wynik = (rozpoznane, w, slowa_na_minute(rozpoznane, sekundy(nagranie)))
+            zapisz_odpowiedz(con, f"wymowa:{tekst}", "wymowa", w.trafnosc >= 0.9)
+    if q.w_wynik:
+        rozpoznane, w, tempo = q.w_wynik
+        slowa = " ".join(s if ok else f'<span class="zle">{s}</span>' for s, ok in w.slowa)
+        st.markdown(f'<div class="karta"><span class="kat">Zrozumiałem {w.trafnosc:.0%} słów, tempo {tempo} słów na minutę</span>'
+                    f'<p class="zdanie">{slowa}</p><p class="ex">Usłyszałem: {html.escape(rozpoznane)}</p></div>',
+                    unsafe_allow_html=True)
+        if w.trafnosc < 1:
+            st.caption("Podkreślone słowa posłuchaj jeszcze raz i powtórz kilka razy, potem przeczytaj całe zdanie ponownie.")
+    if st.button("Następne zdanie", key="w_dalej", width="stretch"):
+        del q.w_zdanie
         st.rerun()
 
 
@@ -880,7 +967,7 @@ st.markdown(f'<p class="pasek">Seria: <b>{_p["seria"]}</b> dni · dziś <b>{_p["
             unsafe_allow_html=True)
 
 z_kurs, z_czytanie, z_pisownia, z_slowka, z_zdania, z_gramatyka, z_sluchanie, z_quiz, z_rozmowa, z_egzamin, z_postepy = st.tabs(
-    ["Kurs", "Czytanie", "Pisownia", "Słówka", "Zdania", "Gramatyka", "Słuchanie", "Quiz", "Rozmowa", "Egzamin", "Postępy"])
+    ["Kurs", "Czytanie", "Pisownia", "Słówka", "Zdania", "Gramatyka", "Słuchanie i mówienie", "Quiz", "Rozmowa", "Egzamin", "Postępy"])
 with z_kurs:
     kurs()
 with z_czytanie:
@@ -894,7 +981,11 @@ with z_zdania:
 with z_gramatyka:
     lekcja_gramatyki()
 with z_sluchanie:
-    dyktando()
+    if st.segmented_control("Ćwiczenie", ["Dyktando", "Czytaj na głos (wymowa)"], default="Dyktando",
+                            key="sl_tryb", label_visibility="collapsed") == "Czytaj na głos (wymowa)":
+        czytaj_na_glos()
+    else:
+        dyktando()
 with z_quiz:
     quiz()
 with z_rozmowa:

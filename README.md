@@ -16,6 +16,9 @@ Trzy poziomy (A2, B1, B2), a w nich:
 - **Gramatyka** (16 tematów, 142 ćwiczenia): czasy, pytania, przedimki, stopniowanie, gerund/bezokolicznik, tryby warunkowe,
   strona bierna, mowa zależna, czasowniki modalne, przyimki, słowotwórstwo;
   przy każdym temacie krótka zasada po polsku,
+- **Mówienie**: czytanie na głos z rozpoznawaniem mowy (słowa, których nie zrozumiało, są podkreślone), tempo w słowach
+  na minutę, odpowiedzi w Rozmowie głosem; darmowe rozpoznawanie przez bibliotekę SpeechRecognition,
+- **Korekta gramatyki i pisowni**: darmowe API LanguageTool przy pisaniu zdań i odpowiedziach w Rozmowie,
 - **Słuchanie**: dyktando, zdanie czytane przez syntezator (normalnie lub wolniej), porównanie słowo po słowie,
 - **Quiz**: PL → EN, luki w zdaniach, powtórka własnych słabych słów i 72 czasowniki nieregularne,
 - **Rozmowa**: próbna rozmowa rekrutacyjna (35 pytań w 6 etapach: powitanie, o sobie, doświadczenie, techniczne,
@@ -31,7 +34,7 @@ Słówka i zdania powtarzane są metodą SM-2 (spaced repetition).
 
 ![Fiszki](docs/fiszki.jpg)
 
-<img src="docs/telefon_kurs.jpg" width="220"> <img src="docs/telefon_czytanie.jpg" width="220"> <img src="docs/telefon_pisownia.jpg" width="220"> <img src="docs/telefon_zdania.jpg" width="220"> <img src="docs/telefon_gramatyka.jpg" width="220"> <img src="docs/telefon_rozmowa.jpg" width="220"> <img src="docs/telefon_sluchanie.jpg" width="220"> <img src="docs/telefon_postepy.jpg" width="220">
+<img src="docs/telefon_kurs.jpg" width="220"> <img src="docs/telefon_czytanie.jpg" width="220"> <img src="docs/telefon_pisownia.jpg" width="220"> <img src="docs/telefon_gramatyka_lt.jpg" width="220"> <img src="docs/telefon_zdania.jpg" width="220"> <img src="docs/telefon_gramatyka.jpg" width="220"> <img src="docs/telefon_rozmowa.jpg" width="220"> <img src="docs/telefon_sluchanie.jpg" width="220"> <img src="docs/telefon_postepy.jpg" width="220">
 
 ## Uruchomienie
 
@@ -57,6 +60,8 @@ otwiera się pod adresem `http://<adres-komputera>:8501`.
 - `src/interview_english/dyktando.py`: porównanie zapisu ze wzorem (`difflib.SequenceMatcher` na słowach)
 - `src/interview_english/czytanie.py`: teksty (`dane/teksty.json`), zaznaczanie słowniczka, ocena odpowiedzi
 - `src/interview_english/pisownia.py`: ścisłe sprawdzanie i porównanie litera po literze (`dane/pisownia.csv`)
+- `src/interview_english/mowa.py`: rozpoznawanie mowy, ocena wymowy, tempo mówienia
+- `src/interview_english/korektor.py`: korekta przez LanguageTool i zaznaczanie błędów w tekście
 - `src/interview_english/egzamin.py`: układanie egzaminu poziomu
 - `src/interview_english/materialy.py`: wczytanie materiałów, filtr poziomu (wybrany i niższe), losowanie ćwiczeń
 - `src/interview_english/fiszki.py`: algorytm SM-2. Ocena 0-5 po każdej odpowiedzi zmienia współczynnik łatwości

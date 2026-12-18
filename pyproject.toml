@@ -8,9 +8,11 @@ requires-python = ">=3.13"
 dependencies = [
     "anthropic>=2.23.0",
     "duckdb>=1.4",
+    "httpx>=0.29.0",
     "pandas>=3.1.2",
     "pydantic>=2.14.4",
     "streamlit>=1.68.0",
+    "streamlit-mic-recorder>=0.0.8",
 ]
 
 [project.scripts]
