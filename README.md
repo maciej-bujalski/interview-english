@@ -2,6 +2,9 @@
 
 Aplikacja do nauki angielskiego pod rozmowy rekrutacyjne na stanowiska analityka danych, inżyniera danych i data scientista.
 Trzy poziomy (A2, B1, B2), a w nich:
+- **Czytanie**: 12 tekstów z życia i z pracy (A2–B2) z pytaniami do zrozumienia, słowniczkiem i odsłuchem,
+- **Egzamin poziomu**: 20 zadań z całego poziomu (słówka, gramatyka, słowa w zdaniu), zaliczenie od 80%;
+  wszystkie wyniki testów, egzaminów i czytania zapisywane w historii,
 - **Kurs w rozdziałach**: dwie ścieżki, ogólna (12 rozdziałów: ludzie, dom, jedzenie, podróże, zdrowie, czas wolny, opinie,
   praca, finanse, phrasal verbs, technologia, społeczeństwo) i techniczna (10 rozdziałów: bazy danych, SQL, Python,
   statystyka, ML, inżynieria danych, BI, logistyka i e-commerce, praca w zespole IT, rekrutacja). Postęp każdego rozdziału,
@@ -26,7 +29,7 @@ Słówka i zdania powtarzane są metodą SM-2 (spaced repetition).
 
 ![Fiszki](docs/fiszki.jpg)
 
-<img src="docs/telefon_kurs.jpg" width="220"> <img src="docs/telefon_zdania.jpg" width="220"> <img src="docs/telefon_gramatyka.jpg" width="220"> <img src="docs/telefon_rozmowa.jpg" width="220"> <img src="docs/telefon_sluchanie.jpg" width="220"> <img src="docs/telefon_postepy.jpg" width="220">
+<img src="docs/telefon_kurs.jpg" width="220"> <img src="docs/telefon_czytanie.jpg" width="220"> <img src="docs/telefon_zdania.jpg" width="220"> <img src="docs/telefon_gramatyka.jpg" width="220"> <img src="docs/telefon_rozmowa.jpg" width="220"> <img src="docs/telefon_sluchanie.jpg" width="220"> <img src="docs/telefon_postepy.jpg" width="220">
 
 ## Uruchomienie
 
@@ -50,6 +53,8 @@ otwiera się pod adresem `http://<adres-komputera>:8501`.
 - `src/interview_english/wymowa.py`: przycisk odsłuchu (Web Speech API)
 - `src/interview_english/statystyki.py`: seria dni, aktywność dzienna (`generate_series` + `LEFT JOIN`), słabe słowa, limit nowych
 - `src/interview_english/dyktando.py`: porównanie zapisu ze wzorem (`difflib.SequenceMatcher` na słowach)
+- `src/interview_english/czytanie.py`: teksty (`dane/teksty.json`), zaznaczanie słowniczka, ocena odpowiedzi
+- `src/interview_english/egzamin.py`: układanie egzaminu poziomu
 - `src/interview_english/materialy.py`: wczytanie materiałów, filtr poziomu (wybrany i niższe), losowanie ćwiczeń
 - `src/interview_english/fiszki.py`: algorytm SM-2. Ocena 0-5 po każdej odpowiedzi zmienia współczynnik łatwości
   i odstęp do następnej powtórki (1 dzień, 6 dni, potem odstęp × łatwość). Ocena poniżej 3 zaczyna kartę od nowa.

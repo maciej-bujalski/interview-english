@@ -13,22 +13,30 @@ import streamlit.components.v1 as components
 
 from interview_english.fiszki import Karta, do_powtorki, ocen
 from interview_english.materialy import POZIOMY, TEMATY, cwiczenia, do_poziomu, postep_rozdzialow, wczytaj
-from interview_english.baza import moje_odpowiedzi, polacz, wczytaj_karty, zapisz_karte, zapisz_moja, zapisz_odpowiedz
+from interview_english.baza import moje_odpowiedzi, najlepsze, polacz, wyniki, zapisz_wynik, wczytaj_karty, zapisz_karte, zapisz_moja, zapisz_odpowiedz
 from interview_english.korekta import popraw
 from interview_english.wymowa import przycisk_html
 from interview_english import rekruter
 from interview_english.rozmowa import ocen_odpowiedz, ulozona_rozmowa
 from interview_english.statystyki import dzienne, nowe_dzisiaj, podsumowanie, slabe, wyniki_gramatyki
+from interview_english.czytanie import oceniaj, podswietl, wczytaj_teksty
 from interview_english.dyktando import porownaj
+from interview_english.egzamin import ZALICZENIE, uloz_egzamin
 from interview_english.quiz import losuj_pytania, pytania_nieregularne, sprawdz
 
 st.set_page_config(page_title="Interview English", layout="centered")
 
+# Motyw "zeszyt i zakreślacz": granatowy atrament (ciemny) albo chłodny papier (jasny),
+# żółty zakreślacz tylko do zaznaczania słów i głównych przycisków, niebieski = główna seria na wykresach.
 MOTYWY = {
-    "ciemny": {"tlo": "#0f1a24", "panel": "#162433", "linia": "#24384b",
-               "tekst": "#e6edf2", "przygaszony": "#8ca0b3", "akcent": "#3987e5"},
-    "jasny": {"tlo": "#f2f5f7", "panel": "#ffffff", "linia": "#d5dee5",
-              "tekst": "#14212b", "przygaszony": "#5b6b78", "akcent": "#2a78d6"},
+    "ciemny": {"tlo": "#141a2c", "panel": "#1b2340", "linia": "#2b3556", "tekst": "#ece8dc",
+               "przygaszony": "#98a2bd", "zakreslacz": "#f2d44b", "na_zakreslaczu": "#1b1f2a",
+               "seria": "#6ea8fe", "ok": "#6cc49a", "zle": "#f28b82", "margines": "#c4545a",
+               "linie_kartki": "rgba(236,232,220,.05)"},
+    "jasny": {"tlo": "#eef1f6", "panel": "#ffffff", "linia": "#d6dce8", "tekst": "#1a2238",
+              "przygaszony": "#5c6680", "zakreslacz": "#ffe14d", "na_zakreslaczu": "#1a2238",
+              "seria": "#2a63d4", "ok": "#1f8a5a", "zle": "#c8423a", "margines": "#d9686e",
+              "linie_kartki": "rgba(26,34,56,.06)"},
 }
 OCENY = [("Nie pamiętam", 1), ("Trudne", 3), ("Dobrze", 4), ("Łatwe", 5)]
 
@@ -49,51 +57,91 @@ for klucz, domyslna in (("limit_nowych", 10), ("cel_dzienny", 50)):
 m = MOTYWY["ciemny" if ciemny else "jasny"]
 
 st.markdown(f"""<style>
+  @import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap');
   .stApp {{ background: {m["tlo"]}; }}
-  .stApp p, .stApp label, .stApp span {{ color: {m["tekst"]}; }}
+  .stApp, .stApp p, .stApp label, .stApp span, .stApp li, .stApp td, .stApp th, .stApp input, .stApp textarea, .stApp button {{
+    font-family: Figtree, system-ui, sans-serif; }}
+  .stApp [data-testid="stIconMaterial"], .stApp .material-symbols-rounded {{ font-family: 'Material Symbols Rounded' !important; }}
+  .stApp p, .stApp label, .stApp span, .stApp li {{ color: {m["tekst"]}; }}
+  .stApp .karta p.pl, .stApp .karta .en, .stApp .karta .ex, .stApp .karta .zdanie, .stApp article.tekst p {{ font-family: Literata, Georgia, serif; }}
+  .stApp h3, .stApp h4, .stApp h3 *, .stApp h4 *, article.tekst h3 {{ font-family: Literata, Georgia, serif !important; font-weight: 600; color: {m["tekst"]}; }}
   [data-testid="stHeader"] {{ display: none; }}
-  .block-container {{ padding-top: 2rem; max-width: 720px; }}
-  .marka {{ font-weight: 600; font-size: 1.1rem; margin: 0; }}
-  .kafle {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: {m["linia"]};
-            border: 1px solid {m["linia"]}; border-radius: 6px; overflow: hidden; margin: 1rem 0 1.6rem; }}
-  .kafle div {{ background: {m["tlo"]}; padding: .7rem 1rem; font-size: .85rem; color: {m["przygaszony"]}; }}
-  .kafle b {{ display: block; font-size: 1.6rem; color: {m["tekst"]}; font-variant-numeric: tabular-nums; }}
-  .karta {{ background: {m["panel"]}; border: 1px solid {m["linia"]}; border-radius: 8px;
-            padding: 1.6rem 1.8rem; margin-bottom: 1rem; }}
-  .karta .kat {{ font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: {m["przygaszony"]}; }}
-  .karta .pl {{ font-size: 1.7rem; font-weight: 600; color: {m["tekst"]}; margin: .3rem 0 0; }}
-  .karta .en {{ font-size: 1.5rem; font-weight: 600; color: {m["akcent"]}; margin: 1rem 0 .2rem; }}
-  .karta .zasada {{ color: {m["tekst"]}; margin: .4rem 0 .6rem; line-height: 1.5; }}
-  .zwrot {{ display: inline-block; border: 1px solid {m["linia"]}; border-radius: 4px; padding: .05rem .45rem;
-            margin: .15rem .2rem; font-size: .9rem; color: {m["tekst"]}; }}
-  .zwrot.ok {{ border-color: #2e9e6a; color: #2e9e6a; }}
-  .stTextArea textarea {{ font-size: 1.05rem; background: {m["panel"]}; color: {m["tekst"]}; }}
-  .stApp .pasek {{ color: {m["przygaszony"]}; font-size: .88rem; margin: .2rem 0 0; }}
-  .stApp .pasek b {{ color: {m["tekst"]}; }}
-  table.lista {{ border-collapse: collapse; width: 100%; font-size: .92rem; }}
-  table.lista td, table.lista th {{ border: none; border-bottom: 1px solid {m["linia"]}; padding: .4rem .3rem; text-align: left; color: {m["tekst"]}; }}
-  table.lista th {{ color: {m["przygaszony"]}; font-weight: 500; }}
-  table.lista .prawo {{ text-align: right; font-variant-numeric: tabular-nums; }}
-  .karta .en .zle {{ color: #c98500; text-decoration: underline; }}
+  .block-container {{ padding-top: 1.6rem; max-width: 720px; }}
+  .stApp .marka {{ font-family: Literata, Georgia, serif; font-weight: 600; font-size: 1.35rem; margin: 0; letter-spacing: -.01em; }}
+  .stApp .pasek {{ color: {m["przygaszony"]}; font-size: .9rem; margin: .1rem 0 .2rem; }}
+  .stApp .pasek b {{ color: {m["tekst"]}; font-weight: 600; }}
+
+  /* liczby postępu: bez ramek-kafelków, po prostu trzy wartości w rzędzie */
+  .kafle {{ display: flex; gap: 2.2rem; margin: .8rem 0 1.4rem; flex-wrap: wrap; }}
+  .kafle div {{ font-size: .85rem; color: {m["przygaszony"]}; }}
+  .kafle b {{ display: block; font-family: Literata, Georgia, serif; font-size: 1.7rem; font-weight: 600;
+              color: {m["tekst"]}; font-variant-numeric: tabular-nums; line-height: 1.15; }}
+
+  /* fiszka jak karta z zeszytu: czerwony margines i linie, odpowiedź zakreślona */
+  .karta {{ position: relative; background-color: {m["panel"]};
+            background-image: repeating-linear-gradient(to bottom, transparent 0 31px, {m["linie_kartki"]} 31px 32px);
+            border-radius: 3px; padding: 1.3rem 1.6rem 1.4rem 2.6rem; margin: .4rem 0 1rem;
+            box-shadow: 0 1px 0 {m["linia"]}; }}
+  .karta::before {{ content: ""; position: absolute; left: 1.6rem; top: 0; bottom: 0; width: 1px; background: {m["margines"]}; opacity: .7; }}
+  .karta .kat {{ font-size: .85rem; color: {m["przygaszony"]}; }}
+  .karta .pl {{ font-family: Literata, Georgia, serif; font-size: 1.75rem; font-weight: 600; color: {m["tekst"]};
+                margin: .35rem 0 0; line-height: 1.25; }}
+  .karta .en {{ display: inline; font-family: Literata, Georgia, serif; font-size: 1.5rem; font-weight: 600;
+                color: {m["na_zakreslaczu"]}; padding: 0 .2em; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+                background: linear-gradient(100deg, transparent 2%, {m["zakreslacz"]} 4%, {m["zakreslacz"]} 96%, transparent 98%); }}
+  .karta p.en {{ display: table; margin: 1rem 0 .5rem; }}
+  .karta .zasada {{ color: {m["tekst"]}; margin: .4rem 0 .6rem; line-height: 1.6; }}
+  .karta .ex {{ color: {m["przygaszony"]}; font-style: italic; margin: .3rem 0 0; font-family: Literata, Georgia, serif; }}
+  .karta .zdanie {{ font-family: Literata, Georgia, serif; font-size: 1.35rem; line-height: 1.5; color: {m["tekst"]}; margin: .6rem 0 .3rem; }}
+  .karta .zdanie .zle {{ color: {m["zle"]}; text-decoration: underline wavy; }}
   .karta ul.bledy {{ padding-left: 1.1rem; margin: .5rem 0; color: {m["tekst"]}; }}
   .karta ul.bledy li {{ margin-bottom: .45rem; }}
-  .karta .ex {{ color: {m["przygaszony"]}; font-style: italic; margin: 0; }}
-  .stButton button, [data-testid="stFormSubmitButton"] button {{ background: {m["panel"]}; color: {m["tekst"]}; border-color: {m["linia"]}; width: 100%; }}
-  .stButton button:hover {{ border-color: {m["akcent"]}; color: {m["akcent"]}; }}
-  [data-testid="stButtonGroup"] button {{ background: {m["panel"]}; color: {m["tekst"]}; border-color: {m["linia"]}; }}
-  [data-testid="stButtonGroup"] button[kind$="Active"] {{ border-color: {m["akcent"]}; color: {m["akcent"]}; }}
-  .stApp .wynik-ok {{ color: #2e9e6a !important; font-weight: 600; }}
-  .stApp .wynik-zle {{ color: #c98500 !important; font-weight: 600; }}
-  .stTextInput input {{ font-size: 1.1rem; background: {m["panel"]}; color: {m["tekst"]}; }}
+
+  /* tekst do czytania: serif, wygodna długość wiersza, słowniczek zakreślony */
+  article.tekst {{ font-family: Literata, Georgia, serif; font-size: 1.12rem; line-height: 1.75; max-width: 62ch; margin: .6rem 0 .6rem; }}
+  article.tekst p {{ font-family: Literata, Georgia, serif; margin: 0 0 1em; }}
+  article.tekst h3 {{ font-size: 1.6rem; margin: 0 0 .6rem; }}
+  article.tekst mark {{ color: {m["na_zakreslaczu"]}; background: {m["zakreslacz"]}; padding: 0 .12em; border-radius: 2px; cursor: help; }}
+
+  .zwrot {{ display: inline-block; border-bottom: 2px solid {m["linia"]}; padding: 0 .2rem; margin: .15rem .35rem .15rem 0;
+            font-size: .95rem; color: {m["tekst"]}; }}
+  .zwrot.ok {{ border-color: {m["ok"]}; color: {m["ok"]}; }}
+  table.lista {{ border-collapse: collapse; width: 100%; font-size: .95rem; }}
+  table.lista td, table.lista th {{ border: none; border-bottom: 1px solid {m["linia"]}; padding: .5rem .3rem; text-align: left;
+                                   color: {m["tekst"]}; vertical-align: top; }}
+  table.lista th {{ color: {m["przygaszony"]}; font-weight: 500; }}
+  table.lista small {{ color: {m["przygaszony"]}; }}
+  table.lista .prawo {{ text-align: right; font-variant-numeric: tabular-nums; }}
+  .stApp .wynik-ok {{ color: {m["ok"]} !important; font-weight: 600; }}
+  .stApp .wynik-zle {{ color: {m["zle"]} !important; font-weight: 600; }}
+
+  /* kontrolki */
+  .stButton button, [data-testid="stFormSubmitButton"] button {{ background: transparent; color: {m["tekst"]};
+      border: 1px solid {m["linia"]}; border-radius: 3px; width: 100%; font-weight: 500; }}
+  .stButton button:hover, [data-testid="stFormSubmitButton"] button:hover {{ border-color: {m["tekst"]}; color: {m["tekst"]}; }}
+  [data-testid="stFormSubmitButton"] button {{ background: {m["zakreslacz"]}; color: {m["na_zakreslaczu"]}; border-color: {m["zakreslacz"]}; }}
+  [data-testid="stFormSubmitButton"] button p {{ color: {m["na_zakreslaczu"]} !important; }}
+  [data-testid="stFormSubmitButton"] button:hover {{ filter: brightness(1.05); color: {m["na_zakreslaczu"]}; border-color: {m["zakreslacz"]}; }}
+  [data-testid="stButtonGroup"] button {{ background: transparent; color: {m["tekst"]}; border-color: {m["linia"]}; border-radius: 3px; }}
+  [data-testid="stButtonGroup"] button[kind$="Active"] {{ background: {m["zakreslacz"]}; border-color: {m["zakreslacz"]}; }}
+  [data-testid="stButtonGroup"] button[kind$="Active"] p {{ color: {m["na_zakreslaczu"]} !important; }}
+  .stTextInput input, .stTextArea textarea {{ font-size: 1.1rem; background: {m["panel"]}; color: {m["tekst"]}; border-radius: 3px; }}
   .stTabs [data-baseweb="tab"] p {{ font-size: 1rem; }}
-  /* telefon: mniejsze kafle i karta, przyciski ocen 2 x 2 */
+  .stTabs [aria-selected="true"] p {{ font-weight: 600; }}
+  .stTabs [data-baseweb="tab-highlight"] {{ background: {m["zakreslacz"]}; height: 3px; }}
+  :focus-visible {{ outline: 2px solid {m["zakreslacz"]} !important; outline-offset: 2px; }}
+  @media (prefers-reduced-motion: reduce) {{ * {{ transition: none !important; animation: none !important; }} }}
+
+  /* telefon */
   @media (max-width: 640px) {{
     .block-container {{ padding: 1rem 1rem 3rem; }}
-    .kafle div {{ padding: .5rem .6rem; font-size: .75rem; }}
-    .kafle b {{ font-size: 1.25rem; }}
-    .karta {{ padding: 1.1rem 1.2rem; }}
-    .karta .pl {{ font-size: 1.4rem; }}
+    .kafle {{ gap: 1.4rem; }}
+    .kafle b {{ font-size: 1.35rem; }}
+    .karta {{ padding: 1rem 1.1rem 1.1rem 2rem; }}
+    .karta::before {{ left: 1.1rem; }}
+    .karta .pl {{ font-size: 1.45rem; }}
     .karta .en {{ font-size: 1.25rem; }}
+    article.tekst {{ font-size: 1.05rem; }}
     [data-testid="stHorizontalBlock"]:has(.stButton) {{ flex-wrap: wrap; gap: .5rem; }}
     [data-testid="stHorizontalBlock"]:has(.stButton) > div {{ flex: 1 1 calc(50% - .5rem) !important; min-width: calc(50% - .5rem) !important; }}
     .stButton button, [data-testid="stFormSubmitButton"] button {{ min-height: 3rem; }}
@@ -182,7 +230,7 @@ def talia(nazwa: str, df, klucz: str, przod: str, tyl: str, opis: str | None, pr
         odpowiedz = f'<p class="en">{wiersz[tyl] if tyl != klucz else karta.slowo}</p>'
         if opis:
             odpowiedz += f'<p class="ex">{wiersz[opis]}</p>'
-    st.markdown(f'<div class="karta"><span class="kat">{wiersz["kategoria"]} · {wiersz["poziom"]}</span>'
+    st.markdown(f'<div class="karta"><span class="kat">{wiersz["kategoria"]}, poziom {wiersz["poziom"]}</span>'
                 f'<p class="pl">{wiersz[przod]}</p>{odpowiedz}</div>', unsafe_allow_html=True)
 
     if not odkryta:
@@ -483,11 +531,14 @@ def kurs() -> None:
     wszystkie = wczytaj("slowka")  # w kursie wszystkie poziomy: rozdział ma słówka od łatwych do trudniejszych
     postep = postep_rozdzialow(wszystkie, karty).set_index("rozdzial")
 
+    zaliczone = najlepsze(con, "rozdzial")
+
     def etykieta(r: str) -> str:
         w = rozdzialy.set_index("rozdzial").loc[r]
         p = postep.loc[r]
         procent = (p["opanowane"] + 0.5 * p["w_nauce"]) / p["slowka"]
-        return f"{w['tytul']}  ·  {procent:.0%}"
+        zal = "   (test zaliczony)" if zaliczone.get(r, 0) >= ZALICZENIE else ""
+        return f"{w['tytul']}: {procent:.0%}{zal}"
 
     r = st.selectbox("Rozdział", rozdzialy["rozdzial"], key="rozdzial", format_func=etykieta)
     info = rozdzialy.set_index("rozdzial").loc[r]
@@ -515,7 +566,7 @@ def test_rozdzialu(r: str, slowka_r) -> None:
     """10 losowych słówek z rozdziału PL → EN. Zaliczenie od 80%."""
     q = st.session_state
     if q.get("t_rozdzial") != r:
-        q.t_rozdzial, q.t_nr, q.t_dobre, q.t_ostatnia = r, 0, 0, None
+        q.t_rozdzial, q.t_nr, q.t_dobre, q.t_ostatnia, q.t_zapisany = r, 0, 0, None, False
         q.t_pytania = losuj_pytania(slowka_r, "pl_en", 10, random.Random())
     if q.t_ostatnia:
         dobra, tekst = q.t_ostatnia
@@ -523,6 +574,9 @@ def test_rozdzialu(r: str, slowka_r) -> None:
                     unsafe_allow_html=True)
     if q.t_nr >= len(q.t_pytania):
         wynik = q.t_dobre / len(q.t_pytania)
+        if not q.t_zapisany:  # wynik testu trafia do historii raz
+            zapisz_wynik(con, "rozdzial", r, q.t_dobre, len(q.t_pytania))
+            q.t_zapisany = True
         st.markdown(f'<div class="karta"><span class="kat">Wynik testu</span><p class="pl">{q.t_dobre} / {len(q.t_pytania)}</p>'
                     f'<p class="ex">{"Rozdział zaliczony!" if wynik >= 0.8 else "Do zaliczenia potrzeba 80%. Poucz się jeszcze i spróbuj ponownie."}</p></div>',
                     unsafe_allow_html=True)
@@ -572,10 +626,95 @@ def dyktando() -> None:
     w = q.d_wynik
     slowa = " ".join(s if ok else f'<span class="zle">{s}</span>' for s, ok in w.slowa)
     st.markdown(f'<div class="karta"><span class="kat">Trafność {w.trafnosc:.0%}</span>'
-                f'<p class="en">{slowa}</p><p class="ex">{pl}</p></div>', unsafe_allow_html=True)
+                f'<p class="zdanie">{slowa}</p><p class="ex">{pl}</p></div>', unsafe_allow_html=True)
     if st.button("Następne zdanie", key="d_dalej", width="stretch"):
         del q.d_zdanie
         st.rerun()
+
+
+def czytanie() -> None:
+    """Teksty z życia i z pracy: czytasz (albo słuchasz), odpowiadasz na pytania, wynik trafia do historii."""
+    q = st.session_state
+    teksty = [t for t in wczytaj_teksty() if POZIOMY.index(t["poziom"]) <= POZIOMY.index(poziom)]
+    najlepsze_cz = najlepsze(con, "czytanie")
+
+    def etykieta(i: int) -> str:
+        t = teksty[i]
+        wynik = najlepsze_cz.get(t["id"])
+        return f'{t["tytul"]} ({t["poziom"]})' + ("" if wynik is None else f"   najlepiej {wynik:.0%}")
+
+    i = st.selectbox("Tekst", range(len(teksty)), format_func=etykieta, key="tekst")
+    t = teksty[i]
+    st.markdown(f'<article class="tekst"><h3>{t["tytul"]}</h3>{podswietl(t["tekst"], t["slowniczek"])}</article>',
+                unsafe_allow_html=True)
+    posluchaj(t["tekst"].replace("\n\n", " "))
+    st.caption("Zaznaczone słowa są w słowniczku. Na komputerze najedź na nie, żeby zobaczyć tłumaczenie.")
+    with st.expander("Słowniczek"):
+        st.markdown("".join(f"**{en}**: {pl}  \n" for en, pl in t["slowniczek"]))
+
+    st.markdown("#### Czy wszystko zrozumiałeś?")
+    klucz = f"cz_{t['id']}"
+    wybrane = [st.radio(p["pytanie"], range(len(p["odpowiedzi"])), index=None, key=f"{klucz}_{n}",
+                        format_func=lambda k, p=p: p["odpowiedzi"][k]) for n, p in enumerate(t["pytania"])]
+    if st.button("Sprawdź odpowiedzi", key=f"{klucz}_sprawdz", width="stretch"):
+        dobre = oceniaj(wybrane, t["pytania"])
+        zapisz_wynik(con, "czytanie", t["id"], dobre, len(t["pytania"]))
+        q[f"{klucz}_wynik"] = dobre
+    if f"{klucz}_wynik" in q:
+        dobre = q[f"{klucz}_wynik"]
+        klasa = "wynik-ok" if dobre == len(t["pytania"]) else "wynik-zle"
+        st.markdown(f'<p class="{klasa}">{dobre} z {len(t["pytania"])} dobrze</p>', unsafe_allow_html=True)
+        for p, w in zip(t["pytania"], wybrane):
+            if w != p["poprawna"]:
+                st.markdown(f'{p["pytanie"]}  \nPoprawnie: **{p["odpowiedzi"][p["poprawna"]]}**')
+
+
+def egzamin() -> None:
+    """Egzamin poziomu: 20 zadań z całego poziomu, zaliczenie od 80%, historia wyników."""
+    q = st.session_state
+    if "e_zadania" not in q:
+        st.markdown(f"20 zadań ze wszystkiego na poziomie **{poziom}**: słówka, gramatyka i słowa w zdaniu. "
+                    f"Zaliczenie od {ZALICZENIE:.0%}. Rób go po przejściu kilku rozdziałów, np. raz w miesiącu.")
+        if st.button(f"Zacznij egzamin {poziom}", key="e_start", width="stretch"):
+            q.e_zadania = uloz_egzamin(slowka, gramatyka, random.Random())
+            q.e_nr, q.e_dobre, q.e_bledy, q.e_poziom = 0, 0, [], poziom
+            st.rerun()
+    elif q.e_nr >= len(q.e_zadania):
+        wynik = q.e_dobre / len(q.e_zadania)
+        st.markdown(f'<div class="karta"><span class="kat">Egzamin {q.e_poziom}</span>'
+                    f'<p class="pl">{q.e_dobre} / {len(q.e_zadania)}</p><p class="ex">'
+                    f'{"Zaliczony. Możesz przejść na wyższy poziom." if wynik >= ZALICZENIE else "Jeszcze nie. Powtórz błędy poniżej i spróbuj za kilka dni."}</p></div>',
+                    unsafe_allow_html=True)
+        for z, odp in q.e_bledy:
+            st.markdown(f"{z.tresc}  \nTwoja odpowiedź: ~~{odp or '(pusto)'}~~ · poprawnie: **{z.odpowiedz}**")
+        if st.button("Zamknij", key="e_koniec", width="stretch"):
+            del q.e_zadania
+            st.rerun()
+    else:
+        z = q.e_zadania[q.e_nr]
+        st.progress(q.e_nr / len(q.e_zadania), text=f"Zadanie {q.e_nr + 1} z {len(q.e_zadania)}")
+        st.markdown(f'<div class="karta"><p class="pl">{z.tresc}</p>'
+                    + (f'<p class="ex">{z.podpowiedz}</p>' if z.podpowiedz else "") + "</div>", unsafe_allow_html=True)
+        with st.form(f"e{q.e_nr}", clear_on_submit=True, border=False):
+            odp = st.text_input("Odpowiedź po angielsku", autocomplete="off")
+            if st.form_submit_button("Dalej", width="stretch"):
+                dobra = sprawdz(odp, z.odpowiedz, literowki=z.literowki)
+                q.e_dobre += dobra
+                if not dobra:
+                    q.e_bledy.append((z, odp))
+                q.e_nr += 1
+                if q.e_nr >= len(q.e_zadania):
+                    zapisz_wynik(con, "egzamin", q.e_poziom, q.e_dobre, len(q.e_zadania))
+                st.rerun()
+
+    w = wyniki(con)
+    if len(w):
+        st.markdown("#### Historia testów")
+        nazwy = {"rozdzial": "Test rozdziału", "egzamin": "Egzamin", "czytanie": "Czytanie"}
+        wiersze = "".join(f"<tr><td>{r.czas:%d.%m.%Y}</td><td>{nazwy.get(r.rodzaj, r.rodzaj)} {r.zakres}</td>"
+                          f"<td class='prawo'>{r.dobre}/{r.wszystkie}</td></tr>" for r in w.head(30).itertuples())
+        st.markdown(f'<table class="lista"><tr><th>dzień</th><th>co</th><th class="prawo">wynik</th></tr>{wiersze}</table>',
+                    unsafe_allow_html=True)
 
 
 def postepy() -> None:
@@ -591,7 +730,7 @@ def postepy() -> None:
 
     d = dzienne(con, dzis, 30)
     d["dzien"] = d["dzien"].astype(str)
-    wykres = alt.Chart(d).mark_bar(color=m["akcent"], cornerRadiusEnd=2, size=7).encode(
+    wykres = alt.Chart(d).mark_bar(color=m["seria"], cornerRadiusEnd=2, size=7).encode(
         x=alt.X("dzien:T", title=None, axis=alt.Axis(format="%d.%m", labelColor=m["przygaszony"], grid=False)),
         y=alt.Y("odpowiedzi:Q", title="odpowiedzi", axis=alt.Axis(labelColor=m["przygaszony"],
                 titleColor=m["przygaszony"], gridColor=m["linia"])),
@@ -620,10 +759,12 @@ _p = podsumowanie(con, dzis)
 st.markdown(f'<p class="pasek">Seria: <b>{_p["seria"]}</b> dni · dziś <b>{_p["dzis"]}</b> / {st.session_state.cel_dzienny} odpowiedzi</p>',
             unsafe_allow_html=True)
 
-z_kurs, z_slowka, z_zdania, z_gramatyka, z_sluchanie, z_quiz, z_rozmowa, z_postepy = st.tabs(
-    ["Kurs", "Słówka", "Zdania", "Gramatyka", "Słuchanie", "Quiz", "Rozmowa", "Postępy"])
+z_kurs, z_czytanie, z_slowka, z_zdania, z_gramatyka, z_sluchanie, z_quiz, z_rozmowa, z_egzamin, z_postepy = st.tabs(
+    ["Kurs", "Czytanie", "Słówka", "Zdania", "Gramatyka", "Słuchanie", "Quiz", "Rozmowa", "Egzamin", "Postępy"])
 with z_kurs:
     kurs()
+with z_czytanie:
+    czytanie()
 with z_slowka:
     talia("slowka", slowka, "slowo", "tlumaczenie", "slowo", "przyklad")
 with z_zdania:
@@ -641,6 +782,8 @@ with z_rozmowa:
         rozmowa_z_ai()
     else:
         probna_rozmowa()
+with z_egzamin:
+    egzamin()
 with z_postepy:
     postepy()
 # ustawienia zapamiętane w adresie, żeby przetrwały odświeżenie strony

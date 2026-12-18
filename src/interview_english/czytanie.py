@@ -1,0 +1,29 @@
+"""Czytanie: krótkie teksty na poziomach A2-B2 z pytaniami do zrozumienia i słowniczkiem."""
+
+import html
+import json
+import re
+from pathlib import Path
+
+PLIK = Path(__file__).resolve().parents[2] / "dane" / "teksty.json"
+
+
+def wczytaj_teksty(sciezka: Path = PLIK) -> list[dict]:
+    return json.loads(sciezka.read_text(encoding="utf-8"))
+
+
+def podswietl(tekst: str, slowniczek: list[list[str]]) -> str:
+    """Tekst jako akapity HTML; słowa ze słowniczka zaznaczone, tłumaczenie w dymku (title)."""
+    akapity = []
+    for akapit in tekst.split("\n\n"):
+        a = html.escape(akapit)
+        for en, pl in slowniczek:
+            # "to check" w słowniczku, a w tekście "checks": szukamy rdzenia bez "to "
+            rdzen = re.escape(html.escape(en.removeprefix("to ")))
+            a = re.sub(rf"\b({rdzen}\w*)", rf'<mark title="{html.escape(pl)}">\1</mark>', a, count=1, flags=re.I)
+        akapity.append(f"<p>{a}</p>")
+    return "".join(akapity)
+
+
+def oceniaj(wybrane: list[int | None], pytania: list[dict]) -> int:
+    return sum(w == p["poprawna"] for w, p in zip(wybrane, pytania))

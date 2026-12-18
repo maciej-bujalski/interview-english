@@ -1,0 +1,804 @@
+[
+ {
+  "id": "a2-poranek",
+  "tytul": "A normal morning",
+  "poziom": "A2",
+  "temat": "codzienne",
+  "tekst": "Tom gets up at half past six every day. First he makes a cup of coffee and checks the weather on his phone. He lives in a small flat near the city centre, so he goes to work by tram. The journey takes about twenty minutes. On the tram he usually reads the news or listens to a podcast in English.\n\nTom works in a bank. He starts work at eight o'clock. In the morning he answers emails and prepares a short report for his manager. At twelve he has lunch with his colleagues in a small restaurant next to the office. He doesn't like long lunches, because he wants to finish work early.\n\nAfter work Tom goes to the gym twice a week. On other days he cooks dinner and studies for an hour. He is learning Python, because he wants a new job in data analysis.",
+  "slowniczek": [
+   [
+    "journey",
+    "podróż, dojazd"
+   ],
+   [
+    "to check",
+    "sprawdzać"
+   ],
+   [
+    "colleagues",
+    "współpracownicy"
+   ],
+   [
+    "twice a week",
+    "dwa razy w tygodniu"
+   ],
+   [
+    "data analysis",
+    "analiza danych"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "How does Tom get to work?",
+    "odpowiedzi": [
+     "By car",
+     "By tram",
+     "On foot",
+     "By bike"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What does Tom do in the morning at work?",
+    "odpowiedzi": [
+     "He has meetings all morning",
+     "He writes code",
+     "He answers emails and prepares a report",
+     "He goes to the gym"
+    ],
+    "poprawna": 2
+   },
+   {
+    "pytanie": "Why is Tom learning Python?",
+    "odpowiedzi": [
+     "For fun",
+     "Because his manager told him to",
+     "Because he wants a new job",
+     "Because he is a student"
+    ],
+    "poprawna": 2
+   }
+  ]
+ },
+ {
+  "id": "a2-zakupy",
+  "tytul": "Shopping online",
+  "poziom": "A2",
+  "temat": "codzienne",
+  "tekst": "Anna doesn't like going to shopping centres. They are always crowded, and she never has enough time. That's why she buys most things online. Last week she ordered a new jacket, two books and a phone charger.\n\nShe chose delivery to a parcel locker, because it is cheap and fast. The locker is only five minutes from her home, and she can collect her parcels at any time, even at night. The next day she got a message with a code. She went to the locker after work, typed the code, and the door opened.\n\nUnfortunately, the jacket was too small. Anna returned it the same evening. She put it back in the box, printed the label and left it in the same locker. A week later she got her money back.",
+  "slowniczek": [
+   [
+    "crowded",
+    "zatłoczony"
+   ],
+   [
+    "to order",
+    "zamawiać"
+   ],
+   [
+    "to collect",
+    "odebrać"
+   ],
+   [
+    "unfortunately",
+    "niestety"
+   ],
+   [
+    "label",
+    "etykieta"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "Why doesn't Anna like shopping centres?",
+    "odpowiedzi": [
+     "They are expensive",
+     "They are crowded and she has no time",
+     "They are far from her home",
+     "They close early"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "When can Anna collect her parcels?",
+    "odpowiedzi": [
+     "Only in the morning",
+     "Only on weekdays",
+     "At any time",
+     "Only after work"
+    ],
+    "poprawna": 2
+   },
+   {
+    "pytanie": "What happened to the jacket?",
+    "odpowiedzi": [
+     "It was too big, so she kept it",
+     "It was too small, so she returned it",
+     "It never arrived",
+     "It was the wrong colour"
+    ],
+    "poprawna": 1
+   }
+  ]
+ },
+ {
+  "id": "a2-wakacje",
+  "tytul": "A weekend in Gdańsk",
+  "poziom": "A2",
+  "temat": "codzienne",
+  "tekst": "Last weekend Piotr and his wife went to Gdańsk. They took an early train on Saturday morning and arrived before eleven. Their hotel was in the old town, so they left their bags and went sightseeing straight away.\n\nThe weather was cold but sunny. They walked along the river, visited a museum and had fish for lunch. In the evening they met an old friend from university. They talked for hours about work, travel and their plans for the future.\n\nOn Sunday it rained all day. They stayed in a café, drank hot chocolate and read books. They came back home late in the evening. They were tired, but happy. Piotr says they will go there again in the summer.",
+  "slowniczek": [
+   [
+    "to arrive",
+    "przyjechać"
+   ],
+   [
+    "old town",
+    "stare miasto"
+   ],
+   [
+    "straight away",
+    "od razu"
+   ],
+   [
+    "to stay",
+    "zostać"
+   ],
+   [
+    "tired",
+    "zmęczony"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "How did they travel to Gdańsk?",
+    "odpowiedzi": [
+     "By plane",
+     "By car",
+     "By train",
+     "By bus"
+    ],
+    "poprawna": 2
+   },
+   {
+    "pytanie": "Who did they meet on Saturday evening?",
+    "odpowiedzi": [
+     "Piotr's boss",
+     "An old friend from university",
+     "His parents",
+     "A tour guide"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What was the weather like on Sunday?",
+    "odpowiedzi": [
+     "Sunny",
+     "Cold but sunny",
+     "It rained all day",
+     "It snowed"
+    ],
+    "poprawna": 2
+   }
+  ]
+ },
+ {
+  "id": "a2-praca",
+  "tytul": "My first job",
+  "poziom": "A2",
+  "temat": "praca",
+  "tekst": "My first job was in a small shop in my town. I was nineteen and I worked there during the summer holidays. I helped customers, put products on the shelves and sometimes worked at the cash register. The work wasn't difficult, but the days were long.\n\nMy manager was a very patient woman. She taught me how to talk to customers and how to solve problems. Once a customer was very angry because his order was late. I didn't know what to do, so I listened to him, said sorry and called the supplier. In the end he was happy.\n\nI didn't earn much money, but I learnt a lot. I learnt to be on time, to work in a team and to stay calm. I still use these skills today.",
+  "slowniczek": [
+   [
+    "shelves",
+    "półki"
+   ],
+   [
+    "cash register",
+    "kasa"
+   ],
+   [
+    "to solve problems",
+    "rozwiązywać problemy"
+   ],
+   [
+    "supplier",
+    "dostawca"
+   ],
+   [
+    "to earn",
+    "zarabiać"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "When did the writer work in the shop?",
+    "odpowiedzi": [
+     "During the summer holidays",
+     "After university",
+     "At weekends for five years",
+     "Only at Christmas"
+    ],
+    "poprawna": 0
+   },
+   {
+    "pytanie": "Why was the customer angry?",
+    "odpowiedzi": [
+     "The price was too high",
+     "His order was late",
+     "The shop was closed",
+     "The manager was rude"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What is the main thing the writer got from this job?",
+    "odpowiedzi": [
+     "A lot of money",
+     "A new car",
+     "Useful skills",
+     "A promotion"
+    ],
+    "poprawna": 2
+   }
+  ]
+ },
+ {
+  "id": "b1-paczkomaty",
+  "tytul": "Why parcel lockers became so popular",
+  "poziom": "B1",
+  "temat": "logistyka",
+  "tekst": "Ten years ago most people in Poland waited at home for the courier. Today millions of parcels go to automatic lockers instead. The idea is simple: the courier delivers many parcels to one place, and customers collect them when it suits them.\n\nFor delivery companies this is much cheaper. A courier who visits one locker with fifty parcels saves a lot of time compared with fifty separate addresses. The 'last mile', the final part of the journey, is usually the most expensive part of delivery, so even small improvements make a big difference.\n\nCustomers like lockers because they don't have to plan their day around a delivery. However, the system only works if lockers are close to where people live. That is why companies analyse population data, traffic and existing demand before they choose a new location. If a locker is full, parcels have to wait or go somewhere else, which makes customers unhappy. Good data helps to avoid this.",
+  "slowniczek": [
+   [
+    "instead",
+    "zamiast tego"
+   ],
+   [
+    "when it suits them",
+    "kiedy im pasuje"
+   ],
+   [
+    "compared with",
+    "w porównaniu z"
+   ],
+   [
+    "improvement",
+    "usprawnienie"
+   ],
+   [
+    "location",
+    "lokalizacja"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "Why are lockers cheaper for delivery companies?",
+    "odpowiedzi": [
+     "Couriers earn less money",
+     "One visit delivers many parcels",
+     "Customers pay extra for lockers",
+     "Lockers don't need electricity"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What is the 'last mile'?",
+    "odpowiedzi": [
+     "The first part of the journey",
+     "The distance between two warehouses",
+     "The final part of the delivery",
+     "The longest road in Poland"
+    ],
+    "poprawna": 2
+   },
+   {
+    "pytanie": "What do companies analyse before choosing a new location?",
+    "odpowiedzi": [
+     "Only the price of land",
+     "Population, traffic and demand",
+     "The weather",
+     "Competitors' prices"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What happens when a locker is full?",
+    "odpowiedzi": [
+     "The parcel is returned to the seller",
+     "Parcels wait or go elsewhere",
+     "The customer gets a discount",
+     "The courier opens a new locker"
+    ],
+    "poprawna": 1
+   }
+  ]
+ },
+ {
+  "id": "b1-analityk",
+  "tytul": "A day in the life of a data analyst",
+  "poziom": "B1",
+  "temat": "praca",
+  "tekst": "Kasia has been a data analyst at an online marketplace for three years. Her day usually starts with a short stand-up meeting, where everyone in the team says what they did yesterday and what they are going to do today.\n\nAfter the meeting she checks the dashboards. If a number looks strange, for example if sales suddenly drop in one category, she tries to find out why. Sometimes it is a real business problem, but quite often it is a data issue: a pipeline failed at night or a new product category was not mapped correctly.\n\nIn the afternoon she usually works on longer analyses. At the moment she is studying why some buyers leave their shopping cart before paying. She writes SQL queries, prepares charts in Power BI and discusses the results with product managers. 'The technical part is important,' she says, 'but the most difficult thing is explaining the results in a simple way, so that people can make decisions.'",
+  "slowniczek": [
+   [
+    "suddenly",
+    "nagle"
+   ],
+   [
+    "to drop",
+    "spaść"
+   ],
+   [
+    "to map",
+    "przypisać, zmapować"
+   ],
+   [
+    "to leave the cart",
+    "porzucić koszyk"
+   ],
+   [
+    "to make decisions",
+    "podejmować decyzje"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "What happens at the stand-up meeting?",
+    "odpowiedzi": [
+     "The team plans the next year",
+     "Everyone says what they did and will do",
+     "Kasia presents a long analysis",
+     "They review the budget"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What is often the reason for a strange number on a dashboard?",
+    "odpowiedzi": [
+     "A data issue",
+     "A holiday",
+     "A new manager",
+     "A broken computer"
+    ],
+    "poprawna": 0
+   },
+   {
+    "pytanie": "What is Kasia analysing at the moment?",
+    "odpowiedzi": [
+     "Delivery times",
+     "Why buyers leave the cart before paying",
+     "Salaries in the company",
+     "The best time for meetings"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What does Kasia find the most difficult?",
+    "odpowiedzi": [
+     "Writing SQL",
+     "Using Power BI",
+     "Explaining results simply",
+     "Going to meetings"
+    ],
+    "poprawna": 2
+   }
+  ]
+ },
+ {
+  "id": "b1-rozmowa",
+  "tytul": "How to prepare for a job interview in English",
+  "poziom": "B1",
+  "temat": "rekrutacja",
+  "tekst": "Many people with good technical skills fail interviews in English, not because their English is bad, but because they are not prepared. The good news is that most interviews follow a similar structure, so you can practise.\n\nFirst, prepare your answer to 'Tell me about yourself'. It should take about one minute: who you are now, your most important achievement and why you want this job. Practise it aloud until you can say it without notes, but don't learn it word for word, or it will sound unnatural.\n\nSecond, prepare three or four stories about your experience using the STAR method: Situation, Task, Action and Result. One story can answer many different questions, for example about a problem, a conflict or a success.\n\nFinally, remember that it's fine to ask the interviewer to repeat a question or to say 'Let me think for a moment'. Interviewers don't expect perfect English. They want to see that you can communicate clearly.",
+  "slowniczek": [
+   [
+    "to fail",
+    "nie zdać, ponieść porażkę"
+   ],
+   [
+    "achievement",
+    "osiągnięcie"
+   ],
+   [
+    "aloud",
+    "na głos"
+   ],
+   [
+    "word for word",
+    "słowo w słowo"
+   ],
+   [
+    "to expect",
+    "oczekiwać"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "Why do many people fail interviews in English, according to the text?",
+    "odpowiedzi": [
+     "Their English is very bad",
+     "They are not prepared",
+     "They have no technical skills",
+     "Interviews are too long"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "How long should 'Tell me about yourself' take?",
+    "odpowiedzi": [
+     "About ten seconds",
+     "About one minute",
+     "About five minutes",
+     "As long as possible"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "Why shouldn't you learn your answer word for word?",
+    "odpowiedzi": [
+     "It takes too much time",
+     "It will sound unnatural",
+     "Interviewers don't like long answers",
+     "You will forget it"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What do interviewers want to see?",
+    "odpowiedzi": [
+     "Perfect grammar",
+     "A British accent",
+     "That you can communicate clearly",
+     "Long and complex sentences"
+    ],
+    "poprawna": 2
+   }
+  ]
+ },
+ {
+  "id": "b1-zdrowie",
+  "tytul": "Working from home without back pain",
+  "poziom": "B1",
+  "temat": "codzienne",
+  "tekst": "Since the pandemic, many office workers have been working from home at least a few days a week. It saves time on commuting, but it also brings new problems. One of the most common is back pain.\n\nAt the office, desks and chairs are usually designed for long hours of work. At home, people often work at the kitchen table or even on the sofa. After a few weeks, their neck and back start to hurt.\n\nDoctors suggest a few simple changes. Your screen should be at the level of your eyes, so you don't look down all the time. Your feet should be flat on the floor. Most importantly, you should get up and move every hour, even if it's only for two or three minutes. A short walk at lunchtime also helps, and it's good for your concentration too.",
+  "slowniczek": [
+   [
+    "back pain",
+    "ból pleców"
+   ],
+   [
+    "at least",
+    "przynajmniej"
+   ],
+   [
+    "to be designed for",
+    "być zaprojektowanym do"
+   ],
+   [
+    "neck",
+    "szyja, kark"
+   ],
+   [
+    "concentration",
+    "koncentracja"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "What is one advantage of working from home mentioned in the text?",
+    "odpowiedzi": [
+     "Higher salary",
+     "Less time spent commuting",
+     "Better chairs",
+     "More meetings"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "Where should your screen be?",
+    "odpowiedzi": [
+     "Below your eyes",
+     "At the level of your eyes",
+     "Above your head",
+     "On the sofa"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What is the most important advice?",
+    "odpowiedzi": [
+     "Buy a new sofa",
+     "Work only at the office",
+     "Get up and move every hour",
+     "Drink more coffee"
+    ],
+    "poprawna": 2
+   }
+  ]
+ },
+ {
+  "id": "b2-jakosc",
+  "tytul": "Bad data is expensive",
+  "poziom": "B2",
+  "temat": "dane",
+  "tekst": "Companies invest huge amounts of money in dashboards, machine learning and cloud platforms, yet many of them still make decisions based on data they cannot fully trust. Duplicated customers, missing values and inconsistent definitions of basic metrics are surprisingly common, even in large organisations.\n\nThe consequences are rarely dramatic at first. A report shows slightly different revenue from the finance system; two departments argue about whose number is correct; an analyst spends half a day reconciling the figures instead of analysing them. Over time, however, people stop trusting the data altogether and go back to decisions based on intuition.\n\nThe solution is not a single tool but a set of habits. Data should be tested automatically, just like software: every important table can have checks for duplicates, missing values and unexpected changes in volume. Metrics should be defined once, in one place, and documented. Above all, someone needs to take ownership. When everyone is responsible for data quality, in practice nobody is.",
+  "slowniczek": [
+   [
+    "yet",
+    "a jednak"
+   ],
+   [
+    "to reconcile",
+    "uzgodnić (liczby)"
+   ],
+   [
+    "altogether",
+    "całkowicie"
+   ],
+   [
+    "volume",
+    "wolumen, ilość"
+   ],
+   [
+    "in practice",
+    "w praktyce"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "What is the main problem described in the first paragraph?",
+    "odpowiedzi": [
+     "Companies don't invest in technology",
+     "Companies make decisions on data they can't fully trust",
+     "Cloud platforms are too expensive",
+     "Machine learning doesn't work"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What happens over time if data quality is poor?",
+    "odpowiedzi": [
+     "People stop trusting data and use intuition",
+     "Reports become faster",
+     "Analysts earn more",
+     "The finance system is replaced"
+    ],
+    "poprawna": 0
+   },
+   {
+    "pytanie": "Which habit does the author recommend?",
+    "odpowiedzi": [
+     "Buying one perfect tool",
+     "Testing data automatically like software",
+     "Removing all dashboards",
+     "Letting every department define its own metrics"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What does the last sentence mean?",
+    "odpowiedzi": [
+     "Everyone should check data every day",
+     "Shared responsibility often means no real responsibility",
+     "Nobody cares about data",
+     "Data quality is not important"
+    ],
+    "poprawna": 1
+   }
+  ]
+ },
+ {
+  "id": "b2-ai",
+  "tytul": "Will AI replace data analysts?",
+  "poziom": "B2",
+  "temat": "dane",
+  "tekst": "Every few months a new tool promises to turn plain questions into SQL queries and finished charts. It is tempting to conclude that the role of the data analyst is about to disappear. The reality is more nuanced.\n\nAI tools are genuinely good at the mechanical parts of the job: writing a first version of a query, cleaning a messy column, suggesting a suitable chart. Analysts who use them well can work considerably faster. What these tools cannot do, at least not reliably, is understand the business context. They don't know that a sudden drop in orders was caused by a public holiday, that two systems define 'active customer' differently, or which question the manager actually needs answered.\n\nAs a result, the job is shifting rather than vanishing. Less time is spent typing code, and more time is spent framing problems, checking whether results make sense and communicating them. Analysts who combine solid technical foundations with curiosity and good communication are likely to be more valuable, not less.",
+  "slowniczek": [
+   [
+    "tempting",
+    "kuszący"
+   ],
+   [
+    "nuanced",
+    "złożony, niejednoznaczny"
+   ],
+   [
+    "genuinely",
+    "naprawdę"
+   ],
+   [
+    "considerably",
+    "znacznie"
+   ],
+   [
+    "to frame a problem",
+    "sformułować problem"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "What is the author's main opinion?",
+    "odpowiedzi": [
+     "AI will soon replace all analysts",
+     "The analyst's job is changing, not disappearing",
+     "AI tools are useless",
+     "Analysts should stop learning SQL"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What are AI tools good at, according to the text?",
+    "odpowiedzi": [
+     "Understanding business context",
+     "Mechanical parts like first versions of queries",
+     "Deciding what managers need",
+     "Explaining holidays"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "Which example shows missing business context?",
+    "odpowiedzi": [
+     "Writing a query too slowly",
+     "A drop in orders caused by a public holiday",
+     "Choosing the wrong colour for a chart",
+     "Using too many columns"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "Which analysts will be more valuable?",
+    "odpowiedzi": [
+     "Those who type code fastest",
+     "Those who avoid AI tools",
+     "Those with technical skills, curiosity and communication",
+     "Those who work alone"
+    ],
+    "poprawna": 2
+   }
+  ]
+ },
+ {
+  "id": "b2-zmiana",
+  "tytul": "Changing careers after thirty",
+  "poziom": "B2",
+  "temat": "rekrutacja",
+  "tekst": "Changing careers in your thirties can feel risky. You may already have a stable job, financial commitments and a family, and starting again at a lower level sounds unattractive. Nevertheless, more and more people are doing it, particularly in technology.\n\nThe most successful career changers rarely start from zero. They look for a bridge between their previous experience and the new field. An accountant moving into data analysis, for instance, already understands financial reporting, which many junior analysts don't. Presenting this combination clearly in a CV and during interviews is often what makes the difference.\n\nIt also helps to build evidence rather than just collecting certificates. A small number of well-documented projects, ideally solving realistic problems with real data, says more about your skills than a long list of online courses. Finally, career changers should be patient. The first job in a new field may not be the dream job, but it is the step that makes the next one possible.",
+  "slowniczek": [
+   [
+    "commitments",
+    "zobowiązania"
+   ],
+   [
+    "nevertheless",
+    "niemniej jednak"
+   ],
+   [
+    "bridge",
+    "pomost"
+   ],
+   [
+    "evidence",
+    "dowód"
+   ],
+   [
+    "dream job",
+    "praca marzeń"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "Why can changing careers in your thirties feel risky?",
+    "odpowiedzi": [
+     "Because it's illegal",
+     "Because of stable jobs, commitments and starting lower",
+     "Because companies don't hire people over thirty",
+     "Because technology is too difficult"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What do successful career changers usually do?",
+    "odpowiedzi": [
+     "Start completely from zero",
+     "Connect their previous experience with the new field",
+     "Hide their previous job",
+     "Collect as many certificates as possible"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What is better evidence of skills, according to the text?",
+    "odpowiedzi": [
+     "A long list of online courses",
+     "Well-documented projects with real data",
+     "A university diploma",
+     "Recommendations from friends"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What is the message of the last sentence?",
+    "odpowiedzi": [
+     "Never accept a job you don't love",
+     "The first job is a step towards better ones",
+     "Dream jobs don't exist",
+     "You should change careers often"
+    ],
+    "poprawna": 1
+   }
+  ]
+ },
+ {
+  "id": "b2-miasto",
+  "tytul": "Cities and the delivery boom",
+  "poziom": "B2",
+  "temat": "spoleczenstwo",
+  "tekst": "The growth of online shopping has changed the way cities work. Every day thousands of vans enter city centres to deliver parcels, which adds to traffic, noise and air pollution. Local authorities are increasingly looking for ways to reduce this impact without harming the economy.\n\nSeveral solutions are being tested. Some cities create micro-hubs on the edge of the centre, where parcels are moved from large vans to electric cargo bikes. Others encourage deliveries at night, when streets are empty. Parcel lockers also play a role: if a hundred customers collect their orders from one place, a van needs to stop only once instead of a hundred times.\n\nNone of these ideas is perfect. Night deliveries can disturb residents, and cargo bikes cannot carry heavy items. Still, a combination of approaches, supported by good data about where and when people order, could make urban delivery significantly more sustainable.",
+  "slowniczek": [
+   [
+    "local authorities",
+    "władze lokalne"
+   ],
+   [
+    "to harm",
+    "szkodzić"
+   ],
+   [
+    "on the edge of",
+    "na skraju"
+   ],
+   [
+    "to disturb",
+    "przeszkadzać"
+   ],
+   [
+    "residents",
+    "mieszkańcy"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "What problem does the text describe?",
+    "odpowiedzi": [
+     "Shops are closing",
+     "Delivery vans add to traffic, noise and pollution",
+     "Parcels are too expensive",
+     "People don't shop online"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What happens in a micro-hub?",
+    "odpowiedzi": [
+     "Parcels move from vans to cargo bikes",
+     "Customers pay for parcels",
+     "Vans are repaired",
+     "Parcels are returned to sellers"
+    ],
+    "poprawna": 0
+   },
+   {
+    "pytanie": "What is a disadvantage of night deliveries?",
+    "odpowiedzi": [
+     "They are too slow",
+     "They can disturb residents",
+     "Streets are full",
+     "Bikes can't be used at night"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What does the author conclude?",
+    "odpowiedzi": [
+     "One perfect solution exists",
+     "A mix of solutions with good data can help",
+     "Delivery should be banned in cities",
+     "Lockers should replace all couriers"
+    ],
+    "poprawna": 1
+   }
+  ]
+ }
+]

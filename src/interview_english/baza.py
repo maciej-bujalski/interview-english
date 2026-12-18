@@ -32,6 +32,13 @@ CREATE TABLE IF NOT EXISTS odpowiedzi (
     dobra BOOLEAN,
     ocena INTEGER      -- tylko fiszki: 1, 3, 4, 5
 );
+CREATE TABLE IF NOT EXISTS wyniki (
+    czas TIMESTAMP,
+    rodzaj VARCHAR,    -- rozdzial / egzamin / czytanie
+    zakres VARCHAR,    -- np. T2, B1, id tekstu
+    dobre INTEGER,
+    wszystkie INTEGER
+);
 CREATE TABLE IF NOT EXISTS moje (
     czas TIMESTAMP,
     pytanie VARCHAR,
@@ -78,3 +85,18 @@ def moje_odpowiedzi(con: duckdb.DuckDBPyConnection) -> dict[str, str]:
     wiersze = con.execute("""
         SELECT pytanie, arg_max(tekst, czas) FROM moje GROUP BY pytanie ORDER BY pytanie""").fetchall()
     return dict(wiersze)
+
+
+def zapisz_wynik(con: duckdb.DuckDBPyConnection, rodzaj: str, zakres: str, dobre: int, wszystkie: int,
+                 czas: datetime | None = None) -> None:
+    con.execute("INSERT INTO wyniki VALUES (?, ?, ?, ?, ?)", [czas or datetime.now(), rodzaj, zakres, dobre, wszystkie])
+
+
+def wyniki(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
+    return con.execute("SELECT * FROM wyniki ORDER BY czas DESC").df()
+
+
+def najlepsze(con: duckdb.DuckDBPyConnection, rodzaj: str) -> dict[str, float]:
+    """Najlepszy wynik (odsetek) dla każdego zakresu, np. rozdziału albo tekstu."""
+    return dict(con.execute("""
+        SELECT zakres, MAX(dobre / wszystkie) FROM wyniki WHERE rodzaj = ? GROUP BY zakres""", [rodzaj]).fetchall())

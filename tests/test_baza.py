@@ -38,3 +38,16 @@ def test_moje_odpowiedzi_ostatnia_wersja_wygrywa(con):
     zapisz_moja(con, "Tell me about yourself.", "v2", czas=datetime(2026, 12, 18, 10))
     zapisz_moja(con, "Why us?", "bo tak", czas=datetime(2026, 12, 18, 11))
     assert moje_odpowiedzi(con) == {"Tell me about yourself.": "v2", "Why us?": "bo tak"}
+
+
+def test_wyniki_testow(con):
+    from interview_english.baza import wyniki, zapisz_wynik
+
+    zapisz_wynik(con, "rozdzial", "T2", 7, 10, czas=datetime(2026, 12, 18, 9))
+    zapisz_wynik(con, "rozdzial", "T2", 9, 10, czas=datetime(2026, 12, 19, 9))
+    zapisz_wynik(con, "egzamin", "B1", 16, 20, czas=datetime(2026, 12, 19, 10))
+    w = wyniki(con)
+    assert len(w) == 3 and w.iloc[0]["zakres"] == "B1"  # najnowsze pierwsze
+    from interview_english.baza import najlepsze
+
+    assert najlepsze(con, "rozdzial") == {"T2": 0.9}
