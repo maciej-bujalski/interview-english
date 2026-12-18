@@ -41,3 +41,17 @@ def do_poziomu(df: pd.DataFrame, poziom: str) -> pd.DataFrame:
 def cwiczenia(gramatyka: pd.DataFrame, temat: str, ile: int, los: random.Random) -> pd.DataFrame:
     z_tematu = gramatyka[gramatyka["temat"] == temat]
     return z_tematu.sample(min(ile, len(z_tematu)), random_state=los.randrange(2**32))
+
+
+def postep_rozdzialow(slowka: pd.DataFrame, karty: dict, opanowane_od_dni: int = 21) -> pd.DataFrame:
+    """Dla każdego rozdziału: ile słówek, ile opanowanych (odstęp ≥ 21 dni), w nauce i jeszcze nowych."""
+    def status(slowo: str) -> str:
+        k = karty.get(slowo)
+        if k is None or k.termin is None:
+            return "nowe"
+        return "opanowane" if k.interwal >= opanowane_od_dni else "w_nauce"
+
+    s = slowka.assign(status=slowka["slowo"].map(status))
+    tabela = pd.crosstab(s["rozdzial"], s["status"]).reindex(columns=["opanowane", "w_nauce", "nowe"], fill_value=0)
+    tabela.insert(0, "slowka", tabela.sum(axis=1))
+    return tabela.reset_index().rename_axis(columns=None)

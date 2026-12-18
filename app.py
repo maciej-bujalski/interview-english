@@ -12,7 +12,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from interview_english.fiszki import Karta, do_powtorki, ocen
-from interview_english.materialy import POZIOMY, TEMATY, cwiczenia, do_poziomu, wczytaj
+from interview_english.materialy import POZIOMY, TEMATY, cwiczenia, do_poziomu, postep_rozdzialow, wczytaj
 from interview_english.baza import moje_odpowiedzi, polacz, wczytaj_karty, zapisz_karte, zapisz_moja, zapisz_odpowiedz
 from interview_english.korekta import popraw
 from interview_english.wymowa import przycisk_html
@@ -147,9 +147,11 @@ def filtr_kategorii(df, klucz: str):
     return df[df["kategoria"].isin(kategorie)] if kategorie else df
 
 
-def talia(nazwa: str, df, klucz: str, przod: str, tyl: str, opis: str | None) -> None:
+def talia(nazwa: str, df, klucz: str, przod: str, tyl: str, opis: str | None, prefiks: str = "") -> None:
     """Fiszki z powtórkami SM-2 dla dowolnej talii (słówka albo całe zdania)."""
-    df = filtr_kategorii(df, f"kat_{nazwa}").set_index(klucz)
+    # prefiks rozróżnia widżety, gdy ta sama talia jest w dwóch miejscach (zakładka Słówka i Kurs)
+    w = prefiks + nazwa
+    df = (df if prefiks else filtr_kategorii(df, f"kat_{w}")).set_index(klucz)
     # w bazie zdania mają przedrostek "zdania:", słówka zostają bez niego (zgodność z etapem 3)
     id_karty = (lambda k: k) if nazwa == "slowka" else (lambda k: f"{nazwa}:{k}")
     stan = {k: replace(karty.get(id_karty(k), Karta(k)), slowo=k) for k in df.index}
@@ -173,7 +175,7 @@ def talia(nazwa: str, df, klucz: str, przod: str, tyl: str, opis: str | None) ->
     kolejka.sort(key=lambda k: (k.termin is None, k.termin or dzis))
     karta = kolejka[0]
     wiersz = df.loc[karta.slowo]
-    odkryta = st.session_state.get(f"odkryta_{nazwa}", False)
+    odkryta = st.session_state.get(f"odkryta_{w}", False)
 
     odpowiedz = ""
     if odkryta:
@@ -186,19 +188,19 @@ def talia(nazwa: str, df, klucz: str, przod: str, tyl: str, opis: str | None) ->
     if not odkryta:
         if nazwa == "zdania":
             st.caption("Powiedz zdanie na głos albo zapisz je w myślach, potem sprawdź.")
-        if st.button("Pokaż odpowiedź", key=f"pokaz_{nazwa}"):
-            st.session_state[f"odkryta_{nazwa}"] = True
+        if st.button("Pokaż odpowiedź", key=f"pokaz_{w}"):
+            st.session_state[f"odkryta_{w}"] = True
             st.rerun()
     else:
         posluchaj(wiersz[tyl] if tyl != klucz else karta.slowo)
         for kolumna, (etykieta, ocena) in zip(st.columns(len(OCENY)), OCENY):
-            if kolumna.button(etykieta, width="stretch", key=f"{nazwa}_{ocena}"):
+            if kolumna.button(etykieta, width="stretch", key=f"{w}_{ocena}"):
                 nowa = ocen(karta, ocena, dzis)
                 klucz_bazy = id_karty(karta.slowo)
                 karty[klucz_bazy] = replace(nowa, slowo=klucz_bazy)
                 zapisz_karte(con, karty[klucz_bazy])
                 zapisz_odpowiedz(con, klucz_bazy, "fiszki" if nazwa == "slowka" else nazwa, ocena >= 3, ocena)
-                st.session_state[f"odkryta_{nazwa}"] = False
+                st.session_state[f"odkryta_{w}"] = False
                 st.rerun()
 
 
@@ -469,6 +471,79 @@ def rozmowa_z_ai() -> None:
         st.rerun()
 
 
+SCIEZKI = {"Angielski ogólny": "ogolny", "Angielski techniczny (dane, IT, praca)": "techniczny"}
+
+
+def kurs() -> None:
+    """Kurs w rozdziałach: każdy rozdział to temat ze słówkami, nauka fiszkami SM-2 i test na koniec."""
+    q = st.session_state
+    sciezka = SCIEZKI[st.radio("Ścieżka", list(SCIEZKI), key="sciezka", horizontal=True)]
+    rozdzialy = wczytaj("rozdzialy")
+    rozdzialy = rozdzialy[rozdzialy["sciezka"] == sciezka]
+    wszystkie = wczytaj("slowka")  # w kursie wszystkie poziomy: rozdział ma słówka od łatwych do trudniejszych
+    postep = postep_rozdzialow(wszystkie, karty).set_index("rozdzial")
+
+    def etykieta(r: str) -> str:
+        w = rozdzialy.set_index("rozdzial").loc[r]
+        p = postep.loc[r]
+        procent = (p["opanowane"] + 0.5 * p["w_nauce"]) / p["slowka"]
+        return f"{w['tytul']}  ·  {procent:.0%}"
+
+    r = st.selectbox("Rozdział", rozdzialy["rozdzial"], key="rozdzial", format_func=etykieta)
+    info = rozdzialy.set_index("rozdzial").loc[r]
+    p = postep.loc[r]
+    st.markdown(f'<div class="kafle"><div><b>{p["opanowane"]}</b>opanowane</div><div><b>{p["w_nauce"]}</b>w nauce</div>'
+                f'<div><b>{p["nowe"]}</b>nowe</div></div>', unsafe_allow_html=True)
+    st.progress((p["opanowane"] + 0.5 * p["w_nauce"]) / p["slowka"], text=f'{info["opis"]} · poziom od {info["poziom"]}')
+
+    slowka_r = wszystkie[wszystkie["rozdzial"] == r].sort_values("poziom", kind="stable")
+    with st.expander(f"Lista słówek ({len(slowka_r)})"):
+        wiersze = "".join(f"<tr><td><b>{w.slowo}</b><br><small>{w.przyklad}</small></td><td>{w.tlumaczenie}</td>"
+                          f"<td>{w.poziom}</td></tr>" for w in slowka_r.itertuples())
+        st.markdown(f'<table class="lista"><tr><th>słowo</th><th>znaczenie</th><th></th></tr>{wiersze}</table>',
+                    unsafe_allow_html=True)
+
+    tryb = st.segmented_control("Co robisz", ["Ucz się", "Test rozdziału"], default="Ucz się", key="kurs_tryb",
+                                label_visibility="collapsed")
+    if tryb == "Test rozdziału":
+        test_rozdzialu(r, slowka_r)
+    else:
+        talia("slowka", slowka_r, "slowo", "tlumaczenie", "slowo", "przyklad", prefiks="kurs_")
+
+
+def test_rozdzialu(r: str, slowka_r) -> None:
+    """10 losowych słówek z rozdziału PL → EN. Zaliczenie od 80%."""
+    q = st.session_state
+    if q.get("t_rozdzial") != r:
+        q.t_rozdzial, q.t_nr, q.t_dobre, q.t_ostatnia = r, 0, 0, None
+        q.t_pytania = losuj_pytania(slowka_r, "pl_en", 10, random.Random())
+    if q.t_ostatnia:
+        dobra, tekst = q.t_ostatnia
+        st.markdown(f'<p class="{"wynik-ok" if dobra else "wynik-zle"}">{"Dobrze" if dobra else "Źle. Poprawnie"}: {tekst}</p>',
+                    unsafe_allow_html=True)
+    if q.t_nr >= len(q.t_pytania):
+        wynik = q.t_dobre / len(q.t_pytania)
+        st.markdown(f'<div class="karta"><span class="kat">Wynik testu</span><p class="pl">{q.t_dobre} / {len(q.t_pytania)}</p>'
+                    f'<p class="ex">{"Rozdział zaliczony!" if wynik >= 0.8 else "Do zaliczenia potrzeba 80%. Poucz się jeszcze i spróbuj ponownie."}</p></div>',
+                    unsafe_allow_html=True)
+        if st.button("Jeszcze raz", key="t_znowu", width="stretch"):
+            del q.t_rozdzial
+            st.rerun()
+        return
+    p = q.t_pytania[q.t_nr]
+    st.markdown(f'<div class="karta"><span class="kat">Test · {q.t_nr + 1} z {len(q.t_pytania)}</span>'
+                f'<p class="pl">{p.tresc}</p></div>', unsafe_allow_html=True)
+    with st.form(f"t{r}{q.t_nr}", clear_on_submit=True, border=False):
+        odp = st.text_input("Po angielsku", autocomplete="off")
+        if st.form_submit_button("Sprawdź", width="stretch"):
+            dobra = sprawdz(odp, p.odpowiedz)
+            q.t_dobre += dobra
+            q.t_ostatnia = (dobra, f"{p.tresc} → {p.odpowiedz}")
+            zapisz_odpowiedz(con, p.odpowiedz, "test_rozdzialu", dobra)
+            q.t_nr += 1
+            st.rerun()
+
+
 def dyktando() -> None:
     """Słuchanie: zdanie czytane przez syntezator, zapisujesz co słyszysz, porównanie słowo po słowie."""
     q = st.session_state
@@ -545,8 +620,10 @@ _p = podsumowanie(con, dzis)
 st.markdown(f'<p class="pasek">Seria: <b>{_p["seria"]}</b> dni · dziś <b>{_p["dzis"]}</b> / {st.session_state.cel_dzienny} odpowiedzi</p>',
             unsafe_allow_html=True)
 
-z_slowka, z_zdania, z_gramatyka, z_sluchanie, z_quiz, z_rozmowa, z_postepy = st.tabs(
-    ["Słówka", "Zdania", "Gramatyka", "Słuchanie", "Quiz", "Rozmowa", "Postępy"])
+z_kurs, z_slowka, z_zdania, z_gramatyka, z_sluchanie, z_quiz, z_rozmowa, z_postepy = st.tabs(
+    ["Kurs", "Słówka", "Zdania", "Gramatyka", "Słuchanie", "Quiz", "Rozmowa", "Postępy"])
+with z_kurs:
+    kurs()
 with z_slowka:
     talia("slowka", slowka, "slowo", "tlumaczenie", "slowo", "przyklad")
 with z_zdania:

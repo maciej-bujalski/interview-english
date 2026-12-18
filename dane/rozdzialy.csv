@@ -1,0 +1,23 @@
+rozdzial,sciezka,tytul,opis,poziom
+O1,ogolny,Ja i ludzie wokół mnie,"Przedstawianie się, rodzina, wygląd i charakter",A2
+O2,ogolny,Dom i codzienność,"Mieszkanie, obowiązki, plan dnia",A2
+O3,ogolny,Jedzenie i zakupy,"Restauracja, sklep, płatności",A2
+O4,ogolny,Podróże i transport,"Lotnisko, hotel, pytanie o drogę",A2
+O5,ogolny,Zdrowie i samopoczucie,"Lekarz, choroby, sport",A2
+O6,ogolny,Czas wolny,"Hobby, kultura, weekend, small talk",A2
+O7,ogolny,Uczucia i opinie,"Emocje, zgadzanie się i niezgadzanie, łączniki",B1
+O8,ogolny,Praca i kariera,"Biuro, umowa, wynagrodzenie, rekrutacja",B1
+O9,ogolny,Pieniądze i finanse,"Bank, budżet, kredyt, oszczędzanie",B1
+O10,ogolny,Czasowniki frazowe,Najczęstsze phrasal verbs w pracy i życiu,B1
+O11,ogolny,Technologia i media,"Telefon, internet, wiadomości, bezpieczeństwo",B1
+O12,ogolny,Społeczeństwo i środowisko,"Miasto, klimat, problemy i rozwiązania",B2
+T1,techniczny,Dane i bazy danych,"Podstawowe pojęcia: tabela, klucz, schemat",A2
+T2,techniczny,SQL,"Zapytania, złączenia, agregacje, wydajność",B1
+T3,techniczny,Python i programowanie,"Kod, biblioteki, testy, debugowanie",B1
+T4,techniczny,Analiza i statystyka,"Średnia, rozkład, trend, hipoteza",B1
+T5,techniczny,Machine learning,"Model, cechy, trenowanie, ocena",B2
+T6,techniczny,Inżynieria danych,"Pipeline, ETL, chmura, orkiestracja",B2
+T7,techniczny,BI i raportowanie,"Dashboard, KPI, wizualizacja, prezentacja wyników",B1
+T8,techniczny,Logistyka i e-commerce,"Paczki, dostawy, magazyn, klienci (InPost, Allegro)",B1
+T9,techniczny,Praca w zespole IT,"Spotkania, agile, zadania, komunikacja",B1
+T10,techniczny,Rozmowa rekrutacyjna,"Mocne strony, doświadczenie, cele",B1

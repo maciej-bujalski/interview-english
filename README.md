@@ -2,7 +2,11 @@
 
 Aplikacja do nauki angielskiego pod rozmowy rekrutacyjne na stanowiska analityka danych, inżyniera danych i data scientista.
 Trzy poziomy (A2, B1, B2), a w nich:
-- **Słówka** (216): SQL, Python, ETL, BI, HR, praca, codzienne (phrasal verbs, łączniki), small talk,
+- **Kurs w rozdziałach**: dwie ścieżki, ogólna (12 rozdziałów: ludzie, dom, jedzenie, podróże, zdrowie, czas wolny, opinie,
+  praca, finanse, phrasal verbs, technologia, społeczeństwo) i techniczna (10 rozdziałów: bazy danych, SQL, Python,
+  statystyka, ML, inżynieria danych, BI, logistyka i e-commerce, praca w zespole IT, rekrutacja). Postęp każdego rozdziału,
+  nauka fiszkami i test na zaliczenie (80%),
+- **Słówka** (466): SQL, Python, ETL, BI, HR, praca, codzienne (phrasal verbs, łączniki), small talk,
 - **Zdania** (120): całe zdania z rozmowy rekrutacyjnej, wyjaśnienia techniczne i życie codzienne, do powiedzenia na głos,
 - **Gramatyka** (16 tematów, 142 ćwiczenia): czasy, pytania, przedimki, stopniowanie, gerund/bezokolicznik, tryby warunkowe,
   strona bierna, mowa zależna, czasowniki modalne, przyimki, słowotwórstwo;
@@ -22,7 +26,7 @@ Słówka i zdania powtarzane są metodą SM-2 (spaced repetition).
 
 ![Fiszki](docs/fiszki.jpg)
 
-<img src="docs/telefon_zdania.jpg" width="220"> <img src="docs/telefon_gramatyka.jpg" width="220"> <img src="docs/telefon_rozmowa.jpg" width="220"> <img src="docs/telefon_sluchanie.jpg" width="220"> <img src="docs/telefon_postepy.jpg" width="220">
+<img src="docs/telefon_kurs.jpg" width="220"> <img src="docs/telefon_zdania.jpg" width="220"> <img src="docs/telefon_gramatyka.jpg" width="220"> <img src="docs/telefon_rozmowa.jpg" width="220"> <img src="docs/telefon_sluchanie.jpg" width="220"> <img src="docs/telefon_postepy.jpg" width="220">
 
 ## Uruchomienie
 
@@ -38,7 +42,7 @@ otwiera się pod adresem `http://<adres-komputera>:8501`.
 
 ## Jak działa
 
-- `dane/`: `slowka.csv`, `zdania.csv`, `gramatyka.csv` (ćwiczenia z luką), `tematy.csv` (zasady), każdy z kolumną `poziom`
+- `dane/`: `rozdzialy.csv` (22 rozdziały), `slowka.csv` (z kolumną `rozdzial`), `zdania.csv`, `gramatyka.csv` (ćwiczenia z luką), `tematy.csv` (zasady), każdy z kolumną `poziom`
 - `src/interview_english/rozmowa.py`: układanie rozmowy (po jednym pytaniu z każdego etapu) i ocena odpowiedzi
 - `src/interview_english/korekta.py`: korekta odpowiedzi przez Anthropic API ze strukturą wyniku w Pydantic
   (włącza się, gdy ustawiony jest `ANTHROPIC_API_KEY`)
