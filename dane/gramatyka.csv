@@ -1,0 +1,74 @@
+temat,poziom,zdanie,odpowiedz,podpowiedz
+Present Simple,A2,She ____ SQL every day.,uses,use
+Present Simple,A2,I ____ not work on weekends.,do,do/does
+Present Simple,A2,____ your team use Power BI?,Does,do/does
+Present Simple,A2,The pipeline ____ every hour.,runs,run
+Present Simple,A2,He ____ not like long meetings.,does,do/does
+Present Simple,A2,We usually ____ reports on Mondays.,prepare,prepare
+Present Continuous,A2,Right now I ____ on a new dashboard.,am working / I'm working,work
+Present Continuous,A2,They ____ the database at the moment.,are migrating,migrate
+Present Continuous,A2,"Look, the job ____ again!",is failing,fail
+Present Continuous,A2,This month we ____ a new data model.,are building,build
+Present Continuous,A2,What ____ you doing now?,are,be
+Past Simple,A2,Last year I ____ a forecasting model.,built,build
+Past Simple,A2,We ____ the project in March.,finished,finish
+Past Simple,A2,I ____ the error yesterday.,found,find
+Past Simple,A2,____ you use Python in your last job?,Did,do
+Past Simple,A2,She ____ not attend the meeting.,did,do
+Past Simple,A2,"The report ____ too slow, so I optimised it.",was,be
+Past Simple,A2,I ____ SQL at university.,learnt / learned,learn
+Present Perfect,B1,I ____ with SQL for five years.,have worked / I've worked,work
+Present Perfect,B1,____ you ever used Airflow?,Have,have/has
+Present Perfect,B1,She ____ just finished the report.,has,have/has
+Present Perfect,B1,I ____ never worked with Spark.,have,have/has
+Present Perfect,B1,We have used Power BI ____ 2020.,since,for/since
+Present Perfect,B1,I have known him ____ three years.,for,for/since
+Present Perfect,B1,The data ____ already been loaded.,has,have/has
+Future,A2,"Don't worry, I ____ send you the file today.",will,will / going to
+Future,A2,Next year I am ____ to learn Spark.,going,will / going to
+Future,A2,I think the model ____ work well.,will,will / going to
+Future,A2,I ____ meeting the manager at 3 pm tomorrow.,am,be
+Future,A2,"If you need help, I ____ help you.",will,will
+Past Continuous,B1,I ____ working on the report when the server crashed.,was,be
+Past Continuous,B1,We ____ testing the pipeline all morning.,were,be
+Past Continuous,B1,"While she was cleaning the data, I ____ the dashboard.",was building,build
+Past Continuous,B1,What were you ____ at 5 pm yesterday?,doing,do
+Past Continuous,B1,The job ____ running when we noticed the bug.,was,be
+Conditionals,B1,"If I get this job, I ____ move to Warsaw.",will,will/would
+Conditionals,B1,"If I had more time, I ____ learn Scala.",would,will/would
+Conditionals,B1,"If the data ____ wrong, the report shows errors.",is,be
+Conditionals,B2,"If we had tested it, it ____ have failed.",wouldn't / would not,would/wouldn't
+Conditionals,B1,"If I ____ you, I would ask the manager.",were,be
+Conditionals,B2,"If I ____ known about the bug, I would have fixed it.",had,have
+Passive,B1,The data ____ loaded every night.,is,be
+Passive,B1,The model was ____ on two years of data.,trained,train
+Passive,B1,The report ____ sent to the managers yesterday.,was,be
+Passive,B1,Duplicates are ____ before the load.,removed,remove
+Passive,B2,The dashboard has ____ used by 200 people.,been,be
+Passive,B2,The pipeline will ____ moved to the cloud.,be,be
+Modal verbs,B1,I ____ write complex SQL queries.,can,can/must/should
+Modal verbs,B1,You ____ check the data before you send the report.,should,can/should/might
+Modal verbs,B1,"____ you repeat the question, please?",Could,could/must
+Modal verbs,B1,"The data ____ be incomplete, I'm not sure.",might / may,might/must
+Modal verbs,B1,We ____ follow GDPR rules.,must / have to,must/can
+Modal verbs,B1,I ____ to learn Spark for this job.,need / have,need/must
+Prepositions,A2,I was responsible ____ monthly reports.,for,for/of
+Prepositions,A2,I am interested ____ data engineering.,in,in/on
+Prepositions,A2,I am good ____ SQL.,at,at/in
+Prepositions,A2,I work ____ a team of five analysts.,in,in/on
+Prepositions,A2,The meeting is ____ Monday ____ 10 am.,on at,on/in/at
+Prepositions,A2,I have worked here ____ 2019.,since,for/since
+Prepositions,A2,I worked ____ that project for a year.,on,on/in
+Prepositions,A2,Thank you ____ your time.,for,for/of
+Słowotwórstwo,B2,The ____ of reports saved us ten hours a week.,automation,AUTOMATE
+Słowotwórstwo,B2,I made a big ____ in data quality.,improvement,IMPROVE
+Słowotwórstwo,B2,The ____ of the pipeline is very important.,reliability,RELIABLE
+Słowotwórstwo,B2,"The old data was ____ , so we cleaned it.",unreliable,RELIABLE
+Słowotwórstwo,B2,He is a very ____ analyst.,experienced,EXPERIENCE
+Słowotwórstwo,B2,Please send the report ____ .,immediately,IMMEDIATE
+Słowotwórstwo,B2,She works as a software ____ .,developer,DEVELOP
+Słowotwórstwo,B2,The ____ of the model was 87 percent.,accuracy,ACCURATE
+Słowotwórstwo,B2,This solution is not ____ for big data.,suitable,SUIT
+Słowotwórstwo,B2,We need to ____ the process.,simplify,SIMPLE
+Słowotwórstwo,B2,"The results were ____ , so we checked them again.",inconsistent,CONSISTENT
+Słowotwórstwo,B2,Good ____ with stakeholders is key.,communication,COMMUNICATE

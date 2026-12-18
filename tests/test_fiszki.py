@@ -54,7 +54,7 @@ def test_wczytaj_slowka(tmp_path):
     plik = tmp_path / "s.csv"
     plik.write_text("slowo,tlumaczenie,przyklad,kategoria\nquery,zapytanie,A query.,SQL\n", encoding="utf-8")
     df = wczytaj_slowka(plik)
-    assert list(df.columns) == ["slowo", "tlumaczenie", "przyklad", "kategoria"]
+    assert list(df.columns)[:4] == ["slowo", "tlumaczenie", "przyklad", "kategoria"]
     assert df.iloc[0]["tlumaczenie"] == "zapytanie"
 
 
@@ -62,4 +62,4 @@ def test_plik_slowek_w_repo_jest_poprawny():
     df = wczytaj_slowka()
     assert df["slowo"].is_unique
     assert df.notna().all().all()
-    assert set(df["kategoria"]) <= {"SQL", "Python", "BI", "ETL", "HR", "small talk"}
+    assert set(df["kategoria"]) <= {"SQL", "Python", "BI", "ETL", "HR", "small talk", "codzienne", "praca"}

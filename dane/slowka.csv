@@ -1,50 +1,92 @@
-slowo,tlumaczenie,przyklad,kategoria
-data warehouse,hurtownia danych,We load all sales data into the data warehouse every night.,ETL
-query,zapytanie,This query returns the top ten customers by revenue.,SQL
-missing values,brakujące dane,I replaced missing values with the median.,Python
-to deploy a model,wdrożyć model,We deployed the model to production in March.,Python
-to join tables,łączyć tabele,I joined the orders table with the customers table.,SQL
-aggregation,agregacja,The report uses daily aggregation of parcel volumes.,SQL
-window function,funkcja okna,I used a window function to rank deliveries by time.,SQL
-index,indeks,Adding an index made the query ten times faster.,SQL
-duplicate rows,zduplikowane wiersze,I removed duplicate rows before loading the data.,SQL
-subquery,podzapytanie,The subquery filters out inactive users.,SQL
-data pipeline,potok danych,I built a data pipeline that runs every hour.,ETL
-to schedule,zaplanować (uruchamianie),The job is scheduled to run at midnight.,ETL
-data source,źródło danych,We have three data sources: an API and two databases.,ETL
-to transform,przekształcać,dbt transforms raw data into clean tables.,ETL
-data quality,jakość danych,I added tests to check data quality.,ETL
-incremental load,ładowanie przyrostowe,An incremental load processes only new records.,ETL
-schema,schemat,The schema changed and the pipeline failed.,ETL
-dataframe,ramka danych,I loaded the CSV file into a pandas dataframe.,Python
-to clean data,czyścić dane,Most of my time goes into cleaning data.,Python
-library,biblioteka,Pandas is the library I use most often.,Python
-feature,cecha (zmienna w modelu),Distance to the nearest locker was the most important feature.,Python
-to train a model,trenować model,I trained the model on two years of data.,Python
-accuracy,dokładność,The model reached 87 percent accuracy.,Python
-overfitting,przeuczenie,Cross-validation helped us avoid overfitting.,Python
-forecast,prognoza,The forecast was off by less than five percent.,Python
-dashboard,pulpit (raport),I built a dashboard for the sales team.,BI
-stakeholder,interesariusz,I meet with stakeholders every week to collect requirements.,BI
-insight,wniosek (spostrzeżenie),The main insight was that most returns come from one region.,BI
-KPI,kluczowy wskaźnik,Delivery time is our main KPI.,BI
-trend,trend,The chart shows an upward trend in orders.,BI
-to filter,filtrować,Users can filter the report by region.,BI
-measure,miara,I wrote a DAX measure for year-over-year growth.,BI
-to visualise,wizualizować,I visualised the results on a map.,BI
-strength,mocna strona,My biggest strength is attention to detail.,HR
-weakness,słaba strona,One weakness is that I sometimes take on too much.,HR
-to be responsible for,odpowiadać za,I was responsible for preparing monthly reports.,HR
-to improve,poprawić,I improved the report loading time by half.,HR
-deadline,termin,We finished the project before the deadline.,HR
-to collaborate,współpracować,I collaborate closely with the IT team.,HR
-challenge,wyzwanie,The biggest challenge was poor data quality.,HR
-achievement,osiągnięcie,My biggest achievement was automating the reporting.,HR
-to take ownership,brać odpowiedzialność,I like to take ownership of my projects.,HR
-career change,zmiana ścieżki zawodowej,I am looking for a career change into data engineering.,HR
-How is it going?,Jak leci?,Hi! How is it going?,small talk
-Nice to meet you,Miło mi cię poznać,Nice to meet you too.,small talk
-Could you repeat that?,Czy możesz powtórzyć?,Sorry could you repeat that please?,small talk
-Let me think,Pozwól mi pomyśleć,That is a good question. Let me think.,small talk
-in other words,innymi słowy,In other words the data was not reliable.,small talk
-to be honest,szczerze mówiąc,To be honest I have not used Spark in production.,small talk
+slowo,tlumaczenie,przyklad,kategoria,poziom
+data warehouse,hurtownia danych,We load all sales data into the data warehouse every night.,ETL,B1
+query,zapytanie,This query returns the top ten customers by revenue.,SQL,B1
+missing values,brakujące dane,I replaced missing values with the median.,Python,B1
+to deploy a model,wdrożyć model,We deployed the model to production in March.,Python,B1
+to join tables,łączyć tabele,I joined the orders table with the customers table.,SQL,B1
+aggregation,agregacja,The report uses daily aggregation of parcel volumes.,SQL,B2
+window function,funkcja okna,I used a window function to rank deliveries by time.,SQL,B2
+index,indeks,Adding an index made the query ten times faster.,SQL,B1
+duplicate rows,zduplikowane wiersze,I removed duplicate rows before loading the data.,SQL,B1
+subquery,podzapytanie,The subquery filters out inactive users.,SQL,B2
+data pipeline,potok danych,I built a data pipeline that runs every hour.,ETL,B1
+to schedule,zaplanować (uruchamianie),The job is scheduled to run at midnight.,ETL,B1
+data source,źródło danych,We have three data sources: an API and two databases.,ETL,B1
+to transform,przekształcać,dbt transforms raw data into clean tables.,ETL,B1
+data quality,jakość danych,I added tests to check data quality.,ETL,B1
+incremental load,ładowanie przyrostowe,An incremental load processes only new records.,ETL,B2
+schema,schemat,The schema changed and the pipeline failed.,ETL,B2
+dataframe,ramka danych,I loaded the CSV file into a pandas dataframe.,Python,B1
+to clean data,czyścić dane,Most of my time goes into cleaning data.,Python,B1
+library,biblioteka,Pandas is the library I use most often.,Python,B1
+feature,cecha (zmienna w modelu),Distance to the nearest locker was the most important feature.,Python,B1
+to train a model,trenować model,I trained the model on two years of data.,Python,B1
+accuracy,dokładność,The model reached 87 percent accuracy.,Python,B1
+overfitting,przeuczenie,Cross-validation helped us avoid overfitting.,Python,B2
+forecast,prognoza,The forecast was off by less than five percent.,Python,B1
+dashboard,pulpit (raport),I built a dashboard for the sales team.,BI,B1
+stakeholder,interesariusz,I meet with stakeholders every week to collect requirements.,BI,B2
+insight,wniosek (spostrzeżenie),The main insight was that most returns come from one region.,BI,B2
+KPI,kluczowy wskaźnik,Delivery time is our main KPI.,BI,B1
+trend,trend,The chart shows an upward trend in orders.,BI,B1
+to filter,filtrować,Users can filter the report by region.,BI,B1
+measure,miara,I wrote a DAX measure for year-over-year growth.,BI,B1
+to visualise,wizualizować,I visualised the results on a map.,BI,B1
+strength,mocna strona,My biggest strength is attention to detail.,HR,B1
+weakness,słaba strona,One weakness is that I sometimes take on too much.,HR,B1
+to be responsible for,odpowiadać za,I was responsible for preparing monthly reports.,HR,B1
+to improve,poprawić,I improved the report loading time by half.,HR,B1
+deadline,termin,We finished the project before the deadline.,HR,B1
+to collaborate,współpracować,I collaborate closely with the IT team.,HR,B1
+challenge,wyzwanie,The biggest challenge was poor data quality.,HR,B1
+achievement,osiągnięcie,My biggest achievement was automating the reporting.,HR,B1
+to take ownership,brać odpowiedzialność,I like to take ownership of my projects.,HR,B2
+career change,zmiana ścieżki zawodowej,I am looking for a career change into data engineering.,HR,B1
+How is it going?,Jak leci?,Hi! How is it going?,small talk,A2
+Nice to meet you,Miło mi cię poznać,Nice to meet you too.,small talk,A2
+Could you repeat that?,Czy możesz powtórzyć?,Sorry could you repeat that please?,small talk,A2
+Let me think,Pozwól mi pomyśleć,That is a good question. Let me think.,small talk,A2
+in other words,innymi słowy,In other words the data was not reliable.,small talk,A2
+to be honest,szczerze mówiąc,To be honest I have not used Spark in production.,small talk,A2
+to look for,szukać,I am looking for a new job.,codzienne,A2
+to get on with,dogadywać się z,I get on well with my colleagues.,codzienne,B1
+to give up,"rezygnować, poddawać się",I never give up when I have a problem.,codzienne,B1
+to find out,dowiedzieć się,I found out that the data was wrong.,codzienne,B1
+to set up,"ustawić, założyć",I set up a new database.,codzienne,B1
+to carry out,przeprowadzić,We carried out a survey of customers.,codzienne,B2
+to figure out,rozgryźć,It took me a day to figure out the bug.,codzienne,B1
+to deal with,radzić sobie z,I know how to deal with stress.,codzienne,B1
+to come up with,wymyślić,I came up with a simpler solution.,codzienne,B2
+to point out,zwrócić uwagę,My manager pointed out a mistake.,codzienne,B2
+although,chociaż,"Although it was hard, we finished on time.",codzienne,B1
+however,jednak,"The model was good. However, it was slow.",codzienne,B1
+therefore,dlatego,"The data was missing; therefore, we used estimates.",codzienne,B2
+meanwhile,w międzyczasie,"Meanwhile, I prepared the documentation.",codzienne,B2
+eventually,w końcu,"Eventually, we found the cause of the problem.",codzienne,B1
+actually,"właściwie, tak naprawdę","Actually, I have never used Spark.",codzienne,A2
+probably,prawdopodobnie,It is probably a data quality issue.,codzienne,A2
+usually,zwykle,I usually start work at eight.,codzienne,A2
+to borrow,pożyczyć (od kogoś),Can I borrow your charger?,codzienne,A2
+to lend,pożyczyć (komuś),I can lend you my notes.,codzienne,A2
+to be late,spóźnić się,"Sorry, I am late.",codzienne,A2
+to book,zarezerwować,I booked a table for two.,codzienne,A2
+expensive,drogi,The flat in Warsaw is very expensive.,codzienne,A2
+cheap,tani,The tickets were cheap.,codzienne,A2
+neighbourhood,okolica,I live in a quiet neighbourhood.,codzienne,B1
+commute,dojazd do pracy,My commute takes thirty minutes.,codzienne,B1
+salary,pensja,What salary do you expect?,praca,A2
+notice period,okres wypowiedzenia,My notice period is three months.,praca,B1
+remote work,praca zdalna,I prefer hybrid or remote work.,praca,A2
+benefits,świadczenia dodatkowe,The benefits include private healthcare.,praca,B1
+job offer,oferta pracy,I received a job offer last week.,praca,A2
+to apply for,aplikować na,I applied for a data engineer position.,praca,A2
+requirements,wymagania,I meet most of the requirements.,praca,B1
+skills,umiejętności,My technical skills include SQL and Python.,praca,A2
+experience,doświadczenie,I have five years of experience in banking.,praca,A2
+to be promoted,dostać awans,I was promoted to senior analyst.,praca,B1
+to work under pressure,pracować pod presją,I can work under pressure.,praca,B1
+to meet a deadline,dotrzymać terminu,We always meet our deadlines.,praca,B1
+to prioritise,ustalać priorytety,I prioritise tasks by business impact.,praca,B2
+feedback,informacja zwrotna,I asked my manager for feedback.,praca,A2
+team player,osoba pracująca dobrze w zespole,I am a team player.,praca,B1
+to manage,"zarządzać, dać radę",I managed a small project.,praca,B1

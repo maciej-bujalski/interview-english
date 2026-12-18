@@ -1,11 +1,18 @@
 # Interview English
 
 Aplikacja do nauki angielskiego pod rozmowy rekrutacyjne na stanowiska analityka danych, inżyniera danych i data scientista.
-Słownictwo z SQL, Pythona, ETL, Power BI, pytań HR i small talku, powtarzane metodą SM-2 (spaced repetition).
+Trzy poziomy (A2, B1, B2), a w nich:
+- **Słówka** (91): SQL, Python, ETL, BI, HR, praca, codzienne (phrasal verbs, łączniki), small talk,
+- **Zdania** (40): całe zdania z rozmowy rekrutacyjnej i z życia codziennego, do powiedzenia na głos,
+- **Gramatyka** (11 tematów, 73 ćwiczenia): czasy, tryby warunkowe, strona bierna, czasowniki modalne, przyimki, słowotwórstwo;
+  przy każdym temacie krótka zasada po polsku,
+- **Quiz**: PL → EN i luki w zdaniach.
+
+Słówka i zdania powtarzane są metodą SM-2 (spaced repetition).
 
 ![Fiszki](docs/fiszki.jpg)
 
-<img src="docs/telefon_fiszki.jpg" width="220"> <img src="docs/telefon_quiz.jpg" width="220">
+<img src="docs/telefon_zdania.jpg" width="220"> <img src="docs/telefon_gramatyka.jpg" width="220"> <img src="docs/telefon_quiz.jpg" width="220">
 
 ## Uruchomienie
 
@@ -21,7 +28,8 @@ otwiera się pod adresem `http://<adres-komputera>:8501`.
 
 ## Jak działa
 
-- `dane/slowka.csv`: słówka (słowo, tłumaczenie, przykład, kategoria)
+- `dane/`: `slowka.csv`, `zdania.csv`, `gramatyka.csv` (ćwiczenia z luką), `tematy.csv` (zasady), każdy z kolumną `poziom`
+- `src/interview_english/materialy.py`: wczytanie materiałów, filtr poziomu (wybrany i niższe), losowanie ćwiczeń
 - `src/interview_english/fiszki.py`: algorytm SM-2. Ocena 0-5 po każdej odpowiedzi zmienia współczynnik łatwości
   i odstęp do następnej powtórki (1 dzień, 6 dni, potem odstęp × łatwość). Ocena poniżej 3 zaczyna kartę od nowa.
 - `src/interview_english/baza.py`: DuckDB z dwiema tabelami: `karty` (stan SM-2 każdego słowa) i `odpowiedzi`
@@ -38,5 +46,6 @@ otwiera się pod adresem `http://<adres-komputera>:8501`.
 1. Słówka i fiszki SM-2 (gotowe)
 2. Quiz PL → EN i uzupełnianie luk (gotowe)
 3. Historia odpowiedzi w DuckDB / MotherDuck i eksport do Power BI (gotowe, raport w przygotowaniu)
-4. Próbna rozmowa rekrutacyjna
-5. Nagrania głosowe
+4. Poziomy A2–B2, zdania, gramatyka i słowotwórstwo (gotowe)
+5. Próbna rozmowa rekrutacyjna
+6. Nagrania głosowe

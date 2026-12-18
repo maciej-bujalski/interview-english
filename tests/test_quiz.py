@@ -45,3 +45,13 @@ def test_pytania_z_lukami_tylko_gdy_luka_mozliwa():
     assert {p.odpowiedz for p in pytania} == {"query", "dashboard"}
     assert all("____" in p.tresc for p in pytania)
     assert all(p.podpowiedz for p in pytania)
+
+
+def test_sprawdz_bez_literowek_dla_gramatyki():
+    assert not sprawdz("have worked", "has worked", literowki=False)
+    assert sprawdz("Has worked", "has worked", literowki=False)
+
+
+def test_sprawdz_akceptuje_kilka_wersji_rozdzielonych_ukosnikiem():
+    assert sprawdz("I'm", "I am / I'm", literowki=False)
+    assert sprawdz("i am", "I am / I'm", literowki=False)

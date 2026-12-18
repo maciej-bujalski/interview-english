@@ -33,12 +33,18 @@ def _odleglosc(a: str, b: str) -> int:
     return poprzedni[-1]
 
 
-def sprawdz(odpowiedz: str, poprawna: str) -> bool:
-    """Czy odpowiedź jest dobra. Przy słowach od 5 liter wybacza jedną literówkę."""
-    a, b = _normalizuj(odpowiedz), _normalizuj(poprawna)
-    if a == b:
-        return True
-    return len(b) >= 5 and _odleglosc(a, b) <= 1
+def sprawdz(odpowiedz: str, poprawna: str, literowki: bool = True) -> bool:
+    """Czy odpowiedź jest dobra. Kilka poprawnych wersji rozdziela się ukośnikiem ("I am / I'm").
+
+    Przy słówkach od 5 liter wybacza jedną literówkę. W gramatyce (literowki=False) forma musi być dokładna,
+    bo "have worked" i "has worked" różnią się jedną literą, a to właśnie jest błąd.
+    """
+    a = _normalizuj(odpowiedz)
+    for wersja in poprawna.split("/"):
+        b = _normalizuj(wersja)
+        if a == b or (literowki and len(b) >= 5 and _odleglosc(a, b) <= 1):
+            return True
+    return False
 
 
 def luka(przyklad: str, slowo: str) -> str | None:

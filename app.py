@@ -1,5 +1,6 @@
-"""Interview English: fiszki ze słownictwem na rozmowę rekrutacyjną (analityk / inżynier danych)."""
+"""Interview English: słówka, gramatyka i zdania do nauki angielskiego (rozmowy rekrutacyjne w danych i na co dzień)."""
 
+from dataclasses import replace
 from datetime import date
 
 import os
@@ -7,7 +8,8 @@ import random
 
 import streamlit as st
 
-from interview_english.fiszki import Karta, do_powtorki, ocen, wczytaj_slowka
+from interview_english.fiszki import Karta, do_powtorki, ocen
+from interview_english.materialy import POZIOMY, TEMATY, cwiczenia, do_poziomu, wczytaj
 from interview_english.baza import polacz, wczytaj_karty, zapisz_karte, zapisz_odpowiedz
 from interview_english.quiz import losuj_pytania, sprawdz
 
@@ -24,10 +26,14 @@ OCENY = [("Nie pamiętam", 1), ("Trudne", 3), ("Dobrze", 4), ("Łatwe", 5)]
 # --- nagłówek i motyw (wybór trzymany w adresie: ?motyw=jasny) ---
 if "ciemny" not in st.session_state:
     st.session_state.ciemny = st.query_params.get("motyw", "ciemny") != "jasny"
-lewa, prawa = st.columns([3, 1], vertical_alignment="center")
+if "poziom" not in st.session_state:
+    st.session_state.poziom = st.query_params.get("poziom", "B1")
+lewa, srodek, prawa = st.columns([2, 2, 1.3], vertical_alignment="center")
 lewa.markdown('<p class="marka">Interview English</p>', unsafe_allow_html=True)
+poziom = srodek.segmented_control("Poziom", POZIOMY, key="poziom", label_visibility="collapsed") or "B1"
 ciemny = prawa.toggle("Tryb ciemny", key="ciemny")
 st.query_params["motyw"] = "ciemny" if ciemny else "jasny"
+st.query_params["poziom"] = poziom
 m = MOTYWY["ciemny" if ciemny else "jasny"]
 
 st.markdown(f"""<style>
@@ -45,13 +51,14 @@ st.markdown(f"""<style>
   .karta .kat {{ font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: {m["przygaszony"]}; }}
   .karta .pl {{ font-size: 1.7rem; font-weight: 600; color: {m["tekst"]}; margin: .3rem 0 0; }}
   .karta .en {{ font-size: 1.5rem; font-weight: 600; color: {m["akcent"]}; margin: 1rem 0 .2rem; }}
+  .karta .zasada {{ color: {m["tekst"]}; margin: .4rem 0 .6rem; line-height: 1.5; }}
   .karta .ex {{ color: {m["przygaszony"]}; font-style: italic; margin: 0; }}
   .stButton button, [data-testid="stFormSubmitButton"] button {{ background: {m["panel"]}; color: {m["tekst"]}; border-color: {m["linia"]}; width: 100%; }}
   .stButton button:hover {{ border-color: {m["akcent"]}; color: {m["akcent"]}; }}
   [data-testid="stButtonGroup"] button {{ background: {m["panel"]}; color: {m["tekst"]}; border-color: {m["linia"]}; }}
   [data-testid="stButtonGroup"] button[kind$="Active"] {{ border-color: {m["akcent"]}; color: {m["akcent"]}; }}
-  .wynik-ok {{ color: #2e9e6a; font-weight: 600; }}
-  .wynik-zle {{ color: #c98500; font-weight: 600; }}
+  .stApp .wynik-ok {{ color: #2e9e6a !important; font-weight: 600; }}
+  .stApp .wynik-zle {{ color: #c98500 !important; font-weight: 600; }}
   .stTextInput input {{ font-size: 1.1rem; background: {m["panel"]}; color: {m["tekst"]}; }}
   .stTabs [data-baseweb="tab"] p {{ font-size: 1rem; }}
   /* telefon: mniejsze kafle i karta, przyciski ocen 2 x 2 */
@@ -81,54 +88,109 @@ def baza():
 
 
 con = baza()
-slowka = wczytaj_slowka()
 dzis = date.today()
+slowka = do_poziomu(wczytaj("slowka"), poziom)
+zdania = do_poziomu(wczytaj("zdania"), poziom)
+gramatyka = do_poziomu(wczytaj("gramatyka"), poziom)
+tematy = wczytaj("tematy").set_index("temat")
+
 if "karty" not in st.session_state:
-    zapisane = wczytaj_karty(con)
-    st.session_state.karty = {s: zapisane.get(s, Karta(s)) for s in slowka["slowo"]}
-    st.session_state.odkryta = False
+    st.session_state.karty = wczytaj_karty(con)
 karty: dict[str, Karta] = st.session_state.karty
 
-kategorie = st.pills("Kategoria", sorted(slowka["kategoria"].unique()), selection_mode="multi")
-wybrane = slowka[slowka["kategoria"].isin(kategorie)] if kategorie else slowka
-zakladka_fiszki, zakladka_quiz = st.tabs(["Fiszki", "Quiz"])
+
+def filtr_kategorii(df, klucz: str):
+    kategorie = st.pills("Kategoria", sorted(df["kategoria"].unique()), selection_mode="multi", key=klucz)
+    return df[df["kategoria"].isin(kategorie)] if kategorie else df
 
 
-def fiszki() -> None:
-    kolejka = do_powtorki([karty[s] for s in wybrane["slowo"]], dzis)
+def talia(nazwa: str, df, klucz: str, przod: str, tyl: str, opis: str | None) -> None:
+    """Fiszki z powtórkami SM-2 dla dowolnej talii (słówka albo całe zdania)."""
+    df = filtr_kategorii(df, f"kat_{nazwa}").set_index(klucz)
+    # w bazie zdania mają przedrostek "zdania:", słówka zostają bez niego (zgodność z etapem 3)
+    id_karty = (lambda k: k) if nazwa == "slowka" else (lambda k: f"{nazwa}:{k}")
+    stan = {k: replace(karty.get(id_karty(k), Karta(k)), slowo=k) for k in df.index}
+    kolejka = do_powtorki(list(stan.values()), dzis)
 
     nowe = sum(k.termin is None for k in kolejka)
-    opanowane = sum(karty[s].interwal >= 21 for s in wybrane["slowo"])
+    opanowane = sum(k.interwal >= 21 for k in stan.values())
     st.markdown(f'<div class="kafle"><div><b>{len(kolejka) - nowe}</b>do powtórki dziś</div>'
-                f'<div><b>{nowe}</b>nowe</div><div><b>{opanowane} / {len(wybrane)}</b>opanowane (21+ dni)</div></div>',
+                f'<div><b>{nowe}</b>nowe</div><div><b>{opanowane} / {len(df)}</b>opanowane (21+ dni)</div></div>',
                 unsafe_allow_html=True)
-
     if not kolejka:
-        st.markdown("Na dziś wszystko powtórzone. Wróć jutro albo wybierz inną kategorię.")
+        st.markdown("Na dziś wszystko powtórzone. Wróć jutro, wybierz inną kategorię albo wyższy poziom.")
         return
 
-    # najpierw zaległe powtórki, potem nowe słowa
+    # najpierw zaległe powtórki, potem nowe
     kolejka.sort(key=lambda k: (k.termin is None, k.termin or dzis))
     karta = kolejka[0]
-    wiersz = slowka.set_index("slowo").loc[karta.slowo]
+    wiersz = df.loc[karta.slowo]
+    odkryta = st.session_state.get(f"odkryta_{nazwa}", False)
 
-    odpowiedz = (f'<p class="en">{karta.slowo}</p><p class="ex">{wiersz["przyklad"]}</p>'
-                 if st.session_state.odkryta else "")
-    st.markdown(f'<div class="karta"><span class="kat">{wiersz["kategoria"]}</span>'
-                f'<p class="pl">{wiersz["tlumaczenie"]}</p>{odpowiedz}</div>', unsafe_allow_html=True)
+    odpowiedz = ""
+    if odkryta:
+        odpowiedz = f'<p class="en">{wiersz[tyl] if tyl != klucz else karta.slowo}</p>'
+        if opis:
+            odpowiedz += f'<p class="ex">{wiersz[opis]}</p>'
+    st.markdown(f'<div class="karta"><span class="kat">{wiersz["kategoria"]} · {wiersz["poziom"]}</span>'
+                f'<p class="pl">{wiersz[przod]}</p>{odpowiedz}</div>', unsafe_allow_html=True)
 
-    if not st.session_state.odkryta:
-        if st.button("Pokaż odpowiedź"):
-            st.session_state.odkryta = True
+    if not odkryta:
+        if nazwa == "zdania":
+            st.caption("Powiedz zdanie na głos albo zapisz je w myślach, potem sprawdź.")
+        if st.button("Pokaż odpowiedź", key=f"pokaz_{nazwa}"):
+            st.session_state[f"odkryta_{nazwa}"] = True
             st.rerun()
     else:
-        for kolumna, (opis, ocena) in zip(st.columns(len(OCENY)), OCENY):
-            if kolumna.button(opis, width="stretch"):
-                karty[karta.slowo] = ocen(karta, ocena, dzis)
-                zapisz_karte(con, karty[karta.slowo])
-                zapisz_odpowiedz(con, karta.slowo, "fiszki", ocena >= 3, ocena)
-                st.session_state.odkryta = False
+        for kolumna, (etykieta, ocena) in zip(st.columns(len(OCENY)), OCENY):
+            if kolumna.button(etykieta, width="stretch", key=f"{nazwa}_{ocena}"):
+                nowa = ocen(karta, ocena, dzis)
+                klucz_bazy = id_karty(karta.slowo)
+                karty[klucz_bazy] = replace(nowa, slowo=klucz_bazy)
+                zapisz_karte(con, karty[klucz_bazy])
+                zapisz_odpowiedz(con, klucz_bazy, "fiszki" if nazwa == "slowka" else nazwa, ocena >= 3, ocena)
+                st.session_state[f"odkryta_{nazwa}"] = False
                 st.rerun()
+
+
+def lekcja_gramatyki() -> None:
+    q = st.session_state
+    dostepne = [t for t in TEMATY if t in set(gramatyka["temat"])]
+    temat = st.selectbox("Temat", dostepne, key="temat")
+    info = tematy.loc[temat]
+    st.markdown(f'<div class="karta"><span class="kat">{temat} · {info["poziom"]}</span>'
+                f'<p class="zasada">{info["zasada"]}</p><p class="ex">{info["przyklad"]}</p></div>',
+                unsafe_allow_html=True)
+
+    if q.get("g_temat") != temat:
+        q.g_temat, q.g_nr, q.g_dobre, q.g_ostatnia = temat, 0, 0, None
+        q.g_zadania = cwiczenia(gramatyka, temat, 8, random.Random()).to_dict("records")
+
+    if q.g_ostatnia:
+        dobra, tekst = q.g_ostatnia
+        klasa = "wynik-ok" if dobra else "wynik-zle"
+        st.markdown(f'<p class="{klasa}">{"Dobrze" if dobra else "Źle. Poprawnie"}: {tekst}</p>',
+                    unsafe_allow_html=True)
+
+    if q.g_nr >= len(q.g_zadania):
+        st.markdown(f"**Wynik: {q.g_dobre} / {len(q.g_zadania)}**")
+        if st.button("Jeszcze raz", key="g_znowu"):
+            del q.g_temat
+            st.rerun()
+        return
+
+    z = q.g_zadania[q.g_nr]
+    podpowiedz = f" ({z['podpowiedz']})" if z["podpowiedz"] else ""
+    st.markdown(f'**{q.g_nr + 1}/{len(q.g_zadania)}.** {z["zdanie"]}{podpowiedz}')
+    with st.form(f"g{temat}{q.g_nr}", clear_on_submit=True, border=False):
+        odp = st.text_input("Wpisz brakujące słowo (lub słowa)", autocomplete="off")
+        if st.form_submit_button("Sprawdź", width="stretch"):
+            dobra = sprawdz(odp, z["odpowiedz"], literowki=False)
+            q.g_dobre += dobra
+            q.g_ostatnia = (dobra, z["zdanie"].replace("____", z["odpowiedz"].split("/")[0].strip()))
+            zapisz_odpowiedz(con, f"gramatyka:{temat}", "gramatyka", dobra)
+            q.g_nr += 1
+            st.rerun()
 
 
 TRYBY = {"Po angielsku (PL → EN)": "pl_en", "Uzupełnij lukę": "luki"}
@@ -136,6 +198,7 @@ TRYBY = {"Po angielsku (PL → EN)": "pl_en", "Uzupełnij lukę": "luki"}
 
 def quiz() -> None:
     q = st.session_state
+    wybrane = filtr_kategorii(slowka, "kat_quiz")
     if "pytania" not in q:
         tryb = st.radio("Rodzaj", list(TRYBY), horizontal=True)
         ile = st.select_slider("Liczba pytań", [5, 10, 20], value=10)
@@ -176,7 +239,12 @@ def quiz() -> None:
             st.rerun()
 
 
-with zakladka_fiszki:
-    fiszki()
-with zakladka_quiz:
+z_slowka, z_zdania, z_gramatyka, z_quiz = st.tabs(["Słówka", "Zdania", "Gramatyka", "Quiz"])
+with z_slowka:
+    talia("slowka", slowka, "slowo", "tlumaczenie", "slowo", "przyklad")
+with z_zdania:
+    talia("zdania", zdania, "en", "pl", "en", None)
+with z_gramatyka:
+    lekcja_gramatyki()
+with z_quiz:
     quiz()
