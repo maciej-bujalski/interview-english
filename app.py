@@ -23,6 +23,7 @@ from interview_english.fiszki import Karta, do_powtorki, ocen
 from interview_english.materialy import POZIOMY, TEMATY, cwiczenia, do_poziomu, postep_rozdzialow, wczytaj
 from interview_english.baza import liczba_lekcji, suma_xp, xp_dnia, zapisz_xp
 from interview_english import slowotworstwo as sl
+from interview_english import phrasal as pv
 from interview_english.dzis import odznaki, opis_lekcji, poziom_gracza, uloz_lekcje, xp_za_lekcje
 from interview_english.baza import kursor, moje_odpowiedzi, najlepsze, polacz, wyniki, zapisz_wynik, wczytaj_karty, zapisz_karte, zapisz_moja, zapisz_odpowiedz
 from interview_english.korekta import popraw
@@ -228,6 +229,7 @@ slowka = do_poziomu(wczytaj("slowka"), poziom)
 zdania = do_poziomu(wczytaj("zdania"), poziom)
 gramatyka = do_poziomu(wczytaj("gramatyka"), poziom)
 rodziny = do_poziomu(wczytaj("rodziny"), poziom)
+phrasale = do_poziomu(wczytaj("phrasal"), poziom)
 afiksy = wczytaj("afiksy")
 tematy = wczytaj("tematy").set_index("temat")
 pytania = do_poziomu(wczytaj("pytania"), poziom)
@@ -1009,7 +1011,7 @@ st.markdown(f'<p class="pasek">Seria: <b>{_p["seria"]}</b> dni · dziś <b>{_p["
 
 
 ETYKIETY_ZADAN = {"slowko": "Słówko: napisz po angielsku", "gramatyka": "Gramatyka", "zdanie": "Powiedz po angielsku na głos",
-                  "slowotworstwo": "Słowotwórstwo: utwórz słowo od podanego (jak w B2 First)", "phrasal": "Phrasal verb: napisz po angielsku"}
+                  "slowotworstwo": "Słowotwórstwo: utwórz słowo od podanego (jak w B2 First)", "phrasal": "Phrasal verb: wpisz w odpowiedniej formie"}
 
 
 def ekran_dzis() -> None:
@@ -1030,7 +1032,7 @@ def ekran_dzis() -> None:
     # lekcję układamy już tutaj, żeby opis mówił, co w niej naprawdę jest (słowotwórstwo dopiero od B2)
     if q.get("l_plan_poziom") != (poziom, lekcje):
         q.l_plan = uloz_lekcje(slowka, gramatyka, zdania, karty, dzis, wyniki_gramatyki(con), random.Random(),
-                               rodziny=rodziny)
+                               rodziny=rodziny, phrasal=phrasale)
         q.l_plan_poziom = (poziom, lekcje)
     st.markdown(f'<p class="lekcja-plan">{html.escape(opis_lekcji(q.l_plan))}</p>', unsafe_allow_html=True)
     if st.button("Zacznij lekcję dnia", key="l_start", width="stretch"):
@@ -1064,7 +1066,9 @@ def lekcja_dnia() -> None:
     st.progress(q.l_nr / len(zadania), text=f"Zadanie {q.l_nr + 1} z {len(zadania)}")
     etykieta = ETYKIETY_ZADAN[z.rodzaj] + (f" · {z.temat}" if z.rodzaj == "gramatyka" else "")
     podpowiedz = f'<p class="ex">{html.escape(z.podpowiedz)}</p>' if z.podpowiedz and z.rodzaj == "gramatyka" else ""
-    if z.rodzaj == "slowotworstwo":
+    if z.rodzaj == "phrasal":
+        tresc = zdanie_phrasal(z.tresc, z.podpowiedz)
+    elif z.rodzaj == "slowotworstwo":
         tresc = f'<p class="zdanie">{html.escape(z.tresc)}</p><p class="en">{html.escape(z.podpowiedz)}</p>'
     elif z.rodzaj == "gramatyka":
         tresc = f'<p class="zdanie">{html.escape(z.tresc)}</p>'
@@ -1097,7 +1101,7 @@ def lekcja_dnia() -> None:
     with st.form(f"l{q.l_nr}", clear_on_submit=True, border=False):
         odp = st.text_input("Twoja odpowiedź", autocomplete="off")
         if st.form_submit_button("Sprawdź", width="stretch"):
-            literowki = z.rodzaj in ("slowko", "phrasal")
+            literowki = z.rodzaj == "slowko"
             dobra = sprawdz(odp, z.odpowiedz, literowki=literowki)
             if z.rodzaj == "slowko":  # słówka z lekcji to te same karty SM-2 co w fiszkach
                 nowa = ocen(karty.get(z.odpowiedz, Karta(z.odpowiedz)), 4 if dobra else 1, dzis)
@@ -1109,9 +1113,10 @@ def lekcja_dnia() -> None:
                 dobra = sl.sprawdz(odp, z.odpowiedz)
                 ocen_slowotworstwo(z.podpowiedz, dobra)
                 tekst = f"{z.podpowiedz} → " + z.tresc.replace("____", z.odpowiedz.split("/")[0])
-            elif z.rodzaj == "phrasal":
-                zapisz_odpowiedz(con, z.odpowiedz, "pl_en", dobra)
-                tekst = f"{z.tresc} → {z.odpowiedz}. {z.przyklad}"
+            elif z.rodzaj == "phrasal":  # ta sama karta SM-2 co w sekcji Phrasal verbs
+                dobra = pv.sprawdz(odp, z.odpowiedz)
+                ocen_karte_modulu(pv.PREFIKS + z.temat, "phrasal", dobra)
+                tekst = z.tresc.replace("____", z.odpowiedz.split("/")[0]) + f" ({z.przyklad}: {z.podpowiedz})"
             else:
                 zapisz_odpowiedz(con, f"gramatyka:{z.temat}", "gramatyka", dobra)
                 tekst = z.tresc.replace("____", z.odpowiedz.split("/")[0].strip())
@@ -1141,12 +1146,16 @@ def koniec_lekcji() -> None:
         st.rerun()
 
 
-def ocen_slowotworstwo(haslo: str, dobra: bool) -> None:
-    klucz = sl.PREFIKS + haslo
+def ocen_karte_modulu(klucz: str, tryb: str, dobra: bool) -> None:
+    """Karta SM-2 modułu (słowotwórstwo, phrasal verbs): dobra odpowiedź to ocena 4, zła to 1."""
     nowa = ocen(karty.get(klucz, Karta(klucz)), 4 if dobra else 1, dzis)
     karty[klucz] = replace(nowa, slowo=klucz)
     zapisz_karte(con, karty[klucz])
-    zapisz_odpowiedz(con, klucz, "slowotworstwo", dobra)
+    zapisz_odpowiedz(con, klucz, tryb, dobra)
+
+
+def ocen_slowotworstwo(haslo: str, dobra: bool) -> None:
+    ocen_karte_modulu(sl.PREFIKS + haslo, "slowotworstwo", dobra)
 
 
 def zdanie_z_luka(zdanie: str, haslo: str, wpisane: str | None = None) -> str:
@@ -1295,6 +1304,181 @@ def slowotworstwo_zasady() -> None:
             for tworzy, grupa in wiersze.groupby("tworzy", sort=False)), unsafe_allow_html=True)
 
 
+def zdanie_phrasal(zdanie: str, znaczenie: str, wpisane: str | None = None) -> str:
+    """Znaczenie po polsku jako podpowiedź nad zdaniem, luka podkreślona zakreślaczem."""
+    srodek = f'<span class="luka">{html.escape(wpisane) if wpisane else "&nbsp;" * 8}</span>'
+    przed, _, po = zdanie.partition("____")
+    return (f'<span class="klucz">{html.escape(znaczenie)}</span>'
+            f'<p class="zdanie">{html.escape(przed)}{srodek}{html.escape(po)}</p>')
+
+
+def wyjasnienie_phrasala(w: dict) -> str:
+    """Wzór z miejscem na dopełnienie, czy rozdzielny (z zasadą), zwykły odpowiednik i co znaczy partykuła."""
+    r = pv.rodzaj(w["wzor"])
+    zwykly = (f'<p class="ex">Zwykły czasownik: <b>{html.escape(w["zwykly"])}</b> (bardziej formalny, częściej w piśmie)</p>'
+              if isinstance(w.get("zwykly"), str) else "")
+    g = pv.grupa(w["czasownik"])
+    return (f'<p class="en">{html.escape(w["wzor"])}</p>'
+            f'<p class="ex"><b>{r}</b>. {html.escape(pv.RODZAJE[r])}</p>{zwykly}'
+            f'<p class="ex">{"Partykuła <b>" + g + "</b>: " if g != "inne" else ""}{html.escape(pv.ZNACZENIE_GRUP[g])}</p>')
+
+
+def phrasal_verbs() -> None:
+    """Phrasal verbs: powtórki SM-2 (zdania z luką), znaczenie (wybór), zamiana zwykłego czasownika i lista."""
+    tryb = st.segmented_control("Ćwiczenie", ["Powtórki", "Znaczenie", "Zamień", "Lista"],
+                                default="Powtórki", key="pv_tryb", label_visibility="collapsed") or "Powtórki"
+    if tryb == "Powtórki":
+        phrasal_powtorki()
+    elif tryb == "Znaczenie":
+        phrasal_znaczenie()
+    elif tryb == "Zamień":
+        phrasal_zamien()
+    else:
+        phrasal_lista()
+
+
+def phrasal_powtorki() -> None:
+    q = st.session_state
+    df = phrasale.set_index("czasownik", drop=False)
+    wolne = max(0, q.limit_nowych - nowe_dzisiaj(con, "phrasal", dzis))
+    na_dzis = pv.kolejka(phrasale, karty, dzis, wolne)
+    zalegle = sum(1 for c in na_dzis if pv.PREFIKS + c in karty)
+    st.markdown(f'<div class="kafle"><div><b>{zalegle}</b>do powtórki</div><div><b>{len(na_dzis) - zalegle}</b>nowe na dziś</div>'
+                f'<div><b>{pv.opanowane(phrasale, karty)} / {len(phrasale)}</b>opanowane</div></div>', unsafe_allow_html=True)
+    st.caption("Wpisz phrasal verb w odpowiedniej formie (czas, liczba). Podpowiedzią jest znaczenie po polsku.")
+
+    if "pv_wynik" in q:
+        czasownik, wpisane, dobra = q.pv_wynik
+        if czasownik not in df.index:  # zmiana poziomu na niższy w trakcie
+            del q.pv_wynik
+            st.rerun()
+        w = df.loc[czasownik].to_dict()
+        wzor = w["odpowiedz"].split("/")[0]
+        twoja = "" if dobra or not wpisane.strip() else f' (Ty: {html.escape(wpisane.strip())})'
+        st.markdown(f'<p class="{"wynik-ok" if dobra else "wynik-zle"}">{"Dobrze" if dobra else "Poprawnie: " + html.escape(w["odpowiedz"])}{twoja}</p>'
+                    f'<div class="karta"><span class="kat">{html.escape(pv.grupa(w["czasownik"]))} · {w["temat"]}</span>'
+                    f'{zdanie_phrasal(w["zdanie"], w["znaczenie"], wzor)}{wyjasnienie_phrasala(w)}</div>', unsafe_allow_html=True)
+        posluchaj(w["zdanie"].replace("____", wzor))
+        if st.button("Następne", key="pv_dalej", width="stretch"):
+            del q.pv_wynik
+            st.rerun()
+        return
+    if not na_dzis:
+        st.markdown("Na dziś wszystko. Spróbuj ćwiczenia ze znaczeniem albo zamiany zwykłych czasowników.")
+        return
+
+    w = df.loc[na_dzis[0]].to_dict()
+    st.markdown(f'<div class="karta"><span class="kat">Phrasal verb · {w["poziom"]}</span>'
+                f'{zdanie_phrasal(w["zdanie"], w["znaczenie"])}</div>', unsafe_allow_html=True)
+    with st.form(f"pv_{w['czasownik']}", clear_on_submit=True, border=False):
+        odp = st.text_input("Phrasal verb w luce", autocomplete="off")
+        if st.form_submit_button("Sprawdź", width="stretch"):
+            dobra = pv.sprawdz(odp, w["odpowiedz"])
+            ocen_karte_modulu(pv.PREFIKS + w["czasownik"], "phrasal", dobra)
+            q.pv_wynik = (w["czasownik"], odp, dobra)
+            st.rerun()
+
+
+def phrasal_znaczenie() -> None:
+    """10 phrasal verbs, przy każdym 4 znaczenia do wyboru; błędne odpowiedzi z tą samą partykułą, bo te się mylą."""
+    q = st.session_state
+    if "pv_zn" not in q or q.get("pv_zn_poziom") != poziom:
+        los = random.Random()
+        zestaw = pv.zestaw(phrasale, 10, los)
+        q.pv_zn = [(w, pv.opcje_znaczen(phrasale, w["czasownik"], 4, los)) for w in zestaw]
+        q.pv_zn_poziom, q.pv_zn_nr, q.pv_zn_dobre, q.pv_zn_ostatnia = poziom, 0, 0, None
+    if q.pv_zn_ostatnia:
+        dobra, w = q.pv_zn_ostatnia
+        st.markdown(f'<p class="{"wynik-ok" if dobra else "wynik-zle"}">{"Dobrze" if dobra else "Źle"}: '
+                    f'{html.escape(w["czasownik"])} = {html.escape(w["znaczenie"])}</p>', unsafe_allow_html=True)
+    if q.pv_zn_nr >= len(q.pv_zn):
+        st.markdown(f'<div class="kafle"><div><b>{q.pv_zn_dobre} / {len(q.pv_zn)}</b>dobrze</div></div>', unsafe_allow_html=True)
+        if st.button("Nowy zestaw", key="pv_zn_nowy", width="stretch"):
+            q.pop("pv_zn", None)
+            st.rerun()
+        return
+    w, opcje = q.pv_zn[q.pv_zn_nr]
+    st.progress(q.pv_zn_nr / len(q.pv_zn), text=f"Pytanie {q.pv_zn_nr + 1} z {len(q.pv_zn)}")
+    st.markdown(f'<div class="karta"><span class="kat">Co znaczy?</span><p class="en">{html.escape(w["czasownik"])}</p>'
+                f'<p class="ex">{html.escape(w["zdanie"].replace("____", w["odpowiedz"].split("/")[0]))}</p></div>',
+                unsafe_allow_html=True)
+    for i, opcja in enumerate(opcje):
+        if st.button(opcja, key=f"pv_zn{q.pv_zn_nr}_{i}", width="stretch"):
+            dobra = opcja == w["znaczenie"]
+            q.pv_zn_dobre += dobra
+            q.pv_zn_ostatnia = (dobra, w)
+            q.pv_zn_nr += 1
+            if q.pv_zn_nr == len(q.pv_zn):
+                zapisz_wynik(con, "phrasal", "znaczenie", q.pv_zn_dobre, len(q.pv_zn))
+            st.rerun()
+
+
+def phrasal_zamien() -> None:
+    """Zwykły czasownik → phrasal verb (cancel → call off): tak brzmi swobodny angielski w mowie."""
+    q = st.session_state
+    z_zwyklym = phrasale[phrasale["zwykly"].notna()]
+    if "pv_zm" not in q or q.get("pv_zm_poziom") != poziom:
+        q.pv_zm = pv.zestaw(z_zwyklym.drop_duplicates("zwykly"), 10, random.Random())
+        q.pv_zm_poziom, q.pv_zm_nr, q.pv_zm_dobre, q.pv_zm_ostatnia = poziom, 0, 0, None
+    st.caption("W mowie i mailach do współpracowników phrasal verbs brzmią naturalniej niż formalne czasowniki. "
+               "Wpisz phrasal verb w formie podstawowej (np. call off). Jeśli pasuje kilka, każdy jest dobry.")
+    if q.pv_zm_ostatnia:
+        dobra, zwykly, odpowiedz = q.pv_zm_ostatnia
+        st.markdown(f'<p class="{"wynik-ok" if dobra else "wynik-zle"}">{"Dobrze" if dobra else "Źle"}: '
+                    f'{html.escape(zwykly)} → {html.escape(odpowiedz.replace("/", ", "))}</p>', unsafe_allow_html=True)
+    if q.pv_zm_nr >= len(q.pv_zm):
+        st.markdown(f'<div class="kafle"><div><b>{q.pv_zm_dobre} / {len(q.pv_zm)}</b>dobrze</div></div>', unsafe_allow_html=True)
+        if st.button("Nowy zestaw", key="pv_zm_nowy", width="stretch"):
+            q.pop("pv_zm", None)
+            st.rerun()
+        return
+    w = q.pv_zm[q.pv_zm_nr]
+    st.progress(q.pv_zm_nr / len(q.pv_zm), text=f"Zadanie {q.pv_zm_nr + 1} z {len(q.pv_zm)}")
+    st.markdown(f'<div class="karta"><span class="kat">Zamień na phrasal verb</span><p class="en">{html.escape(w["zwykly"])}</p>'
+                f'<p class="ex">{html.escape(w["znaczenie"])}</p></div>', unsafe_allow_html=True)
+    with st.form(f"pv_zm{q.pv_zm_nr}", clear_on_submit=True, border=False):
+        odp = st.text_input("Phrasal verb", autocomplete="off")
+        if st.form_submit_button("Sprawdź", width="stretch"):
+            odpowiedz = pv.odpowiedz_zamiany(z_zwyklym, w["zwykly"])
+            dobra = pv.sprawdz(odp, odpowiedz)
+            zapisz_odpowiedz(con, pv.PREFIKS + w["czasownik"], "phrasal_zamiana", dobra)
+            q.pv_zm_dobre += dobra
+            q.pv_zm_ostatnia = (dobra, w["zwykly"], odpowiedz)
+            q.pv_zm_nr += 1
+            if q.pv_zm_nr == len(q.pv_zm):
+                zapisz_wynik(con, "phrasal", "zamiana", q.pv_zm_dobre, len(q.pv_zm))
+            st.rerun()
+
+
+def phrasal_lista() -> None:
+    q = st.session_state
+    a, b = st.columns(2)
+    grupa = a.selectbox("Partykuła", ["wszystkie", *pv.GRUPY], key="pv_grupa")
+    temat = b.selectbox("Temat", ["wszystkie", *pv.TEMATY], key="pv_temat")
+    szukaj = st.text_input("Szukaj (po angielsku albo po polsku)", key="pv_szukaj", autocomplete="off").strip().lower()
+    df = phrasale
+    if grupa != "wszystkie":
+        df = df[df["czasownik"].map(pv.grupa) == grupa]
+        st.caption(f"{grupa}: {pv.ZNACZENIE_GRUP[grupa]}")
+    if temat != "wszystkie":
+        df = df[df["temat"] == temat]
+    if szukaj:
+        df = df[df.apply(lambda w: szukaj in " ".join(str(v) for v in w.values).lower(), axis=1)]
+    ile = q.setdefault("pv_ile", 30)
+    st.caption(f"Phrasal verbs na poziomie do {poziom}: {len(df)}. sb = ktoś (somebody), sth = coś (something).")
+    st.markdown("".join(
+        f'<div class="karta"><span class="kat">{w["poziom"]} · {w["temat"]} · {pv.rodzaj(w["wzor"])}</span>'
+        f'<p class="en">{html.escape(w["wzor"])}</p><p class="ex">{html.escape(w["znaczenie"])}'
+        f'{" · " + html.escape(w["zwykly"]) if isinstance(w["zwykly"], str) else ""}</p>'
+        f'<p class="ex">{html.escape(w["zdanie"].replace("____", w["odpowiedz"].split("/")[0]))}</p></div>'
+        for w in df.head(ile).to_dict("records")), unsafe_allow_html=True)
+    if len(df) > ile and st.button(f"Pokaż więcej ({len(df) - ile})", key="pv_wiecej", width="stretch"):
+        q.pv_ile = ile + 30
+        st.rerun()
+    with st.expander("Rozdzielne i nierozdzielne: zasada"):
+        st.markdown("".join(f'<p><b>{r}</b>: {html.escape(o)}</p>' for r, o in pv.RODZAJE.items()), unsafe_allow_html=True)
+
+
 def zapamietaj_sekcje() -> None:
     # kliknięcie wybranej już sekcji odznacza ją w kontrolce; wtedy zostajemy tam, gdzie byliśmy
     if st.session_state.sekcja is None:
@@ -1325,6 +1509,8 @@ elif sekcja == "Gramatyka":
     lekcja_gramatyki()
 elif sekcja == "Słowotwórstwo":
     slowotworstwo()
+elif sekcja == "Phrasal verbs":
+    phrasal_verbs()
 elif sekcja == "Słuchanie i mówienie":
     if st.segmented_control("Ćwiczenie", ["Dyktando", "Czytaj na głos (wymowa)"], default="Dyktando",
                             key="sl_tryb", label_visibility="collapsed") == "Czytaj na głos (wymowa)":

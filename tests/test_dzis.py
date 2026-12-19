@@ -98,3 +98,16 @@ def test_slowotworstwo_z_rodzin_slow_gdy_podane():
     lekcja = uloz_lekcje(SLOWKA, bez, ZDANIA, {}, DZIS, {}, random.Random(4), rodziny=rodziny)
     z = next(z for z in lekcja if z.rodzaj == "slowotworstwo")
     assert (z.podpowiedz, z.odpowiedz) in {("DECIDE", "decision"), ("HAPPY", "happiness")}
+
+
+def test_phrasal_z_osobnego_pliku_jako_zdanie_z_luka():
+    phrasal = pd.DataFrame({"czasownik": ["call off", "put off"], "znaczenie": ["odwołać", "odłożyć"],
+                            "wzor": ["call sth off", "put sth off"],
+                            "zdanie": ["They ____ the meeting.", "Don't ____ your homework."],
+                            "odpowiedz": ["called off", "put off"]})
+    lekcja = uloz_lekcje(SLOWKA, GRAMATYKA, ZDANIA, {}, DZIS, {}, random.Random(4), phrasal=phrasal)
+    z = [z for z in lekcja if z.rodzaj == "phrasal"]
+    assert len(z) == 1
+    assert (z[0].tresc, z[0].odpowiedz, z[0].podpowiedz) in {
+        ("They ____ the meeting.", "called off", "odwołać"), ("Don't ____ your homework.", "put off", "odłożyć")}
+    assert z[0].temat in {"call off", "put off"}  # klucz karty SM-2

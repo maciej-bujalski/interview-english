@@ -47,5 +47,20 @@ def do_powtorki(karty: list[Karta], dzis: date) -> list[Karta]:
     return [k for k in karty if k.termin is None or k.termin <= dzis]
 
 
+def kolejka_hasel(hasla: list[str], karty: dict[str, Karta], prefiks: str, dzis: date, nowych: int) -> list[str]:
+    """Hasła na dziś: zaległe powtórki (najstarsze pierwsze), potem nowe do limitu, w kolejności z listy.
+
+    Karty modułów (słowotwórstwo, phrasal verbs) mają w bazie klucz z prefiksem, np. phrasal:give up."""
+    stan = {h: karty.get(prefiks + h, Karta(h)) for h in hasla}
+    zalegle = sorted((h for h, k in stan.items() if k.termin is not None and k.termin <= dzis),
+                     key=lambda h: stan[h].termin)
+    nowe = [h for h, k in stan.items() if k.termin is None][:max(0, nowych)]
+    return zalegle + nowe
+
+
+def opanowane_hasla(hasla: list[str], karty: dict[str, Karta], prefiks: str, od_dni: int = 21) -> int:
+    return sum(karty[prefiks + h].interwal >= od_dni for h in hasla if prefiks + h in karty)
+
+
 def wczytaj_slowka(sciezka: Path = SLOWKA) -> pd.DataFrame:
     return pd.read_csv(sciezka, encoding="utf-8")

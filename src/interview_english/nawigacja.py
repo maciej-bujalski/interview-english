@@ -10,6 +10,7 @@ SEKCJE = {
     "Zdania": "zdania",
     "Gramatyka": "gramatyka",
     "Słowotwórstwo": "slowotworstwo",
+    "Phrasal verbs": "phrasal",
     "Czytanie": "czytanie",
     "Pisownia": "pisownia",
     "Słuchanie i mówienie": "sluchanie",

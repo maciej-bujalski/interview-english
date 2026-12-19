@@ -9,7 +9,7 @@ from datetime import date
 
 import pandas as pd
 
-from interview_english.fiszki import Karta, do_powtorki
+from interview_english.fiszki import Karta, kolejka_hasel, opanowane_hasla
 from interview_english.quiz import sprawdz as _sprawdz
 
 CZESCI = ("czasownik", "rzeczownik", "przymiotnik", "przyslowek", "przeciwienstwo")
@@ -72,19 +72,10 @@ def zestaw(df: pd.DataFrame, ile: int, los: random.Random) -> list[dict]:
     return df.sample(min(ile, len(df)), random_state=los.randrange(2**32)).to_dict("records")
 
 
-def _stan(df: pd.DataFrame, karty: dict[str, Karta]) -> list[Karta]:
-    return [karty.get(PREFIKS + h, Karta(h)) for h in df["haslo"]]
-
-
 def kolejka(df: pd.DataFrame, karty: dict[str, Karta], dzis: date, nowych: int) -> list[str]:
     """Hasła na dziś: zaległe powtórki SM-2 (najstarsze pierwsze), potem nowe do limitu, w kolejności z pliku."""
-    stan = dict(zip(df["haslo"], _stan(df, karty)))
-    do_nauki = {id(k) for k in do_powtorki(list(stan.values()), dzis)}
-    zalegle = sorted((h for h, k in stan.items() if id(k) in do_nauki and k.termin is not None),
-                     key=lambda h: stan[h].termin)
-    nowe = [h for h, k in stan.items() if id(k) in do_nauki and k.termin is None][:max(0, nowych)]
-    return zalegle + nowe
+    return kolejka_hasel(list(df["haslo"]), karty, PREFIKS, dzis, nowych)
 
 
 def opanowane(df: pd.DataFrame, karty: dict[str, Karta], od_dni: int = 21) -> int:
-    return sum(k.interwal >= od_dni for k in _stan(df, karty))
+    return opanowane_hasla(list(df["haslo"]), karty, PREFIKS, od_dni)

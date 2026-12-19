@@ -79,14 +79,18 @@ def xp_za_lekcje(dobre: int, wszystkie: int) -> int:
 
 def uloz_lekcje(slowka: pd.DataFrame, gramatyka: pd.DataFrame, zdania: pd.DataFrame, karty: dict[str, Karta],
                 dzis: date, wyniki_gram: dict[str, tuple[int, int]], los: random.Random,
-                rodziny: pd.DataFrame | None = None) -> list[Zadanie]:
+                rodziny: pd.DataFrame | None = None, phrasal: pd.DataFrame | None = None) -> list[Zadanie]:
     zadania: list[Zadanie] = []
 
-    # phrasal verb: najpierw wybieramy go, żeby nie pojawił się drugi raz wśród słówek
-    phrasal = slowka[slowka["rozdzial"] == ROZDZIAL_PHRASAL]
-    p = None
-    if len(phrasal):
-        p = phrasal.sample(1, random_state=_ziarno(los)).iloc[0]
+    # phrasal verb: z modułu Phrasal verbs (zdanie z luką), a gdy go nie podano, ze słówek z rozdziału O10;
+    # wybieramy go najpierw, żeby nie pojawił się drugi raz wśród słówek
+    p = pv = None
+    if phrasal is not None and len(phrasal):
+        pv = phrasal.sample(1, random_state=_ziarno(los)).iloc[0]
+    else:
+        z_rozdzialu = slowka[slowka["rozdzial"] == ROZDZIAL_PHRASAL]
+        if len(z_rozdzialu):
+            p = z_rozdzialu.sample(1, random_state=_ziarno(los)).iloc[0]
 
     # słówka: zaległe powtórki SM-2 (najstarsze pierwsze), dopełnione nowymi kartami
     pula = slowka[slowka["slowo"] != (p["slowo"] if p is not None else None)].set_index("slowo")
@@ -122,7 +126,10 @@ def uloz_lekcje(slowka: pd.DataFrame, gramatyka: pd.DataFrame, zdania: pd.DataFr
         for w in slowotw.sample(min(ILE["slowotworstwo"], len(slowotw)), random_state=_ziarno(los)).itertuples():
             zadania.append(Zadanie("slowotworstwo", w.zdanie, w.odpowiedz, w.podpowiedz, temat=SLOWOTWORSTWO))
 
-    if p is not None:
+    if pv is not None:  # podpowiedź to znaczenie po polsku, temat to klucz karty SM-2 (phrasal:call off)
+        zadania.append(Zadanie("phrasal", pv["zdanie"], pv["odpowiedz"], pv["znaczenie"], przyklad=pv["wzor"],
+                               temat=pv["czasownik"]))
+    elif p is not None:
         zadania.append(Zadanie("phrasal", p["tlumaczenie"], p["slowo"], przyklad=p["przyklad"], temat=p["slowo"]))
     return zadania
 
