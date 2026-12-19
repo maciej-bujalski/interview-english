@@ -59,3 +59,15 @@ def test_kursor_sesji_widzi_tabele(tmp_path):
     glowne = polacz(tmp_path / "x.duckdb")
     k = kursor(glowne)
     assert wczytaj_karty(k) == {}
+
+
+def test_xp_suma_dzien_i_lekcje(con):
+    from interview_english.baza import liczba_lekcji, suma_xp, xp_dnia, zapisz_xp
+
+    assert suma_xp(con) == 0 and xp_dnia(con, date(2026, 12, 19)) == 0
+    zapisz_xp(con, "lekcja", 120, czas=datetime(2026, 12, 18, 21, 0))
+    zapisz_xp(con, "lekcja", 80, czas=datetime(2026, 12, 19, 8, 0))
+    zapisz_xp(con, "quiz", 10, czas=datetime(2026, 12, 19, 9, 0))
+    assert suma_xp(con) == 210
+    assert xp_dnia(con, date(2026, 12, 19)) == 90
+    assert liczba_lekcji(con) == 2

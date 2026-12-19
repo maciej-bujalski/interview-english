@@ -4,6 +4,7 @@ Renderowana jest tylko wybrana sekcja. Wcześniej st.tabs budował wszystkie 11 
 """
 
 SEKCJE = {
+    "Dziś": "dzis",
     "Kurs": "kurs",
     "Słówka": "slowka",
     "Zdania": "zdania",
@@ -16,7 +17,7 @@ SEKCJE = {
     "Egzamin": "egzamin",
     "Postępy": "postepy",
 }
-DOMYSLNA = "Kurs"
+DOMYSLNA = "Dziś"
 _NAZWY = {adres: nazwa for nazwa, adres in SEKCJE.items()}
 
 

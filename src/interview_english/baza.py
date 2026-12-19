@@ -44,6 +44,11 @@ CREATE TABLE IF NOT EXISTS moje (
     pytanie VARCHAR,
     tekst VARCHAR      -- moja przygotowana odpowiedź; każda wersja zostaje w historii
 );
+CREATE TABLE IF NOT EXISTS xp (
+    czas TIMESTAMP,
+    zrodlo VARCHAR,    -- lekcja (lekcja dnia); później także inne ćwiczenia
+    punkty INTEGER
+);
 """
 
 
@@ -114,3 +119,19 @@ def kursor(con: duckdb.DuckDBPyConnection) -> duckdb.DuckDBPyConnection:
     k = con.cursor()
     k.execute(f'USE "{baza}"')
     return k
+
+
+def zapisz_xp(con: duckdb.DuckDBPyConnection, zrodlo: str, punkty: int, czas: datetime | None = None) -> None:
+    con.execute("INSERT INTO xp VALUES (?, ?, ?)", [czas or datetime.now(), zrodlo, punkty])
+
+
+def suma_xp(con: duckdb.DuckDBPyConnection) -> int:
+    return int(con.execute("SELECT COALESCE(SUM(punkty), 0) FROM xp").fetchone()[0])
+
+
+def xp_dnia(con: duckdb.DuckDBPyConnection, dzien) -> int:
+    return int(con.execute("SELECT COALESCE(SUM(punkty), 0) FROM xp WHERE CAST(czas AS DATE) = ?", [dzien]).fetchone()[0])
+
+
+def liczba_lekcji(con: duckdb.DuckDBPyConnection) -> int:
+    return con.execute("SELECT COUNT(*) FROM xp WHERE zrodlo = 'lekcja'").fetchone()[0]

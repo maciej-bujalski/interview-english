@@ -1,0 +1,91 @@
+import random
+from datetime import date
+
+import pandas as pd
+
+from interview_english.dzis import (ODZNAKI, XP_ZA_DOBRA, XP_ZA_LEKCJE, odznaki, poziom_gracza, temat_dnia,
+                                    uloz_lekcje, xp_za_lekcje)
+from interview_english.fiszki import Karta
+
+DZIS = date(2026, 12, 19)
+
+SLOWKA = pd.DataFrame({
+    "slowo": [f"w{i}" for i in range(10)] + ["to give up", "to look for"],
+    "tlumaczenie": [f"s{i}" for i in range(10)] + ["poddawać się", "szukać"],
+    "przyklad": [f"I like w{i}." for i in range(10)] + ["Never give up.", "I am looking for a job."],
+    "kategoria": ["praca"] * 12, "poziom": ["B1"] * 12, "rozdzial": ["O1"] * 10 + ["O10"] * 2,
+})
+GRAMATYKA = pd.DataFrame({
+    "temat": ["Past Simple"] * 4 + ["Passive"] * 4 + ["Słowotwórstwo"] * 2,
+    "poziom": ["A2"] * 10,
+    "zdanie": [f"zdanie {i} ____." for i in range(10)],
+    "odpowiedz": [f"o{i}" for i in range(10)],
+    "podpowiedz": [""] * 8 + ["DECIDE", "IMPROVE"],
+})
+ZDANIA = pd.DataFrame({"pl": [f"pl{i}" for i in range(5)], "en": [f"en{i}" for i in range(5)],
+                       "kategoria": ["rozmowa"] * 5, "poziom": ["B1"] * 5})
+
+
+def test_poziom_gracza_kazdy_kolejny_wymaga_wiecej_xp():
+    assert poziom_gracza(0) == (1, 0, 100)
+    assert poziom_gracza(99) == (1, 99, 100)
+    assert poziom_gracza(100) == (2, 0, 150)
+    assert poziom_gracza(120) == (2, 20, 150)
+    assert poziom_gracza(250) == (3, 0, 200)
+
+
+def test_temat_dnia_najpierw_nowy_potem_najslabszy():
+    tematy = ["Past Simple", "Passive", "Articles"]
+    assert temat_dnia(tematy, {"Past Simple": (5, 5)}) == "Passive"
+    assert temat_dnia(tematy, {"Past Simple": (9, 10), "Passive": (3, 10), "Articles": (5, 10)}) == "Passive"
+    assert temat_dnia([], {}) is None
+
+
+def test_lekcja_ma_wszystkie_rodzaje_zadan():
+    lekcja = uloz_lekcje(SLOWKA, GRAMATYKA, ZDANIA, {}, DZIS, {}, random.Random(1))
+    rodzaje = [z.rodzaj for z in lekcja]
+    assert rodzaje.count("slowko") == 5
+    assert rodzaje.count("gramatyka") == 3
+    assert rodzaje.count("zdanie") == 3
+    assert rodzaje.count("slowotworstwo") == 1
+    assert rodzaje.count("phrasal") == 1
+    gram = [z for z in lekcja if z.rodzaj == "gramatyka"]
+    assert len({z.temat for z in gram}) == 1 and gram[0].temat != "Słowotwórstwo"
+    slowo = next(z for z in lekcja if z.rodzaj == "slowotworstwo")
+    assert slowo.podpowiedz in {"DECIDE", "IMPROVE"}  # słowo-klucz jak w B2 First
+    phrasal = next(z for z in lekcja if z.rodzaj == "phrasal")
+    assert phrasal.odpowiedz in {"to give up", "to look for"}
+    assert all(z.odpowiedz != phrasal.odpowiedz for z in lekcja if z.rodzaj == "slowko")
+
+
+def test_najpierw_zalegle_powtorki_slowek():
+    karty = {"w7": Karta("w7", 1, 1, 2.5, date(2026, 12, 18)), "w8": Karta("w8", 1, 6, 2.5, date(2026, 12, 30))}
+    lekcja = uloz_lekcje(SLOWKA, GRAMATYKA, ZDANIA, karty, DZIS, {}, random.Random(2))
+    slowka = [z.odpowiedz for z in lekcja if z.rodzaj == "slowko"]
+    assert slowka[0] == "w7"  # zaległa powtórka pierwsza
+    assert "w8" not in slowka  # jeszcze nie jej termin
+
+
+def test_xp_za_lekcje():
+    assert xp_za_lekcje(0, 13) == XP_ZA_LEKCJE
+    assert xp_za_lekcje(10, 13) == 10 * XP_ZA_DOBRA + XP_ZA_LEKCJE
+    assert xp_za_lekcje(13, 13) == 13 * XP_ZA_DOBRA + 2 * XP_ZA_LEKCJE  # bez błędów: podwójna premia
+
+
+def test_odznaki():
+    wynik = odznaki(seria=7, opanowane=5, xp=1200, lekcje=1)
+    zdobyte = {o.nazwa for o in wynik if o.zdobyta}
+    assert "Tydzień z rzędu" in zdobyte and "Pierwsza lekcja" in zdobyte and "1000 XP" in zdobyte
+    assert "100 słówek" not in zdobyte
+    assert len(wynik) == len(ODZNAKI)
+    assert all(o.opis for o in wynik)
+
+
+def test_opis_lekcji_tylko_z_dostepnymi_zadaniami():
+    from interview_english.dzis import opis_lekcji
+
+    lekcja = uloz_lekcje(SLOWKA, GRAMATYKA, ZDANIA, {}, DZIS, {}, random.Random(1))
+    opis = opis_lekcji(lekcja)
+    assert "5 słówek" in opis and "1 zadanie ze słowotwórstwa" in opis
+    bez = uloz_lekcje(SLOWKA, GRAMATYKA[GRAMATYKA["temat"] != "Słowotwórstwo"], ZDANIA, {}, DZIS, {}, random.Random(1))
+    assert "słowotwórstwa" not in opis_lekcji(bez)

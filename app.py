@@ -21,6 +21,8 @@ przeladuj_zmienione(dict(sys.modules), "interview_english.")
 
 from interview_english.fiszki import Karta, do_powtorki, ocen
 from interview_english.materialy import POZIOMY, TEMATY, cwiczenia, do_poziomu, postep_rozdzialow, wczytaj
+from interview_english.baza import liczba_lekcji, suma_xp, xp_dnia, zapisz_xp
+from interview_english.dzis import odznaki, opis_lekcji, poziom_gracza, uloz_lekcje, xp_za_lekcje
 from interview_english.baza import kursor, moje_odpowiedzi, najlepsze, polacz, wyniki, zapisz_wynik, wczytaj_karty, zapisz_karte, zapisz_moja, zapisz_odpowiedz
 from interview_english.korekta import popraw
 from interview_english.wymowa import SKRYPT_ODSLUCHU, przycisk_bez_ramki
@@ -146,6 +148,13 @@ st.markdown(f"""<style>
   /* puste kontenery ze stylami i skryptem nie zostawiają odstępu */
   [data-testid="stElementContainer"]:has(> [data-testid="stHtml"] > script:only-child),
   [data-testid="stElementContainer"]:has(> [data-testid="stMarkdown"] style) {{ display: none; }}
+  /* ekran Dziś: odznaki jak naklejki w zeszycie, zdobyte zakreślone */
+  .odznaki {{ display: flex; flex-wrap: wrap; gap: .45rem; margin: .4rem 0 1rem; }}
+  .odznaka {{ border: 1px dashed {m["linia"]}; border-radius: 3px; padding: .3rem .65rem; font-size: .88rem; color: {m["przygaszony"]}; }}
+  .stApp .odznaka.ma {{ background: {m["zakreslacz"]}; border: 1px solid {m["zakreslacz"]}; color: {m["na_zakreslaczu"]}; font-weight: 600; }}
+  .stApp .lekcja-plan {{ color: {m["przygaszony"]}; margin: .2rem 0 .8rem; line-height: 1.6; }}
+  .st-key-l_start button {{ background: {m["zakreslacz"]}; border-color: {m["zakreslacz"]}; min-height: 3.2rem; }}
+  .st-key-l_start button p {{ color: {m["na_zakreslaczu"]} !important; font-weight: 600; font-size: 1.05rem; }}
   button.sluchaj {{ background: none; border: 1px solid {m["linia"]}; color: {m["tekst"]}; border-radius: 3px;
       padding: .4rem 1rem; font: 500 .95rem Figtree, system-ui, sans-serif; cursor: pointer; min-height: 2.5rem; margin: .2rem 0; }}
   button.sluchaj:hover {{ border-color: {m["tekst"]}; }}
@@ -992,6 +1001,134 @@ st.markdown(f'<p class="pasek">Seria: <b>{_p["seria"]}</b> dni · dziś <b>{_p["
             unsafe_allow_html=True)
 
 
+ETYKIETY_ZADAN = {"slowko": "Słówko: napisz po angielsku", "gramatyka": "Gramatyka", "zdanie": "Powiedz po angielsku na głos",
+                  "slowotworstwo": "Słowotwórstwo: utwórz słowo od podanego (jak w B2 First)", "phrasal": "Phrasal verb: napisz po angielsku"}
+
+
+def ekran_dzis() -> None:
+    """Start dnia: poziom gracza, XP, odznaki i lekcja dnia jednym przyciskiem."""
+    q = st.session_state
+    if "l_zadania" in q:
+        lekcja_dnia()
+        return
+    xp = suma_xp(con)
+    lvl, w_poziomie, potrzeba = poziom_gracza(xp)
+    lekcje = liczba_lekcji(con)
+    opanowane = sum(1 for k, v in karty.items() if ":" not in k and v.interwal >= 21)
+    st.markdown(f'<div class="kafle"><div><b>{lvl}</b>poziom gracza</div><div><b>{xp_dnia(con, dzis)}</b>XP dziś</div>'
+                f'<div><b>{_p["seria"]}</b>dni z rzędu</div><div><b>{lekcje}</b>lekcji</div></div>', unsafe_allow_html=True)
+    st.progress(w_poziomie / potrzeba, text=f"Do poziomu {lvl + 1}: {w_poziomie} / {potrzeba} XP")
+
+    st.markdown("#### Lekcja dnia")
+    # lekcję układamy już tutaj, żeby opis mówił, co w niej naprawdę jest (słowotwórstwo dopiero od B2)
+    if q.get("l_plan_poziom") != (poziom, lekcje):
+        q.l_plan = uloz_lekcje(slowka, gramatyka, zdania, karty, dzis, wyniki_gramatyki(con), random.Random())
+        q.l_plan_poziom = (poziom, lekcje)
+    st.markdown(f'<p class="lekcja-plan">{html.escape(opis_lekcji(q.l_plan))}</p>', unsafe_allow_html=True)
+    if st.button("Zacznij lekcję dnia", key="l_start", width="stretch"):
+        q.l_zadania = q.pop("l_plan")
+        q.pop("l_plan_poziom", None)
+        q.l_nr, q.l_dobre, q.l_ostatnia, q.l_odkryte, q.l_xp = 0, 0, None, False, None
+        q.l_odznaki_przed = {o.nazwa for o in odznaki(_p["seria"], opanowane, xp, lekcje) if o.zdobyta}
+        st.rerun()
+
+    st.markdown("#### Odznaki")
+    lista = odznaki(_p["seria"], opanowane, xp, lekcje)
+    st.markdown('<div class="odznaki">' + "".join(
+        f'<span class="odznaka{" ma" if o.zdobyta else ""}" title="{html.escape(o.opis)}">{html.escape(o.nazwa)}</span>'
+        for o in lista) + "</div>", unsafe_allow_html=True)
+    st.caption(f"Zdobyte: {sum(o.zdobyta for o in lista)} z {len(lista)}. Na komputerze najedź na odznakę, żeby zobaczyć warunek.")
+
+
+def lekcja_dnia() -> None:
+    q = st.session_state
+    zadania = q.l_zadania
+    if q.l_ostatnia:
+        dobra, tekst = q.l_ostatnia
+        st.markdown(f'<p class="{"wynik-ok" if dobra else "wynik-zle"}">{"Dobrze" if dobra else "Źle. Poprawnie"}: '
+                    f'{html.escape(tekst)}</p>', unsafe_allow_html=True)
+
+    if q.l_nr >= len(zadania):
+        koniec_lekcji()
+        return
+
+    z = zadania[q.l_nr]
+    st.progress(q.l_nr / len(zadania), text=f"Zadanie {q.l_nr + 1} z {len(zadania)}")
+    etykieta = ETYKIETY_ZADAN[z.rodzaj] + (f" · {z.temat}" if z.rodzaj == "gramatyka" else "")
+    podpowiedz = f'<p class="ex">{html.escape(z.podpowiedz)}</p>' if z.podpowiedz and z.rodzaj == "gramatyka" else ""
+    if z.rodzaj == "slowotworstwo":
+        tresc = f'<p class="zdanie">{html.escape(z.tresc)}</p><p class="en">{html.escape(z.podpowiedz)}</p>'
+    elif z.rodzaj == "gramatyka":
+        tresc = f'<p class="zdanie">{html.escape(z.tresc)}</p>'
+    else:
+        tresc = f'<p class="pl">{html.escape(z.tresc)}</p>'
+    st.markdown(f'<div class="karta"><span class="kat">{etykieta}</span>{tresc}{podpowiedz}</div>', unsafe_allow_html=True)
+
+    def dalej(dobra: bool, tekst: str) -> None:
+        q.l_dobre += dobra
+        q.l_ostatnia, q.l_odkryte = (dobra, tekst), False
+        q.l_nr += 1
+        st.rerun()
+
+    if z.rodzaj == "zdanie":  # mówienie: najpierw na głos, potem wzór i uczciwa samoocena
+        if not q.l_odkryte:
+            st.caption("Powiedz zdanie na głos, dopiero potem sprawdź wzór.")
+            if st.button("Pokaż wzór", key=f"l_pokaz{q.l_nr}", width="stretch"):
+                q.l_odkryte = True
+                st.rerun()
+            return
+        st.markdown(f'<div class="karta"><p class="en">{html.escape(z.odpowiedz)}</p></div>', unsafe_allow_html=True)
+        posluchaj(z.odpowiedz)
+        a, b = st.columns(2)
+        for kolumna, (napis, ok) in ((a, ("Powiedziałem dobrze", True)), (b, ("Jeszcze nie", False))):
+            if kolumna.button(napis, key=f"l_ocena{q.l_nr}{ok}", width="stretch"):
+                zapisz_odpowiedz(con, f"zdania:{z.odpowiedz}", "lekcja_zdania", ok)
+                dalej(ok, z.odpowiedz)
+        return
+
+    with st.form(f"l{q.l_nr}", clear_on_submit=True, border=False):
+        odp = st.text_input("Twoja odpowiedź", autocomplete="off")
+        if st.form_submit_button("Sprawdź", width="stretch"):
+            literowki = z.rodzaj in ("slowko", "phrasal")
+            dobra = sprawdz(odp, z.odpowiedz, literowki=literowki)
+            if z.rodzaj == "slowko":  # słówka z lekcji to te same karty SM-2 co w fiszkach
+                nowa = ocen(karty.get(z.odpowiedz, Karta(z.odpowiedz)), 4 if dobra else 1, dzis)
+                karty[z.odpowiedz] = nowa
+                zapisz_karte(con, nowa)
+                zapisz_odpowiedz(con, z.odpowiedz, "fiszki", dobra, 4 if dobra else 1)
+                tekst = f"{z.tresc} → {z.odpowiedz}"
+            elif z.rodzaj == "phrasal":
+                zapisz_odpowiedz(con, z.odpowiedz, "pl_en", dobra)
+                tekst = f"{z.tresc} → {z.odpowiedz}. {z.przyklad}"
+            else:
+                zapisz_odpowiedz(con, f"gramatyka:{z.temat}", "gramatyka", dobra)
+                tekst = z.tresc.replace("____", z.odpowiedz.split("/")[0].strip())
+            dalej(dobra, tekst)
+
+
+def koniec_lekcji() -> None:
+    q = st.session_state
+    if q.l_xp is None:  # XP zapisujemy raz, także gdy strona się odświeży
+        q.l_xp = xp_za_lekcje(q.l_dobre, len(q.l_zadania))
+        zapisz_xp(con, "lekcja", q.l_xp)
+    xp = suma_xp(con)
+    opanowane = sum(1 for k, v in karty.items() if ":" not in k and v.interwal >= 21)
+    nowe = [o for o in odznaki(_p["seria"], opanowane, xp, liczba_lekcji(con))
+            if o.zdobyta and o.nazwa not in q.l_odznaki_przed]
+    bez_bledu = q.l_dobre == len(q.l_zadania)
+    st.markdown(f'<div class="karta"><span class="kat">Lekcja ukończona</span><p class="pl">+{q.l_xp} XP</p>'
+                f'<p class="ex">{q.l_dobre} z {len(q.l_zadania)} dobrze'
+                f'{". Bez błędu, podwójna premia!" if bez_bledu else ". Błędne słówka wrócą jutro w powtórkach."}</p></div>',
+                unsafe_allow_html=True)
+    if nowe:
+        st.markdown("Nowe odznaki: " + "".join(f'<span class="odznaka ma">{html.escape(o.nazwa)}</span> ' for o in nowe),
+                    unsafe_allow_html=True)
+    if st.button("Wróć do ekranu Dziś", key="l_koniec", width="stretch"):
+        for k in ("l_zadania", "l_ostatnia"):
+            q.pop(k, None)
+        st.rerun()
+
+
 def zapamietaj_sekcje() -> None:
     # kliknięcie wybranej już sekcji odznacza ją w kontrolce; wtedy zostajemy tam, gdzie byliśmy
     if st.session_state.sekcja is None:
@@ -1006,7 +1143,9 @@ sekcja = st.segmented_control("Sekcja", list(SEKCJE), key="sekcja", on_change=za
                               label_visibility="collapsed") or st.session_state.ostatnia_sekcja
 st.query_params["sekcja"] = do_adresu(sekcja)
 
-if sekcja == "Kurs":
+if sekcja == "Dziś":
+    ekran_dzis()
+elif sekcja == "Kurs":
     kurs()
 elif sekcja == "Czytanie":
     czytanie()

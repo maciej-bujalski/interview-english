@@ -1,0 +1,145 @@
+"""Ekran „Dziś”: lekcja dnia jednym przyciskiem, punkty XP, poziom gracza i odznaki (jak w Duolingo).
+
+Lekcja miesza wszystko po trochu: powtórki słówek (SM-2), jeden temat gramatyki, zdania do powiedzenia na głos,
+jedno zadanie ze słowotwórstwa (słowo-klucz jak w B2 First) i jeden phrasal verb.
+"""
+
+import random
+from dataclasses import dataclass
+from datetime import date
+
+import pandas as pd
+
+from interview_english.fiszki import Karta, do_powtorki
+
+XP_ZA_DOBRA = 10
+XP_ZA_LEKCJE = 20
+ROZDZIAL_PHRASAL = "O10"
+SLOWOTWORSTWO = "Słowotwórstwo"
+ILE = {"slowko": 5, "gramatyka": 3, "zdanie": 3, "slowotworstwo": 1, "phrasal": 1}
+
+
+@dataclass(frozen=True)
+class Zadanie:
+    rodzaj: str  # slowko / gramatyka / zdanie / slowotworstwo / phrasal
+    tresc: str  # to, co widać (po polsku albo zdanie z luką)
+    odpowiedz: str
+    podpowiedz: str = ""
+    przyklad: str = ""  # pokazywany po odpowiedzi
+    temat: str = ""  # gramatyka: temat; słówko: klucz karty SM-2
+
+
+@dataclass(frozen=True)
+class Odznaka:
+    nazwa: str
+    opis: str
+    zdobyta: bool
+
+
+# nazwa, opis, warunek na (seria, opanowane, xp, lekcje)
+ODZNAKI = [
+    ("Pierwsza lekcja", "Ukończ pierwszą lekcję dnia", lambda s, o, x, l: l >= 1),
+    ("3 dni z rzędu", "Ucz się trzy dni pod rząd", lambda s, o, x, l: s >= 3),
+    ("Tydzień z rzędu", "Seria 7 dni", lambda s, o, x, l: s >= 7),
+    ("Miesiąc z rzędu", "Seria 30 dni", lambda s, o, x, l: s >= 30),
+    ("10 lekcji", "Ukończ 10 lekcji dnia", lambda s, o, x, l: l >= 10),
+    ("50 lekcji", "Ukończ 50 lekcji dnia", lambda s, o, x, l: l >= 50),
+    ("10 słówek", "10 słówek opanowanych (powtórka co 21+ dni)", lambda s, o, x, l: o >= 10),
+    ("100 słówek", "100 słówek opanowanych", lambda s, o, x, l: o >= 100),
+    ("500 słówek", "500 słówek opanowanych", lambda s, o, x, l: o >= 500),
+    ("1000 XP", "Zbierz 1000 punktów", lambda s, o, x, l: x >= 1000),
+    ("5000 XP", "Zbierz 5000 punktów", lambda s, o, x, l: x >= 5000),
+]
+
+
+def poziom_gracza(xp: int) -> tuple[int, int, int]:
+    """(poziom, XP zdobyte w tym poziomie, XP potrzebne na cały poziom). Poziom 1 to 100 XP, każdy kolejny o 50 więcej."""
+    poziom, potrzeba = 1, 100
+    while xp >= potrzeba:
+        xp -= potrzeba
+        poziom, potrzeba = poziom + 1, potrzeba + 50
+    return poziom, xp, potrzeba
+
+
+def temat_dnia(dostepne: list[str], wyniki: dict[str, tuple[int, int]]) -> str | None:
+    """Pierwszy temat jeszcze nie ćwiczony (w kolejności nauki), a gdy wszystkie były: ten z najniższym wynikiem."""
+    if not dostepne:
+        return None
+    nowe = [t for t in dostepne if t not in wyniki]
+    if nowe:
+        return nowe[0]
+    return min(dostepne, key=lambda t: wyniki[t][0] / wyniki[t][1])
+
+
+def xp_za_lekcje(dobre: int, wszystkie: int) -> int:
+    """Punkty za dobre odpowiedzi plus premia za ukończenie; lekcja bez błędu daje podwójną premię."""
+    premia = 2 * XP_ZA_LEKCJE if wszystkie and dobre == wszystkie else XP_ZA_LEKCJE
+    return dobre * XP_ZA_DOBRA + premia
+
+
+def uloz_lekcje(slowka: pd.DataFrame, gramatyka: pd.DataFrame, zdania: pd.DataFrame, karty: dict[str, Karta],
+                dzis: date, wyniki_gram: dict[str, tuple[int, int]], los: random.Random) -> list[Zadanie]:
+    zadania: list[Zadanie] = []
+
+    # phrasal verb: najpierw wybieramy go, żeby nie pojawił się drugi raz wśród słówek
+    phrasal = slowka[slowka["rozdzial"] == ROZDZIAL_PHRASAL]
+    p = None
+    if len(phrasal):
+        p = phrasal.sample(1, random_state=_ziarno(los)).iloc[0]
+
+    # słówka: zaległe powtórki SM-2 (najstarsze pierwsze), dopełnione nowymi kartami
+    pula = slowka[slowka["slowo"] != (p["slowo"] if p is not None else None)].set_index("slowo")
+    karty_puli = [karty.get(s, Karta(s)) for s in pula.index]
+    do_nauki = do_powtorki(karty_puli, dzis)
+    zalegle = sorted((k for k in do_nauki if k.termin is not None), key=lambda k: k.termin)
+    nowe = [k for k in do_nauki if k.termin is None]
+    los.shuffle(nowe)
+    for k in (zalegle + nowe)[:ILE["slowko"]]:
+        w = pula.loc[k.slowo]
+        zadania.append(Zadanie("slowko", w["tlumaczenie"], k.slowo, przyklad=w["przyklad"], temat=k.slowo))
+
+    # gramatyka: jeden temat dnia, 3 zdania z luką
+    bez_slowotw = gramatyka[gramatyka["temat"] != SLOWOTWORSTWO]
+    dostepne = list(dict.fromkeys(bez_slowotw["temat"]))
+    temat = temat_dnia(dostepne, wyniki_gram)
+    if temat:
+        z_tematu = bez_slowotw[bez_slowotw["temat"] == temat]
+        for w in z_tematu.sample(min(ILE["gramatyka"], len(z_tematu)), random_state=_ziarno(los)).itertuples():
+            zadania.append(Zadanie("gramatyka", w.zdanie, w.odpowiedz, w.podpowiedz or "", temat=temat))
+
+    # zdania do powiedzenia na głos: samoocena po odkryciu wzoru
+    for w in zdania.sample(min(ILE["zdanie"], len(zdania)), random_state=_ziarno(los)).itertuples():
+        zadania.append(Zadanie("zdanie", w.pl, w.en))
+
+    # słowotwórstwo: zdanie z luką i słowo-klucz wielkimi literami (format B2 First Part 3)
+    slowotw = gramatyka[gramatyka["temat"] == SLOWOTWORSTWO]
+    for w in slowotw.sample(min(ILE["slowotworstwo"], len(slowotw)), random_state=_ziarno(los)).itertuples():
+        zadania.append(Zadanie("slowotworstwo", w.zdanie, w.odpowiedz, w.podpowiedz, temat=SLOWOTWORSTWO))
+
+    if p is not None:
+        zadania.append(Zadanie("phrasal", p["tlumaczenie"], p["slowo"], przyklad=p["przyklad"], temat=p["slowo"]))
+    return zadania
+
+
+def _ziarno(los: random.Random) -> int:
+    """Ziarno dla pandas.sample z naszego generatora: ta sama lekcja dla tego samego ziarna (testy)."""
+    return los.randrange(2**32)
+
+
+def odznaki(seria: int, opanowane: int, xp: int, lekcje: int) -> list[Odznaka]:
+    return [Odznaka(n, o, bool(w(seria, opanowane, xp, lekcje))) for n, o, w in ODZNAKI]
+
+
+OPISY = {"slowko": "{n} słówek (najpierw powtórki)", "gramatyka": "{n} zdania z gramatyki z jednego tematu",
+         "zdanie": "{n} zdania do powiedzenia na głos", "slowotworstwo": "{n} zadanie ze słowotwórstwa",
+         "phrasal": "{n} phrasal verb"}
+
+
+def opis_lekcji(zadania: list[Zadanie]) -> str:
+    """Opis lekcji z tym, co naprawdę w niej jest (np. słowotwórstwo jest dopiero od poziomu B2)."""
+    ile: dict[str, int] = {}
+    for z in zadania:
+        ile[z.rodzaj] = ile.get(z.rodzaj, 0) + 1
+    czesci = [OPISY[r].format(n=n) for r, n in ile.items()]
+    lista = ", ".join(czesci[:-1]) + " i " + czesci[-1] if len(czesci) > 1 else "".join(czesci)
+    return f"Około 10 minut: {lista}. Za każdą dobrą odpowiedź {XP_ZA_DOBRA} XP, za ukończenie premia, a bez błędu podwójna."

@@ -2,6 +2,8 @@
 
 Aplikacja do nauki angielskiego pod rozmowy rekrutacyjne na stanowiska analityka danych, inżyniera danych i data scientista.
 Trzy poziomy (A2, B1, B2), a w nich:
+- **Dziś** (ekran startowy): lekcja dnia jednym przyciskiem, ok. 10 minut: powtórki słówek (SM-2), jeden temat gramatyki,
+  zdania do powiedzenia na głos, słowotwórstwo jak w B2 First i phrasal verb; punkty XP, poziom gracza, seria dni i odznaki,
 - **Czytanie**: 30 tekstów z życia i z pracy (A2–B2) z pytaniami do zrozumienia, słowniczkiem i odsłuchem,
 - **Pisownia**: 70 słów, w których najczęściej robi się błędy (necessary, receive, Wednesday...) ze słuchu i z powtórkami SM-2,
   33 ćwiczenia z reguł (stop → stopped, study → studied, make → making) i pisanie całych zdań; błędne litery podświetlone,
@@ -85,11 +87,12 @@ Darmowe aplikacje na Streamlit Cloud usypiają po kilku dniach bez użycia; wted
 - `src/interview_english/mowa.py`: rozpoznawanie mowy, ocena wymowy, tempo mówienia
 - `src/interview_english/korektor.py`: korekta przez LanguageTool i zaznaczanie błędów w tekście
 - `src/interview_english/egzamin.py`: układanie egzaminu poziomu
+- `src/interview_english/dzis.py`: lekcja dnia (zaległe powtórki najpierw, temat gramatyki jeszcze nie ćwiczony albo najsłabszy), XP, poziom gracza, odznaki
 - `src/interview_english/materialy.py`: wczytanie materiałów, filtr poziomu (wybrany i niższe), losowanie ćwiczeń
 - `src/interview_english/fiszki.py`: algorytm SM-2. Ocena 0-5 po każdej odpowiedzi zmienia współczynnik łatwości
   i odstęp do następnej powtórki (1 dzień, 6 dni, potem odstęp × łatwość). Ocena poniżej 3 zaczyna kartę od nowa.
-- `src/interview_english/baza.py`: DuckDB z dwiema tabelami: `karty` (stan SM-2 każdego słowa) i `odpowiedzi`
-  (każda odpowiedź z fiszek i quizu). Lokalnie plik `dane/nauka.duckdb`, w chmurze ta sama baza w MotherDuck
+- `src/interview_english/baza.py`: DuckDB z tabelami `karty` (stan SM-2 każdego słowa), `odpowiedzi`
+  (każda odpowiedź z fiszek i quizu), `xp` (punkty za lekcje) i innymi. Lokalnie plik `dane/nauka.duckdb`, w chmurze ta sama baza w MotherDuck
   (wystarczy zmienna `MOTHERDUCK_TOKEN`), więc telefon, tablet i komputer mają wspólne postępy.
 - `src/interview_english/eksport.py`: zapytania SQL w DuckDB → `powerbi/dane/*.csv` (odpowiedzi, podsumowanie dzienne
   po kategoriach, status każdego słowa: nowe / w nauce / opanowane)
