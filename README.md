@@ -15,6 +15,10 @@ Trzy poziomy (A2, B1, B2), a w nich:
   (praca, codzienne, emocje). Powtórki SM-2 w zdaniach z luką (forma czasownika musi się zgadzać), wybór znaczenia
   (błędne odpowiedzi z tą samą partykułą), zamiana zwykłego czasownika na phrasal verb (cancel → call off) i lista
   z filtrem; przy każdym wzór z miejscem na dopełnienie (turn sth off), czy jest rozdzielny i co znaczy partykuła,
+- **B2 First, Use of English** (40 zestawów, 10 na każdą część): Part 1 (wybór jednego z 4 słów), Part 2 (jedno słowo
+  w lukę), Part 3 (słowotwórstwo w tekście) i Part 4 (przekształcenia 2–5 słów ze słowem-kluczem, 2 punkty za zdanie
+  i 1 za połowę, skróty liczone jak dwa słowa); punktacja jak na egzaminie, porady do każdej części, wyjaśnienie
+  po polsku przy każdym błędzie, próbny test 36 punktów na 45 minut z zegarem i historią prób,
 - **Czytanie**: 30 tekstów z życia i z pracy (A2–B2) z pytaniami do zrozumienia, słowniczkiem i odsłuchem,
 - **Pisownia**: 70 słów, w których najczęściej robi się błędy (necessary, receive, Wednesday...) ze słuchu i z powtórkami SM-2,
   33 ćwiczenia z reguł (stop → stopped, study → studied, make → making) i pisanie całych zdań; błędne litery podświetlone,
@@ -103,6 +107,8 @@ Darmowe aplikacje na Streamlit Cloud usypiają po kilku dniach bez użycia; wted
 - `src/interview_english/podrecznik.py`: lekcje podręcznika (`dane/podrecznik.csv`); zadania brane z istniejących plików
   według zakresu lekcji (najpierw z jej poziomu, przy zbyt małej puli także z niższych), rozłączne ćwiczenia i test,
   odblokowanie lekcji, XP za test
+- `src/interview_english/b2first.py`: zestawy B2 First (`dane/b2first.json`, luki [1]–[8] w tekście), ocena każdej części,
+  punktacja Part 4 po połówkach, liczenie słów jak Cambridge, układanie próbnego testu (najpierw nierobione zestawy), zegar
 - `src/interview_english/dzis.py`: lekcja dnia (zaległe powtórki najpierw, temat gramatyki jeszcze nie ćwiczony albo najsłabszy), XP, poziom gracza, odznaki
 - `src/interview_english/materialy.py`: wczytanie materiałów, filtr poziomu (wybrany i niższe), losowanie ćwiczeń
 - `src/interview_english/fiszki.py`: algorytm SM-2. Ocena 0-5 po każdej odpowiedzi zmienia współczynnik łatwości

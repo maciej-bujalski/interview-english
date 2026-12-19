@@ -1,7 +1,7 @@
 """Interview English: słówka, gramatyka i zdania do nauki angielskiego (rozmowy rekrutacyjne w danych i na co dzień)."""
 
 from dataclasses import replace
-from datetime import date
+from datetime import date, datetime, timedelta
 
 import html
 import os
@@ -25,6 +25,8 @@ from interview_english.baza import liczba_lekcji, suma_xp, xp_dnia, zapisz_xp
 from interview_english import slowotworstwo as sl
 from interview_english import phrasal as pv
 from interview_english import podrecznik as pd_
+from interview_english import b2first as b2
+from interview_english.b2first import SKRYPT_ZEGARA
 from interview_english.dzis import odznaki, opis_lekcji, poziom_gracza, uloz_lekcje, xp_za_lekcje
 from interview_english.baza import kursor, moje_odpowiedzi, najlepsze, polacz, wyniki, zapisz_wynik, wczytaj_karty, zapisz_karte, zapisz_moja, zapisz_odpowiedz
 from interview_english.korekta import popraw
@@ -153,6 +155,8 @@ st.markdown(f"""<style>
   [data-testid="stElementContainer"]:has(> [data-testid="stMarkdown"] style) {{ display: none; }}
   /* słowotwórstwo: luka podkreślona zakreślaczem, słowo-klucz jak naklejka nad zdaniem */
   .luka {{ border-bottom: 2px solid {m["zakreslacz"]}; padding: 0 .2rem; }}
+  .stApp .luka b.nr {{ font: 600 .78rem Figtree, system-ui, sans-serif; color: {m["przygaszony"]}; }}
+  article.tekst.b2 .luka {{ white-space: nowrap; }}
   .stApp .klucz {{ display: inline-block; margin: .1rem 0 .3rem; padding: .15rem .55rem; border: 1px dashed {m["linia"]}; border-radius: 3px;
       font: 600 .9rem Figtree, system-ui, sans-serif; letter-spacing: .05em; color: {m["tekst"]}; }}
   /* ekran Dziś: odznaki jak naklejki w zeszycie, zdobyte zakreślone */
@@ -167,8 +171,8 @@ st.markdown(f"""<style>
   table.spis tr.zamknieta td {{ color: {m["przygaszony"]}; opacity: .55; }}
   table.spis .zal {{ background: {m["zakreslacz"]}; color: {m["na_zakreslaczu"]}; padding: 0 .3rem; border-radius: 2px; font-weight: 600; }}
   .karta.pulapka::before {{ background: {m["zle"]}; }}
-  .st-key-pd_dalej button, .st-key-pd_start button {{ background: {m["zakreslacz"]}; border-color: {m["zakreslacz"]}; min-height: 3rem; }}
-  .st-key-pd_dalej button p, .st-key-pd_start button p {{ color: {m["na_zakreslaczu"]} !important; font-weight: 600; }}
+  .st-key-pd_dalej button, .st-key-pd_start button, .st-key-b2_dalej button, .st-key-b2_start button {{ background: {m["zakreslacz"]}; border-color: {m["zakreslacz"]}; min-height: 3rem; }}
+  .st-key-pd_dalej button p, .st-key-pd_start button p, .st-key-b2_dalej button p, .st-key-b2_start button p {{ color: {m["na_zakreslaczu"]} !important; font-weight: 600; }}
   button.sluchaj {{ background: none; border: 1px solid {m["linia"]}; color: {m["tekst"]}; border-radius: 3px;
       padding: .4rem 1rem; font: 500 .95rem Figtree, system-ui, sans-serif; cursor: pointer; min-height: 2.5rem; margin: .2rem 0; }}
   button.sluchaj:hover {{ border-color: {m["tekst"]}; }}
@@ -1660,6 +1664,185 @@ def koniec_testu(w: dict, stan: dict, lekcje) -> None:
     b.button("Wróć do teorii", key="pd_teoria", width="stretch", on_click=lambda: q.pop("pd_stan", None))
 
 
+def b2_zadania(z: dict, klucz: str) -> list:
+    """Tekst (albo zdania z Part 4) i pola na odpowiedzi; wywoływane wewnątrz st.form, więc pisanie nie odświeża strony."""
+    part, odp = z["part"], []
+    if part == 4:
+        for n, l in enumerate(z["luki"], 1):
+            st.markdown(f'<div class="karta"><span class="kat">{n}</span><p class="zdanie">{html.escape(l["zdanie"])}</p>'
+                        f'<span class="klucz">{html.escape(l["klucz"])}</span>'
+                        f'<p class="zdanie">{html.escape(l["poczatek"])} <span class="luka">{"&nbsp;" * 10}</span> '
+                        f'{html.escape(l["koniec"])}</p></div>', unsafe_allow_html=True)
+            odp.append(st.text_input(f"Odpowiedź {n} (2–5 słów)", key=f"{klucz}_{n}", autocomplete="off"))
+        return odp
+    st.markdown(f'<article class="tekst b2"><h3>{html.escape(z["tytul"])}</h3>{b2.tekst_html(z["tekst"])}</article>',
+                unsafe_allow_html=True)
+    for n, l in enumerate(z["luki"], 1):
+        if part == 1:
+            odp.append(st.radio(f"Luka {n}", range(4), index=None, horizontal=True, key=f"{klucz}_{n}",
+                                format_func=lambda k, l=l: f'{"ABCD"[k]}  {l["opcje"][k]}'))
+        else:
+            etykieta = f"Luka {n} · {l['slowo']}" if part == 3 else f"Luka {n}"
+            odp.append(st.text_input(etykieta, key=f"{klucz}_{n}", autocomplete="off"))
+    return odp
+
+
+def b2_wyjasnienie(part: int, l: dict) -> str:
+    if part == 3:
+        z = sl.zasada(l["odpowiedz"], l["czesc"], afiksy)
+        regula = f' · {z["afiks"]}: {z["zasada"]}' if z else ""
+        return f'potrzebny {sl.NAZWY[l["czesc"]]}{regula}'
+    return l["wyjasnienie"]
+
+
+def b2_omowienie(z: dict, odp: list) -> int:
+    """Po sprawdzeniu: tekst z poprawnymi odpowiedziami i lista luk z wyjaśnieniem przy błędach. Zwraca punkty."""
+    part = z["part"]
+    punkty, za_luki = b2.ocen(z, odp)
+    if part != 4:
+        wpisane = {n: b2.poprawna(part, l) for n, l in enumerate(z["luki"], 1)}
+        st.markdown(f'<article class="tekst b2"><h3>{html.escape(z["tytul"])}</h3>{b2.tekst_html(z["tekst"], wpisane)}</article>',
+                    unsafe_allow_html=True)
+    wiersze = []
+    for n, (l, o, p) in enumerate(zip(z["luki"], odp, za_luki), 1):
+        twoja = (l["opcje"][o] if o is not None else "") if part == 1 else (o or "").strip()
+        max_l = b2.PUNKTY_ZA_LUKE[part]
+        klasa = "wynik-ok" if p == max_l else "wynik-zle"
+        zdanie = (f'<br><small>{html.escape(l["poczatek"])} <b>{html.escape(b2.poprawna(part, l))}</b> '
+                  f'{html.escape(l["koniec"])}</small>') if part == 4 else ""
+        if p == max_l:
+            opis = f'<span class="{klasa}">dobrze</span> {html.escape(b2.poprawna(part, l))}'
+        else:
+            opis = (f'<span class="{klasa}">{p} / {max_l}</span> ' if part == 4 else f'<span class="{klasa}">źle</span> ')
+            opis += (f'Ty: {html.escape(twoja or "—")} · poprawnie: <b>{html.escape(b2.poprawna(part, l))}</b>'
+                     f'<br><small>{html.escape(b2_wyjasnienie(part, l))}</small>')
+        wiersze.append(f'<tr><td class="prawo">{n}</td><td>{opis}{zdanie}</td></tr>')
+    st.markdown(f'<table class="lista">{"".join(wiersze)}</table>', unsafe_allow_html=True)
+    return punkty
+
+
+def b2_first() -> None:
+    """B2 First, Use of English: cztery części jak na egzaminie i próbny test na czas."""
+    tryb = st.segmented_control("Część", ["Part 1", "Part 2", "Part 3", "Part 4", "Próbny test"], default="Part 1",
+                                key="b2_tryb", label_visibility="collapsed") or "Part 1"
+    if tryb == "Próbny test":
+        b2_proba()
+    else:
+        b2_cwiczenie(int(tryb[-1]))
+
+
+def b2_cwiczenie(part: int) -> None:
+    q = st.session_state
+    info = b2.PARTY[part]
+    zestawy = [z for z in b2.wczytaj_zestawy() if z["part"] == part]
+    best = najlepsze(con, "b2first")
+    st.markdown(f"#### {info['nazwa']}")
+    st.caption(info["polecenie"])
+    with st.expander("Jak to rozwiązywać"):
+        st.markdown("".join(f"- {p}\n" for p in info["porady"]))
+
+    def etykieta(i: int) -> str:
+        z = zestawy[i]
+        wynik = best.get(z["id"])
+        return f'{i + 1}. {z["tytul"]}' + ("" if wynik is None else f"   najlepiej {round(100 * wynik)} %")
+
+    i = st.selectbox("Zestaw", range(len(zestawy)), format_func=etykieta, key=f"b2_wybor{part}")
+    z = zestawy[i]
+    klucz = f"b2_{z['id']}"
+    if f"{klucz}_odp" not in q:
+        with st.form(f"{klucz}_form", border=False):
+            odp = b2_zadania(z, klucz)
+            if st.form_submit_button("Sprawdź", width="stretch"):
+                punkty, _ = b2.ocen(z, odp)
+                maks = b2.maks_punktow(z)
+                zapisz_wynik(con, "b2first", z["id"], punkty, maks)
+                zapisz_xp(con, "b2first", b2.xp_za_zestaw(punkty, maks))
+                q[f"{klucz}_odp"] = odp
+                st.rerun()
+        return
+
+    odp, maks = q[f"{klucz}_odp"], b2.maks_punktow(z)
+    punkty = b2.ocen(z, odp)[0]
+    st.markdown(f'<div class="kafle"><div><b>{punkty} / {maks}</b>punktów</div><div><b>{b2.procent(punkty, maks)}</b>wynik</div>'
+                f'<div><b>+{b2.xp_za_zestaw(punkty, maks)}</b>XP</div></div>', unsafe_allow_html=True)
+    b2_omowienie(z, odp)
+
+    def nastepny() -> None:
+        q.pop(f"{klucz}_odp", None)
+        q[f"b2_wybor{part}"] = (i + 1) % len(zestawy)
+
+    a, b_ = st.columns(2)
+    a.button("Następny zestaw", key="b2_dalej", width="stretch", type="primary", on_click=nastepny)
+    b_.button("Rozwiąż jeszcze raz", key="b2_znowu", width="stretch", on_click=lambda: q.pop(f"{klucz}_odp", None))
+
+
+def b2_proba() -> None:
+    q = st.session_state
+    st.markdown("#### Próbny test Use of English")
+    zestawy = {z["id"]: z for z in b2.wczytaj_zestawy()}
+    if "b2_proba" not in q:
+        st.markdown(f"Cztery części po kolei, jak na egzaminie: 8 + 8 + 8 luk i 6 przekształceń, razem 36 punktów. "
+                    f"Masz **{b2.CZAS_PROBY} minut**. Zestawy wybierane są spośród tych, których jeszcze nie robiłeś.")
+        if st.button("Zacznij test", key="b2_start", width="stretch", type="primary"):
+            proba = b2.uloz_probe(list(zestawy.values()), set(najlepsze(con, "b2first")), random.Random())
+            q.b2_proba = {"ids": [z["id"] for z in proba], "start": datetime.now(), "odp": None}
+            st.rerun()
+        b2_historia_prob()
+        return
+
+    p = q.b2_proba
+    proba = [zestawy[i] for i in p["ids"]]
+    if p["odp"] is None:
+        koniec = p["start"] + timedelta(minutes=b2.CZAS_PROBY)
+        zostalo = b2.pozostalo(p["start"], datetime.now())
+        zegar = (f'<p class="pasek">Koniec o <b>{koniec:%H:%M}</b> · zostało <b class="zegar" data-koniec="{int(koniec.timestamp() * 1000)}">'
+                 f'{zostalo // 60}:{zostalo % 60:02d}</b></p>')
+        st.html(zegar + SKRYPT_ZEGARA, unsafe_allow_javascript=True)
+        with st.form("b2_proba_form", border=False):
+            odp = []
+            for z in proba:
+                info = b2.PARTY[z["part"]]
+                st.markdown(f"#### {info['nazwa']}")
+                st.caption(info["polecenie"])
+                odp.append(b2_zadania(z, f"b2p_{z['id']}"))
+            st.html(zegar)  # drugi zegar przy przycisku: pierwszy znika przy przewijaniu długiego testu
+            if st.form_submit_button("Zakończ i sprawdź", width="stretch"):
+                p["odp"], p["czas"] = odp, datetime.now()
+                suma = maks = 0
+                for z, o in zip(proba, odp):
+                    pkt = b2.ocen(z, o)[0]
+                    zapisz_wynik(con, "b2first", z["id"], pkt, b2.maks_punktow(z))
+                    suma, maks = suma + pkt, maks + b2.maks_punktow(z)
+                zapisz_wynik(con, "b2first_proba", "Use of English", suma, maks)
+                zapisz_xp(con, "b2first", b2.xp_za_zestaw(suma, maks))
+                st.rerun()
+        return
+
+    wyniki_partow = [(z, b2.ocen(z, o)[0], b2.maks_punktow(z)) for z, o in zip(proba, p["odp"])]
+    suma, maks = sum(w[1] for w in wyniki_partow), sum(w[2] for w in wyniki_partow)
+    minuty = round((p["czas"] - p["start"]).total_seconds() / 60)
+    st.markdown(f'<div class="karta"><span class="kat">Wynik próbnego testu</span><p class="pl">{suma} / {maks} · {b2.procent(suma, maks)}</p>'
+                f'<p class="ex">{b2.ocena_slowna(suma / maks)}</p>'
+                f'<p class="ex">Czas: {minuty} min z {b2.CZAS_PROBY}{" (po czasie)" if minuty > b2.CZAS_PROBY else ""}.</p></div>'
+                + '<div class="kafle">' + "".join(f'<div><b>{pkt} / {mx}</b>Part {z["part"]}</div>' for z, pkt, mx in wyniki_partow)
+                + '</div>', unsafe_allow_html=True)
+    for z, o in zip(proba, p["odp"]):
+        with st.expander(f'{b2.PARTY[z["part"]]["nazwa"]}: omówienie'):
+            b2_omowienie(z, o)
+    st.button("Nowy test", key="b2_nowa", width="stretch", on_click=lambda: q.pop("b2_proba", None))
+    b2_historia_prob()
+
+
+def b2_historia_prob() -> None:
+    w = wyniki(con)
+    w = w[w["rodzaj"] == "b2first_proba"].head(10)
+    if len(w):
+        wiersze = "".join(f'<tr><td>{r.czas:%d.%m.%Y %H:%M}</td><td class="prawo">{r.dobre} / {r.wszystkie}</td>'
+                          f'<td class="prawo">{b2.procent(r.dobre, r.wszystkie)}</td></tr>' for r in w.itertuples())
+        st.markdown(f'**Poprzednie próby**<table class="lista"><tr><th>kiedy</th><th class="prawo">punkty</th>'
+                    f'<th class="prawo">wynik</th></tr>{wiersze}</table>', unsafe_allow_html=True)
+
+
 def zapamietaj_sekcje() -> None:
     # kliknięcie wybranej już sekcji odznacza ją w kontrolce; wtedy zostajemy tam, gdzie byliśmy
     if st.session_state.sekcja is None:
@@ -1711,6 +1894,8 @@ elif sekcja == "Rozmowa":
         probna_rozmowa()
 elif sekcja == "Egzamin":
     egzamin()
+elif sekcja == "B2 First":
+    b2_first()
 else:
     postepy(_p)
 # ustawienia zapamiętane w adresie, żeby przetrwały odświeżenie strony

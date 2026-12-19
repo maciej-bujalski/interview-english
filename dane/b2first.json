@@ -1,0 +1,2776 @@
+[
+ {
+  "id": "P1-01",
+  "part": 1,
+  "tytul": "Working from home",
+  "tekst": "When Anna started working from home, she thought it would be easy. However, she soon [1] to realise that it required a lot of self-discipline. Without colleagues around, it was tempting to [2] breaks whenever she felt like it.\n\nTo [3] her productivity, she decided to set clear working hours. She also [4] a corner of her flat into a small office. After a few weeks, the changes began to [5] off. She was finishing tasks ahead of schedule and felt far less stressed. Her manager [6] notice of her progress and asked her to share her tips with the team.\n\nAnna now believes that working from home is a [7] of habit rather than willpower, and she would not [8] her new routine for anything.",
+  "luki": [
+   {
+    "opcje": [
+     "turned",
+     "brought",
+     "went",
+     "came"
+    ],
+    "poprawna": 3,
+    "wyjasnienie": "come to realise: z czasem zrozumieć"
+   },
+   {
+    "opcje": [
+     "take",
+     "give",
+     "do",
+     "make"
+    ],
+    "poprawna": 0,
+    "wyjasnienie": "take a break: zrobić sobie przerwę (nie make)"
+   },
+   {
+    "opcje": [
+     "boost",
+     "rise",
+     "arise",
+     "gain"
+    ],
+    "poprawna": 0,
+    "wyjasnienie": "boost productivity: zwiększyć wydajność; rise i arise nie mają dopełnienia"
+   },
+   {
+    "opcje": [
+     "came",
+     "grew",
+     "turned",
+     "became"
+    ],
+    "poprawna": 2,
+    "wyjasnienie": "turn something into something: przerobić coś na coś"
+   },
+   {
+    "opcje": [
+     "set",
+     "put",
+     "give",
+     "pay"
+    ],
+    "poprawna": 3,
+    "wyjasnienie": "pay off: opłacić się, przynieść efekt"
+   },
+   {
+    "opcje": [
+     "gave",
+     "paid",
+     "took",
+     "made"
+    ],
+    "poprawna": 2,
+    "wyjasnienie": "take notice of: zauważyć, zwrócić uwagę"
+   },
+   {
+    "opcje": [
+     "fact",
+     "thing",
+     "matter",
+     "point"
+    ],
+    "poprawna": 2,
+    "wyjasnienie": "a matter of habit: kwestia nawyku"
+   },
+   {
+    "opcje": [
+     "trade",
+     "spend",
+     "sell",
+     "pay"
+    ],
+    "poprawna": 0,
+    "wyjasnienie": "I wouldn't trade it for anything: nie zamieniłbym tego na nic"
+   }
+  ]
+ },
+ {
+  "id": "P1-02",
+  "part": 1,
+  "tytul": "A career in data",
+  "tekst": "Ten years ago, few people had heard of data analysts. Today, companies of all sizes [1] on them to make sense of the information they collect. The job is not only about numbers, though. A good analyst needs to [2] questions that matter to the business and explain the results in plain language.\n\nMany people [3] up working with data almost by accident. They start in sales or finance, become curious about the figures and gradually [4] new skills such as SQL. Employers tend to [5] more attention to practical experience than to formal qualifications, so a portfolio of real projects can make a big [6].\n\nIt is also worth keeping up to [7] with new tools, as the field changes quickly. For those who enjoy solving problems, it is hard to [8] a more rewarding career.",
+  "luki": [
+   {
+    "opcje": [
+     "trust",
+     "rely",
+     "believe",
+     "need"
+    ],
+    "poprawna": 1,
+    "wyjasnienie": "rely on: polegać na; trust bez on, believe in"
+   },
+   {
+    "opcje": [
+     "tell",
+     "make",
+     "ask",
+     "say"
+    ],
+    "poprawna": 2,
+    "wyjasnienie": "ask questions: zadawać pytania"
+   },
+   {
+    "opcje": [
+     "complete",
+     "end",
+     "close",
+     "stop"
+    ],
+    "poprawna": 1,
+    "wyjasnienie": "end up doing: skończyć jako, w końcu zacząć coś robić"
+   },
+   {
+    "opcje": [
+     "earn",
+     "achieve",
+     "acquire",
+     "reach"
+    ],
+    "poprawna": 2,
+    "wyjasnienie": "acquire skills: zdobyć umiejętności; achieve a goal, reach a target"
+   },
+   {
+    "opcje": [
+     "pay",
+     "make",
+     "take",
+     "put"
+    ],
+    "poprawna": 0,
+    "wyjasnienie": "pay attention to: zwracać uwagę na"
+   },
+   {
+    "opcje": [
+     "outcome",
+     "effect",
+     "result",
+     "difference"
+    ],
+    "poprawna": 3,
+    "wyjasnienie": "make a difference: mieć znaczenie, zmienić sytuację"
+   },
+   {
+    "opcje": [
+     "pace",
+     "speed",
+     "time",
+     "date"
+    ],
+    "poprawna": 3,
+    "wyjasnienie": "keep up to date with: być na bieżąco"
+   },
+   {
+    "opcje": [
+     "imagine",
+     "think",
+     "suppose",
+     "expect"
+    ],
+    "poprawna": 0,
+    "wyjasnienie": "hard to imagine: trudno sobie wyobrazić; think wymaga of"
+   }
+  ]
+ },
+ {
+  "id": "P1-03",
+  "part": 1,
+  "tytul": "Learning a language as an adult",
+  "tekst": "Many adults believe they are too old to learn a new language, but research [1] a different story. Adults often make faster progress than children at the beginning, because they can [2] grammar rules and use learning strategies.\n\nThe real challenge is to stay motivated. It is easy to give [3] when progress seems slow. Experts [4] setting small, realistic goals, such as learning ten words a day. It also [5] to practise regularly rather than for hours once a week. Speaking with native speakers, even if you make mistakes, helps you [6] confidence.\n\nAbove [7], it is important to enjoy the process. Watching films or reading articles on topics you are interested in will [8] learning feel less like hard work.",
+  "luki": [
+   {
+    "opcje": [
+     "tells",
+     "says",
+     "speaks",
+     "talks"
+    ],
+    "poprawna": 0,
+    "wyjasnienie": "tell a different story: pokazywać coś innego (stałe wyrażenie)"
+   },
+   {
+    "opcje": [
+     "realise",
+     "imagine",
+     "conclude",
+     "understand"
+    ],
+    "poprawna": 3,
+    "wyjasnienie": "understand rules: rozumieć zasady"
+   },
+   {
+    "opcje": [
+     "back",
+     "over",
+     "up",
+     "off"
+    ],
+    "poprawna": 2,
+    "wyjasnienie": "give up: poddać się"
+   },
+   {
+    "opcje": [
+     "persuade",
+     "recommend",
+     "insist",
+     "encourage"
+    ],
+    "poprawna": 1,
+    "wyjasnienie": "recommend + -ing; insist on, persuade sb to, encourage sb to"
+   },
+   {
+    "opcje": [
+     "supports",
+     "assists",
+     "helps",
+     "aids"
+    ],
+    "poprawna": 2,
+    "wyjasnienie": "it helps to do something: pomaga, warto"
+   },
+   {
+    "opcje": [
+     "build",
+     "make",
+     "do",
+     "rise"
+    ],
+    "poprawna": 0,
+    "wyjasnienie": "build confidence: budować pewność siebie"
+   },
+   {
+    "opcje": [
+     "all",
+     "everything",
+     "each",
+     "most"
+    ],
+    "poprawna": 0,
+    "wyjasnienie": "above all: przede wszystkim"
+   },
+   {
+    "opcje": [
+     "make",
+     "cause",
+     "force",
+     "allow"
+    ],
+    "poprawna": 0,
+    "wyjasnienie": "make something feel: sprawić, że coś wydaje się; cause, allow, force wymagają to"
+   }
+  ]
+ },
+ {
+  "id": "P1-04",
+  "part": 1,
+  "tytul": "The rise of online shopping",
+  "tekst": "Online shopping has changed the way we buy almost everything. With just a few clicks, customers can [1] prices from dozens of shops and have products delivered to their door. For many people, the biggest [2] is convenience: there is no need to queue or carry heavy bags.\n\nHowever, the trend has also [3] to new problems. Delivery vans add to traffic in city centres, and a large number of parcels are [4] back because customers change their minds. To [5] with these challenges, some companies now offer parcel lockers, where customers can pick up orders at a time that [6] them.\n\nLockers reduce the number of failed deliveries and [7] down on costs. Whether this will be enough to [8] the environmental impact of online shopping remains to be seen.",
+  "luki": [
+   {
+    "opcje": [
+     "match",
+     "compare",
+     "contrast",
+     "measure"
+    ],
+    "poprawna": 1,
+    "wyjasnienie": "compare prices: porównywać ceny"
+   },
+   {
+    "opcje": [
+     "interest",
+     "advantage",
+     "gain",
+     "profit"
+    ],
+    "poprawna": 1,
+    "wyjasnienie": "the biggest advantage: największa zaleta"
+   },
+   {
+    "opcje": [
+     "resulted",
+     "caused",
+     "brought",
+     "led"
+    ],
+    "poprawna": 3,
+    "wyjasnienie": "lead to: prowadzić do; result in, bring about, cause bez to"
+   },
+   {
+    "opcje": [
+     "put",
+     "sent",
+     "given",
+     "made"
+    ],
+    "poprawna": 1,
+    "wyjasnienie": "send back: odesłać"
+   },
+   {
+    "opcje": [
+     "deal",
+     "solve",
+     "face",
+     "handle"
+    ],
+    "poprawna": 0,
+    "wyjasnienie": "deal with: radzić sobie z; solve, handle, face bez with"
+   },
+   {
+    "opcje": [
+     "suits",
+     "fits",
+     "matches",
+     "agrees"
+    ],
+    "poprawna": 0,
+    "wyjasnienie": "a time that suits you: pora, która ci odpowiada"
+   },
+   {
+    "opcje": [
+     "bring",
+     "cut",
+     "turn",
+     "put"
+    ],
+    "poprawna": 1,
+    "wyjasnienie": "cut down on: ograniczać"
+   },
+   {
+    "opcje": [
+     "reduce",
+     "decline",
+     "fall",
+     "sink"
+    ],
+    "poprawna": 0,
+    "wyjasnienie": "reduce the impact: zmniejszyć wpływ; fall, sink, decline nie mają dopełnienia"
+   }
+  ]
+ },
+ {
+  "id": "P1-05",
+  "part": 1,
+  "tytul": "A city on two wheels",
+  "tekst": "Copenhagen is often [1] as one of the most bicycle-friendly cities in the world. More than half of its residents cycle to work or school every day, whatever the weather. This did not happen by [2]. Over several decades, the city has [3] heavily in cycle lanes, bridges and parking spaces for bikes. As a [4], cycling is often the quickest way to get around.\n\nLocal politicians also [5] that cycling brings many benefits: it keeps people fit, reduces air pollution and [6] the city money on road repairs. Visitors are usually impressed by how [7] the system works. Other cities are now trying to follow Copenhagen's [8], although changing people's habits takes time.",
+  "luki": [
+   {
+    "opcje": [
+     "said",
+     "named",
+     "called",
+     "described"
+    ],
+    "poprawna": 3,
+    "wyjasnienie": "be described as: być określanym jako; called i named bez as"
+   },
+   {
+    "opcje": [
+     "risk",
+     "fortune",
+     "chance",
+     "hazard"
+    ],
+    "poprawna": 2,
+    "wyjasnienie": "by chance: przypadkiem"
+   },
+   {
+    "opcje": [
+     "paid",
+     "spent",
+     "invested",
+     "put"
+    ],
+    "poprawna": 2,
+    "wyjasnienie": "invest in: inwestować w; spend on"
+   },
+   {
+    "opcje": [
+     "outcome",
+     "result",
+     "effect",
+     "reason"
+    ],
+    "poprawna": 1,
+    "wyjasnienie": "as a result: w rezultacie"
+   },
+   {
+    "opcje": [
+     "argue",
+     "talk",
+     "debate",
+     "discuss"
+    ],
+    "poprawna": 0,
+    "wyjasnienie": "argue that: twierdzić, przekonywać; discuss bez that"
+   },
+   {
+    "opcje": [
+     "keeps",
+     "saves",
+     "protects",
+     "spares"
+    ],
+    "poprawna": 1,
+    "wyjasnienie": "save somebody money: zaoszczędzić komuś pieniędzy"
+   },
+   {
+    "opcje": [
+     "gently",
+     "softly",
+     "lightly",
+     "smoothly"
+    ],
+    "poprawna": 3,
+    "wyjasnienie": "work smoothly: działać sprawnie, bez zakłóceń"
+   },
+   {
+    "opcje": [
+     "sample",
+     "instance",
+     "specimen",
+     "example"
+    ],
+    "poprawna": 3,
+    "wyjasnienie": "follow somebody's example: iść za czyimś przykładem"
+   }
+  ]
+ },
+ {
+  "id": "P1-06",
+  "part": 1,
+  "tytul": "Job interviews",
+  "tekst": "Preparing for a job interview can make a real [1] to the result. Before the interview, find [2] as much as you can about the company: its products, its customers and its plans. Think about the questions you are [3] to be asked and practise your answers out loud.\n\nOn the day, [4] sure you arrive a few minutes early. It is often said that you never get a second [5] to make a first impression, so dress appropriately and greet the interviewer with a smile. During the interview, do not [6] to ask for a moment to think before answering a difficult question. Interviewers prefer a thoughtful answer to a quick one that [7] the point.\n\nAt the end, ask one or two questions of your own; this shows that you are genuinely [8] in the job.",
+  "luki": [
+   {
+    "opcje": [
+     "distinction",
+     "contrast",
+     "difference",
+     "variety"
+    ],
+    "poprawna": 2,
+    "wyjasnienie": "make a difference to: mieć wpływ na"
+   },
+   {
+    "opcje": [
+     "out",
+     "up",
+     "over",
+     "about"
+    ],
+    "poprawna": 0,
+    "wyjasnienie": "find out: dowiedzieć się"
+   },
+   {
+    "opcje": [
+     "possible",
+     "potential",
+     "likely",
+     "probable"
+    ],
+    "poprawna": 2,
+    "wyjasnienie": "be likely to: prawdopodobnie (tylko likely łączy się z to)"
+   },
+   {
+    "opcje": [
+     "take",
+     "make",
+     "do",
+     "have"
+    ],
+    "poprawna": 1,
+    "wyjasnienie": "make sure: upewnić się"
+   },
+   {
+    "opcje": [
+     "moment",
+     "chance",
+     "period",
+     "occasion"
+    ],
+    "poprawna": 1,
+    "wyjasnienie": "a second chance: druga szansa"
+   },
+   {
+    "opcje": [
+     "wait",
+     "delay",
+     "hesitate",
+     "pause"
+    ],
+    "poprawna": 2,
+    "wyjasnienie": "don't hesitate to: nie wahaj się"
+   },
+   {
+    "opcje": [
+     "fails",
+     "drops",
+     "misses",
+     "loses"
+    ],
+    "poprawna": 2,
+    "wyjasnienie": "miss the point: nie trafić w sedno"
+   },
+   {
+    "opcje": [
+     "eager",
+     "interested",
+     "keen",
+     "attracted"
+    ],
+    "poprawna": 1,
+    "wyjasnienie": "interested in: zainteresowany; keen on, eager to, attracted to"
+   }
+  ]
+ },
+ {
+  "id": "P1-07",
+  "part": 1,
+  "tytul": "Sleep and performance",
+  "tekst": "Most of us know that a good night's sleep makes us feel better, but few people [1] how much it affects our performance at work. Scientists have found that people who sleep less than six hours a night find it harder to [2] on tasks and make more mistakes. Lack of sleep also [3] our mood, making us more likely to lose our [4] with colleagues.\n\nDespite this, many employees regularly [5] sleep to finish projects or answer emails late at night. Some companies have started to take the problem [6]. They encourage staff to switch off their phones in the evening and avoid [7] meetings early in the morning. Small changes like these can have a surprisingly large [8] on wellbeing.",
+  "luki": [
+   {
+    "opcje": [
+     "regard",
+     "realise",
+     "watch",
+     "observe"
+    ],
+    "poprawna": 1,
+    "wyjasnienie": "realise how much: zdawać sobie sprawę, jak bardzo"
+   },
+   {
+    "opcje": [
+     "think",
+     "mind",
+     "attend",
+     "concentrate"
+    ],
+    "poprawna": 3,
+    "wyjasnienie": "concentrate on: skupić się na"
+   },
+   {
+    "opcje": [
+     "results",
+     "involves",
+     "effects",
+     "affects"
+    ],
+    "poprawna": 3,
+    "wyjasnienie": "affect to czasownik (wpływać), effect to zwykle rzeczownik"
+   },
+   {
+    "opcje": [
+     "mood",
+     "anger",
+     "calm",
+     "temper"
+    ],
+    "poprawna": 3,
+    "wyjasnienie": "lose your temper: stracić panowanie nad sobą"
+   },
+   {
+    "opcje": [
+     "sacrifice",
+     "abandon",
+     "quit",
+     "surrender"
+    ],
+    "poprawna": 0,
+    "wyjasnienie": "sacrifice sleep: poświęcać sen"
+   },
+   {
+    "opcje": [
+     "deeply",
+     "seriously",
+     "heavily",
+     "strongly"
+    ],
+    "poprawna": 1,
+    "wyjasnienie": "take something seriously: traktować poważnie"
+   },
+   {
+    "opcje": [
+     "dating",
+     "scheduling",
+     "timing",
+     "listing"
+    ],
+    "poprawna": 1,
+    "wyjasnienie": "schedule a meeting: zaplanować spotkanie"
+   },
+   {
+    "opcje": [
+     "reason",
+     "effect",
+     "result",
+     "affect"
+    ],
+    "poprawna": 1,
+    "wyjasnienie": "have an effect on: mieć wpływ na (rzeczownik effect)"
+   }
+  ]
+ },
+ {
+  "id": "P1-08",
+  "part": 1,
+  "tytul": "Volunteering",
+  "tekst": "Volunteering is a great way to [1] something back to your local community. It can also be good for you. People who volunteer often say it gives them a [2] of purpose and helps them meet people from different backgrounds. There are opportunities to [3] every interest, from helping at animal shelters to teaching children to read.\n\nSome volunteers commit to a few hours a week, while others [4] part in one-off events, such as cleaning up a park. Employers also [5] volunteering highly, because it shows initiative and teamwork.\n\nIf you are thinking of volunteering, start by [6] out what organisations near you need. Be honest about how much time you can [7]; it is better to promise less and do more. Whatever you choose, you are [8] to find the experience rewarding.",
+  "luki": [
+   {
+    "opcje": [
+     "give",
+     "put",
+     "bring",
+     "hand"
+    ],
+    "poprawna": 0,
+    "wyjasnienie": "give something back: odwdzięczyć się, oddać coś społeczności"
+   },
+   {
+    "opcje": [
+     "meaning",
+     "sense",
+     "idea",
+     "thought"
+    ],
+    "poprawna": 1,
+    "wyjasnienie": "a sense of purpose: poczucie sensu"
+   },
+   {
+    "opcje": [
+     "approve",
+     "agree",
+     "belong",
+     "suit"
+    ],
+    "poprawna": 3,
+    "wyjasnienie": "suit every interest: pasować do każdych zainteresowań"
+   },
+   {
+    "opcje": [
+     "have",
+     "make",
+     "get",
+     "take"
+    ],
+    "poprawna": 3,
+    "wyjasnienie": "take part in: brać udział"
+   },
+   {
+    "opcje": [
+     "estimate",
+     "count",
+     "judge",
+     "value"
+    ],
+    "poprawna": 3,
+    "wyjasnienie": "value something highly: wysoko coś cenić"
+   },
+   {
+    "opcje": [
+     "looking",
+     "finding",
+     "searching",
+     "seeking"
+    ],
+    "poprawna": 1,
+    "wyjasnienie": "find out: dowiedzieć się"
+   },
+   {
+    "opcje": [
+     "save",
+     "spare",
+     "keep",
+     "leave"
+    ],
+    "poprawna": 1,
+    "wyjasnienie": "spare time: poświęcić, wygospodarować czas"
+   },
+   {
+    "opcje": [
+     "doubtful",
+     "bound",
+     "possible",
+     "probable"
+    ],
+    "poprawna": 1,
+    "wyjasnienie": "be bound to: na pewno coś się stanie; probable i possible nie łączą się z to"
+   }
+  ]
+ },
+ {
+  "id": "P1-09",
+  "part": 1,
+  "tytul": "The four-day week",
+  "tekst": "In recent years, a growing number of companies have experimented with a four-day working week. The idea is simple: employees work fewer hours but [1] the same salary. Supporters argue that rested workers are more productive and less likely to [2] in sick.\n\nEarly trials seem to [3] this view. In one large study, most of the companies [4] part decided to keep the new schedule after the trial ended. Managers reported that staff wasted less time in meetings and [5] more efficient ways of working.\n\nCritics, on the other [6], point out that the model does not work for every industry. Hospitals and shops, for example, cannot simply close for an extra day. Nevertheless, the results have [7] a lively debate about the future of work, and it seems likely that more firms will [8] the idea a try.",
+  "luki": [
+   {
+    "opcje": [
+     "obtain",
+     "gain",
+     "receive",
+     "win"
+    ],
+    "poprawna": 2,
+    "wyjasnienie": "receive a salary: otrzymywać pensję"
+   },
+   {
+    "opcje": [
+     "call",
+     "get",
+     "fall",
+     "go"
+    ],
+    "poprawna": 0,
+    "wyjasnienie": "call in sick: zgłosić się na zwolnienie"
+   },
+   {
+    "opcje": [
+     "approve",
+     "agree",
+     "support",
+     "accept"
+    ],
+    "poprawna": 2,
+    "wyjasnienie": "support a view: potwierdzać pogląd; agree wymaga with"
+   },
+   {
+    "opcje": [
+     "doing",
+     "making",
+     "taking",
+     "having"
+    ],
+    "poprawna": 2,
+    "wyjasnienie": "take part: brać udział"
+   },
+   {
+    "opcje": [
+     "developed",
+     "rose",
+     "raised",
+     "grew"
+    ],
+    "poprawna": 0,
+    "wyjasnienie": "develop a way of working: wypracować sposób pracy"
+   },
+   {
+    "opcje": [
+     "hand",
+     "part",
+     "side",
+     "way"
+    ],
+    "poprawna": 0,
+    "wyjasnienie": "on the other hand: z drugiej strony"
+   },
+   {
+    "opcje": [
+     "lit",
+     "burned",
+     "sparked",
+     "fired"
+    ],
+    "poprawna": 2,
+    "wyjasnienie": "spark a debate: wywołać dyskusję"
+   },
+   {
+    "opcje": [
+     "take",
+     "give",
+     "make",
+     "have"
+    ],
+    "poprawna": 1,
+    "wyjasnienie": "give something a try: spróbować"
+   }
+  ]
+ },
+ {
+  "id": "P1-10",
+  "part": 1,
+  "tytul": "Customer complaints",
+  "tekst": "No company enjoys receiving complaints, but they can be surprisingly useful. A complaint is often the first [1] that something is wrong with a product or service. Customers who complain are also giving the company a chance to [2] things right. Research shows that when a problem is solved quickly, customers often become more [3] than they were before.\n\nThe key is to respond promptly and avoid [4] the blame on someone else. Staff should listen carefully, apologise and explain what will happen next. It is also important to [5] track of complaints, because repeated problems may [6] to a deeper issue.\n\nSome firms even [7] their customers to give feedback by offering small rewards. In the long [8], treating complaints as an opportunity rather than a threat makes good business sense.",
+  "luki": [
+   {
+    "opcje": [
+     "mark",
+     "print",
+     "sign",
+     "note"
+    ],
+    "poprawna": 2,
+    "wyjasnienie": "a sign that: znak, że"
+   },
+   {
+    "opcje": [
+     "go",
+     "take",
+     "put",
+     "do"
+    ],
+    "poprawna": 2,
+    "wyjasnienie": "put things right: naprawić sytuację"
+   },
+   {
+    "opcje": [
+     "loyal",
+     "true",
+     "honest",
+     "close"
+    ],
+    "poprawna": 0,
+    "wyjasnienie": "loyal customers: lojalni klienci"
+   },
+   {
+    "opcje": [
+     "giving",
+     "putting",
+     "making",
+     "taking"
+    ],
+    "poprawna": 1,
+    "wyjasnienie": "put the blame on: zrzucać winę na"
+   },
+   {
+    "opcje": [
+     "stay",
+     "follow",
+     "hold",
+     "keep"
+    ],
+    "poprawna": 3,
+    "wyjasnienie": "keep track of: śledzić, prowadzić rejestr"
+   },
+   {
+    "opcje": [
+     "show",
+     "point",
+     "direct",
+     "mean"
+    ],
+    "poprawna": 1,
+    "wyjasnienie": "point to: wskazywać na"
+   },
+   {
+    "opcje": [
+     "insist",
+     "suggest",
+     "recommend",
+     "encourage"
+    ],
+    "poprawna": 3,
+    "wyjasnienie": "encourage somebody to do: zachęcać; suggest i recommend nie łączą się z sb to"
+   },
+   {
+    "opcje": [
+     "run",
+     "period",
+     "way",
+     "time"
+    ],
+    "poprawna": 0,
+    "wyjasnienie": "in the long run: na dłuższą metę"
+   }
+  ]
+ },
+ {
+  "id": "P2-01",
+  "part": 2,
+  "tytul": "My first job",
+  "tekst": "I got my first job [1] I was seventeen. It was in a small café near the station, and I worked there every Saturday for almost two years. At first, I found [2] hard to remember all the orders, but I soon got used [3] it. The owner, [4] name was Marco, was patient and kind. He taught me how to make coffee and, more importantly, how to deal with difficult customers.\n\n[5] the pay was low, I enjoyed the job because I met so many interesting people. Looking back, I realise how [6] I learned there. I became more confident and organised, and I learned that every job, no matter [7] small, deserves to be done well. I still visit the café whenever I am in town, and Marco always greets me as if I had never [8].",
+  "luki": [
+   {
+    "odpowiedz": "when",
+    "wyjasnienie": "czas: when I was seventeen"
+   },
+   {
+    "odpowiedz": "it",
+    "wyjasnienie": "find it hard to: it zapowiada dalszą część zdania"
+   },
+   {
+    "odpowiedz": "to",
+    "wyjasnienie": "get used to something: przyzwyczaić się do"
+   },
+   {
+    "odpowiedz": "whose",
+    "wyjasnienie": "whose name: którego imię (zaimek dzierżawczy)"
+   },
+   {
+    "odpowiedz": "although/though/while",
+    "wyjasnienie": "kontrast w jednym zdaniu: although + zdanie"
+   },
+   {
+    "odpowiedz": "much",
+    "wyjasnienie": "how much I learned: jak wiele (niepoliczalne)"
+   },
+   {
+    "odpowiedz": "how",
+    "wyjasnienie": "no matter how small: bez względu na to, jak mały"
+   },
+   {
+    "odpowiedz": "left/gone",
+    "wyjasnienie": "as if I had never left: jakbym nigdy nie wyjechał (Past Perfect)"
+   }
+  ]
+ },
+ {
+  "id": "P2-02",
+  "part": 2,
+  "tytul": "Data in everyday life",
+  "tekst": "Every time you use your phone, you produce data. Apps record where you go, [1] you buy and how long you spend on each screen. Companies use this information to understand [2] customers better and to improve their products. [3] example, a music app can suggest new songs based [4] what you have listened to before.\n\nMost people are happy to share data if they get something useful in return. [5], they also want to know that their information is safe. In many countries, companies must explain clearly how personal data [6] used. Users have the right to ask [7] a copy of their data, or even to have it deleted. As technology develops, questions about privacy are likely to become [8] more important.",
+  "luki": [
+   {
+    "odpowiedz": "what",
+    "wyjasnienie": "what you buy: to, co kupujesz"
+   },
+   {
+    "odpowiedz": "their",
+    "wyjasnienie": "their customers: ich klienci (zaimek dzierżawczy)"
+   },
+   {
+    "odpowiedz": "for",
+    "wyjasnienie": "for example: na przykład"
+   },
+   {
+    "odpowiedz": "on",
+    "wyjasnienie": "based on: na podstawie"
+   },
+   {
+    "odpowiedz": "however/nevertheless/nonetheless",
+    "wyjasnienie": "kontrast na początku zdania: However,"
+   },
+   {
+    "odpowiedz": "is",
+    "wyjasnienie": "strona bierna: data is used"
+   },
+   {
+    "odpowiedz": "for",
+    "wyjasnienie": "ask for something: prosić o coś"
+   },
+   {
+    "odpowiedz": "even/ever/much/far/still",
+    "wyjasnienie": "wzmocnienie stopnia wyższego: even more important"
+   }
+  ]
+ },
+ {
+  "id": "P2-03",
+  "part": 2,
+  "tytul": "The history of the bicycle",
+  "tekst": "The bicycle is [1] of the most popular inventions in history. The first models, which appeared in the early nineteenth century, had no pedals at all: riders had to push themselves along [2] their feet. Pedals were added several decades later, but early bicycles were still heavy and uncomfortable.\n\n[3] was not until the 1880s that the 'safety bicycle', with two wheels of the same size, was invented. It was [4] much easier to ride than earlier models that cycling quickly became a craze. For the first time, ordinary people could travel long distances without [5] to pay for a horse or a train ticket.\n\nThe bicycle also gave women more independence, [6] helped to change attitudes in society. Today, there are more than a billion bicycles in the world, and [7] number keeps growing as cities look for cleaner ways [8] travel.",
+  "luki": [
+   {
+    "odpowiedz": "one",
+    "wyjasnienie": "one of the most: jeden z najbardziej"
+   },
+   {
+    "odpowiedz": "with",
+    "wyjasnienie": "with their feet: za pomocą stóp"
+   },
+   {
+    "odpowiedz": "it",
+    "wyjasnienie": "It was not until ... that: dopiero w"
+   },
+   {
+    "odpowiedz": "so",
+    "wyjasnienie": "so much easier ... that: tak dużo łatwiejszy, że"
+   },
+   {
+    "odpowiedz": "having",
+    "wyjasnienie": "po przyimku without forma -ing: without having to"
+   },
+   {
+    "odpowiedz": "which",
+    "wyjasnienie": "which odnosi się do całego poprzedniego zdania"
+   },
+   {
+    "odpowiedz": "the/this/that",
+    "wyjasnienie": "the number keeps growing: ta liczba rośnie"
+   },
+   {
+    "odpowiedz": "to",
+    "wyjasnienie": "ways to travel: sposoby, by podróżować"
+   }
+  ]
+ },
+ {
+  "id": "P2-04",
+  "part": 2,
+  "tytul": "Remote teams",
+  "tekst": "Managing a team [1] members work in different countries is not easy. Time zones mean that some people are starting their day [2] others are getting ready for bed. To avoid confusion, successful remote teams agree [3] a few clear rules. For instance, they decide which tools to use for which purpose, and they write [4] important decisions so that nobody misses them.\n\nRegular video calls help, but they should not take [5] the whole day. Many managers also make an effort to build trust. They organise informal online coffee breaks, and [6] possible, they bring the team together in person once or twice a year.\n\nRemote work is here to stay, so learning to manage it well is [7] longer optional. Companies that get it right can hire talented people wherever they live, [8] gives them a real advantage.",
+  "luki": [
+   {
+    "odpowiedz": "whose",
+    "wyjasnienie": "a team whose members: zespół, którego członkowie"
+   },
+   {
+    "odpowiedz": "while/when/as/whereas",
+    "wyjasnienie": "jednocześnie albo kontrast: while others"
+   },
+   {
+    "odpowiedz": "on/upon",
+    "wyjasnienie": "agree on something: uzgodnić coś"
+   },
+   {
+    "odpowiedz": "down",
+    "wyjasnienie": "write down: zapisać"
+   },
+   {
+    "odpowiedz": "up/over",
+    "wyjasnienie": "take up time: zajmować czas"
+   },
+   {
+    "odpowiedz": "where/when/if/whenever/wherever",
+    "wyjasnienie": "where possible: tam, gdzie się da"
+   },
+   {
+    "odpowiedz": "no",
+    "wyjasnienie": "no longer: już nie"
+   },
+   {
+    "odpowiedz": "which",
+    "wyjasnienie": "which odnosi się do całego poprzedniego zdania"
+   }
+  ]
+ },
+ {
+  "id": "P2-05",
+  "part": 2,
+  "tytul": "Healthy eating at work",
+  "tekst": "It is easy to eat badly at work. When you are busy, a chocolate bar or a packet of crisps seems [1] the quickest solution. However, what we eat during the day has a big effect [2] our energy and concentration. Nutritionists recommend planning meals in advance, [3] that you are not tempted by unhealthy snacks.\n\nPreparing lunch at home does not have to take long; [4] simple salad or sandwich is often enough. Drinking plenty of water is just [5] important as eating well, because even mild dehydration can make us feel tired. Some companies now provide fresh fruit for their staff, and others have [6] up healthy cafés. [7] you work in an office or on a building site, small changes can make [8] big difference.",
+  "luki": [
+   {
+    "odpowiedz": "like",
+    "wyjasnienie": "seem like + rzeczownik: wydawać się czymś"
+   },
+   {
+    "odpowiedz": "on",
+    "wyjasnienie": "an effect on: wpływ na"
+   },
+   {
+    "odpowiedz": "so",
+    "wyjasnienie": "so that: żeby"
+   },
+   {
+    "odpowiedz": "a",
+    "wyjasnienie": "a simple salad: przedimek przed policzalnym w liczbie pojedynczej"
+   },
+   {
+    "odpowiedz": "as",
+    "wyjasnienie": "just as important as: równie ważny jak"
+   },
+   {
+    "odpowiedz": "set/opened",
+    "wyjasnienie": "set up: założyć, otworzyć"
+   },
+   {
+    "odpowiedz": "whether",
+    "wyjasnienie": "whether ... or: czy ... czy"
+   },
+   {
+    "odpowiedz": "a",
+    "wyjasnienie": "make a big difference: stałe wyrażenie z przedimkiem"
+   }
+  ]
+ },
+ {
+  "id": "P2-06",
+  "part": 2,
+  "tytul": "A trip to remember",
+  "tekst": "Last summer my friends and I decided to travel around Scotland by train. None of us [1] been there before, so we were all excited. We spent the first few days in Edinburgh, [2] we visited the castle and walked up Arthur's Seat. Then we headed north to the Highlands.\n\nThe scenery was [3] beautiful that we kept stopping to take photos. The weather, on the [4] hand, was terrible. It rained almost every day, [5] meant we spent a lot of time in cafés. Despite [6], we had a fantastic time. The people we met were friendly and always willing to help.\n\nIf I [7] the chance, I would go back tomorrow. Next time, though, I will make sure I take a proper raincoat [8] me.",
+  "luki": [
+   {
+    "odpowiedz": "had",
+    "wyjasnienie": "Past Perfect: wcześniej niż wyjazd"
+   },
+   {
+    "odpowiedz": "where",
+    "wyjasnienie": "where: miejsce (w Edynburgu)"
+   },
+   {
+    "odpowiedz": "so",
+    "wyjasnienie": "so beautiful that: tak piękny, że"
+   },
+   {
+    "odpowiedz": "other",
+    "wyjasnienie": "on the other hand: z drugiej strony"
+   },
+   {
+    "odpowiedz": "which",
+    "wyjasnienie": "which odnosi się do całego poprzedniego zdania"
+   },
+   {
+    "odpowiedz": "this/that/it",
+    "wyjasnienie": "despite this: mimo to (despite bez of)"
+   },
+   {
+    "odpowiedz": "had/got",
+    "wyjasnienie": "drugi tryb warunkowy: If I had the chance, I would"
+   },
+   {
+    "odpowiedz": "with",
+    "wyjasnienie": "take something with me: zabrać coś ze sobą"
+   }
+  ]
+ },
+ {
+  "id": "P2-07",
+  "part": 2,
+  "tytul": "Why we procrastinate",
+  "tekst": "Almost everyone puts [1] difficult tasks from time to time. Psychologists say that procrastination is not really about laziness. Instead, it is a way of avoiding unpleasant feelings, [2] as boredom or fear of failure. The problem is that the relief we feel [3] we delay a task does not last long. Soon, the deadline gets closer and we feel even [4] stressed.\n\nOne useful technique is to break a large task into smaller steps. It is much easier to start something if you only have to work on it [5] ten minutes. Another idea is to remove distractions, for example by leaving your phone in another room.\n\n[6] important of all, try not to be too hard on yourself. People [7] forgive themselves for procrastinating are less likely to do it again, [8] may sound surprising.",
+  "luki": [
+   {
+    "odpowiedz": "off",
+    "wyjasnienie": "put off: odkładać na później"
+   },
+   {
+    "odpowiedz": "such",
+    "wyjasnienie": "such as: taki jak"
+   },
+   {
+    "odpowiedz": "when/as/while/whenever",
+    "wyjasnienie": "when we delay: kiedy odkładamy"
+   },
+   {
+    "odpowiedz": "more",
+    "wyjasnienie": "even more stressed: jeszcze bardziej"
+   },
+   {
+    "odpowiedz": "for",
+    "wyjasnienie": "for ten minutes: przez dziesięć minut"
+   },
+   {
+    "odpowiedz": "most",
+    "wyjasnienie": "most important of all: najważniejsze"
+   },
+   {
+    "odpowiedz": "who/that",
+    "wyjasnienie": "people who: ludzie, którzy"
+   },
+   {
+    "odpowiedz": "which",
+    "wyjasnienie": "which odnosi się do całego poprzedniego zdania"
+   }
+  ]
+ },
+ {
+  "id": "P2-08",
+  "part": 2,
+  "tytul": "Museums of the future",
+  "tekst": "Museums are changing. In the past, visitors were expected to look at objects in silence and read long labels. Today, many museums want people to take an active part [1] the experience. Interactive screens, virtual reality and mobile apps allow visitors to explore collections in new ways. Some museums even let people touch objects [2] used to be kept behind glass.\n\nNot everyone is happy about these changes, [3]. Critics worry that technology distracts visitors from the objects [4]. They argue that a museum should be a place for quiet reflection, not entertainment. Supporters reply that interactive displays attract young people [5] would otherwise never visit a museum.\n\n[6] side is right, it is clear that museums have to compete for attention with many other activities. Those that refuse to change may find it hard to survive, [7] those that change too much risk losing [8] makes them special.",
+  "luki": [
+   {
+    "odpowiedz": "in",
+    "wyjasnienie": "take part in: brać udział w"
+   },
+   {
+    "odpowiedz": "that/which",
+    "wyjasnienie": "objects that: przedmioty, które"
+   },
+   {
+    "odpowiedz": "though/however",
+    "wyjasnienie": "though na końcu zdania: jednak"
+   },
+   {
+    "odpowiedz": "themselves",
+    "wyjasnienie": "the objects themselves: same przedmioty"
+   },
+   {
+    "odpowiedz": "who/that",
+    "wyjasnienie": "young people who: młodzi ludzie, którzy"
+   },
+   {
+    "odpowiedz": "whichever",
+    "wyjasnienie": "whichever side: którakolwiek strona"
+   },
+   {
+    "odpowiedz": "while/whereas/but/and",
+    "wyjasnienie": "kontrast dwóch części zdania: while"
+   },
+   {
+    "odpowiedz": "what",
+    "wyjasnienie": "what makes them special: to, co czyni je wyjątkowymi"
+   }
+  ]
+ },
+ {
+  "id": "P2-09",
+  "part": 2,
+  "tytul": "A new hobby",
+  "tekst": "A year ago, I [1] never cooked anything more complicated than pasta. Then, during a long winter, I decided to take [2] cooking as a hobby. I bought a few cookbooks and started trying one new recipe [3] week. My first attempts were not exactly a success: I burned the rice twice and forgot to add salt to a soup.\n\n[4], I did not give up. Gradually, I learned to follow recipes more carefully and to trust my own taste. Now I enjoy cooking for friends, and some of them say my curry is better [5] what they get in restaurants.\n\nCooking has also taught me patience. You cannot rush a good sauce, [6] matter how hungry you are. The best thing about my new hobby is that it helps me relax after work. [7] I am chopping vegetables, I forget about emails and deadlines. I would recommend it to anyone [8] is looking for a way to switch off.",
+  "luki": [
+   {
+    "odpowiedz": "had",
+    "wyjasnienie": "Past Perfect: had never cooked (przed tamtą zimą)"
+   },
+   {
+    "odpowiedz": "up",
+    "wyjasnienie": "take up: zacząć (hobby)"
+   },
+   {
+    "odpowiedz": "a/every/each/per",
+    "wyjasnienie": "one recipe a week: jeden przepis na tydzień"
+   },
+   {
+    "odpowiedz": "however/nevertheless/still",
+    "wyjasnienie": "kontrast z poprzednim zdaniem"
+   },
+   {
+    "odpowiedz": "than",
+    "wyjasnienie": "better than: lepszy niż"
+   },
+   {
+    "odpowiedz": "no",
+    "wyjasnienie": "no matter how: bez względu na to, jak"
+   },
+   {
+    "odpowiedz": "when/while/whenever/as/once",
+    "wyjasnienie": "when I am chopping: kiedy kroję"
+   },
+   {
+    "odpowiedz": "who/that",
+    "wyjasnienie": "anyone who: każdy, kto"
+   }
+  ]
+ },
+ {
+  "id": "P2-10",
+  "part": 2,
+  "tytul": "Learning from mistakes",
+  "tekst": "Nobody likes making mistakes, especially at work. Yet some of the most successful companies in the world actively encourage their employees to experiment, even [1] it means getting things wrong. The reason is simple: if people are afraid of failure, they never try anything new. [2] than hiding mistakes, staff are asked to share [3] with their colleagues, so that everyone can learn from them.\n\nThis approach only works [4] managers set a good example. If a manager blames people every time something goes wrong, the team will soon stop taking risks. It is also important to distinguish [5] careless errors and mistakes that come from trying something new. The first kind should be avoided; the second kind is part of [6] innovation happens.\n\nAs one manager put [7], 'If we are not making mistakes, we are not trying hard [8].'",
+  "luki": [
+   {
+    "odpowiedz": "if/though",
+    "wyjasnienie": "even if: nawet jeśli"
+   },
+   {
+    "odpowiedz": "rather",
+    "wyjasnienie": "rather than: zamiast"
+   },
+   {
+    "odpowiedz": "them",
+    "wyjasnienie": "them = mistakes"
+   },
+   {
+    "odpowiedz": "if/when",
+    "wyjasnienie": "only works if: działa tylko wtedy, gdy"
+   },
+   {
+    "odpowiedz": "between",
+    "wyjasnienie": "distinguish between A and B: odróżniać A od B"
+   },
+   {
+    "odpowiedz": "how",
+    "wyjasnienie": "part of how innovation happens: część tego, jak powstają innowacje"
+   },
+   {
+    "odpowiedz": "it",
+    "wyjasnienie": "as one manager put it: jak to ujął pewien menedżer"
+   },
+   {
+    "odpowiedz": "enough",
+    "wyjasnienie": "hard enough: wystarczająco mocno (enough po przymiotniku)"
+   }
+  ]
+ },
+ {
+  "id": "P3-01",
+  "part": 3,
+  "tytul": "Starting a new job",
+  "tekst": "Starting a new job can be both exciting and stressful. In the first few weeks, there is a lot of new [1] to take in, from company rules to the names of your colleagues. Do not worry if you feel a little [2] at first; this is completely normal. Most employers do not expect new staff to be [3] productive straight away.\n\nIt is a good idea to ask questions whenever something is [4]. Colleagues usually appreciate your [5] to learn. Try to build good [6] with people in other teams too, as you never know when you might need their help. Finally, keep a note of your [7], however small. They will be useful when you have your first [8] review.",
+  "luki": [
+   {
+    "slowo": "INFORM",
+    "odpowiedz": "information",
+    "czesc": "rzeczownik"
+   },
+   {
+    "slowo": "CONFUSE",
+    "odpowiedz": "confused",
+    "czesc": "przymiotnik"
+   },
+   {
+    "slowo": "FULL",
+    "odpowiedz": "fully",
+    "czesc": "przyslowek"
+   },
+   {
+    "slowo": "CLEAR",
+    "odpowiedz": "unclear",
+    "czesc": "przeciwienstwo"
+   },
+   {
+    "slowo": "WILLING",
+    "odpowiedz": "willingness",
+    "czesc": "rzeczownik"
+   },
+   {
+    "slowo": "RELATION",
+    "odpowiedz": "relationships/relations",
+    "czesc": "rzeczownik"
+   },
+   {
+    "slowo": "ACHIEVE",
+    "odpowiedz": "achievements",
+    "czesc": "rzeczownik"
+   },
+   {
+    "slowo": "PERFORM",
+    "odpowiedz": "performance",
+    "czesc": "rzeczownik"
+   }
+  ]
+ },
+ {
+  "id": "P3-02",
+  "part": 3,
+  "tytul": "Electric cars",
+  "tekst": "Electric cars are [1] popular in many countries. One reason is that they are much cheaper to run than [2] cars, especially if owners charge them at home overnight. They are also very quiet, which makes driving in the city more [3].\n\nHowever, there are still some [4]. Many drivers worry about how far they can travel before the battery needs [5]. In some areas, charging points are still [6] rare. Governments are trying to make electric cars more [7] by offering tax breaks and building new charging stations. Experts predict that, within twenty years, petrol cars will have [8] disappeared from our roads.",
+  "luki": [
+   {
+    "slowo": "INCREASE",
+    "odpowiedz": "increasingly",
+    "czesc": "przyslowek"
+   },
+   {
+    "slowo": "TRADITION",
+    "odpowiedz": "traditional",
+    "czesc": "przymiotnik"
+   },
+   {
+    "slowo": "PLEASE",
+    "odpowiedz": "pleasant",
+    "czesc": "przymiotnik"
+   },
+   {
+    "slowo": "ADVANTAGE",
+    "odpowiedz": "disadvantages",
+    "czesc": "przeciwienstwo"
+   },
+   {
+    "slowo": "CHARGE",
+    "odpowiedz": "recharging",
+    "czesc": "czasownik"
+   },
+   {
+    "slowo": "RELATIVE",
+    "odpowiedz": "relatively",
+    "czesc": "przyslowek"
+   },
+   {
+    "slowo": "AFFORD",
+    "odpowiedz": "affordable",
+    "czesc": "przymiotnik"
+   },
+   {
+    "slowo": "COMPLETE",
+    "odpowiedz": "completely",
+    "czesc": "przyslowek"
+   }
+  ]
+ },
+ {
+  "id": "P3-03",
+  "part": 3,
+  "tytul": "The value of reading",
+  "tekst": "Reading for pleasure is one of the most [1] habits a person can have. Studies show that regular readers have a wider vocabulary and better [2] skills. Reading fiction may even make us more [3], because it allows us to see the world through other people's eyes.\n\n[4], many young people say they rarely read books. They prefer short videos and social media posts, which require less [5]. Teachers are trying to change this by letting students [6] their own books instead of reading set texts. Libraries also play an [7] role by organising reading clubs and author visits. Even ten minutes of reading a day can make a [8] difference.",
+  "luki": [
+   {
+    "slowo": "BENEFIT",
+    "odpowiedz": "beneficial",
+    "czesc": "przymiotnik"
+   },
+   {
+    "slowo": "WRITE",
+    "odpowiedz": "writing",
+    "czesc": "rzeczownik"
+   },
+   {
+    "slowo": "UNDERSTAND",
+    "odpowiedz": "understanding",
+    "czesc": "przymiotnik"
+   },
+   {
+    "slowo": "FORTUNATE",
+    "odpowiedz": "unfortunately",
+    "czesc": "przeciwienstwo"
+   },
+   {
+    "slowo": "CONCENTRATE",
+    "odpowiedz": "concentration",
+    "czesc": "rzeczownik"
+   },
+   {
+    "slowo": "CHOICE",
+    "odpowiedz": "choose",
+    "czesc": "czasownik"
+   },
+   {
+    "slowo": "IMPORTANCE",
+    "odpowiedz": "important",
+    "czesc": "przymiotnik"
+   },
+   {
+    "slowo": "NOTICE",
+    "odpowiedz": "noticeable",
+    "czesc": "przymiotnik"
+   }
+  ]
+ },
+ {
+  "id": "P3-04",
+  "part": 3,
+  "tytul": "Working in a team",
+  "tekst": "Most jobs today involve some form of teamwork. A team works best when its members have different skills and [1]. However, differences can also lead to [2]. To avoid problems, it is [3] to agree on clear goals from the start. Each person should know exactly what their [4] are.\n\nGood [5] is essential: team members need to share information and give each other honest feedback. A good team leader encourages everyone to take part in [6] and makes sure that quieter members are not [7]. When a team works well together, the results can be [8] impressive.",
+  "luki": [
+   {
+    "slowo": "PERSONAL",
+    "odpowiedz": "personalities",
+    "czesc": "rzeczownik"
+   },
+   {
+    "slowo": "AGREE",
+    "odpowiedz": "disagreements/disagreement",
+    "czesc": "przeciwienstwo"
+   },
+   {
+    "slowo": "ADVISE",
+    "odpowiedz": "advisable",
+    "czesc": "przymiotnik"
+   },
+   {
+    "slowo": "RESPONSIBLE",
+    "odpowiedz": "responsibilities",
+    "czesc": "rzeczownik"
+   },
+   {
+    "slowo": "COMMUNICATE",
+    "odpowiedz": "communication",
+    "czesc": "rzeczownik"
+   },
+   {
+    "slowo": "DISCUSS",
+    "odpowiedz": "discussions/discussion",
+    "czesc": "rzeczownik"
+   },
+   {
+    "slowo": "LOOK",
+    "odpowiedz": "overlooked",
+    "czesc": "czasownik"
+   },
+   {
+    "slowo": "TRUE",
+    "odpowiedz": "truly",
+    "czesc": "przyslowek"
+   }
+  ]
+ },
+ {
+  "id": "P3-05",
+  "part": 3,
+  "tytul": "A healthy lifestyle",
+  "tekst": "Most of us know what we should do to stay healthy, but turning that knowledge into action is not easy. Regular exercise [1] the heart and improves our mood. Experts say that adults should do at least 150 minutes of exercise a week, which [2] means about twenty minutes a day. Walking quickly to work counts too.\n\nDiet is [3] important. Eating too much sugar and processed food can lead to serious health problems, so it is [4] to cook fresh meals whenever possible. Sleep is another key factor. People who get enough sleep are less likely to suffer from [5] and stress.\n\nFinally, it is important not to [6] the role of friendships. Spending time with people we like is one of the best ways to stay [7] healthy. A healthy lifestyle is not about [8]; it is about making small, steady improvements.",
+  "luki": [
+   {
+    "slowo": "STRONG",
+    "odpowiedz": "strengthens",
+    "czesc": "czasownik"
+   },
+   {
+    "slowo": "BASIC",
+    "odpowiedz": "basically",
+    "czesc": "przyslowek"
+   },
+   {
+    "slowo": "EQUAL",
+    "odpowiedz": "equally",
+    "czesc": "przyslowek"
+   },
+   {
+    "slowo": "SENSE",
+    "odpowiedz": "sensible",
+    "czesc": "przymiotnik"
+   },
+   {
+    "slowo": "ANXIOUS",
+    "odpowiedz": "anxiety",
+    "czesc": "rzeczownik"
+   },
+   {
+    "slowo": "ESTIMATE",
+    "odpowiedz": "underestimate",
+    "czesc": "czasownik"
+   },
+   {
+    "slowo": "MENTAL",
+    "odpowiedz": "mentally",
+    "czesc": "przyslowek"
+   },
+   {
+    "slowo": "PERFECT",
+    "odpowiedz": "perfection",
+    "czesc": "rzeczownik"
+   }
+  ]
+ },
+ {
+  "id": "P3-06",
+  "part": 3,
+  "tytul": "Online learning",
+  "tekst": "Online courses have made education more [1] than ever before. Anyone with an internet connection can study subjects from programming to art history, often for free. This [2] is especially valuable for people who live far from universities or who work full-time.\n\nHowever, studying alone at home requires a lot of [3]. Many learners start a course with great [4] but drop out after a few weeks. One [5] is that online courses often lack the personal contact students get in a classroom. To solve this problem, some platforms now offer live sessions and discussion groups. Others send [6] to students who have not logged in for a while.\n\nResearch suggests that learners who set specific goals are much more likely to finish their courses [7]. Online learning is not for everyone, but for [8] students it can open many doors.",
+  "luki": [
+   {
+    "slowo": "ACCESS",
+    "odpowiedz": "accessible",
+    "czesc": "przymiotnik"
+   },
+   {
+    "slowo": "FLEXIBLE",
+    "odpowiedz": "flexibility",
+    "czesc": "rzeczownik"
+   },
+   {
+    "slowo": "MOTIVATE",
+    "odpowiedz": "motivation/self-motivation",
+    "czesc": "rzeczownik"
+   },
+   {
+    "slowo": "ENTHUSIASTIC",
+    "odpowiedz": "enthusiasm",
+    "czesc": "rzeczownik"
+   },
+   {
+    "slowo": "EXPLAIN",
+    "odpowiedz": "explanation",
+    "czesc": "rzeczownik"
+   },
+   {
+    "slowo": "REMIND",
+    "odpowiedz": "reminders",
+    "czesc": "rzeczownik"
+   },
+   {
+    "slowo": "SUCCESS",
+    "odpowiedz": "successfully",
+    "czesc": "przyslowek"
+   },
+   {
+    "slowo": "DETERMINE",
+    "odpowiedz": "determined",
+    "czesc": "przymiotnik"
+   }
+  ]
+ },
+ {
+  "id": "P3-07",
+  "part": 3,
+  "tytul": "Tourism and the environment",
+  "tekst": "Tourism brings money and jobs to many regions, but it can also cause serious [1] problems. Popular beaches and historic cities are often [2] in summer, which puts pressure on local services. In some places, the number of visitors has become [3]: residents complain about noise, rubbish and rising rents.\n\nSome cities have introduced rules to [4] the number of tourists, such as daily limits or special taxes. Travellers can help too. Choosing trains instead of planes, staying in locally owned hotels and learning about local [5] all make a difference. Many tourists say they would be [6] to pay a little more for holidays that do less harm to the environment.\n\nThe challenge for the industry is to grow in a [7] way, so that future generations can enjoy the same places. [8], there are signs that attitudes are changing.",
+  "luki": [
+   {
+    "slowo": "ENVIRONMENT",
+    "odpowiedz": "environmental",
+    "czesc": "przymiotnik"
+   },
+   {
+    "slowo": "CROWD",
+    "odpowiedz": "overcrowded",
+    "czesc": "przymiotnik"
+   },
+   {
+    "slowo": "BEAR",
+    "odpowiedz": "unbearable",
+    "czesc": "przeciwienstwo"
+   },
+   {
+    "slowo": "RESTRICTION",
+    "odpowiedz": "restrict",
+    "czesc": "czasownik"
+   },
+   {
+    "slowo": "TRADITIONAL",
+    "odpowiedz": "traditions",
+    "czesc": "rzeczownik"
+   },
+   {
+    "slowo": "WILL",
+    "odpowiedz": "willing",
+    "czesc": "przymiotnik"
+   },
+   {
+    "slowo": "SUSTAIN",
+    "odpowiedz": "sustainable",
+    "czesc": "przymiotnik"
+   },
+   {
+    "slowo": "HOPE",
+    "odpowiedz": "hopefully",
+    "czesc": "przyslowek"
+   }
+  ]
+ },
+ {
+  "id": "P3-08",
+  "part": 3,
+  "tytul": "The job market",
+  "tekst": "The job market is changing faster than ever. Automation and artificial intelligence are expected to make some jobs [1], while creating new ones that did not exist a decade ago. For workers, this means that learning cannot stop after school or university.\n\nEmployers increasingly look for [2] who can adapt to new situations and learn new skills quickly. Technical knowledge is important, but so are 'soft skills' such as [3], teamwork and problem-solving. Interestingly, many recruiters say that a candidate's [4] is just as important as their qualifications. People who are curious and open to change tend to do well.\n\nGovernments also have a role to play, by [5] in training programmes for adults. Those who lose their jobs need [6] support to find new careers. Although the future is [7], one thing is clear: the ability to keep learning will be one of the most [8] skills of all.",
+  "luki": [
+   {
+    "slowo": "NECESSARY",
+    "odpowiedz": "unnecessary",
+    "czesc": "przeciwienstwo"
+   },
+   {
+    "slowo": "APPLY",
+    "odpowiedz": "applicants",
+    "czesc": "rzeczownik"
+   },
+   {
+    "slowo": "CREATE",
+    "odpowiedz": "creativity",
+    "czesc": "rzeczownik"
+   },
+   {
+    "slowo": "PERSONAL",
+    "odpowiedz": "personality",
+    "czesc": "rzeczownik"
+   },
+   {
+    "slowo": "INVESTMENT",
+    "odpowiedz": "investing",
+    "czesc": "czasownik"
+   },
+   {
+    "slowo": "FINANCE",
+    "odpowiedz": "financial",
+    "czesc": "przymiotnik"
+   },
+   {
+    "slowo": "CERTAIN",
+    "odpowiedz": "uncertain",
+    "czesc": "przeciwienstwo"
+   },
+   {
+    "slowo": "VALUE",
+    "odpowiedz": "valuable",
+    "czesc": "przymiotnik"
+   }
+  ]
+ },
+ {
+  "id": "P3-09",
+  "part": 3,
+  "tytul": "Coffee",
+  "tekst": "Coffee is one of the most popular drinks in the world, with billions of cups drunk every day. Its [1] began in Ethiopia, where, according to legend, a goat herder noticed that his animals became unusually [2] after eating the berries of a certain plant. From there, coffee spread to the Arab world and later to Europe, where coffee houses became [3] places to meet and discuss ideas.\n\nToday, scientists are still studying the effects of coffee on our health. Most agree that [4] amounts, around three or four cups a day, are safe for most adults. Some studies even suggest that coffee may [5] the risk of certain diseases. However, drinking too much can cause [6] and make it hard to sleep. People also differ in their [7] to caffeine. If you find that coffee makes you anxious, it might be [8] to switch to tea.",
+  "luki": [
+   {
+    "slowo": "HISTORIC",
+    "odpowiedz": "history",
+    "czesc": "rzeczownik"
+   },
+   {
+    "slowo": "ENERGY",
+    "odpowiedz": "energetic",
+    "czesc": "przymiotnik"
+   },
+   {
+    "slowo": "FASHION",
+    "odpowiedz": "fashionable",
+    "czesc": "przymiotnik"
+   },
+   {
+    "slowo": "MODERATION",
+    "odpowiedz": "moderate",
+    "czesc": "przymiotnik"
+   },
+   {
+    "slowo": "LOW",
+    "odpowiedz": "lower",
+    "czesc": "czasownik"
+   },
+   {
+    "slowo": "NERVE",
+    "odpowiedz": "nervousness",
+    "czesc": "rzeczownik"
+   },
+   {
+    "slowo": "SENSITIVE",
+    "odpowiedz": "sensitivity",
+    "czesc": "rzeczownik"
+   },
+   {
+    "slowo": "WISDOM",
+    "odpowiedz": "wise",
+    "czesc": "przymiotnik"
+   }
+  ]
+ },
+ {
+  "id": "P3-10",
+  "part": 3,
+  "tytul": "Social media at work",
+  "tekst": "Many companies now use social media to [1] their products and services. A well-managed account can attract new customers and build [2] among existing ones. However, social media also brings risks. A single [3] comment by an employee can damage a company's reputation in a matter of hours.\n\nFor this reason, many firms have clear rules about what staff may post online. Some employees find these rules [4], arguing that what they do in their free time is their own business. Employers, on the other hand, believe that a [5] approach is needed to protect the brand.\n\nExperts recommend [6] training so that everyone understands the risks. They also advise companies to respond [7] to criticism online rather than ignoring it. Handled well, even a complaint can become an [8] to show good customer service.",
+  "luki": [
+   {
+    "slowo": "ADVERTISEMENT",
+    "odpowiedz": "advertise",
+    "czesc": "czasownik"
+   },
+   {
+    "slowo": "LOYAL",
+    "odpowiedz": "loyalty",
+    "czesc": "rzeczownik"
+   },
+   {
+    "slowo": "CARE",
+    "odpowiedz": "careless",
+    "czesc": "przymiotnik"
+   },
+   {
+    "slowo": "REASON",
+    "odpowiedz": "unreasonable",
+    "czesc": "przeciwienstwo"
+   },
+   {
+    "slowo": "CAUTION",
+    "odpowiedz": "cautious",
+    "czesc": "przymiotnik"
+   },
+   {
+    "slowo": "PRACTICE",
+    "odpowiedz": "practical",
+    "czesc": "przymiotnik"
+   },
+   {
+    "slowo": "QUICK",
+    "odpowiedz": "quickly",
+    "czesc": "przyslowek"
+   },
+   {
+    "slowo": "OPPORTUNE",
+    "odpowiedz": "opportunity",
+    "czesc": "rzeczownik"
+   }
+  ]
+ },
+ {
+  "id": "P4-01",
+  "part": 4,
+  "tytul": "Zestaw 1",
+  "tekst": "",
+  "luki": [
+   {
+    "zdanie": "The last time I saw Tom was three years ago.",
+    "klucz": "SEEN",
+    "poczatek": "I",
+    "koniec": "three years.",
+    "czesci": [
+     [
+      "haven't seen",
+      "have not seen"
+     ],
+     [
+      "Tom for"
+     ]
+    ],
+    "wyjasnienie": "last time ... ago → Present Perfect z for"
+   },
+   {
+    "zdanie": "It wasn't necessary for you to bring a gift.",
+    "klucz": "HAVE",
+    "poczatek": "You",
+    "koniec": "a gift.",
+    "czesci": [
+     [
+      "didn't have",
+      "did not have"
+     ],
+     [
+      "to bring"
+     ]
+    ],
+    "wyjasnienie": "it wasn't necessary → didn't have to"
+   },
+   {
+    "zdanie": "Paul started working here in 2019.",
+    "klucz": "BEEN",
+    "poczatek": "Paul",
+    "koniec": "2019.",
+    "czesci": [
+     [
+      "has been working",
+      "has been"
+     ],
+     [
+      "here since"
+     ]
+    ],
+    "wyjasnienie": "started in → Present Perfect (Continuous) z since"
+   },
+   {
+    "zdanie": "'I'll call you tomorrow,' said Anna.",
+    "klucz": "PROMISED",
+    "poczatek": "Anna",
+    "koniec": "the next day.",
+    "czesci": [
+     [
+      "promised to"
+     ],
+     [
+      "call me"
+     ]
+    ],
+    "wyjasnienie": "mowa zależna: promise to do something"
+   },
+   {
+    "zdanie": "The film was so boring that we left early.",
+    "klucz": "SUCH",
+    "poczatek": "It was",
+    "koniec": "we left early.",
+    "czesci": [
+     [
+      "such a boring"
+     ],
+     [
+      "film that",
+      "film"
+     ]
+    ],
+    "wyjasnienie": "so + przymiotnik → such a + przymiotnik + rzeczownik"
+   },
+   {
+    "zdanie": "They will deliver the parcel tomorrow.",
+    "klucz": "BE",
+    "poczatek": "The parcel",
+    "koniec": "tomorrow.",
+    "czesci": [
+     [
+      "will be"
+     ],
+     [
+      "delivered"
+     ]
+    ],
+    "wyjasnienie": "strona bierna w czasie przyszłym: will be + III forma"
+   }
+  ]
+ },
+ {
+  "id": "P4-02",
+  "part": 4,
+  "tytul": "Zestaw 2",
+  "tekst": "",
+  "luki": [
+   {
+    "zdanie": "It's a pity I can't speak French.",
+    "klucz": "WISH",
+    "poczatek": "I",
+    "koniec": "French.",
+    "czesci": [
+     [
+      "wish I could"
+     ],
+     [
+      "speak"
+     ]
+    ],
+    "wyjasnienie": "żal o teraźniejszość: wish + could"
+   },
+   {
+    "zdanie": "I'm sure he didn't take your phone.",
+    "klucz": "HAVE",
+    "poczatek": "He",
+    "koniec": "your phone.",
+    "czesci": [
+     [
+      "can't have",
+      "cannot have",
+      "couldn't have",
+      "could not have"
+     ],
+     [
+      "taken"
+     ]
+    ],
+    "wyjasnienie": "pewność, że coś się nie stało: can't have + III forma"
+   },
+   {
+    "zdanie": "Although it was raining, we went for a walk.",
+    "klucz": "DESPITE",
+    "poczatek": "We went for a walk",
+    "koniec": ".",
+    "czesci": [
+     [
+      "despite"
+     ],
+     [
+      "the rain",
+      "it raining",
+      "the rainy weather"
+     ]
+    ],
+    "wyjasnienie": "despite + rzeczownik albo -ing, bez zdania"
+   },
+   {
+    "zdanie": "Could you lend me your laptop?",
+    "klucz": "BORROW",
+    "poczatek": "Could I",
+    "koniec": "?",
+    "czesci": [
+     [
+      "borrow"
+     ],
+     [
+      "your laptop"
+     ]
+    ],
+    "wyjasnienie": "lend komuś ↔ borrow od kogoś: zmienia się podmiot"
+   },
+   {
+    "zdanie": "I last went to the cinema two months ago.",
+    "klucz": "BEEN",
+    "poczatek": "I",
+    "koniec": "the cinema for two months.",
+    "czesci": [
+     [
+      "haven't been",
+      "have not been"
+     ],
+     [
+      "to"
+     ]
+    ],
+    "wyjasnienie": "last ... ago → Present Perfect z for"
+   },
+   {
+    "zdanie": "They cancelled the meeting because of the storm.",
+    "klucz": "CALLED",
+    "poczatek": "The meeting",
+    "koniec": "because of the storm.",
+    "czesci": [
+     [
+      "was"
+     ],
+     [
+      "called off"
+     ]
+    ],
+    "wyjasnienie": "cancel = call off, tu w stronie biernej"
+   }
+  ]
+ },
+ {
+  "id": "P4-03",
+  "part": 4,
+  "tytul": "Zestaw 3",
+  "tekst": "",
+  "luki": [
+   {
+    "zdanie": "This is the most interesting book I've ever read.",
+    "klucz": "NEVER",
+    "poczatek": "I",
+    "koniec": "interesting book.",
+    "czesci": [
+     [
+      "have never read"
+     ],
+     [
+      "a more"
+     ]
+    ],
+    "wyjasnienie": "the most ... ever → never ... a more"
+   },
+   {
+    "zdanie": "Nobody told me about the change of plan.",
+    "klucz": "TOLD",
+    "poczatek": "I",
+    "koniec": "the change of plan.",
+    "czesci": [
+     [
+      "wasn't told",
+      "was not told"
+     ],
+     [
+      "about"
+     ]
+    ],
+    "wyjasnienie": "strona bierna: I wasn't told"
+   },
+   {
+    "zdanie": "It took me two hours to finish the report.",
+    "klucz": "SPENT",
+    "poczatek": "I",
+    "koniec": "the report.",
+    "czesci": [
+     [
+      "spent two hours"
+     ],
+     [
+      "finishing",
+      "on"
+     ]
+    ],
+    "wyjasnienie": "it took me ... to do → I spent ... doing"
+   },
+   {
+    "zdanie": "I prefer tea to coffee.",
+    "klucz": "RATHER",
+    "poczatek": "I",
+    "koniec": "than coffee.",
+    "czesci": [
+     [
+      "would rather"
+     ],
+     [
+      "have tea",
+      "drink tea"
+     ]
+    ],
+    "wyjasnienie": "would rather + bezokolicznik bez to, potem than"
+   },
+   {
+    "zdanie": "The concert was too expensive for us to go.",
+    "klucz": "AFFORD",
+    "poczatek": "We",
+    "koniec": "to the concert.",
+    "czesci": [
+     [
+      "couldn't afford",
+      "could not afford"
+     ],
+     [
+      "to go"
+     ]
+    ],
+    "wyjasnienie": "too expensive → couldn't afford to"
+   },
+   {
+    "zdanie": "Maria is proud of her achievements.",
+    "klucz": "PRIDE",
+    "poczatek": "Maria",
+    "koniec": "her achievements.",
+    "czesci": [
+     [
+      "takes pride"
+     ],
+     [
+      "in"
+     ]
+    ],
+    "wyjasnienie": "be proud of = take pride in"
+   }
+  ]
+ },
+ {
+  "id": "P4-04",
+  "part": 4,
+  "tytul": "Zestaw 4",
+  "tekst": "",
+  "luki": [
+   {
+    "zdanie": "I'd like to know where the station is.",
+    "klucz": "TELL",
+    "poczatek": "Could you",
+    "koniec": "is?",
+    "czesci": [
+     [
+      "tell me"
+     ],
+     [
+      "where the station"
+     ]
+    ],
+    "wyjasnienie": "pytanie pośrednie: szyk jak w zdaniu oznajmującym"
+   },
+   {
+    "zdanie": "He didn't come to work because he was ill.",
+    "klucz": "OF",
+    "poczatek": "He didn't come to work",
+    "koniec": ".",
+    "czesci": [
+     [
+      "because of"
+     ],
+     [
+      "his illness",
+      "being ill"
+     ]
+    ],
+    "wyjasnienie": "because + zdanie → because of + rzeczownik"
+   },
+   {
+    "zdanie": "Somebody has stolen my bike.",
+    "klucz": "BEEN",
+    "poczatek": "My bike",
+    "koniec": ".",
+    "czesci": [
+     [
+      "has been"
+     ],
+     [
+      "stolen"
+     ]
+    ],
+    "wyjasnienie": "strona bierna w Present Perfect"
+   },
+   {
+    "zdanie": "'Don't touch the screen,' the teacher told us.",
+    "klucz": "NOT",
+    "poczatek": "The teacher told",
+    "koniec": "the screen.",
+    "czesci": [
+     [
+      "us not"
+     ],
+     [
+      "to touch"
+     ]
+    ],
+    "wyjasnienie": "polecenie w mowie zależnej: tell somebody not to do"
+   },
+   {
+    "zdanie": "I find it hard to get up early.",
+    "klucz": "USED",
+    "poczatek": "I'm not",
+    "koniec": "early.",
+    "czesci": [
+     [
+      "used to"
+     ],
+     [
+      "getting up"
+     ]
+    ],
+    "wyjasnienie": "be used to + -ing: być przyzwyczajonym"
+   },
+   {
+    "zdanie": "It's possible that she missed the train.",
+    "klucz": "MIGHT",
+    "poczatek": "She",
+    "koniec": "the train.",
+    "czesci": [
+     [
+      "might have"
+     ],
+     [
+      "missed"
+     ]
+    ],
+    "wyjasnienie": "przypuszczenie o przeszłości: might have + III forma"
+   }
+  ]
+ },
+ {
+  "id": "P4-05",
+  "part": 4,
+  "tytul": "Zestaw 5",
+  "tekst": "",
+  "luki": [
+   {
+    "zdanie": "We had to postpone the trip because of the weather.",
+    "klucz": "PUT",
+    "poczatek": "We had to",
+    "koniec": "because of the weather.",
+    "czesci": [
+     [
+      "put"
+     ],
+     [
+      "off the trip",
+      "the trip off"
+     ]
+    ],
+    "wyjasnienie": "postpone = put off (rozdzielny)"
+   },
+   {
+    "zdanie": "I've never been to Japan before.",
+    "klucz": "TIME",
+    "poczatek": "It's",
+    "koniec": "been to Japan.",
+    "czesci": [
+     [
+      "the first time"
+     ],
+     [
+      "I've",
+      "I have"
+     ]
+    ],
+    "wyjasnienie": "never before → it's the first time + Present Perfect"
+   },
+   {
+    "zdanie": "Sarah runs faster than Kate.",
+    "klucz": "AS",
+    "poczatek": "Kate",
+    "koniec": "as Sarah.",
+    "czesci": [
+     [
+      "doesn't run",
+      "does not run"
+     ],
+     [
+      "as fast"
+     ]
+    ],
+    "wyjasnienie": "faster than → not as fast as"
+   },
+   {
+    "zdanie": "Please don't smoke in this building.",
+    "klucz": "ALLOWED",
+    "poczatek": "You",
+    "koniec": "in this building.",
+    "czesci": [
+     [
+      "are not allowed",
+      "aren't allowed"
+     ],
+     [
+      "to smoke"
+     ]
+    ],
+    "wyjasnienie": "zakaz: be not allowed to"
+   },
+   {
+    "zdanie": "I'm sorry I didn't call you.",
+    "klucz": "REGRET",
+    "poczatek": "I",
+    "koniec": "you.",
+    "czesci": [
+     [
+      "regret not"
+     ],
+     [
+      "calling",
+      "having called"
+     ]
+    ],
+    "wyjasnienie": "regret + -ing o przeszłości, przeczenie not przed -ing"
+   },
+   {
+    "zdanie": "Do you mind if I open the window?",
+    "klucz": "OBJECT",
+    "poczatek": "Do you",
+    "koniec": "the window?",
+    "czesci": [
+     [
+      "object to"
+     ],
+     [
+      "me opening",
+      "my opening"
+     ]
+    ],
+    "wyjasnienie": "object to + -ing (to jest przyimkiem)"
+   }
+  ]
+ },
+ {
+  "id": "P4-06",
+  "part": 4,
+  "tytul": "Zestaw 6",
+  "tekst": "",
+  "luki": [
+   {
+    "zdanie": "It was such a difficult test that nobody passed.",
+    "klucz": "SO",
+    "poczatek": "The test was",
+    "koniec": "passed.",
+    "czesci": [
+     [
+      "so difficult"
+     ],
+     [
+      "that nobody",
+      "that no one",
+      "nobody"
+     ]
+    ],
+    "wyjasnienie": "such a + rzeczownik → so + przymiotnik"
+   },
+   {
+    "zdanie": "'Where do you live?' Anna asked me.",
+    "klucz": "WHERE",
+    "poczatek": "Anna asked me",
+    "koniec": ".",
+    "czesci": [
+     [
+      "where"
+     ],
+     [
+      "I lived"
+     ]
+    ],
+    "wyjasnienie": "pytanie w mowie zależnej: bez do, czas o krok w tył"
+   },
+   {
+    "zdanie": "We didn't win because we didn't train enough.",
+    "klucz": "HAD",
+    "poczatek": "If we",
+    "koniec": ", we would have won.",
+    "czesci": [
+     [
+      "had trained"
+     ],
+     [
+      "harder",
+      "more"
+     ]
+    ],
+    "wyjasnienie": "trzeci tryb warunkowy: If + Past Perfect"
+   },
+   {
+    "zdanie": "This coffee is too hot to drink.",
+    "klucz": "ENOUGH",
+    "poczatek": "This coffee",
+    "koniec": "drink.",
+    "czesci": [
+     [
+      "isn't cool",
+      "is not cool"
+     ],
+     [
+      "enough to"
+     ]
+    ],
+    "wyjasnienie": "too hot → not cool enough (enough po przymiotniku)"
+   },
+   {
+    "zdanie": "Who does this laptop belong to?",
+    "klucz": "WHOSE",
+    "poczatek": "",
+    "koniec": "this?",
+    "czesci": [
+     [
+      "whose laptop"
+     ],
+     [
+      "is"
+     ]
+    ],
+    "wyjasnienie": "belong to → whose"
+   },
+   {
+    "zdanie": "He started running his own company three years ago.",
+    "klucz": "RUNNING",
+    "poczatek": "He",
+    "koniec": "company for three years.",
+    "czesci": [
+     [
+      "has been running"
+     ],
+     [
+      "his own"
+     ]
+    ],
+    "wyjasnienie": "started ... ago → Present Perfect Continuous z for"
+   }
+  ]
+ },
+ {
+  "id": "P4-07",
+  "part": 4,
+  "tytul": "Zestaw 7",
+  "tekst": "",
+  "luki": [
+   {
+    "zdanie": "It's not worth repairing this old printer.",
+    "klucz": "POINT",
+    "poczatek": "There's",
+    "koniec": "this old printer.",
+    "czesci": [
+     [
+      "no point"
+     ],
+     [
+      "in repairing",
+      "repairing"
+     ]
+    ],
+    "wyjasnienie": "not worth -ing = there's no point (in) -ing"
+   },
+   {
+    "zdanie": "I haven't got time to see you today.",
+    "klucz": "BUSY",
+    "poczatek": "I'm",
+    "koniec": "you today.",
+    "czesci": [
+     [
+      "too busy"
+     ],
+     [
+      "to see"
+     ]
+    ],
+    "wyjasnienie": "too + przymiotnik + to"
+   },
+   {
+    "zdanie": "Jake is the tallest boy in the class.",
+    "klucz": "TALL",
+    "poczatek": "No other boy in the class",
+    "koniec": "Jake.",
+    "czesci": [
+     [
+      "is as tall"
+     ],
+     [
+      "as"
+     ]
+    ],
+    "wyjasnienie": "stopień najwyższy → no other ... as ... as"
+   },
+   {
+    "zdanie": "Somebody is repairing my car at the moment.",
+    "klucz": "REPAIRED",
+    "poczatek": "My car",
+    "koniec": "at the moment.",
+    "czesci": [
+     [
+      "is being"
+     ],
+     [
+      "repaired"
+     ]
+    ],
+    "wyjasnienie": "strona bierna w Present Continuous: is being + III forma"
+   },
+   {
+    "zdanie": "I didn't expect the exam to be so easy.",
+    "klucz": "EASIER",
+    "poczatek": "The exam",
+    "koniec": "expected.",
+    "czesci": [
+     [
+      "was easier"
+     ],
+     [
+      "than I",
+      "than I had"
+     ]
+    ],
+    "wyjasnienie": "porównanie z oczekiwaniem: easier than I expected"
+   },
+   {
+    "zdanie": "Can you look after my cat while I'm away?",
+    "klucz": "CARE",
+    "poczatek": "Can you",
+    "koniec": "my cat while I'm away?",
+    "czesci": [
+     [
+      "take care"
+     ],
+     [
+      "of"
+     ]
+    ],
+    "wyjasnienie": "look after = take care of"
+   }
+  ]
+ },
+ {
+  "id": "P4-08",
+  "part": 4,
+  "tytul": "Zestaw 8",
+  "tekst": "",
+  "luki": [
+   {
+    "zdanie": "I look very similar to my sister.",
+    "klucz": "LIKE",
+    "poczatek": "I",
+    "koniec": "my sister.",
+    "czesci": [
+     [
+      "look a lot",
+      "look very much",
+      "look just"
+     ],
+     [
+      "like"
+     ]
+    ],
+    "wyjasnienie": "similar to → look like"
+   },
+   {
+    "zdanie": "The manager made us work late.",
+    "klucz": "TO",
+    "poczatek": "We",
+    "koniec": "late.",
+    "czesci": [
+     [
+      "were made"
+     ],
+     [
+      "to work"
+     ]
+    ],
+    "wyjasnienie": "make somebody do → strona bierna be made TO do"
+   },
+   {
+    "zdanie": "I'd prefer you not to tell anyone.",
+    "klucz": "RATHER",
+    "poczatek": "I'd",
+    "koniec": "anyone.",
+    "czesci": [
+     [
+      "rather you"
+     ],
+     [
+      "didn't tell",
+      "did not tell"
+     ]
+    ],
+    "wyjasnienie": "would rather + osoba + czas przeszły"
+   },
+   {
+    "zdanie": "'You broke the vase!' she said to me.",
+    "klucz": "ACCUSED",
+    "poczatek": "She",
+    "koniec": "the vase.",
+    "czesci": [
+     [
+      "accused me"
+     ],
+     [
+      "of breaking",
+      "of having broken"
+     ]
+    ],
+    "wyjasnienie": "accuse somebody of + -ing"
+   },
+   {
+    "zdanie": "I'm sure it was Tom who called.",
+    "klucz": "MUST",
+    "poczatek": "It",
+    "koniec": "who called.",
+    "czesci": [
+     [
+      "must have"
+     ],
+     [
+      "been Tom"
+     ]
+    ],
+    "wyjasnienie": "pewność o przeszłości: must have + III forma"
+   },
+   {
+    "zdanie": "Although she was tired, she finished the report.",
+    "klucz": "HOW",
+    "poczatek": "No matter",
+    "koniec": ", she finished the report.",
+    "czesci": [
+     [
+      "how tired"
+     ],
+     [
+      "she was"
+     ]
+    ],
+    "wyjasnienie": "no matter how + przymiotnik + podmiot + czasownik"
+   }
+  ]
+ },
+ {
+  "id": "P4-09",
+  "part": 4,
+  "tytul": "Zestaw 9",
+  "tekst": "",
+  "luki": [
+   {
+    "zdanie": "There were very few people at the meeting.",
+    "klucz": "HARDLY",
+    "poczatek": "There",
+    "koniec": "the meeting.",
+    "czesci": [
+     [
+      "was hardly"
+     ],
+     [
+      "anyone at",
+      "anybody at"
+     ]
+    ],
+    "wyjasnienie": "very few people → hardly anyone"
+   },
+   {
+    "zdanie": "I haven't finished the project yet.",
+    "klucz": "STILL",
+    "poczatek": "I",
+    "koniec": "the project.",
+    "czesci": [
+     [
+      "still"
+     ],
+     [
+      "haven't finished",
+      "have not finished"
+     ]
+    ],
+    "wyjasnienie": "not ... yet → still not (still przed haven't)"
+   },
+   {
+    "zdanie": "Let's not forget to send the invoice.",
+    "klucz": "REMEMBER",
+    "poczatek": "We must",
+    "koniec": "the invoice.",
+    "czesci": [
+     [
+      "remember"
+     ],
+     [
+      "to send"
+     ]
+    ],
+    "wyjasnienie": "remember to do: pamiętać, żeby coś zrobić"
+   },
+   {
+    "zdanie": "People say that he is a brilliant engineer.",
+    "klucz": "SAID",
+    "poczatek": "He",
+    "koniec": "a brilliant engineer.",
+    "czesci": [
+     [
+      "is said"
+     ],
+     [
+      "to be"
+     ]
+    ],
+    "wyjasnienie": "strona bierna z say: he is said to be"
+   },
+   {
+    "zdanie": "It was wrong of you to shout at him.",
+    "klucz": "SHOULDN'T",
+    "poczatek": "You",
+    "koniec": "at him.",
+    "czesci": [
+     [
+      "shouldn't have"
+     ],
+     [
+      "shouted"
+     ]
+    ],
+    "wyjasnienie": "krytyka przeszłości: shouldn't have + III forma"
+   },
+   {
+    "zdanie": "The bus was full, so we couldn't get on.",
+    "klucz": "ROOM",
+    "poczatek": "There",
+    "koniec": "on the bus.",
+    "czesci": [
+     [
+      "was no room"
+     ],
+     [
+      "for us"
+     ]
+    ],
+    "wyjasnienie": "room (niepoliczalne) = miejsce"
+   }
+  ]
+ },
+ {
+  "id": "P4-10",
+  "part": 4,
+  "tytul": "Zestaw 10",
+  "tekst": "",
+  "luki": [
+   {
+    "zdanie": "I can't wait to see you next week.",
+    "klucz": "FORWARD",
+    "poczatek": "I'm",
+    "koniec": "you next week.",
+    "czesci": [
+     [
+      "looking forward"
+     ],
+     [
+      "to seeing"
+     ]
+    ],
+    "wyjasnienie": "look forward to + -ing (to jest przyimkiem)"
+   },
+   {
+    "zdanie": "Perhaps they have already left.",
+    "klucz": "MAY",
+    "poczatek": "They",
+    "koniec": ".",
+    "czesci": [
+     [
+      "may have already",
+      "may already have"
+     ],
+     [
+      "left"
+     ]
+    ],
+    "wyjasnienie": "przypuszczenie o przeszłości: may have + III forma"
+   },
+   {
+    "zdanie": "She was the first person to arrive.",
+    "klucz": "NOBODY",
+    "poczatek": "",
+    "koniec": "her.",
+    "czesci": [
+     [
+      "nobody arrived"
+     ],
+     [
+      "before"
+     ]
+    ],
+    "wyjasnienie": "the first to arrive → nobody arrived before her"
+   },
+   {
+    "zdanie": "The company will employ ten new people.",
+    "klucz": "TAKEN",
+    "poczatek": "Ten new people",
+    "koniec": "by the company.",
+    "czesci": [
+     [
+      "will be"
+     ],
+     [
+      "taken on"
+     ]
+    ],
+    "wyjasnienie": "employ = take on, tu w stronie biernej"
+   },
+   {
+    "zdanie": "I don't know Italian, so I can't understand the song.",
+    "klucz": "IF",
+    "poczatek": "I could understand the song",
+    "koniec": ".",
+    "czesci": [
+     [
+      "if I knew"
+     ],
+     [
+      "Italian"
+     ]
+    ],
+    "wyjasnienie": "drugi tryb warunkowy: could ... if + Past Simple"
+   },
+   {
+    "zdanie": "This is the first time I've given a presentation in English.",
+    "klucz": "NEVER",
+    "poczatek": "I",
+    "koniec": "in English before.",
+    "czesci": [
+     [
+      "have never given"
+     ],
+     [
+      "a presentation"
+     ]
+    ],
+    "wyjasnienie": "the first time → never ... before"
+   }
+  ]
+ }
+]

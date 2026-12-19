@@ -18,6 +18,7 @@ SEKCJE = {
     "Quiz": "quiz",
     "Rozmowa": "rozmowa",
     "Egzamin": "egzamin",
+    "B2 First": "b2first",
     "Postępy": "postepy",
 }
 DOMYSLNA = "Dziś"
