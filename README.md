@@ -53,7 +53,7 @@ Trzy poziomy (A2, B1, B2), a w nich:
 - **Korekta gramatyki i pisowni**: darmowe API LanguageTool przy pisaniu zdań i odpowiedziach w Rozmowie,
 - **Słuchanie**: dyktando, zdanie czytane przez syntezator (normalnie lub wolniej), porównanie słowo po słowie,
 - **Quiz**: PL → EN, luki w zdaniach, powtórka własnych słabych słów i 72 czasowniki nieregularne,
-- **Rozmowa**: próbna rozmowa rekrutacyjna (35 pytań w 6 etapach: powitanie, o sobie, doświadczenie, techniczne,
+- **Rozmowa**: próbna rozmowa rekrutacyjna (50 pytań w 6 etapach: powitanie, o sobie, doświadczenie, techniczne,
   behawioralne, zakończenie). Po odpowiedzi: liczba słów, użyte i brakujące zwroty, przykładowa odpowiedź,
   opcjonalnie korekta przez model Claude (błędy z wyjaśnieniem po polsku, wersja naturalniejsza, szacowany poziom),
 - **Rozmowa z AI-rekruterem**: swobodny czat (data analyst / engineer / scientist, InPost / Allegro), pytania dopasowane

@@ -34,3 +34,16 @@ def test_plik_pytan():
     assert set(df["etap"]) == set(ETAPY)
     assert df[["pytanie", "wskazowka", "wzor", "zwroty"]].notna().all().all()
     assert (df["zwroty"].str.count(r"\|") >= 2).all()
+
+
+def test_bank_pytan_rekrutacyjnych_50_kompletnych():
+    p = wczytaj("pytania")
+    assert len(p) >= 50
+    assert not p["pytanie"].duplicated().any()
+    assert set(p["etap"]) == set(ETAPY)
+    assert set(p["poziom"]) <= {"A2", "B1", "B2"}
+    for w in p.itertuples():
+        assert w.pytanie.strip().endswith("?") or w.pytanie.strip().endswith("."), w.pytanie
+        assert w.tlumaczenie.strip() and w.wskazowka.strip() and w.wzor.strip(), w.pytanie
+        # każdy podany zwrot naprawdę występuje we wzorze, żeby ocena „użyte zwroty” była uczciwa
+        assert ocen_odpowiedz(w.wzor, w.zwroty).brakujace == [], w.pytanie
