@@ -1,0 +1,522 @@
+[
+ {
+  "id": "T-A2-01",
+  "poziom": "A2",
+  "zdanie": "She ___ to work by bus every day.",
+  "opcje": [
+   "going",
+   "goes",
+   "go",
+   "is go"
+  ],
+  "poprawna": 1,
+  "wyjasnienie": "Present Simple, 3. osoba (she/he/it): końcówka -s/-es: she goes."
+ },
+ {
+  "id": "T-A2-02",
+  "poziom": "A2",
+  "zdanie": "There ___ any milk in the fridge.",
+  "opcje": [
+   "isn't",
+   "no",
+   "not is",
+   "aren't"
+  ],
+  "poprawna": 0,
+  "wyjasnienie": "Milk jest niepoliczalne, więc liczba pojedyncza: there isn't any milk."
+ },
+ {
+  "id": "T-A2-03",
+  "poziom": "A2",
+  "zdanie": "How ___ apples do you need?",
+  "opcje": [
+   "any",
+   "much",
+   "many",
+   "lot"
+  ],
+  "poprawna": 2,
+  "wyjasnienie": "How many z rzeczownikami policzalnymi (apples), how much z niepoliczalnymi (water)."
+ },
+ {
+  "id": "T-A2-04",
+  "poziom": "A2",
+  "zdanie": "We ___ to Spain last summer.",
+  "opcje": [
+   "have gone",
+   "went",
+   "were go",
+   "go"
+  ],
+  "poprawna": 1,
+  "wyjasnienie": "Last summer to zakończony czas w przeszłości: Past Simple (go → went)."
+ },
+ {
+  "id": "T-A2-05",
+  "poziom": "A2",
+  "zdanie": "My brother is ___ than me.",
+  "opcje": [
+   "tallest",
+   "the taller",
+   "taller",
+   "more tall"
+  ],
+  "poprawna": 2,
+  "wyjasnienie": "Krótkie przymiotniki stopniujemy końcówką -er: tall → taller than."
+ },
+ {
+  "id": "T-A2-06",
+  "poziom": "A2",
+  "zdanie": "___ you like a cup of coffee?",
+  "opcje": [
+   "Do",
+   "Will",
+   "Are",
+   "Would"
+  ],
+  "poprawna": 3,
+  "wyjasnienie": "Would you like...? to uprzejma propozycja: czy masz ochotę na...?"
+ },
+ {
+  "id": "T-A2-07",
+  "poziom": "A2",
+  "zdanie": "I'm not very good ___ maths.",
+  "opcje": [
+   "on",
+   "in",
+   "for",
+   "at"
+  ],
+  "poprawna": 3,
+  "wyjasnienie": "Stałe połączenie: be good at something (być dobrym w czymś)."
+ },
+ {
+  "id": "T-A2-08",
+  "poziom": "A2",
+  "zdanie": "The meeting starts ___ 9 o'clock.",
+  "opcje": [
+   "on",
+   "at",
+   "in",
+   "by"
+  ],
+  "poprawna": 1,
+  "wyjasnienie": "Godziny z at (at 9 o'clock), dni z on (on Monday), miesiące i lata z in."
+ },
+ {
+  "id": "T-A2-09",
+  "poziom": "A2",
+  "zdanie": "She has two ___.",
+  "opcje": [
+   "childrens",
+   "children",
+   "child",
+   "childs"
+  ],
+  "poprawna": 1,
+  "wyjasnienie": "Child ma nieregularną liczbę mnogą: children (bez -s)."
+ },
+ {
+  "id": "T-A2-10",
+  "poziom": "A2",
+  "zdanie": "Did you ___ the email I sent you?",
+  "opcje": [
+   "got",
+   "gets",
+   "get",
+   "getting"
+  ],
+  "poprawna": 2,
+  "wyjasnienie": "Po did czasownik w formie podstawowej: Did you get...? (nie got)."
+ },
+ {
+  "id": "T-B1-01",
+  "poziom": "B1",
+  "zdanie": "I ___ in Warsaw since 2020.",
+  "opcje": [
+   "have lived",
+   "am living",
+   "lived",
+   "live"
+  ],
+  "poprawna": 0,
+  "wyjasnienie": "Since + punkt w czasie: czynność trwa do teraz, więc Present Perfect: have lived."
+ },
+ {
+  "id": "T-B1-02",
+  "poziom": "B1",
+  "zdanie": "If it rains tomorrow, we ___ at home.",
+  "opcje": [
+   "would stay",
+   "stay",
+   "stayed",
+   "will stay"
+  ],
+  "poprawna": 3,
+  "wyjasnienie": "Pierwszy tryb warunkowy (realna przyszłość): if + Present Simple, will + czasownik."
+ },
+ {
+  "id": "T-B1-03",
+  "poziom": "B1",
+  "zdanie": "The report ___ by the finance team every month.",
+  "opcje": [
+   "is preparing",
+   "is prepared",
+   "prepares",
+   "prepared"
+  ],
+  "poprawna": 1,
+  "wyjasnienie": "Raport nie przygotowuje sam siebie: strona bierna w Present Simple: is prepared."
+ },
+ {
+  "id": "T-B1-04",
+  "poziom": "B1",
+  "zdanie": "I'm looking forward ___ you.",
+  "opcje": [
+   "for meeting",
+   "meeting",
+   "to meet",
+   "to meeting"
+  ],
+  "poprawna": 3,
+  "wyjasnienie": "Look forward to: tu to jest przyimkiem, więc po nim forma -ing: to meeting."
+ },
+ {
+  "id": "T-B1-05",
+  "poziom": "B1",
+  "zdanie": "She asked me where ___.",
+  "opcje": [
+   "worked I",
+   "did I work",
+   "I worked",
+   "do I work"
+  ],
+  "poprawna": 2,
+  "wyjasnienie": "Mowa zależna: zwykły szyk zdania (podmiot, potem czasownik) i czas o krok w tył: where I worked."
+ },
+ {
+  "id": "T-B1-06",
+  "poziom": "B1",
+  "zdanie": "You ___ wear a suit; the dress code is casual.",
+  "opcje": [
+   "don't have to",
+   "mustn't",
+   "can't",
+   "haven't to"
+  ],
+  "poprawna": 0,
+  "wyjasnienie": "Don't have to = nie musisz (brak obowiązku). Mustn't = nie wolno ci."
+ },
+ {
+  "id": "T-B1-07",
+  "poziom": "B1",
+  "zdanie": "This is the colleague ___ helped me with the project.",
+  "opcje": [
+   "who",
+   "whom",
+   "which",
+   "whose"
+  ],
+  "poprawna": 0,
+  "wyjasnienie": "Who dla osób w funkcji podmiotu. Which dla rzeczy, whose = czyj, whom tylko jako dopełnienie."
+ },
+ {
+  "id": "T-B1-08",
+  "poziom": "B1",
+  "zdanie": "I used to ___ in a bank.",
+  "opcje": [
+   "worked",
+   "work",
+   "works",
+   "working"
+  ],
+  "poprawna": 1,
+  "wyjasnienie": "Used to + forma podstawowa: dawniej coś robiłem, teraz już nie."
+ },
+ {
+  "id": "T-B1-09",
+  "poziom": "B1",
+  "zdanie": "He has been working here ___ three years.",
+  "opcje": [
+   "for",
+   "since",
+   "from",
+   "during"
+  ],
+  "poprawna": 0,
+  "wyjasnienie": "For + okres (for three years), since + punkt w czasie (since 2023)."
+ },
+ {
+  "id": "T-B1-10",
+  "poziom": "B1",
+  "zdanie": "We need to ___ a decision by Friday.",
+  "opcje": [
+   "make",
+   "get",
+   "do",
+   "put"
+  ],
+  "poprawna": 0,
+  "wyjasnienie": "Kolokacja: make a decision (podjąć decyzję)."
+ },
+ {
+  "id": "T-B2-01",
+  "poziom": "B2",
+  "zdanie": "If I ___ about the problem earlier, I would have fixed it.",
+  "opcje": [
+   "would know",
+   "had known",
+   "knew",
+   "have known"
+  ],
+  "poprawna": 1,
+  "wyjasnienie": "Trzeci tryb warunkowy (przeszłość, której nie zmienimy): if + Past Perfect, would have + III forma."
+ },
+ {
+  "id": "T-B2-02",
+  "poziom": "B2",
+  "zdanie": "By the time we arrived, the meeting ___.",
+  "opcje": [
+   "had already started",
+   "was already starting",
+   "already started",
+   "has already started"
+  ],
+  "poprawna": 0,
+  "wyjasnienie": "Czynność wcześniejsza od innej przeszłej (arrived): Past Perfect: had already started."
+ },
+ {
+  "id": "T-B2-03",
+  "poziom": "B2",
+  "zdanie": "I wish I ___ more time to learn English.",
+  "opcje": [
+   "am having",
+   "would have",
+   "have",
+   "had"
+  ],
+  "poprawna": 3,
+  "wyjasnienie": "Wish o teraźniejszości: czas przeszły (I wish I had), choć znaczenie dotyczy teraz."
+ },
+ {
+  "id": "T-B2-04",
+  "poziom": "B2",
+  "zdanie": "The project, ___ was finished on time, was a big success.",
+  "opcje": [
+   "that",
+   "which",
+   "who",
+   "what"
+  ],
+  "poprawna": 1,
+  "wyjasnienie": "Zdanie dodatkowe w przecinkach (non-defining) o rzeczy: tylko which, nigdy that."
+ },
+ {
+  "id": "T-B2-05",
+  "poziom": "B2",
+  "zdanie": "She suggested ___ the deadline by a week.",
+  "opcje": [
+   "extend",
+   "to extend",
+   "that extend",
+   "extending"
+  ],
+  "poprawna": 3,
+  "wyjasnienie": "Suggest + -ing (suggested extending) albo suggest that + zdanie; nigdy suggest to do."
+ },
+ {
+  "id": "T-B2-06",
+  "poziom": "B2",
+  "zdanie": "It's high time we ___ the system.",
+  "opcje": [
+   "have updated",
+   "updated",
+   "update",
+   "will update"
+  ],
+  "poprawna": 1,
+  "wyjasnienie": "It's (high) time + czas przeszły: najwyższa pora, żebyśmy coś zrobili."
+ },
+ {
+  "id": "T-B2-07",
+  "poziom": "B2",
+  "zdanie": "Despite ___ tired, he finished the report.",
+  "opcje": [
+   "of being",
+   "to be",
+   "being",
+   "he was"
+  ],
+  "poprawna": 2,
+  "wyjasnienie": "Despite + -ing albo rzeczownik (bez of): despite being tired. Z całym zdaniem: although he was tired."
+ },
+ {
+  "id": "T-B2-08",
+  "poziom": "B2",
+  "zdanie": "We need to ___ into account the cost of delivery.",
+  "opcje": [
+   "put",
+   "take",
+   "make",
+   "bring"
+  ],
+  "poprawna": 1,
+  "wyjasnienie": "Stałe wyrażenie: take something into account (wziąć coś pod uwagę)."
+ },
+ {
+  "id": "T-B2-09",
+  "poziom": "B2",
+  "zdanie": "He denied ___ the files.",
+  "opcje": [
+   "that delete",
+   "delete",
+   "deleting",
+   "to delete"
+  ],
+  "poprawna": 2,
+  "wyjasnienie": "Deny + -ing: zaprzeczył, że usunął pliki."
+ },
+ {
+  "id": "T-B2-10",
+  "poziom": "B2",
+  "zdanie": "You ___ have locked the door; I'm sure I saw you do it.",
+  "opcje": [
+   "must",
+   "should",
+   "can't",
+   "need"
+  ],
+  "poprawna": 0,
+  "wyjasnienie": "Must have + III forma: wniosek o przeszłości, prawie pewność (na pewno zamknąłeś)."
+ },
+ {
+  "id": "T-C1-01",
+  "poziom": "C1",
+  "zdanie": "Not only ___ late, but he also forgot the documents.",
+  "opcje": [
+   "he is",
+   "he was",
+   "did he be",
+   "was he"
+  ],
+  "poprawna": 3,
+  "wyjasnienie": "Po Not only na początku zdania inwersja (jak w pytaniu): not only was he late."
+ },
+ {
+  "id": "T-C1-02",
+  "poziom": "C1",
+  "zdanie": "Had I known about the delay, I ___ a later train.",
+  "opcje": [
+   "would take",
+   "had taken",
+   "will take",
+   "would have taken"
+  ],
+  "poprawna": 3,
+  "wyjasnienie": "Had I known = If I had known (inwersja w trzecim trybie), więc druga część: would have taken."
+ },
+ {
+  "id": "T-C1-03",
+  "poziom": "C1",
+  "zdanie": "The results were ___ disappointing.",
+  "opcje": [
+   "strongly",
+   "highly",
+   "deeply",
+   "heavily"
+  ],
+  "poprawna": 2,
+  "wyjasnienie": "Kolokacja: deeply disappointing. Highly łączy się z np. highly successful, heavily z np. heavily criticised."
+ },
+ {
+  "id": "T-C1-04",
+  "poziom": "C1",
+  "zdanie": "___ the circumstances, we did the best we could.",
+  "opcje": [
+   "Giving",
+   "Given",
+   "Owing",
+   "Despite"
+  ],
+  "poprawna": 1,
+  "wyjasnienie": "Given = biorąc pod uwagę. Owing wymagałoby to (owing to), despite zmienia sens na mimo."
+ },
+ {
+  "id": "T-C1-05",
+  "poziom": "C1",
+  "zdanie": "She is said ___ the company in 2015.",
+  "opcje": [
+   "having founded",
+   "that she founded",
+   "to found",
+   "to have founded"
+  ],
+  "poprawna": 3,
+  "wyjasnienie": "Is said + bezokolicznik przeszły (to have + III forma), gdy mówimy o czymś, co już się wydarzyło."
+ },
+ {
+  "id": "T-C1-06",
+  "poziom": "C1",
+  "zdanie": "Hardly ___ the presentation when the power went off.",
+  "opcje": [
+   "did she start",
+   "she had started",
+   "had she started",
+   "she started"
+  ],
+  "poprawna": 2,
+  "wyjasnienie": "Hardly ... when z inwersją i Past Perfect: ledwie zaczęła, gdy..."
+ },
+ {
+  "id": "T-C1-07",
+  "poziom": "C1",
+  "zdanie": "It is essential that the data ___ checked before publication.",
+  "opcje": [
+   "being",
+   "been",
+   "be",
+   "to be"
+  ],
+  "poprawna": 2,
+  "wyjasnienie": "Po It is essential that tryb łączący: forma podstawowa be (formalnie), bez to."
+ },
+ {
+  "id": "T-C1-08",
+  "poziom": "C1",
+  "zdanie": "The proposal was turned down, ___ came as no surprise.",
+  "opcje": [
+   "that",
+   "it",
+   "which",
+   "what"
+  ],
+  "poprawna": 2,
+  "wyjasnienie": "Which odnoszące się do całego poprzedniego zdania (co nikogo nie zdziwiło), po przecinku."
+ },
+ {
+  "id": "T-C1-09",
+  "poziom": "C1",
+  "zdanie": "He took the criticism ___ his stride.",
+  "opcje": [
+   "on",
+   "at",
+   "in",
+   "with"
+  ],
+  "poprawna": 2,
+  "wyjasnienie": "Idiom: take something in your stride (przyjąć coś ze spokojem)."
+ },
+ {
+  "id": "T-C1-10",
+  "poziom": "C1",
+  "zdanie": "There is little ___ of the situation improving soon.",
+  "opcje": [
+   "outlook",
+   "chance of",
+   "prospect",
+   "hope for"
+  ],
+  "poprawna": 2,
+  "wyjasnienie": "Little prospect of (mała szansa na). Chance of i hope for dublują przyimek z of, outlook of nie jest kolokacją."
+ }
+]

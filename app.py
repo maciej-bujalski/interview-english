@@ -4,6 +4,7 @@ from dataclasses import replace
 from datetime import date, datetime, timedelta
 
 import html
+import json
 import os
 import random
 
@@ -28,9 +29,11 @@ from interview_english import podrecznik as pd_
 from interview_english import b2first as b2
 from interview_english import pisanie as pis
 from interview_english import mowienie as mw
+from interview_english import poziomujacy as tp
 from interview_english.b2first import SKRYPT_ZEGARA
 from interview_english.dzis import odznaki, opis_lekcji, poziom_gracza, uloz_lekcje, xp_za_lekcje
 from interview_english.baza import prace, zapisz_prace, wypowiedzi, zapisz_wypowiedz
+from interview_english.baza import testy_poziomujace, zapisz_test_poziomujacy
 from interview_english.baza import kursor, moje_odpowiedzi, najlepsze, polacz, wyniki, zapisz_wynik, wczytaj_karty, zapisz_karte, zapisz_moja, zapisz_odpowiedz
 from interview_english.korekta import popraw
 from interview_english.wymowa import SKRYPT_ODSLUCHU, przycisk_bez_ramki
@@ -174,8 +177,8 @@ st.markdown(f"""<style>
   table.spis tr.zamknieta td {{ color: {m["przygaszony"]}; opacity: .55; }}
   table.spis .zal {{ background: {m["zakreslacz"]}; color: {m["na_zakreslaczu"]}; padding: 0 .3rem; border-radius: 2px; font-weight: 600; }}
   .karta.pulapka::before {{ background: {m["zle"]}; }}
-  .st-key-pd_dalej button, .st-key-pd_start button, .st-key-b2_dalej button, .st-key-b2_start button {{ background: {m["zakreslacz"]}; border-color: {m["zakreslacz"]}; min-height: 3rem; }}
-  .st-key-pd_dalej button p, .st-key-pd_start button p, .st-key-b2_dalej button p, .st-key-b2_start button p {{ color: {m["na_zakreslaczu"]} !important; font-weight: 600; }}
+  .st-key-pd_dalej button, .st-key-pd_start button, .st-key-b2_dalej button, .st-key-b2_start button, .st-key-tp_start button {{ background: {m["zakreslacz"]}; border-color: {m["zakreslacz"]}; min-height: 3rem; }}
+  .st-key-pd_dalej button p, .st-key-pd_start button p, .st-key-b2_dalej button p, .st-key-b2_start button p, .st-key-tp_start button p {{ color: {m["na_zakreslaczu"]} !important; font-weight: 600; }}
   /* pisanie: polecenie jak kartka z egzaminu, licznik słów pod polem, wzór z łącznikami zakreślonymi markerem */
   .stApp .polecenie {{ white-space: pre-line; font-family: Literata, Georgia, serif; line-height: 1.6; color: {m["tekst"]}; margin: .5rem 0; }}
   .stApp .licznik {{ font-size: .9rem; color: {m["przygaszony"]}; margin: -.4rem 0 .6rem; }}
@@ -1059,6 +1062,11 @@ def postepy(p: dict) -> None:
     ).properties(height=220, title=alt.Title("Ostatnie 30 dni", color=m["tekst"], anchor="start")
     ).configure_view(stroke=None).configure(background="transparent")
     st.altair_chart(wykres, width="stretch")
+
+    h_poz = testy_poziomujace(con)
+    if len(h_poz):
+        st.altair_chart(wykres_poziomu(h_poz, 180), width="stretch")
+        st.caption(f"Ostatni test poziomujący: {h_poz.iloc[-1]['poziom']}. Kolejny w sekcji Testy → Test poziomujący, raz w miesiącu.")
 
     s = slabe(con, 15)
     if len(s):
@@ -2216,6 +2224,91 @@ def mowienie_historia(dane: dict) -> None:
             st.markdown(f'<article class="tekst">{html.escape(r.tekst)}</article>', unsafe_allow_html=True)
 
 
+def wykres_poziomu(h, wysokosc: int = 200):
+    """Wynik CEFR z kolejnych testów poziomujących: jedna seria, oś Y z nazwami poziomów."""
+    d = h.assign(wartosc=h["poziom"].map(tp.wartosc), dzien=h["czas"].dt.strftime("%Y-%m-%dT%H:%M"))
+    os_y = alt.Axis(values=[1, 2, 3, 4, 5], labelExpr="['', 'A1', 'A2', 'B1', 'B2', 'C1'][datum.value]",
+                    labelColor=m["przygaszony"], gridColor=m["linia"], title=None)
+    baza_w = alt.Chart(d).encode(
+        x=alt.X("dzien:T", title=None, axis=alt.Axis(format="%d.%m", labelColor=m["przygaszony"], grid=False)),
+        y=alt.Y("wartosc:Q", scale=alt.Scale(domain=[1, 5]), axis=os_y),
+        tooltip=[alt.Tooltip("dzien:T", title="dzień", format="%d.%m.%Y"), alt.Tooltip("poziom:N", title="poziom"),
+                 alt.Tooltip("dobre:Q", title="dobre odpowiedzi")])
+    linia = baza_w.mark_line(color=m["seria"], strokeWidth=2)
+    punkty = baza_w.mark_point(color=m["seria"], filled=True, size=70)
+    return (linia + punkty).properties(height=wysokosc, title=alt.Title("Poziom z testów poziomujących", color=m["tekst"],
+                                       anchor="start")).configure_view(stroke=None).configure(background="transparent")
+
+
+def test_poziomujacy() -> None:
+    """Test poziomujący: 40 pytań od A2 do C1, wynik CEFR, raz w miesiącu."""
+    q = st.session_state
+    h = testy_poziomujace(con)
+    if "tp_pytania" not in q:
+        st.markdown("#### Test poziomujący")
+        st.caption("40 pytań od A2 do C1 (gramatyka i słownictwo), około 20 minut. Rób go raz w miesiącu: na wykresie "
+                   "zobaczysz, jak rośnie twój poziom.")
+        if len(h):
+            ost = h.iloc[-1]
+            termin = tp.nastepny_termin(ost["czas"].date())
+            st.markdown(f'<div class="kafle"><div><b>{ost["poziom"]}</b>ostatni wynik</div>'
+                        f'<div><b>{ost["czas"]:%d.%m.%Y}</b>kiedy</div><div><b>{termin:%d.%m}</b>następny test</div></div>'
+                        f'<p class="ex">{html.escape(tp.rada(ost["poziom"]))}</p>', unsafe_allow_html=True)
+            if not tp.czy_pora(ost["czas"].date(), dzis):
+                st.caption(f"Kolejny test najlepiej po {termin:%d.%m.%Y}: po miesiącu nauki różnica jest widoczna. "
+                           "Możesz zrobić go wcześniej, ale wynik może być zawyżony, bo pamiętasz pytania.")
+        if st.button("Zacznij test", key="tp_start", width="stretch"):
+            q.tp_pytania, q.tp_odp = tp.uloz(tp.wczytaj(), random.Random()), None
+            q.tp_zapisany = False
+            st.rerun()
+        if len(h) > 1:
+            st.altair_chart(wykres_poziomu(h), width="stretch")
+        return
+
+    pytania_t = q.tp_pytania
+    if q.tp_odp is None:
+        st.markdown("#### Test poziomujący")
+        st.caption("Pytania są coraz trudniejsze. Jeśli nie znasz odpowiedzi, zostaw puste: zgadywanie zawyża wynik.")
+        with st.form("tp_form", border=False):
+            # numer pogrubiony (bez tego „1.” zrobiłoby z etykiety listę), luka jako kropki (___ to w markdown podkreślenie)
+            odp = [st.radio(f"**{n}.** {p['zdanie'].replace('___', '……')}", range(4), index=None, key=f"tp_{p['id']}",
+                            format_func=lambda k, p=p: p["opcje"][k]) for n, p in enumerate(pytania_t, 1)]
+            if st.form_submit_button("Zakończ i sprawdź", width="stretch"):
+                q.tp_odp = odp
+                st.rerun()
+        return
+
+    wyniki_p = tp.wyniki_poziomow(pytania_t, q.tp_odp)
+    poziom_t = tp.poziom_cefr(wyniki_p)
+    dobre = sum(w[0] for w in wyniki_p.values())
+    if not q.tp_zapisany:
+        zapisz_test_poziomujacy(con, poziom_t, dobre, len(pytania_t),
+                                json.dumps({k: list(v) for k, v in wyniki_p.items()}))
+        zapisz_xp(con, "poziomujacy", tp.XP_ZA_TEST)
+        q.tp_zapisany = True
+    st.markdown(f'<div class="karta"><span class="kat">Twój poziom</span><p class="pl">{poziom_t}</p>'
+                f'<p class="ex">{html.escape(tp.rada(poziom_t))}</p></div>'
+                + '<div class="kafle">' + "".join(f'<div><b>{d} / {w}</b>{p}</div>' for p, (d, w) in wyniki_p.items())
+                + f'<div><b>+{tp.XP_ZA_TEST}</b>XP</div></div>', unsafe_allow_html=True)
+    st.caption("Poziom jest zaliczony od 6 z 10 dobrych odpowiedzi, ale tylko gdy zaliczone są niższe. "
+               "Plus (np. B1+) znaczy, że następny poziom masz już w połowie.")
+    bledy = [(n, p, o) for n, (p, o) in enumerate(zip(pytania_t, q.tp_odp), 1) if o != p["poprawna"]]
+    if bledy:
+        with st.expander(f"Błędy z wyjaśnieniami ({len(bledy)})"):
+            wiersze = "".join(
+                f'<tr><td class="prawo">{n}</td><td>{html.escape(p["zdanie"].replace("___", p["opcje"][p["poprawna"]]))}'
+                f'<br><small>Ty: {html.escape(p["opcje"][o]) if o is not None else "—"} · {p["poziom"]} · '
+                f'{html.escape(p["wyjasnienie"])}</small></td></tr>' for n, p, o in bledy)
+            st.markdown(f'<table class="lista">{wiersze}</table>', unsafe_allow_html=True)
+    h = testy_poziomujace(con)
+    if len(h) > 1:
+        st.altair_chart(wykres_poziomu(h), width="stretch")
+    def wroc() -> None:
+        for k in ("tp_pytania", "tp_odp"):
+            q.pop(k, None)
+    st.button("Wróć", key="tp_koniec", width="stretch", on_click=wroc)
+
+
 def wybierz_grupe() -> None:
     q = st.session_state
     if q.menu_grupa is not None:  # kliknięcie wybranej już grupy odznacza ją; wtedy nic się nie zmienia
@@ -2292,6 +2385,8 @@ elif sekcja == "Pisanie":
     pisanie()
 elif sekcja == "Mówienie":
     mowienie()
+elif sekcja == "Test poziomujący":
+    test_poziomujacy()
 else:
     postepy(_p)
 # ustawienia zapamiętane w adresie, żeby przetrwały odświeżenie strony

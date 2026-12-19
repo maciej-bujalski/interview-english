@@ -65,6 +65,13 @@ CREATE TABLE IF NOT EXISTS wypowiedzi (
     sekundy DOUBLE,    -- długość nagrania; NULL, gdy tekst był wpisany
     slowa INTEGER
 );
+CREATE TABLE IF NOT EXISTS poziom_testy (
+    czas TIMESTAMP,
+    poziom VARCHAR,    -- wynik w skali CEFR, np. B1+
+    dobre INTEGER,
+    wszystkie INTEGER,
+    szczegoly VARCHAR  -- JSON: {poziom: [dobre, wszystkie]}
+);
 """
 
 
@@ -176,3 +183,14 @@ def zapisz_wypowiedz(con: duckdb.DuckDBPyConnection, rodzaj: str, zadanie: str, 
 def wypowiedzi(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
     """Wszystkie wypowiedzi z sekcji Mówienie, najnowsze na górze."""
     return con.execute("SELECT * FROM wypowiedzi ORDER BY czas DESC").df()
+
+
+def zapisz_test_poziomujacy(con: duckdb.DuckDBPyConnection, poziom: str, dobre: int, wszystkie: int,
+                            szczegoly: str, czas: datetime | None = None) -> None:
+    con.execute("INSERT INTO poziom_testy VALUES (?, ?, ?, ?, ?)",
+                [czas or datetime.now(), poziom, dobre, wszystkie, szczegoly])
+
+
+def testy_poziomujace(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
+    """Wszystkie testy poziomujące od najstarszego (kolejność do wykresu)."""
+    return con.execute("SELECT * FROM poziom_testy ORDER BY czas").df()

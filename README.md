@@ -31,6 +31,9 @@ Trzy poziomy (A2, B1, B2), a w nich:
   odpowiedzi, a potem analiza: liczba słów, czas, tempo (słowa na minutę), łączniki (także typowe dla mowy: actually,
   to be honest), wypełniacze (um, you know, sort of), porównanie i spekulacja w monologu, wynik i wniosek w historii
   z pracy. Wzorcowa odpowiedź z odsłuchem, historia wszystkich wypowiedzi w bazie,
+- **Test poziomujący** (raz w miesiącu): 40 pytań od A2 do C1 (po 10 na poziom, gramatyka i kolokacje), wynik w skali
+  CEFR liczony schodkowo (poziom zaliczony od 60 %, tylko gdy niższe też; plus, gdy następny jest w połowie), rada,
+  co ćwiczyć dalej, błędy z wyjaśnieniem po polsku i wykres poziomu w czasie w Postępach,
 - **Czytanie**: 30 tekstów z życia i z pracy (A2–B2) z pytaniami do zrozumienia, słowniczkiem i odsłuchem,
 - **Pisownia**: 70 słów, w których najczęściej robi się błędy (necessary, receive, Wednesday...) ze słuchu i z powtórkami SM-2,
   33 ćwiczenia z reguł (stop → stopped, study → studied, make → making) i pisanie całych zdań; błędne litery podświetlone,
@@ -132,12 +135,14 @@ Darmowe aplikacje na Streamlit Cloud usypiają po kilku dniach bez użycia; wted
 - `src/interview_english/mowienie.py`: zadania mówienia (`dane/mowienie.json`), analiza wypowiedzi (łączniki, wypełniacze,
   „like” jako wypełniacz tylko po przecinku, porównania i spekulacje, czas i tempo), lista kontrolna zależna od rodzaju
   wypowiedzi, stoper w przeglądarce; test pilnuje, że każdy wzór monologu powiedziany w minutę przechodzi całą listę
+- `src/interview_english/poziomujacy.py`: pytania testu (`dane/poziomujacy.json`), kolejność od łatwych, wyniki na poziomach,
+  poziom CEFR, termin kolejnego testu, wartość do wykresu
 - `src/interview_english/dzis.py`: lekcja dnia (zaległe powtórki najpierw, temat gramatyki jeszcze nie ćwiczony albo najsłabszy), XP, poziom gracza, odznaki
 - `src/interview_english/materialy.py`: wczytanie materiałów, filtr poziomu (wybrany i niższe), losowanie ćwiczeń
 - `src/interview_english/fiszki.py`: algorytm SM-2. Ocena 0-5 po każdej odpowiedzi zmienia współczynnik łatwości
   i odstęp do następnej powtórki (1 dzień, 6 dni, potem odstęp × łatwość). Ocena poniżej 3 zaczyna kartę od nowa.
 - `src/interview_english/baza.py`: DuckDB z tabelami `karty` (stan SM-2 każdego słowa), `odpowiedzi`
-  (każda odpowiedź z fiszek i quizu), `xp` (punkty za lekcje), `prace` (teksty z sekcji Pisanie), `wypowiedzi` (sekcja Mówienie) i innymi. Lokalnie plik `dane/nauka.duckdb`, w chmurze ta sama baza w MotherDuck
+  (każda odpowiedź z fiszek i quizu), `xp` (punkty za lekcje), `prace` (teksty z sekcji Pisanie), `wypowiedzi` (sekcja Mówienie), `poziom_testy` (testy poziomujące) i innymi. Lokalnie plik `dane/nauka.duckdb`, w chmurze ta sama baza w MotherDuck
   (wystarczy zmienna `MOTHERDUCK_TOKEN`), więc telefon, tablet i komputer mają wspólne postępy.
 - `src/interview_english/eksport.py`: zapytania SQL w DuckDB → `powerbi/dane/*.csv` (odpowiedzi, podsumowanie dzienne
   po kategoriach, status każdego słowa: nowe / w nauce / opanowane)

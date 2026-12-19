@@ -21,6 +21,7 @@ SEKCJE = {
     "Rozmowa": "rozmowa",
     "Egzamin": "egzamin",
     "B2 First": "b2first",
+    "Test poziomujący": "poziom",
     "Postępy": "postepy",
 }
 DOMYSLNA = "Dziś"
@@ -32,7 +33,7 @@ GRUPY = {
     "Nauka": ["Podręcznik", "Kurs", "Słówka", "Zdania", "Gramatyka"],
     "Słowa": ["Słowotwórstwo", "Phrasal verbs", "Pisownia"],
     "Umiejętności": ["Czytanie", "Pisanie", "Mówienie", "Słuchanie i wymowa", "Rozmowa"],
-    "Testy": ["B2 First", "Egzamin", "Quiz"],
+    "Testy": ["B2 First", "Test poziomujący", "Egzamin", "Quiz"],
 }
 _GRUPA = {s: g for g, sekcje in GRUPY.items() for s in sekcje}
 _NAZWY = {adres: nazwa for nazwa, adres in SEKCJE.items()}
