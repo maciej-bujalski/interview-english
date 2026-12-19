@@ -57,6 +57,14 @@ CREATE TABLE IF NOT EXISTS prace (
     spelnione INTEGER, -- ile punktów listy kontrolnej spełnionych
     wszystkie INTEGER
 );
+CREATE TABLE IF NOT EXISTS wypowiedzi (
+    czas TIMESTAMP,
+    rodzaj VARCHAR,    -- monolog / pytanie / praca / shadowing
+    zadanie VARCHAR,   -- id z dane/mowienie.json, np. M-01
+    tekst VARCHAR,     -- rozpoznany albo wpisany tekst
+    sekundy DOUBLE,    -- długość nagrania; NULL, gdy tekst był wpisany
+    slowa INTEGER
+);
 """
 
 
@@ -157,3 +165,14 @@ def zapisz_prace(con: duckdb.DuckDBPyConnection, zadanie: str, tekst: str, slowa
 def prace(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
     """Wszystkie zapisane prace pisemne, najnowsze na górze."""
     return con.execute("SELECT * FROM prace ORDER BY czas DESC").df()
+
+
+def zapisz_wypowiedz(con: duckdb.DuckDBPyConnection, rodzaj: str, zadanie: str, tekst: str, sekundy: float | None,
+                     slowa: int, czas: datetime | None = None) -> None:
+    con.execute("INSERT INTO wypowiedzi VALUES (?, ?, ?, ?, ?, ?)",
+                [czas or datetime.now(), rodzaj, zadanie, tekst, sekundy, slowa])
+
+
+def wypowiedzi(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
+    """Wszystkie wypowiedzi z sekcji Mówienie, najnowsze na górze."""
+    return con.execute("SELECT * FROM wypowiedzi ORDER BY czas DESC").df()

@@ -38,7 +38,7 @@ MIN_LACZNIKOW = {"mail_praca": 3, "podsumowanie": 3}  # pozostałe typy: 4, jak 
 
 LACZNIKI = (
     "however", "although", "even though", "whereas", "while", "on the other hand", "nevertheless", "despite",
-    "in spite of", "on the contrary", "instead", "moreover", "furthermore", "in addition", "what is more",
+    "in spite of", "on the contrary", "in contrast", "by contrast", "having said that", "instead", "moreover", "furthermore", "in addition", "what is more",
     "as well as", "besides", "firstly", "secondly", "thirdly", "first of all", "to begin with", "finally", "lastly",
     "therefore", "as a result", "consequently", "because of", "due to", "this is why", "so that", "in order to",
     "for example", "for instance", "such as", "in particular", "in fact", "unless", "as long as", "otherwise",
@@ -222,9 +222,10 @@ def xp_za_prace(lista: list[Punkt]) -> int:
     return XP_ZA_PRACE + XP_ZA_PUNKT * sum(k.ok for k in lista)
 
 
-def podswietl_laczniki(tekst: str) -> str:
-    """HTML: akapity jako <p>, łączniki zaznaczone markerem (<mark>), reszta tekstu escapowana."""
-    wzorzec = re.compile("|".join(_wzorzec(f) for f in sorted(LACZNIKI, key=len, reverse=True)), re.IGNORECASE)
+def podswietl_laczniki(tekst: str, dodatkowe: tuple[str, ...] = ()) -> str:
+    """HTML: akapity jako <p>, łączniki (i dodatkowe frazy) zaznaczone markerem (<mark>), reszta tekstu escapowana."""
+    frazy = sorted(set(LACZNIKI) | set(dodatkowe), key=len, reverse=True)
+    wzorzec = re.compile("|".join(_wzorzec(f) for f in frazy), re.IGNORECASE)
 
     def akapit(blok: str) -> str:
         wynik, poz = [], 0

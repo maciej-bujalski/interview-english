@@ -1,0 +1,388 @@
+{
+ "monologi": [
+  {
+   "id": "M-01",
+   "tytul": "Working in different places",
+   "polecenie": "Here are two situations. They show people working in different places. I'd like you to compare the two situations and answer the question. You have about a minute.",
+   "sytuacja_a": "A young man is working on a laptop in a busy café, with a cup of coffee next to him.",
+   "sytuacja_b": "A team of five people is sitting around a table in a modern office, looking at a chart on a big screen.",
+   "pytanie": "Why have the people chosen to work in these places?",
+   "wzor": "Both situations show people working, but in very different environments. In the first one, the man is on his own in a café, whereas in the second one a whole team is working together in an office. I think the man in the café might be a freelancer, or perhaps he just wanted a change from working at home. It looks quite noisy there, so it's probably not easy to concentrate. On the other hand, a café can be more relaxing than a home office. The team in the office have probably chosen to meet because they need to discuss something important, maybe the results of a project. In fact, it's much easier to explain a chart when everyone is in the same room. Personally, I'd prefer the office for teamwork, but a café for an hour of quiet work on my own."
+  },
+  {
+   "id": "M-02",
+   "tytul": "Learning something new",
+   "polecenie": "Here are two situations. They show people learning in different ways. I'd like you to compare the two situations and answer the question. You have about a minute.",
+   "sytuacja_a": "A woman is sitting at home in the evening, watching an online course on her laptop and taking notes.",
+   "sytuacja_b": "A group of students is listening to a teacher in a classroom, and some of them are asking questions.",
+   "pytanie": "What are the advantages of learning in these ways?",
+   "wzor": "In both situations people are learning, but the way they do it is quite different. The woman in the first one is learning alone at home, while the students in the second one are in a classroom with a teacher. The woman might be working during the day, so an online course is probably the only option for her. The big advantage is that she can learn at her own pace and stop the video whenever she wants. However, she can't ask questions immediately. The students, on the other hand, can ask the teacher straight away, and it looks as if they are really interested in the topic. Learning in a group is also more motivating, I think. If I had to choose, I'd probably pick the classroom, because I need someone to keep me disciplined."
+  },
+  {
+   "id": "M-03",
+   "tytul": "Travelling",
+   "polecenie": "Here are two situations. They show people travelling in different ways. I'd like you to compare the two situations and answer the question. You have about a minute.",
+   "sytuacja_a": "A family with two small children is waiting at a crowded airport with a lot of luggage.",
+   "sytuacja_b": "Two friends are cycling along a quiet country road with small backpacks.",
+   "pytanie": "What might the people be enjoying about travelling in these ways?",
+   "wzor": "Both situations show people on a trip, but the first one looks much more stressful than the second. In the first one, a family is waiting at a busy airport, whereas in the second one two friends are cycling through the countryside. The parents might be a bit tired, because travelling with small children is never easy. However, they are probably looking forward to a holiday by the sea, and the flight will get them there quickly. The cyclists, in contrast, seem very relaxed. I imagine they are enjoying the fresh air and the freedom to stop wherever they like. Of course, cycling is slower, so they can't go very far. Personally, I'd love to try a cycling holiday one day, although I'd probably fly to get to a nice region first."
+  },
+  {
+   "id": "M-04",
+   "tytul": "Celebrating",
+   "polecenie": "Here are two situations. They show people celebrating. I'd like you to compare the two situations and answer the question. You have about a minute.",
+   "sytuacja_a": "A big family is having dinner together at home, with a birthday cake on the table.",
+   "sytuacja_b": "A crowd of young people is dancing at an outdoor music festival in the evening.",
+   "pytanie": "Why might these celebrations be important for the people?",
+   "wzor": "Both situations show people celebrating, but in very different ways. In the first one, a family is having a birthday dinner at home, while in the second one a crowd is enjoying a music festival. The family celebration is probably important because it's a chance for different generations to meet. Maybe the grandparents don't see the children very often, so it's a special day for them. The festival, on the other hand, looks louder and more energetic. The young people might be celebrating the end of exams or the start of summer. It seems to be more about having fun with friends than about family traditions. I think both are important in different ways. Personally, I prefer smaller celebrations, because you can actually talk to people."
+  },
+  {
+   "id": "M-05",
+   "tytul": "Shopping",
+   "polecenie": "Here are two situations. They show people shopping in different ways. I'd like you to compare the two situations and answer the question. You have about a minute.",
+   "sytuacja_a": "A man is ordering things on his phone while sitting on a sofa at home.",
+   "sytuacja_b": "A woman is choosing vegetables at a busy outdoor market and chatting with the seller.",
+   "pytanie": "Why have the people decided to shop in these ways?",
+   "wzor": "In both situations people are doing their shopping, but the first one is online and the second one is face to face. The man on the sofa is probably very busy, or perhaps he simply doesn't like crowded shops. Ordering on a phone takes a few minutes, and the parcel might be waiting in a parcel locker the next day. The woman at the market, in contrast, seems to enjoy the whole experience. She might want fresh, local food, and she can see and touch the vegetables before she buys them. It also looks as if she knows the seller, so it's a social activity for her as well. Overall, online shopping is definitely more convenient, whereas markets are more personal. I use both, but for food I prefer to see what I'm buying."
+  },
+  {
+   "id": "M-06",
+   "tytul": "Keeping fit",
+   "polecenie": "Here are two situations. They show people keeping fit. I'd like you to compare the two situations and answer the question. You have about a minute.",
+   "sytuacja_a": "A woman is running alone in a park early in the morning, listening to music.",
+   "sytuacja_b": "A group of people is doing a fitness class in a gym with an instructor.",
+   "pytanie": "What might the people find difficult about keeping fit in these ways?",
+   "wzor": "Both situations show people doing exercise, but one person is alone and the others are in a group. The woman in the park is probably running before work, so she might find it hard to get up so early, especially in winter. Running alone also needs a lot of self-discipline, because nobody checks whether you go or not. The people in the gym, on the other hand, have an instructor who motivates them, which is easier in some ways. However, the class might be quite expensive, and they have to come at a fixed time. Some of them look rather tired, so maybe the exercises are harder than they expected. I think running is more flexible, whereas a class is more motivating. Personally, I'd choose running, because I like being outside."
+  },
+  {
+   "id": "M-07",
+   "tytul": "Communicating",
+   "polecenie": "Here are two situations. They show people communicating. I'd like you to compare the two situations and answer the question. You have about a minute.",
+   "sytuacja_a": "Two colleagues are talking face to face over coffee in an office kitchen.",
+   "sytuacja_b": "A man is in a video call with several people, looking at his laptop screen at home.",
+   "pytanie": "What are the advantages of communicating in these ways?",
+   "wzor": "Both situations show people communicating at work, but the first one is face to face and the second one is online. The colleagues in the kitchen seem very relaxed. They might be talking about a project, or perhaps just chatting about the weekend. The advantage is that it's natural and you can see the other person's reactions. The man in the video call, by contrast, is working from home, and he probably has colleagues in different cities or even countries. Video calls save a lot of travel time, which is a big advantage. However, it looks as if he's a bit bored, so maybe the meeting is too long. In my experience, online meetings are efficient, while face-to-face conversations are better for building relationships."
+  },
+  {
+   "id": "M-08",
+   "tytul": "Helping others",
+   "polecenie": "Here are two situations. They show people helping others. I'd like you to compare the two situations and answer the question. You have about a minute.",
+   "sytuacja_a": "A teenager is helping an elderly neighbour to carry shopping bags up the stairs.",
+   "sytuacja_b": "A group of volunteers is collecting rubbish on a beach.",
+   "pytanie": "How might the people be feeling?",
+   "wzor": "Both situations show people helping, but in the first one it's one person helping a neighbour, whereas in the second one a group is helping the environment. The teenager might be a little tired, because the bags look heavy, but I imagine he feels good about helping. The elderly woman is probably very grateful, as it must be difficult for her to carry shopping on her own. The volunteers on the beach seem to be enjoying themselves. They're working together, so it's probably more fun than it looks. However, they might also feel a bit angry about how much rubbish people leave behind. I think both kinds of help are important. Actually, small things like helping a neighbour can make an even bigger difference to someone's day."
+  },
+  {
+   "id": "M-09",
+   "tytul": "Eating out",
+   "polecenie": "Here are two situations. They show people eating in different places. I'd like you to compare the two situations and answer the question. You have about a minute.",
+   "sytuacja_a": "A couple is having dinner in an elegant restaurant with candles on the table.",
+   "sytuacja_b": "A group of office workers is eating sandwiches quickly at their desks.",
+   "pytanie": "Why are the people eating in these places?",
+   "wzor": "Both situations show people having a meal, but they are completely different. In the first one, a couple is having a romantic dinner in an elegant restaurant, while in the second one office workers are eating at their desks. The couple might be celebrating something special, perhaps an anniversary. It looks expensive, so it's probably not something they do every week. The office workers, on the other hand, seem to be in a hurry. They might have a deadline, or maybe there's no canteen in their building. Eating at your desk is quicker, but it isn't very healthy, because you never really take a break. I think it's important to leave the desk at lunchtime, even for ten minutes, although I know it isn't always possible."
+  },
+  {
+   "id": "M-10",
+   "tytul": "Living in different places",
+   "polecenie": "Here are two situations. They show people living in different places. I'd like you to compare the two situations and answer the question. You have about a minute.",
+   "sytuacja_a": "A young couple is standing on the balcony of a small flat in the centre of a big city.",
+   "sytuacja_b": "A family is working in the garden of a house in a small village.",
+   "pytanie": "What might the people like about living in these places?",
+   "wzor": "Both situations show people at home, but the first one is in a big city and the second one is in a village. The young couple on the balcony probably like being close to everything, like work, restaurants and cinemas. They might not need a car at all, which saves money. However, their flat looks quite small, and the city is probably noisy. The family in the village, by contrast, have a lot of space and a big garden. I imagine the children love playing outside, and it seems much quieter there than in the city. On the other hand, they probably have to drive everywhere. I think the city is better for young people who are building a career, whereas a village is better for families with children."
+  },
+  {
+   "id": "M-11",
+   "tytul": "Using technology",
+   "polecenie": "Here are two situations. They show people using technology. I'd like you to compare the two situations and answer the question. You have about a minute.",
+   "sytuacja_a": "A grandfather is learning to use a tablet with the help of his granddaughter.",
+   "sytuacja_b": "A programmer is working with three monitors full of code in a dark room.",
+   "pytanie": "How useful is technology for the people in these situations?",
+   "wzor": "Both situations show people using technology, but for very different reasons. In the first one, a grandfather is learning to use a tablet, whereas in the second one a programmer is working with several screens. For the grandfather, the tablet might be very useful, because he could make video calls to his family or read the news. He seems a bit confused, but his granddaughter is patient, so he'll probably learn quickly. For the programmer, technology is his job, so it's absolutely essential. However, it looks as if he's been working for hours, and the dark room isn't very healthy. I think technology is more life-changing for the grandfather, while for the programmer it's just a normal working tool."
+  },
+  {
+   "id": "M-12",
+   "tytul": "Dealing with stress",
+   "polecenie": "Here are two situations. They show people in stressful situations. I'd like you to compare the two situations and answer the question. You have about a minute.",
+   "sytuacja_a": "A student is sitting an exam in a large hall, looking at the clock.",
+   "sytuacja_b": "A manager is giving a presentation to a group of serious-looking clients.",
+   "pytanie": "Why might the people be feeling stressed?",
+   "wzor": "Both situations show people under pressure, but in different settings. In the first one, a student is taking an exam, while in the second one a manager is presenting to clients. The student is looking at the clock, so he might be running out of time. Perhaps there's a question he can't answer, or maybe this exam is very important for his future. The manager, on the other hand, has to convince the clients, and they look quite serious. If they don't like the presentation, the company could lose an important contract. I think the manager's situation is more stressful, because other people depend on the result. Personally, I find presentations harder than exams, although practice makes them much easier."
+  }
+ ],
+ "pytania": [
+  {
+   "id": "Q1-01",
+   "part": 1,
+   "temat": "o sobie",
+   "pytanie": "Where are you from?",
+   "wzor": "I'm from a small town near Kraków, but I've been living in Warsaw for about ten years now. Actually, I still go back to my hometown quite often, because my parents live there."
+  },
+  {
+   "id": "Q1-02",
+   "part": 1,
+   "temat": "o sobie",
+   "pytanie": "What do you do?",
+   "wzor": "I work in a bank, in a team that prepares reports and analyses data. To be honest, it's quite interesting, because I get to answer real business questions, but I'd like to move into a more technical data role."
+  },
+  {
+   "id": "Q1-03",
+   "part": 1,
+   "temat": "o sobie",
+   "pytanie": "What do you like most about your job?",
+   "wzor": "I think what I like most is solving problems. When a report shows something strange, I enjoy finding out why. Also, my colleagues are really nice, which makes a big difference."
+  },
+  {
+   "id": "Q1-04",
+   "part": 1,
+   "temat": "o sobie",
+   "pytanie": "Do you prefer working alone or in a team?",
+   "wzor": "It depends on the task. For writing code or analysing data, I prefer working alone, because I need to concentrate. However, I really enjoy working in a team when we're planning a project or solving a difficult problem."
+  },
+  {
+   "id": "Q1-05",
+   "part": 1,
+   "temat": "czas wolny",
+   "pytanie": "What do you usually do at the weekend?",
+   "wzor": "Well, on Saturdays I usually do some sport, for example I go cycling if the weather is good. On Sundays I try to relax, so I meet friends or watch a film. Recently I've also been spending some time learning English."
+  },
+  {
+   "id": "Q1-06",
+   "part": 1,
+   "temat": "czas wolny",
+   "pytanie": "Do you have any hobbies?",
+   "wzor": "Yes, I'm really into cycling, and I've recently started cooking more. I find cooking relaxing after a day in front of a computer. Actually, last month I tried to make sushi for the first time, and it wasn't bad at all."
+  },
+  {
+   "id": "Q1-07",
+   "part": 1,
+   "temat": "czas wolny",
+   "pytanie": "How do you like to relax after work?",
+   "wzor": "Usually I go for a walk or do some exercise, because I sit all day at work. In the evening I like watching a series, preferably in English, so I can relax and learn at the same time."
+  },
+  {
+   "id": "Q1-08",
+   "part": 1,
+   "temat": "nauka",
+   "pytanie": "Why are you learning English?",
+   "wzor": "Mainly for my career. In data and IT almost everything is in English, from documentation to meetings. Besides, I'd like to feel confident when I travel and talk to people from other countries."
+  },
+  {
+   "id": "Q1-09",
+   "part": 1,
+   "temat": "nauka",
+   "pytanie": "What was your favourite subject at school?",
+   "wzor": "My favourite subject was maths, because I liked the feeling when a difficult problem finally made sense. I wasn't very good at languages back then, to be honest, which is why I'm catching up now."
+  },
+  {
+   "id": "Q1-10",
+   "part": 1,
+   "temat": "codzienne",
+   "pytanie": "How do you usually get to work?",
+   "wzor": "Most days I take the tram, which takes about twenty-five minutes. When the weather is nice, I sometimes cycle, because it's faster and I get some exercise at the same time."
+  },
+  {
+   "id": "Q1-11",
+   "part": 1,
+   "temat": "codzienne",
+   "pytanie": "Do you prefer mornings or evenings?",
+   "wzor": "Definitely mornings. I'm much more productive before lunch, so I try to do the most difficult tasks first. In the evening I'm usually too tired to focus on anything serious."
+  },
+  {
+   "id": "Q1-12",
+   "part": 1,
+   "temat": "codzienne",
+   "pytanie": "What kind of food do you like?",
+   "wzor": "I like most kinds of food, but my favourite is Italian, especially pasta. I also enjoy traditional Polish dishes, like pierogi, although I don't have time to make them myself very often."
+  },
+  {
+   "id": "Q1-13",
+   "part": 1,
+   "temat": "codzienne",
+   "pytanie": "Do you use social media a lot?",
+   "wzor": "Not really. I use LinkedIn for work and a messaging app to stay in touch with friends, but I try not to spend too much time scrolling. I've noticed that I feel better when I spend less time on my phone."
+  },
+  {
+   "id": "Q1-14",
+   "part": 1,
+   "temat": "podróże",
+   "pytanie": "Where did you go on your last holiday?",
+   "wzor": "Last summer I went to Croatia with friends. We rented a flat by the sea and spent most of the time swimming and exploring small towns on the coast. It was really relaxing, and the food was amazing."
+  },
+  {
+   "id": "Q1-15",
+   "part": 1,
+   "temat": "podróże",
+   "pytanie": "Would you like to live in another country?",
+   "wzor": "Maybe for a year or two, just for the experience. I think it would be great for my English and for my career. However, in the long term I'd probably come back, because my family and friends are here."
+  },
+  {
+   "id": "Q1-16",
+   "part": 1,
+   "temat": "plany",
+   "pytanie": "What are your plans for the next few years?",
+   "wzor": "My main goal is to change jobs and become a data analyst or a data engineer at a big tech company. To do that, I'm building a portfolio of projects and improving my English, so I can pass a B2 exam."
+  },
+  {
+   "id": "Q4-01",
+   "part": 4,
+   "temat": "praca",
+   "pytanie": "Do you think people will work fewer hours in the future?",
+   "wzor": "I think it's quite likely, at least in some jobs. Thanks to automation and AI tools, many tasks can be done much faster. In fact, some companies are already testing a four-day week. However, I'm not sure it will happen everywhere, because in jobs like healthcare or logistics you still need people there all the time."
+  },
+  {
+   "id": "Q4-02",
+   "part": 4,
+   "temat": "praca",
+   "pytanie": "Is it better to have one job for life or to change jobs often?",
+   "wzor": "In my opinion, changing jobs every few years is better nowadays. You learn new skills, meet different people and usually earn more. On the other hand, changing too often can look bad on a CV, so I'd say the ideal is to stay long enough to really achieve something, maybe three or four years."
+  },
+  {
+   "id": "Q4-03",
+   "part": 4,
+   "temat": "praca",
+   "pytanie": "What makes a good manager?",
+   "wzor": "For me, a good manager is someone who listens to the team and trusts them. They should set clear goals, but not control every small detail. Also, a good manager gives honest feedback, both positive and negative, because that's how people improve."
+  },
+  {
+   "id": "Q4-04",
+   "part": 4,
+   "temat": "praca",
+   "pytanie": "Should companies let employees work from home?",
+   "wzor": "I think they should, at least for part of the week. Working from home saves time and many people are more productive without interruptions. Having said that, meeting colleagues in person is important for teamwork, so a hybrid model seems to be the best solution for most companies."
+  },
+  {
+   "id": "Q4-05",
+   "part": 4,
+   "temat": "technologia",
+   "pytanie": "Has technology made people less sociable?",
+   "wzor": "In some ways, yes. You often see a group of friends in a restaurant and everyone is looking at their phone. However, technology also helps us stay in touch with people who live far away. So I'd say it depends on how we use it, rather than on technology itself."
+  },
+  {
+   "id": "Q4-06",
+   "part": 4,
+   "temat": "technologia",
+   "pytanie": "Should children be allowed to have smartphones?",
+   "wzor": "I think it depends on their age. For teenagers a phone is quite useful, for example to contact their parents. But for young children I'd say it's better to wait, because they should play outside and talk to real people. Parents should also set clear limits on screen time."
+  },
+  {
+   "id": "Q4-07",
+   "part": 4,
+   "temat": "technologia",
+   "pytanie": "Will artificial intelligence replace many jobs?",
+   "wzor": "It will probably change many jobs rather than completely replace them. For example, analysts will spend less time on routine reports and more time on interpreting the results. Nevertheless, some simple office jobs might disappear, so people will need to keep learning new skills throughout their careers."
+  },
+  {
+   "id": "Q4-08",
+   "part": 4,
+   "temat": "nauka",
+   "pytanie": "Is it better to learn a language at school or abroad?",
+   "wzor": "Living abroad is definitely the fastest way, because you have to use the language every day. On the other hand, school gives you a good base, especially grammar, which is hard to pick up just by listening. Ideally, I think people should learn the basics at school and then spend some time abroad."
+  },
+  {
+   "id": "Q4-09",
+   "part": 4,
+   "temat": "nauka",
+   "pytanie": "Are exams a good way to measure what students know?",
+   "wzor": "Only partly. Exams show what you can do under pressure on one particular day, but they don't show creativity or teamwork. As a result, some talented students get poor marks. I think projects and presentations should count as well, because they are closer to real life."
+  },
+  {
+   "id": "Q4-10",
+   "part": 4,
+   "temat": "nauka",
+   "pytanie": "Why do some people find it hard to learn a new skill as adults?",
+   "wzor": "Mainly because of a lack of time. Adults have work, families and other responsibilities, so it's hard to practise regularly. Besides, many adults are afraid of making mistakes, whereas children just try things. In my experience, short daily practice helps a lot, for example fifteen minutes a day."
+  },
+  {
+   "id": "Q4-11",
+   "part": 4,
+   "temat": "społeczeństwo",
+   "pytanie": "Is it better to live in a city or in the countryside?",
+   "wzor": "For young people, I think the city is better, because there are more jobs and things to do. However, the countryside offers peace, cleaner air and more space, which is great for families. Personally, I'd like to live in a city now and maybe move somewhere quieter later in life."
+  },
+  {
+   "id": "Q4-12",
+   "part": 4,
+   "temat": "społeczeństwo",
+   "pytanie": "Should public transport be free?",
+   "wzor": "It's an interesting idea. Free public transport would reduce traffic and pollution, because more people would leave their cars at home. On the other hand, someone has to pay for it, so taxes would probably go up. I think it could work in big cities, but maybe not everywhere."
+  },
+  {
+   "id": "Q4-13",
+   "part": 4,
+   "temat": "społeczeństwo",
+   "pytanie": "Do people spend too much money on things they don't need?",
+   "wzor": "Yes, I think many of us do. Online shopping makes it very easy to buy something with one click, and adverts follow us everywhere. As a result, we often buy things we use once. I've started waiting a few days before buying anything expensive, and usually I realise I don't need it."
+  },
+  {
+   "id": "Q4-14",
+   "part": 4,
+   "temat": "społeczeństwo",
+   "pytanie": "Why is volunteering important?",
+   "wzor": "Volunteering helps people who need support, but it's also good for the volunteers themselves. You meet new people, learn new skills and feel useful. For example, a friend of mine started volunteering at an animal shelter and said it was the best thing she did that year."
+  },
+  {
+   "id": "Q4-15",
+   "part": 4,
+   "temat": "środowisko",
+   "pytanie": "What can ordinary people do to protect the environment?",
+   "wzor": "There are quite a lot of small things we can do. For instance, we can use public transport, avoid plastic bags and waste less food. Individually these things seem small, but if millions of people do them, the effect is significant. Still, I think governments and big companies have the biggest responsibility."
+  },
+  {
+   "id": "Q4-16",
+   "part": 4,
+   "temat": "środowisko",
+   "pytanie": "Should flying be more expensive to protect the environment?",
+   "wzor": "That's a difficult question. Higher prices might reduce the number of flights, which would be good for the climate. However, it would also mean that only rich people could travel, and that doesn't seem fair. Maybe a better solution is to invest in fast trains, so people have a real alternative."
+  }
+ ],
+ "praca": [
+  {
+   "id": "P-01",
+   "polecenie": "Tell me about a project you are proud of.",
+   "wskazowki": "Metoda STAR: Situation (jaka była sytuacja), Task (co było twoim zadaniem), Action (co zrobiłeś, w pierwszej osobie: I, nie we), Result (wynik, najlepiej z liczbą) i na koniec czego się nauczyłeś. Wybierz projekt z liczbami (ile czasu zaoszczędzono, ile osób korzysta).",
+   "wzor": "One project I'm really proud of is a reporting tool I built last year. At the time, my team prepared the same weekly report manually, and it took about six hours every Monday. My task was to find a way to make it faster. First of all, I wrote SQL queries that collected all the data automatically. After that, I created a dashboard in Power BI, so managers could see the numbers themselves. Actually, the hardest part wasn't the technology, but convincing people to trust the new numbers, so I ran both versions in parallel for a month. As a result, the report now takes about fifteen minutes instead of six hours, and three other teams use the dashboard. I learnt that a good solution also needs good communication."
+  },
+  {
+   "id": "P-02",
+   "polecenie": "Tell me about a time you made a mistake at work.",
+   "wskazowki": "Metoda STAR: Situation (jaka była sytuacja), Task (co było twoim zadaniem), Action (co zrobiłeś, w pierwszej osobie: I, nie we), Result (wynik, najlepiej z liczbą) i na koniec czego się nauczyłeś. Wybierz prawdziwy, ale nie katastrofalny błąd. Najważniejsze: co zrobiłeś, żeby go naprawić, i co zmieniłeś potem.",
+   "wzor": "A few months ago I sent a report to management with a mistake in it. I had used the wrong date filter, so the sales for one week were counted twice. To be honest, I only noticed it the next morning, when a manager asked why the numbers looked so good. First, I told my team lead straight away and explained what had happened. Then I corrected the query and sent an updated report with a short explanation. In the end, nothing serious happened, because no decisions had been made yet. However, I learnt an important lesson. Since then, I always compare new results with the previous period before I send anything, and I've added automatic checks to my queries."
+  },
+  {
+   "id": "P-03",
+   "polecenie": "Describe a situation when you had to explain something technical to a non-technical person.",
+   "wskazowki": "Metoda STAR: Situation (jaka była sytuacja), Task (co było twoim zadaniem), Action (co zrobiłeś, w pierwszej osobie: I, nie we), Result (wynik, najlepiej z liczbą) i na koniec czego się nauczyłeś. Pokaż, że umiesz mówić prosto: porównanie z codziennym życiem, jeden wykres, bez żargonu.",
+   "wzor": "Last year our sales director asked me why the forecast for December was lower than the year before. She isn't technical, so explaining the model in detail wouldn't have helped. Instead, I prepared one simple chart that compared the two years week by week. Then I explained that the model looks at recent trends, a bit like a weather forecast looks at the last few days. Because of that, it had noticed that customers were ordering later than usual. I also showed her the range of possible results, not just one number. As a result, she understood the forecast and decided to plan a later campaign. I learnt that a good comparison is often more useful than a lot of technical details."
+  },
+  {
+   "id": "P-04",
+   "polecenie": "Tell me about a time you disagreed with a colleague.",
+   "wskazowki": "Metoda STAR: Situation (jaka była sytuacja), Task (co było twoim zadaniem), Action (co zrobiłeś, w pierwszej osobie: I, nie we), Result (wynik, najlepiej z liczbą) i na koniec czego się nauczyłeś. Pokaż, że rozmawiasz rzeczowo, słuchasz drugiej strony i szukasz danych zamiast udowadniać swoją rację.",
+   "wzor": "In one project, a colleague and I disagreed about how to measure customer activity. He wanted to count logins, whereas I thought we should count orders, because logins don't always mean that someone is really active. At first, we both tried to convince the other, which didn't work. So I suggested that we test both definitions on last year's data and see which one better predicted whether a customer would stay. Actually, the results showed that a combination of the two worked best. In the end, we presented the combined metric together, and the manager accepted it. I learnt that it's better to let the data decide than to argue about opinions."
+  },
+  {
+   "id": "P-05",
+   "polecenie": "Why do you want to work in data?",
+   "wskazowki": "Odpowiedź na pytanie o motywację: co cię ciekawi, co już robisz (projekty, kursy) i dlaczego ta firma. Mów konkretnie, z przykładem, i zakończ tym, co możesz dać firmie.",
+   "wzor": "I've always enjoyed finding answers in numbers. In my current job I prepare reports, and the part I like most is when the data shows something nobody expected. For example, I once noticed that most customer complaints came from one region, and it turned out to be a problem with one warehouse. That's when I realised I wanted to do this full-time. Since then, I've learnt Python and SQL, and I've built several projects, for instance a forecast of energy prices. In addition, I'm interested in logistics and e-commerce, because every decision there is based on data. As a result, I think I can bring both business experience and technical skills to your team."
+  },
+  {
+   "id": "P-06",
+   "polecenie": "Describe how you deal with tight deadlines.",
+   "wskazowki": "Opowiedz o konkretnej sytuacji, a nie ogólnie. Pokaż kolejność działań: priorytety, komunikacja, wynik.",
+   "wzor": "Last quarter, I had two days to prepare an analysis that usually takes a week, because the board meeting was moved forward. First of all, I talked to my manager to agree on what was really necessary for the meeting and what could wait. Then I focused on the three most important questions and reused queries from earlier reports. I also asked a colleague to check my numbers, because mistakes are more likely when you're in a hurry. As a result, the analysis was ready on time, and the less urgent parts were added the following week. In my experience, the key is to agree on priorities early instead of trying to do everything."
+  },
+  {
+   "id": "P-07",
+   "polecenie": "Tell me about a time you learnt something new quickly.",
+   "wskazowki": "Metoda STAR: Situation (jaka była sytuacja), Task (co było twoim zadaniem), Action (co zrobiłeś, w pierwszej osobie: I, nie we), Result (wynik, najlepiej z liczbą) i na koniec czego się nauczyłeś. Pokaż sposób uczenia się: od czego zacząłeś, z czego korzystałeś, jak sprawdziłeś, że umiesz.",
+   "wzor": "When my team decided to move our reports to a new cloud database, I had never worked with it before, and we had about a month. First of all, I completed a short online course to understand the basics. After that, I moved one simple report myself, because I learn best by doing. Whenever I got stuck, I read the documentation or asked a colleague from another team who had more experience. Actually, I also wrote short notes for the rest of my team, which helped me understand things better. As a result, we moved all twelve reports on time, and they now run about three times faster. I learnt that a small practical project is the fastest way to learn."
+  },
+  {
+   "id": "P-08",
+   "polecenie": "What would your colleagues say about you?",
+   "wskazowki": "Wybierz 2–3 cechy i do każdej daj krótki przykład. Na koniec możesz dodać jedną rzecz, nad którą pracujesz.",
+   "wzor": "I think they would say I'm reliable and patient. Reliable, because when I promise something by Friday, it's ready by Friday, and if there's a problem, I tell people early. For example, my manager often gives me reports that go directly to the board. They would also say I'm patient, because I'm usually the person colleagues ask when they don't understand a query or a chart. On the other hand, they might say I'm sometimes too much of a perfectionist. As a result, I've learnt to agree on what is good enough before I start a task, which helps me finish things on time."
+  }
+ ]
+}

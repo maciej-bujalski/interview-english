@@ -27,9 +27,10 @@ from interview_english import phrasal as pv
 from interview_english import podrecznik as pd_
 from interview_english import b2first as b2
 from interview_english import pisanie as pis
+from interview_english import mowienie as mw
 from interview_english.b2first import SKRYPT_ZEGARA
 from interview_english.dzis import odznaki, opis_lekcji, poziom_gracza, uloz_lekcje, xp_za_lekcje
-from interview_english.baza import prace, zapisz_prace
+from interview_english.baza import prace, zapisz_prace, wypowiedzi, zapisz_wypowiedz
 from interview_english.baza import kursor, moje_odpowiedzi, najlepsze, polacz, wyniki, zapisz_wynik, wczytaj_karty, zapisz_karte, zapisz_moja, zapisz_odpowiedz
 from interview_english.korekta import popraw
 from interview_english.wymowa import SKRYPT_ODSLUCHU, przycisk_bez_ramki
@@ -185,6 +186,13 @@ st.markdown(f"""<style>
   .stApp .zwrot {{ font-family: Literata, Georgia, serif; font-weight: 600; }}
   .st-key-pis_sprawdz button {{ background: {m["zakreslacz"]}; border-color: {m["zakreslacz"]}; min-height: 3rem; }}
   .st-key-pis_sprawdz button p {{ color: {m["na_zakreslaczu"]} !important; font-weight: 600; }}
+  /* mówienie: stoper jak przycisk odsłuchu, w trakcie zakreślony, po czasie czerwony */
+  button.stoper {{ background: none; border: 1px dashed {m["linia"]}; color: {m["tekst"]}; border-radius: 3px; min-width: 7.5rem;
+      padding: .45rem 1rem; font: 600 1rem Figtree, system-ui, sans-serif; font-variant-numeric: tabular-nums; cursor: pointer; min-height: 2.6rem; }}
+  button.stoper[data-stan="trwa"] {{ background: {m["zakreslacz"]}; color: {m["na_zakreslaczu"]}; border: 1px solid {m["zakreslacz"]}; }}
+  button.stoper[data-stan="koniec"] {{ border-color: {m["zle"]}; color: {m["zle"]}; }}
+  .stApp .sytuacja {{ font-family: Literata, Georgia, serif; line-height: 1.55; color: {m["tekst"]}; margin: .35rem 0; }}
+  .stApp .sytuacja b {{ font-family: Figtree, system-ui, sans-serif; color: {m["przygaszony"]}; font-weight: 600; margin-right: .3rem; }}
   button.sluchaj {{ background: none; border: 1px solid {m["linia"]}; color: {m["tekst"]}; border-radius: 3px;
       padding: .4rem 1rem; font: 500 .95rem Figtree, system-ui, sans-serif; cursor: pointer; min-height: 2.5rem; margin: .2rem 0; }}
   button.sluchaj:hover {{ border-color: {m["tekst"]}; }}
@@ -1959,6 +1967,191 @@ def pisanie_historia() -> None:
             st.markdown(f'<article class="tekst">{pis.podswietl_laczniki(r.tekst)}</article>', unsafe_allow_html=True)
 
 
+CZAS_MOWY = {"monolog": 60, "pytanie": 30, "praca": 120}
+
+
+def mowienie() -> None:
+    """Mówienie: monolog na czas (B2 Part 2), pytania Part 1 i 4, opowieści z pracy (STAR), shadowing i historia."""
+    tryb = st.segmented_control("Mówienie", ["Monolog", "Pytania", "O pracy", "Shadowing", "Historia"],
+                                default="Monolog", key="mw_tryb", label_visibility="collapsed") or "Monolog"
+    dane = mw.wczytaj()
+    if tryb == "Monolog":
+        mowienie_monolog(dane["monologi"])
+    elif tryb == "Pytania":
+        mowienie_pytania(dane["pytania"])
+    elif tryb == "O pracy":
+        mowienie_praca(dane["praca"])
+    elif tryb == "Shadowing":
+        shadowing()
+    else:
+        mowienie_historia(dane)
+
+
+def wybierz_zadanie(zadania: list[dict], klucz: str, etykieta) -> dict:
+    """Wybór zadania z listy; przycisk „Następne zadanie” (nastepne_zadanie) przestawia ten sam klucz."""
+    i = st.selectbox("Zadanie", range(len(zadania)), format_func=lambda i: etykieta(zadania[i]), key=klucz)
+    return zadania[i]
+
+
+def nastepne_zadanie(klucz: str, ile: int, klucz_wyniku: str) -> None:
+    def dalej() -> None:
+        st.session_state.pop(klucz_wyniku, None)
+        st.session_state[klucz] = (st.session_state.get(klucz, 0) + 1) % ile
+    st.button("Następne zadanie", key=f"{klucz}_dalej", width="stretch", on_click=dalej)
+
+
+def mowienie_monolog(monologi: list[dict]) -> None:
+    st.markdown("#### Monolog: porównaj dwie sytuacje")
+    st.caption("Jak B2 First Speaking Part 2: mówisz sam około minuty. Porównaj obie sytuacje (nie opisuj każdej osobno) "
+               "i odpowiedz na pytanie, zgadując, co czują ludzie i dlaczego.")
+    z = wybierz_zadanie(monologi, "mw_mono", lambda z: f'{z["id"][2:]}. {z["tytul"]}')
+    st.markdown(f'<div class="karta"><span class="kat">{html.escape(z["tytul"])} · około 1 minuty</span>'
+                f'<p class="sytuacja"><b>A</b>{html.escape(z["sytuacja_a"])}</p>'
+                f'<p class="sytuacja"><b>B</b>{html.escape(z["sytuacja_b"])}</p>'
+                f'<p class="zdanie">{html.escape(z["pytanie"])}</p>'
+                f'<p class="ex">{html.escape(z["polecenie"])}</p></div>', unsafe_allow_html=True)
+    with st.expander("Zwroty do porównywania i zgadywania"):
+        st.markdown("- **Porównanie:** Both situations show... · In the first one..., whereas in the second one... · "
+                    "One big difference is that... · ...is more relaxing than...\n"
+                    "- **Zgadywanie:** They might be... · It looks as if... · I imagine... · They're probably... · "
+                    "He seems to be...\n"
+                    "- **Twoje zdanie na koniec:** Personally, I'd prefer... because...")
+    nagraj_i_ocen("monolog", z["id"], z["wzor"])
+    nastepne_zadanie("mw_mono", len(monologi), f"mw_wynik_{z['id']}")
+
+
+def mowienie_pytania(pytania_mw: list[dict]) -> None:
+    part = st.segmented_control("Część", ["Part 1 · o sobie", "Part 4 · dyskusja"], default="Part 1 · o sobie",
+                                key="mw_part", label_visibility="collapsed") or "Part 1 · o sobie"
+    nr = 1 if part.startswith("Part 1") else 4
+    lista = [p for p in pytania_mw if p["part"] == nr]
+    st.caption("Part 1: krótko o sobie, 2–3 zdania z powodem albo przykładem (20–30 sekund). "
+               "Part 4: opinia z uzasadnieniem i drugą stroną (30–60 sekund).")
+    z = wybierz_zadanie(lista, f"mw_pyt{nr}", lambda z: f'{z["pytanie"]}  ·  {z["temat"]}')
+    st.markdown(f'<div class="karta"><span class="kat">Part {nr} · {html.escape(z["temat"])}</span>'
+                f'<p class="zdanie">{html.escape(z["pytanie"])}</p></div>', unsafe_allow_html=True)
+    posluchaj(z["pytanie"], etykieta="Posłuchaj pytania")
+    nagraj_i_ocen("pytanie", z["id"], z["wzor"], sekundy=30 if nr == 1 else 60)
+    nastepne_zadanie(f"mw_pyt{nr}", len(lista), f"mw_wynik_{z['id']}")
+
+
+def mowienie_praca(praca: list[dict]) -> None:
+    st.markdown("#### Opowiedz o swojej pracy")
+    st.caption("Pytania z rozmów rekrutacyjnych, na które odpowiada się historią. Mów 1–2 minuty, w pierwszej osobie.")
+    z = wybierz_zadanie(praca, "mw_praca", lambda z: z["polecenie"])
+    st.markdown(f'<div class="karta"><span class="kat">Opowiedz · 1–2 minuty</span>'
+                f'<p class="zdanie">{html.escape(z["polecenie"])}</p><p class="ex">{html.escape(z["wskazowki"])}</p></div>',
+                unsafe_allow_html=True)
+    posluchaj(z["polecenie"], etykieta="Posłuchaj pytania")
+    nagraj_i_ocen("praca", z["id"], z["wzor"])
+    nastepne_zadanie("mw_praca", len(praca), f"mw_wynik_{z['id']}")
+
+
+def nagraj_i_ocen(rodzaj: str, zadanie_id: str, wzor: str, sekundy: int | None = None) -> None:
+    """Stoper, nagranie (albo wpisany tekst), analiza wypowiedzi, zapis w bazie i przykładowa odpowiedź."""
+    q = st.session_state
+    klucz = f"mw_wynik_{zadanie_id}"
+    czas = sekundy or CZAS_MOWY[rodzaj]
+    st.html(f'<button class="stoper" type="button" data-sekundy="{czas}">Stoper {mw.czas_slownie(czas)}</button>'
+            + mw.SKRYPT_STOPERA, unsafe_allow_javascript=True, width="content")
+    nr = q.get(f"{klucz}_nr", 0)
+    nagranie = mic_recorder("Nagrywaj", "Zakończ", just_once=True, format="wav", key=f"mic_{zadanie_id}_{nr}")
+    if nagranie:
+        with st.spinner("Słucham..."):
+            tekst = rozpoznaj(nagranie)
+        if tekst is None:
+            st.markdown('<p class="wynik-zle">Nic nie usłyszałem. Mów wyraźnie, bliżej mikrofonu.</p>', unsafe_allow_html=True)
+        else:
+            q[klucz] = {"tekst": tekst, "sekundy": sekundy(nagranie), "zapisany": False}
+    with st.expander("Bez mikrofonu: wpisz, co powiedziałeś"):
+        with st.form(f"{klucz}_form", border=False):
+            wpisane = st.text_area("Twoja odpowiedź", key=f"{klucz}_wpis", height=120)
+            if st.form_submit_button("Oceń", width="stretch") and wpisane.strip():
+                q[klucz] = {"tekst": wpisane, "sekundy": None, "zapisany": False}
+
+    wynik = q.get(klucz)
+    if wynik:
+        a = mw.analiza(wynik["tekst"], wynik["sekundy"], rodzaj)
+        if not wynik["zapisany"]:
+            zapisz_wypowiedz(con, rodzaj, zadanie_id, wynik["tekst"], wynik["sekundy"], a.slowa)
+            zapisz_xp(con, "mowienie", mw.xp_za_wypowiedz(a.slowa))
+            wynik["zapisany"] = True
+            q[f"{klucz}_nr"] = nr + 1  # nowy klucz nagrywarki: kolejne nagranie zamiast starego
+        kafle = f'<div><b>{a.slowa}</b>słów</div>'
+        if a.sekundy:
+            kafle += f'<div><b>{mw.czas_slownie(a.sekundy)}</b>czas</div><div><b>{a.tempo}</b>słów / min</div>'
+        kafle += f'<div><b>+{mw.xp_za_wypowiedz(a.slowa)}</b>XP</div>'
+        wiersze = "".join(f'<tr><td><span class="{"wynik-ok" if k.ok else "wynik-zle"}">{"tak" if k.ok else "nie"}</span></td>'
+                          f'<td><b>{html.escape(k.nazwa)}</b><br><small>{html.escape(k.porada)}</small></td></tr>' for k in a.lista)
+        st.markdown(f'<div class="kafle">{kafle}</div><div class="karta"><span class="kat">'
+                    f'{"Usłyszałem" if a.sekundy else "Twoja odpowiedź"}</span>'
+                    f'<article class="tekst wzor">{mw.podswietl(wynik["tekst"])}</article></div>'
+                    f'<table class="lista">{wiersze}</table>', unsafe_allow_html=True)
+        st.caption("Rozpoznawanie mowy nie słyszy wszystkiego: pominięte słowa to często te, które warto wymówić wyraźniej.")
+    with st.expander("Przykładowa odpowiedź"):
+        st.markdown(f'<article class="tekst wzor">{mw.podswietl(wzor)}</article>', unsafe_allow_html=True)
+        posluchaj(wzor, etykieta="Posłuchaj wzoru")
+        st.caption("Posłuchaj, potem powiedz swoją wersję jeszcze raz. Zaznaczone łączniki wpleć we własną odpowiedź.")
+
+
+def shadowing() -> None:
+    """Shadowing: słuchasz zdania i mówisz razem z lektorem, potem sam. Ocena jak w czytaniu na głos."""
+    q = st.session_state
+    st.markdown("#### Shadowing")
+    st.caption("1. Posłuchaj zdania. 2. Puść jeszcze raz i mów razem z lektorem, tym samym rytmem. "
+               "3. Nagraj się sam. Ćwiczy płynność, akcent i łączenie słów.")
+    if "sh_zdanie" not in q:
+        w = zdania.sample(1).iloc[0]
+        q.sh_zdanie, q.sh_wynik = (w.en, w.pl), None
+        q.sh_nr = q.get("sh_nr", 0) + 1
+    tekst, pl = q.sh_zdanie
+    st.markdown(f'<div class="karta"><span class="kat">Powtarzaj za lektorem</span><p class="zdanie">{html.escape(tekst)}</p>'
+                f'<p class="ex">{html.escape(pl)}</p></div>', unsafe_allow_html=True)
+    a, b = st.columns(2)
+    with a:
+        posluchaj(tekst, tempo=0.95, etykieta="Normalnie")
+    with b:
+        posluchaj(tekst, tempo=0.7, etykieta="Wolniej")
+    nagranie = mic_recorder("Nagrywaj", "Zakończ", just_once=True, format="wav", key=f"mic_sh{q.sh_nr}")
+    if nagranie:
+        with st.spinner("Słucham..."):
+            rozpoznane = rozpoznaj(nagranie)
+        if rozpoznane is None:
+            st.markdown('<p class="wynik-zle">Nic nie usłyszałem. Mów wyraźnie, bliżej mikrofonu.</p>', unsafe_allow_html=True)
+        else:
+            w = ocen_wymowe(rozpoznane, tekst)
+            q.sh_wynik = (rozpoznane, w, slowa_na_minute(rozpoznane, sekundy(nagranie)))
+            zapisz_wypowiedz(con, "shadowing", tekst[:60], rozpoznane, sekundy(nagranie), len(rozpoznane.split()))
+            zapisz_xp(con, "mowienie", mw.XP_ZA_WYPOWIEDZ)
+    if q.sh_wynik:
+        rozpoznane, w, tempo = q.sh_wynik
+        slowa = " ".join(html.escape(s) if ok else f'<span class="zle">{html.escape(s)}</span>' for s, ok in w.slowa)
+        st.markdown(f'<div class="karta"><span class="kat">Zrozumiałem {round(100 * w.trafnosc)} % słów · tempo {tempo} słów na minutę</span>'
+                    f'<p class="zdanie">{slowa}</p><p class="ex">Usłyszałem: {html.escape(rozpoznane)}</p></div>',
+                    unsafe_allow_html=True)
+    if st.button("Następne zdanie", key="sh_dalej", width="stretch"):
+        del q.sh_zdanie
+        st.rerun()
+
+
+def mowienie_historia(dane: dict) -> None:
+    h = wypowiedzi(con)
+    if h.empty:
+        st.markdown("Nie masz jeszcze zapisanych wypowiedzi. Każde nagranie i każda wpisana odpowiedź zapisuje się tutaj.")
+        return
+    nagrane = h[h["sekundy"].notna()]
+    minuty = int(nagrane["sekundy"].sum() // 60)
+    tempo = round(nagrane["slowa"].sum() / nagrane["sekundy"].sum() * 60) if len(nagrane) else None
+    st.markdown(f'<div class="kafle"><div><b>{len(h)}</b>wypowiedzi</div><div><b>{minuty}</b>minut nagrań</div>'
+                + (f'<div><b>{tempo}</b>średnio słów / min</div>' if tempo else "") + '</div>', unsafe_allow_html=True)
+    nazwy = {z["id"]: z.get("tytul") or z.get("pytanie") or z.get("polecenie")
+             for rodzaj in mw.RODZAJE for z in dane[rodzaj]}
+    for r in h.head(30).itertuples():
+        czas = f" · {mw.czas_slownie(r.sekundy)}" if r.sekundy == r.sekundy and r.sekundy else ""  # NaN != NaN
+        with st.expander(f"{r.czas:%d.%m.%Y %H:%M} · {nazwy.get(r.zadanie, r.zadanie)} · {r.slowa} słów{czas}"):
+            st.markdown(f'<article class="tekst">{html.escape(r.tekst)}</article>', unsafe_allow_html=True)
+
+
 def zapamietaj_sekcje() -> None:
     # kliknięcie wybranej już sekcji odznacza ją w kontrolce; wtedy zostajemy tam, gdzie byliśmy
     if st.session_state.sekcja is None:
@@ -2014,6 +2207,8 @@ elif sekcja == "B2 First":
     b2_first()
 elif sekcja == "Pisanie":
     pisanie()
+elif sekcja == "Mówienie":
+    mowienie()
 else:
     postepy(_p)
 # ustawienia zapamiętane w adresie, żeby przetrwały odświeżenie strony

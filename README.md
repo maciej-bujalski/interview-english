@@ -25,6 +25,12 @@ Trzy poziomy (A2, B1, B2), a w nich:
   skróty i słowa potoczne w tekście formalnym, powitanie i pożegnanie, zakończenie i opinia w eseju, nagłówki w raporcie,
   liczby i rekomendacja w podsumowaniu), korekta gramatyki LanguageTool, wzorcowa odpowiedź z zaznaczonymi łącznikami,
   bank 102 zwrotów (po kategoriach, ze stylem i tłumaczeniem) i historia wszystkich prac w bazie,
+- **Mówienie** (52 zadania): monolog na czas jak w B2 First Speaking Part 2 (12 par sytuacji do porównania z pytaniem),
+  32 pytania Part 1 (o sobie) i Part 4 (dyskusja), 8 pytań rekrutacyjnych „opowiedz o...” (metoda STAR) i shadowing
+  zdań za lektorem (normalnie i wolniej). Stoper w przeglądarce, nagranie z darmowym rozpoznawaniem mowy albo wpisanie
+  odpowiedzi, a potem analiza: liczba słów, czas, tempo (słowa na minutę), łączniki (także typowe dla mowy: actually,
+  to be honest), wypełniacze (um, you know, sort of), porównanie i spekulacja w monologu, wynik i wniosek w historii
+  z pracy. Wzorcowa odpowiedź z odsłuchem, historia wszystkich wypowiedzi w bazie,
 - **Czytanie**: 30 tekstów z życia i z pracy (A2–B2) z pytaniami do zrozumienia, słowniczkiem i odsłuchem,
 - **Pisownia**: 70 słów, w których najczęściej robi się błędy (necessary, receive, Wednesday...) ze słuchu i z powtórkami SM-2,
   33 ćwiczenia z reguł (stop → stopped, study → studied, make → making) i pisanie całych zdań; błędne litery podświetlone,
@@ -118,12 +124,15 @@ Darmowe aplikacje na Streamlit Cloud usypiają po kilku dniach bez użycia; wted
 - `src/interview_english/pisanie.py`: zadania pisemne (`dane/pisanie.json`) i bank zwrotów (`dane/zwroty.csv`), liczenie
   słów i akapitów, wykrywanie łączników i skrótów (bez dopełniacza `company's`), lista kontrolna zależna od rodzaju tekstu
   i stylu, zaznaczanie łączników we wzorze, licznik słów w przeglądarce; test pilnuje, że każdy wzór przechodzi całą listę
+- `src/interview_english/mowienie.py`: zadania mówienia (`dane/mowienie.json`), analiza wypowiedzi (łączniki, wypełniacze,
+  „like” jako wypełniacz tylko po przecinku, porównania i spekulacje, czas i tempo), lista kontrolna zależna od rodzaju
+  wypowiedzi, stoper w przeglądarce; test pilnuje, że każdy wzór monologu powiedziany w minutę przechodzi całą listę
 - `src/interview_english/dzis.py`: lekcja dnia (zaległe powtórki najpierw, temat gramatyki jeszcze nie ćwiczony albo najsłabszy), XP, poziom gracza, odznaki
 - `src/interview_english/materialy.py`: wczytanie materiałów, filtr poziomu (wybrany i niższe), losowanie ćwiczeń
 - `src/interview_english/fiszki.py`: algorytm SM-2. Ocena 0-5 po każdej odpowiedzi zmienia współczynnik łatwości
   i odstęp do następnej powtórki (1 dzień, 6 dni, potem odstęp × łatwość). Ocena poniżej 3 zaczyna kartę od nowa.
 - `src/interview_english/baza.py`: DuckDB z tabelami `karty` (stan SM-2 każdego słowa), `odpowiedzi`
-  (każda odpowiedź z fiszek i quizu), `xp` (punkty za lekcje), `prace` (teksty z sekcji Pisanie) i innymi. Lokalnie plik `dane/nauka.duckdb`, w chmurze ta sama baza w MotherDuck
+  (każda odpowiedź z fiszek i quizu), `xp` (punkty za lekcje), `prace` (teksty z sekcji Pisanie), `wypowiedzi` (sekcja Mówienie) i innymi. Lokalnie plik `dane/nauka.duckdb`, w chmurze ta sama baza w MotherDuck
   (wystarczy zmienna `MOTHERDUCK_TOKEN`), więc telefon, tablet i komputer mają wspólne postępy.
 - `src/interview_english/eksport.py`: zapytania SQL w DuckDB → `powerbi/dane/*.csv` (odpowiedzi, podsumowanie dzienne
   po kategoriach, status każdego słowa: nowe / w nauce / opanowane)

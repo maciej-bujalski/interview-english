@@ -14,6 +14,7 @@ SEKCJE = {
     "Phrasal verbs": "phrasal",
     "Czytanie": "czytanie",
     "Pisanie": "pisanie",
+    "Mówienie": "mowienie",
     "Pisownia": "pisownia",
     "Słuchanie i mówienie": "sluchanie",
     "Quiz": "quiz",
