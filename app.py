@@ -42,7 +42,7 @@ from interview_english.wymowa import SKRYPT_ODSLUCHU, przycisk_bez_ramki
 from interview_english.nawigacja import GRUPY, OPISY, OPISY_GRUP, SEKCJE, do_adresu, grupa_sekcji, plan_dnia, z_adresu
 from interview_english import rekruter
 from interview_english.rozmowa import ocen_odpowiedz, ulozona_rozmowa
-from interview_english.statystyki import dzienne, moje_bledy, nowe_dzisiaj, podsumowanie, slabe, wyniki_gramatyki
+from interview_english.statystyki import dzienne, moje_bledy, nowe_dzisiaj, nowe_dzisiaj_z, stan_kluczy, podsumowanie, slabe, wyniki_gramatyki
 from interview_english.czytanie import oceniaj, podswietl, teksty_dla_poziomu, wczytaj_teksty
 from interview_english.dyktando import porownaj
 from interview_english.korektor import oznacz, sprawdz_tekst
@@ -299,6 +299,17 @@ st.markdown(f"""<style>
 
 # jeden skrypt odsłuchu na całą stronę (przyciski "Posłuchaj" to zwykły HTML, bez iframe)
 st.html(SKRYPT_ODSLUCHU, unsafe_allow_javascript=True)
+# listy wyboru tylko do wybierania: bez pisania w polu i bez klawiatury na tablecie (Streamlit domyślnie pozwala szukać)
+st.html("""<script>
+if (!window.wyborBezPisania) {
+  window.wyborBezPisania = true;
+  const zablokuj = () => document.querySelectorAll('[data-testid="stSelectbox"] input').forEach((i) => {
+    if (!i.readOnly) { i.readOnly = true; i.setAttribute("inputmode", "none"); i.style.caretColor = "transparent"; }
+  });
+  new MutationObserver(zablokuj).observe(document.body, {childList: true, subtree: true});
+  zablokuj();
+}
+</script>""", unsafe_allow_javascript=True)
 
 # --- dane ---
 @st.cache_resource
@@ -371,6 +382,53 @@ def filtr_kategorii(df, klucz: str):
 
 
 @st.fragment
+def limit_dzialu(w: str, opis: str = "w tym dziale") -> int:
+    """Własny dzienny limit nowych kart każdego działu (i każdego rozdziału Kursu), z przyciskiem „ucz się dziś więcej”."""
+    q = st.session_state
+    klucz = f"limit_{w}"
+    if klucz not in q:
+        q[klucz] = int(st.query_params.get(klucz, q.get("limit_nowych", 10)))
+    with st.expander(f"Nowe na dziś {opis}: {q[klucz] + q.get(f'extra_{w}', 0)} (zmień)"):
+        st.slider("Ile nowych dziennie", 0, 50, key=klucz)
+        if st.button("Ucz się dziś więcej: +10 nowych", key=f"plus_{w}", width="stretch"):
+            q[f"extra_{w}"] = q.get(f"extra_{w}", 0) + 10
+            st.rerun()
+    st.query_params[klucz] = q[klucz]
+    return q[klucz] + q.get(f"extra_{w}", 0)
+
+
+def wiecej_na_dzis(w: str) -> None:
+    """Gdy na dziś wszystko: zamiast ślepej uliczki przycisk do kolejnych nowych kart."""
+    if st.button("Ucz się dalej: +10 nowych", key=f"dalej_{w}", type="primary", width="stretch"):
+        st.session_state[f"extra_{w}"] = st.session_state.get(f"extra_{w}", 0) + 10
+        st.rerun()
+
+
+def przerobione(opisy: dict[str, tuple[str, str]], w: str) -> None:
+    """Wszystko, co już przerobione w tym dziale: do poprawy (ostatnio źle) na czerwono, nauczone na zielono.
+
+    opisy: klucz w bazie → (co było pytaniem, poprawna odpowiedź)."""
+    s = stan_kluczy(con, list(opisy))
+    zle, dobrze = s[~s["ostatnia_dobra"].astype(bool)], s[s["ostatnia_dobra"].astype(bool)]
+    st.markdown(f'<div class="kafle"><div><b>{len(s)} / {len(opisy)}</b>przerobione</div>'
+                f'<div><b>{len(dobrze)}</b>nauczone</div><div><b>{len(zle)}</b>do poprawy</div></div>',
+                unsafe_allow_html=True)
+    if not len(s):
+        st.markdown("Jeszcze nic tu nie przerobiłeś. Zacznij od nauki, a wszystko, co zrobisz, pojawi się tutaj.")
+        return
+    widok = st.segmented_control("Pokaż", [f"Do poprawy ({len(zle)})", f"Nauczone ({len(dobrze)})"],
+                                 default=f"Do poprawy ({len(zle)})" if len(zle) else f"Nauczone ({len(dobrze)})",
+                                 key=f"przer_{w}", label_visibility="collapsed") or ""
+    dane = zle if widok.startswith("Do poprawy") else dobrze
+    wiersze = []
+    for x in dane.itertuples():
+        przod, tyl = opisy[x.slowo]
+        klasa = "ok" if x.ostatnia_dobra else "zle"
+        wiersze.append(f'<div class="przeglad {klasa}"><span class="rodz">dobrze {x.dobre} × · źle {x.bledy} ×</span>'
+                       f'<span class="pop">{html.escape(str(tyl))}</span><span>{html.escape(str(przod))}</span></div>')
+    st.markdown("".join(wiersze) or "Pusto.", unsafe_allow_html=True)
+
+
 def talia(nazwa: str, df, klucz: str, przod: str, tyl: str, opis: str | None, prefiks: str = "") -> None:
     """Fiszki z powtórkami SM-2 dla dowolnej talii (słówka albo całe zdania)."""
     # prefiks rozróżnia widżety, gdy ta sama talia jest w dwóch miejscach (zakładka Słówka i Kurs)
@@ -378,12 +436,17 @@ def talia(nazwa: str, df, klucz: str, przod: str, tyl: str, opis: str | None, pr
     df = (df if prefiks else filtr_kategorii(df, f"kat_{w}")).set_index(klucz)
     # w bazie zdania mają przedrostek "zdania:", słówka zostają bez niego (zgodność z etapem 3)
     id_karty = (lambda k: k) if nazwa == "slowka" else (lambda k: f"{nazwa}:{k}")
+    if st.segmented_control("Widok", ["Nauka", "Przerobione"], default="Nauka", key=f"widok_{w}",
+                            label_visibility="collapsed") == "Przerobione":
+        przerobione({id_karty(k): (df.loc[k, przod], df.loc[k, tyl] if tyl != klucz else k) for k in df.index}, w)
+        return
     stan = {k: replace(karty.get(id_karty(k), Karta(k)), slowo=k) for k in df.index}
     do_nauki = do_powtorki(list(stan.values()), dzis)
     zalegle = [k for k in do_nauki if k.termin is not None]
-    # SM-2 działa najlepiej z kilkoma nowymi kartami dziennie: reszta nowych czeka na kolejne dni
-    tryb = "fiszki" if nazwa == "slowka" else nazwa
-    wolne = max(0, st.session_state.limit_nowych - nowe_dzisiaj(con, tryb, dzis))
+    # SM-2 działa najlepiej z kilkoma nowymi kartami dziennie: reszta nowych czeka na kolejne dni.
+    # Limit liczymy osobno dla tej talii (np. jednego rozdziału), żeby inny rozdział nie zjadał limitu.
+    limit = limit_dzialu(w, "w tym rozdziale" if prefiks else "w tej talii")
+    wolne = max(0, limit - nowe_dzisiaj_z(con, [id_karty(k) for k in df.index], dzis))
     nowe = [k for k in do_nauki if k.termin is None][:wolne]
     kolejka = zalegle + nowe
 
@@ -392,7 +455,8 @@ def talia(nazwa: str, df, klucz: str, przod: str, tyl: str, opis: str | None, pr
                 f'<div><b>{len(nowe)}</b>nowe na dziś</div><div><b>{opanowane} / {len(df)}</b>opanowane (21+ dni)</div></div>',
                 unsafe_allow_html=True)
     if not kolejka:
-        st.markdown("Na dziś wszystko zrobione. Wróć jutro albo zwiększ limit nowych kart w zakładce Postępy.")
+        st.markdown("Na dziś wszystko zrobione. Możesz uczyć się dalej albo wrócić jutro na powtórki.")
+        wiecej_na_dzis(w)
         return
 
     # najpierw zaległe powtórki, potem nowe
@@ -437,7 +501,7 @@ def lekcja_gramatyki() -> None:
         if t not in wyniki:
             return t
         dobre, wszystkie = wyniki[t]
-        return f"{t}  ·  {dobre / wszystkie:.0%} dobrych"
+        return f"{t}  ·  dotąd {dobre} z {wszystkie} odpowiedzi dobrze"
 
     temat = st.selectbox("Temat (po kolei od podstaw)", dostepne, key="temat", format_func=etykieta)
     info = tematy.loc[temat]
@@ -853,13 +917,18 @@ def pisownia_slowa(df) -> None:
     stan = {s: replace(karty.get(f"pisownia:{s}", Karta(s)), slowo=s) for s in df.index}
     do_nauki = do_powtorki(list(stan.values()), dzis)
     zalegle = [k for k in do_nauki if k.termin is not None]
-    wolne = max(0, q.limit_nowych - nowe_dzisiaj(con, "pisownia", dzis))
+    if st.segmented_control("Widok", ["Nauka", "Przerobione"], default="Nauka", key="widok_pisownia",
+                            label_visibility="collapsed") == "Przerobione":
+        przerobione({f"pisownia:{s_}": (df.loc[s_, "tlumaczenie"], s_) for s_ in df.index}, "pisownia")
+        return
+    wolne = max(0, limit_dzialu("pisownia") - nowe_dzisiaj(con, "pisownia", dzis))
     kolejka = zalegle + [k for k in do_nauki if k.termin is None][:wolne]
     opanowane = sum(k.interwal >= 21 for k in stan.values())
     st.markdown(f'<div class="kafle"><div><b>{len(zalegle)}</b>do powtórki</div><div><b>{len(kolejka) - len(zalegle)}</b>nowe na dziś</div>'
                 f'<div><b>{opanowane} / {len(df)}</b>opanowane</div></div>', unsafe_allow_html=True)
     if not kolejka and "ps_wynik" not in q:
-        st.markdown("Na dziś wszystko. Wróć jutro albo poćwicz reguły i pisanie zdań.")
+        st.markdown("Na dziś wszystko. Możesz pisać dalej albo poćwiczyć reguły i pisanie zdań.")
+        wiecej_na_dzis("pisownia")
         return
 
     if "ps_wynik" in q:  # po odpowiedzi: pokaż litery i regułę, dopiero potem następne słowo
@@ -1139,7 +1208,7 @@ def postepy(p: dict) -> None:
         st.caption("Poćwicz je w zakładce Quiz → „Moje słabe słowa”.")
 
     st.markdown("**Ustawienia**")
-    st.slider("Nowe karty dziennie (słówka i zdania osobno)", 0, 30, key="limit_nowych")
+    st.slider("Domyślnie nowych dziennie (każdy dział ma też własny limit u siebie)", 0, 30, key="limit_nowych")
     st.slider("Cel dzienny (liczba odpowiedzi)", 10, 200, step=10, key="cel_dzienny")
 
 
@@ -1482,9 +1551,12 @@ def wyjasnienie_slowotworstwa(w: dict) -> str:
 
 def slowotworstwo() -> None:
     """Słowotwórstwo jak w B2 First Part 3: powtórki SM-2, test 8 luk, rodziny słów i zasady."""
-    tryb = st.segmented_control("Ćwiczenie", ["Powtórki", "Test jak B2 First", "Rodziny słów", "Zasady"],
+    tryb = st.segmented_control("Ćwiczenie", ["Powtórki", "Przerobione", "Test jak B2 First", "Rodziny słów", "Zasady"],
                                 default="Powtórki", key="sl_tryb", label_visibility="collapsed") or "Powtórki"
-    if tryb == "Powtórki":
+    if tryb == "Przerobione":
+        przerobione({sl.PREFIKS + w.haslo: (f"{w.haslo}: {w.zdanie}", f"{w.odpowiedz} ({w.znaczenie})")
+                     for w in rodziny.itertuples()}, "slowotworstwo")
+    elif tryb == "Powtórki":
         slowotworstwo_powtorki()
     elif tryb == "Test jak B2 First":
         slowotworstwo_test()
@@ -1497,7 +1569,7 @@ def slowotworstwo() -> None:
 def slowotworstwo_powtorki() -> None:
     q = st.session_state
     df = rodziny.set_index("haslo", drop=False)
-    wolne = max(0, q.limit_nowych - nowe_dzisiaj(con, "slowotworstwo", dzis))
+    wolne = max(0, limit_dzialu("slowotworstwo") - nowe_dzisiaj(con, "slowotworstwo", dzis))
     na_dzis = sl.kolejka(rodziny, karty, dzis, wolne)
     zalegle = sum(1 for h in na_dzis if sl.PREFIKS + h in karty)
     st.markdown(f'<div class="kafle"><div><b>{zalegle}</b>do powtórki</div><div><b>{len(na_dzis) - zalegle}</b>nowe na dziś</div>'
@@ -1521,7 +1593,8 @@ def slowotworstwo_powtorki() -> None:
             st.rerun()
         return
     if not na_dzis:
-        st.markdown("Na dziś wszystko. Zrób test jak w B2 First albo przejrzyj rodziny słów.")
+        st.markdown("Na dziś wszystko. Możesz uczyć się dalej, zrobić test jak w B2 First albo przejrzeć rodziny słów.")
+        wiecej_na_dzis("slowotworstwo")
         return
 
     w = df.loc[na_dzis[0]].to_dict()
@@ -1628,9 +1701,12 @@ def wyjasnienie_phrasala(w: dict) -> str:
 
 def phrasal_verbs() -> None:
     """Phrasal verbs: powtórki SM-2 (zdania z luką), znaczenie (wybór), zamiana zwykłego czasownika i lista."""
-    tryb = st.segmented_control("Ćwiczenie", ["Powtórki", "Znaczenie", "Zamień", "Lista"],
+    tryb = st.segmented_control("Ćwiczenie", ["Powtórki", "Przerobione", "Znaczenie", "Zamień", "Lista"],
                                 default="Powtórki", key="pv_tryb", label_visibility="collapsed") or "Powtórki"
-    if tryb == "Powtórki":
+    if tryb == "Przerobione":
+        przerobione({pv.PREFIKS + w.czasownik: (w.zdanie.replace("____", "…"), f"{w.wzor}: {w.znaczenie}")
+                     for w in phrasale.itertuples()}, "phrasal")
+    elif tryb == "Powtórki":
         phrasal_powtorki()
     elif tryb == "Znaczenie":
         phrasal_znaczenie()
@@ -1643,7 +1719,7 @@ def phrasal_verbs() -> None:
 def phrasal_powtorki() -> None:
     q = st.session_state
     df = phrasale.set_index("czasownik", drop=False)
-    wolne = max(0, q.limit_nowych - nowe_dzisiaj(con, "phrasal", dzis))
+    wolne = max(0, limit_dzialu("phrasal") - nowe_dzisiaj(con, "phrasal", dzis))
     na_dzis = pv.kolejka(phrasale, karty, dzis, wolne)
     zalegle = sum(1 for c in na_dzis if pv.PREFIKS + c in karty)
     st.markdown(f'<div class="kafle"><div><b>{zalegle}</b>do powtórki</div><div><b>{len(na_dzis) - zalegle}</b>nowe na dziś</div>'
@@ -1667,7 +1743,8 @@ def phrasal_powtorki() -> None:
             st.rerun()
         return
     if not na_dzis:
-        st.markdown("Na dziś wszystko. Spróbuj ćwiczenia ze znaczeniem albo zamiany zwykłych czasowników.")
+        st.markdown("Na dziś wszystko. Możesz uczyć się dalej albo poćwiczyć znaczenie i zamianę zwykłych czasowników.")
+        wiecej_na_dzis("phrasal")
         return
 
     w = df.loc[na_dzis[0]].to_dict()

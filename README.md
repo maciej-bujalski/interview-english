@@ -8,6 +8,8 @@ Trzy poziomy (A2, B1, B2), a w nich:
   zdania do powiedzenia na głos, słowotwórstwo jak w B2 First i phrasal verb w zdaniu z luką; punkty XP, poziom gracza, seria dni i odznaki,
 - **Menu główne** (ekran startowy): plan na dziś i pięć działów (Start, Nauka, Słowa, Mówię i piszę, Testy), w każdym sekcje
   z opisem, co w nich jest. W każdej sekcji pasek z powrotem do menu i przejściem do innych sekcji działu.
+- **Własne limity i Przerobione w każdym dziale**: Słówka, Zdania, każdy rozdział Kursu, Słowotwórstwo, Phrasal verbs i Pisownia
+  mają swój dzienny limit nowych kart i przycisk „+10 nowych”; widok Przerobione pokazuje, co już umiem (zielone) i co do poprawy (czerwone).
 - **Moje błędy**: wszystko, w czym się pomyliłem (słówka, phrasal verbs, słowotwórstwo, gramatyka, zdania), z poprawną odpowiedzią,
   znaczeniem i tłumaczeniem; w Kursie także błędy z wybranego rozdziału.
 - **Podręcznik** (42 lekcje od A2 do B2): rozdziały jak w książce, gramatyka, słownictwo, słowotwórstwo i phrasal verbs

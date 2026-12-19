@@ -78,3 +78,29 @@ def test_moje_bledy_wszystkie_rodzaje_najpierw_jeszcze_nie_poprawione():
     assert list(b["slowo"]) == ["slowotw:DECIDE", "phrasal:give up", "query"]
     assert list(b["poprawione"]) == [False, False, True]
     assert list(b["bledy"]) == [2, 1, 1]
+
+
+def test_nowe_dzisiaj_liczone_tylko_dla_kluczy_tej_talii():
+    from interview_english.statystyki import nowe_dzisiaj_z
+
+    c = polacz(":memory:")
+    zapisz_odpowiedz(c, "query", "fiszki", True, czas=datetime(2026, 12, 18, 8))
+    zapisz_odpowiedz(c, "family", "fiszki", True, czas=datetime(2026, 12, 18, 9))
+    zapisz_odpowiedz(c, "join", "fiszki", True, czas=datetime(2026, 12, 17, 9))
+    zapisz_odpowiedz(c, "join", "fiszki", True, czas=datetime(2026, 12, 18, 9))
+    assert nowe_dzisiaj_z(c, ["query", "join", "table"], DZIS) == 1
+    assert nowe_dzisiaj_z(c, [], DZIS) == 0
+
+
+def test_stan_kluczy_ostatnia_odpowiedz_decyduje():
+    from interview_english.statystyki import stan_kluczy
+
+    c = polacz(":memory:")
+    for czas, k, d in [(datetime(2026, 12, 1), "a", False), (datetime(2026, 12, 2), "a", True),
+                       (datetime(2026, 12, 3), "b", True), (datetime(2026, 12, 4), "b", False),
+                       (datetime(2026, 12, 5), "z", True)]:
+        zapisz_odpowiedz(c, k, "x", d, czas=czas)
+    s = stan_kluczy(c, ["a", "b", "c"]).set_index("slowo")
+    assert list(s.index) == ["b", "a"]  # do poprawy najpierw; "c" nieruszane, "z" spoza listy
+    assert bool(s.loc["a", "ostatnia_dobra"]) and not bool(s.loc["b", "ostatnia_dobra"])
+    assert s.loc["a", "dobre"] == 1 and s.loc["a", "bledy"] == 1

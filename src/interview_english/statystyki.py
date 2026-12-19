@@ -79,3 +79,25 @@ def moje_bledy(con: duckdb.DuckDBPyConnection, dzis: date, dni: int = 30) -> pd.
         WHERE czas >= CAST(? AS DATE) - CAST(? AS INTEGER)
         GROUP BY slowo HAVING bledy > 0
         ORDER BY poprawione, bledy DESC, ostatnio DESC""", [dzis, dni]).df()
+
+
+def nowe_dzisiaj_z(con: duckdb.DuckDBPyConnection, klucze: list[str], dzis: date) -> int:
+    """Ile kart z tej talii (np. jednego rozdziału) ćwiczyłem dziś pierwszy raz: każda talia ma własny limit."""
+    if not klucze:
+        return 0
+    return con.execute("""
+        SELECT COUNT(*) FROM (
+            SELECT slowo FROM odpowiedzi WHERE list_contains(?, slowo)
+            GROUP BY slowo HAVING CAST(MIN(czas) AS DATE) = ?
+        )""", [list(klucze), dzis]).fetchone()[0]
+
+
+def stan_kluczy(con: duckdb.DuckDBPyConnection, klucze: list[str]) -> pd.DataFrame:
+    """Przerobione karty talii: ile razy dobrze i źle, czy ostatnia odpowiedź dobra. Do poprawy na górze."""
+    if not klucze:
+        return pd.DataFrame(columns=["slowo", "dobre", "bledy", "ostatnia_dobra", "ostatnio"])
+    return con.execute("""
+        SELECT slowo, COUNT(*) FILTER (WHERE dobra) AS dobre, COUNT(*) FILTER (WHERE NOT dobra) AS bledy,
+               arg_max(dobra, czas) AS ostatnia_dobra, max(czas) AS ostatnio
+        FROM odpowiedzi WHERE list_contains(?, slowo)
+        GROUP BY slowo ORDER BY ostatnia_dobra, ostatnio DESC""", [list(klucze)]).df()
