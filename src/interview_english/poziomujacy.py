@@ -98,3 +98,11 @@ def rada(poziom: str) -> str:
 
 
 XP_ZA_TEST = 30
+
+
+def poziom_nauki(wynik: str) -> str:
+    """Poziom materiałów w aplikacji (A2/B1/B2) dla wyniku testu: plus oznacza naukę już z wyższego poziomu."""
+    kolejnosc = ("A1", "A2", "B1", "B2", "C1")
+    baza = wynik.rstrip("+")
+    i = kolejnosc.index(baza) + (1 if wynik.endswith("+") else 0)
+    return min(max(kolejnosc[min(i, 4)], "A2"), "B2")

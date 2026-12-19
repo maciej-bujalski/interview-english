@@ -134,16 +134,18 @@ def najlepsze(con: duckdb.DuckDBPyConnection, rodzaj: str) -> dict[str, float]:
         SELECT zakres, MAX(dobre / wszystkie) FROM wyniki WHERE rodzaj = ? GROUP BY zakres""", [rodzaj]).fetchall())
 
 
-def kursor(con: duckdb.DuckDBPyConnection) -> duckdb.DuckDBPyConnection:
+def kursor(con: duckdb.DuckDBPyConnection, baza: str | None = None,
+           schemat: bool = True) -> duckdb.DuckDBPyConnection:
     """Osobny kursor dla sesji, ustawiony na tę samą bazę co połączenie główne.
 
     W MotherDuck nowy kursor startuje w domyślnej bazie konta, więc bez USE nie widzi tabel aplikacji.
     Schemat wykonujemy też tutaj: połączenie w chmurze żyje dłużej niż wersja kodu, więc tabela dodana
     w nowej wersji powstaje przy pierwszej sesji po wdrożeniu (CREATE TABLE IF NOT EXISTS niczego nie usuwa)."""
-    baza = con.execute("SELECT current_database()").fetchone()[0]
+    baza = baza or con.execute("SELECT current_database()").fetchone()[0]
     k = con.cursor()
     k.execute(f'USE "{baza}"')
-    k.execute(SCHEMAT)
+    if schemat:
+        k.execute(SCHEMAT)
     return k
 
 

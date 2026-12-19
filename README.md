@@ -2,8 +2,11 @@
 
 Aplikacja do nauki angielskiego pod rozmowy rekrutacyjne na stanowiska analityka danych, inżyniera danych i data scientista.
 Trzy poziomy (A2, B1, B2), a w nich:
-- **Dziś** (ekran startowy): lekcja dnia jednym przyciskiem, ok. 10 minut: powtórki słówek (SM-2), jeden temat gramatyki,
+- **Dziś** (ekran startowy): plan na dziś z przyciskami (test poziomujący, lekcja, Podręcznik, umiejętność dnia) i lekcja dnia
+  w trzech długościach (15, 30 albo 45 zadań), z przeglądem błędów na końcu i przyciskiem do następnej lekcji: powtórki słówek (SM-2)
+  w obie strony, jeden temat gramatyki,
   zdania do powiedzenia na głos, słowotwórstwo jak w B2 First i phrasal verb w zdaniu z luką; punkty XP, poziom gracza, seria dni i odznaki,
+- **Mapa**: cała aplikacja w jednym miejscu, przy każdej sekcji jedno zdanie, do czego służy.
 - **Podręcznik** (42 lekcje od A2 do B2): rozdziały jak w książce, gramatyka, słownictwo, słowotwórstwo i phrasal verbs
   na przemian. W każdej lekcji teoria po polsku z przykładami i odsłuchem, typowy błąd Polaków, 6 ćwiczeń z odpowiedzią
   od razu i test 8 pytań; zaliczenie (80 %) otwiera następną lekcję. Na końcu poziomu powtórka (12 pytań), zawsze otwarta

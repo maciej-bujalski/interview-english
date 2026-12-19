@@ -297,5 +297,221 @@
    "your recommendation"
   ],
   "wzor": "We tested a new reminder message for customers who had not collected their parcel within 24 hours. The test ran for two weeks and included 120,000 users, split equally between the old and the new message.\n\nThe results are clearly positive. With the new message, 64% of parcels were collected within the next 12 hours, compared with 57% for the old one. In addition, the number of parcels returned to the sender fell by 9%. The difference is statistically significant, so it is very unlikely to be a coincidence.\n\nHowever, the effect was smaller for customers over 60, who seem to prefer text messages. Therefore, I recommend that we switch all users to the new notification next week. As a next step, I suggest testing an SMS version for older customers."
+ },
+ {
+  "id": "W-18",
+  "typ": "mail_praca",
+  "grupa": "W pracy",
+  "rejestr": "neutralny",
+  "min_slow": 90,
+  "max_slow": 180,
+  "tytul": "Email to your manager: the weekly report will be delayed",
+  "polecenie": "You are a data analyst at an online shop. The weekly sales report, which your manager expects on Monday morning, will be ready only on Tuesday because a data load failed. Write an email to your manager. Explain the delay, say what you are doing and give a new deadline.",
+  "wskazowki": "Mail do przełożonego: sedno w pierwszym zdaniu (będzie opóźnienie), przyczyna, co robisz, nowy termin i prośba o zgodę lub informację. Bez wymówek, konkretnie.",
+  "punkty": [
+   "the report will be late",
+   "the reason",
+   "what you are doing about it",
+   "a new deadline"
+  ],
+  "wzor": "Hi Tomek,\n\nI'm writing to let you know that the weekly sales report will not be ready on Monday morning. I expect to send it on Tuesday at 10:00.\n\nThe reason is that last night's data load from the order system failed, so the numbers for Sunday are missing. However, I have already asked the data engineers to run the load again, and they are checking the logs.\n\nIn the meantime, I am preparing all the charts, so that I only have to refresh the data. As a result, the report should be ready within an hour after the load finishes.\n\nCould you please let me know if you need any figures earlier? If so, I can send you a short summary of Monday's numbers by the end of the day.\n\nBest regards,\nMaciej"
+ },
+ {
+  "id": "W-19",
+  "typ": "mail_praca",
+  "grupa": "W pracy",
+  "rejestr": "neutralny",
+  "min_slow": 80,
+  "max_slow": 170,
+  "tytul": "Email: explaining a data discrepancy",
+  "polecenie": "A colleague from the finance team noticed that the number of orders in your dashboard (12,480) is different from the number in the finance system (12,310) for last month. Write an email to explain why the numbers differ and how you will solve the problem.",
+  "wskazowki": "Mail do kolegi z innego działu: uprzejmie, bez obwiniania. Wyjaśnij przyczynę rozbieżności (np. inna definicja zamówienia), podaj liczby i zaproponuj, jak ujednolicić dane.",
+  "punkty": [
+   "thank them for noticing",
+   "the reason for the difference",
+   "how you will fix it",
+   "what you need from them"
+  ],
+  "wzor": "Dear Ewa,\n\nThank you for pointing out the difference between our numbers. I have checked it, and I think I understand what happened.\n\nMy dashboard shows 12,480 orders, while the finance system shows 12,310. The difference of 170 orders comes from cancelled orders. In my report they are counted on the day of purchase, whereas finance removes them from the month in which they were cancelled.\n\nTherefore, I suggest that we use one definition in both places. I can add a second column to the dashboard with the number of orders after cancellations, so that you can compare the figures easily.\n\nCould you confirm which definition finance prefers? Once I have your answer, I will update the dashboard this week.\n\nKind regards,\nMaciej Bujalski"
+ },
+ {
+  "id": "W-20",
+  "typ": "mail_praca",
+  "grupa": "W pracy",
+  "rejestr": "neutralny",
+  "min_slow": 100,
+  "max_slow": 190,
+  "tytul": "Email: requesting access to a database",
+  "polecenie": "You have just started a new project and you need read-only access to the customer table in the company's data warehouse. Write an email to the data owner. Explain who you are, why you need the access, what exactly you need and for how long.",
+  "wskazowki": "Prośba o dostęp: przedstaw się, uzasadnij biznesowo, podaj dokładnie, o co prosisz (tabela, uprawnienia, czas). Uprzejmie, ale konkretnie: Could you please..., I would appreciate...",
+  "punkty": [
+   "who you are",
+   "why you need access",
+   "what exactly you need",
+   "a deadline"
+  ],
+  "wzor": "Dear Mr Nowak,\n\nMy name is Maciej Bujalski and I am a data analyst in the delivery team. I am writing to ask for access to the customer table in the data warehouse.\n\nI am working on an analysis of returning customers, which our manager would like to present at the end of the month. For example, I need to check how often customers order again within 30 days. Unfortunately, I cannot do this without the customer data.\n\nCould you please give me read-only access to the table called customers_clean? I do not need personal data such as names or addresses, so the columns with customer ID, city and order dates are enough. In addition, I would need the access for three months only.\n\nI would be grateful if you could let me know by Friday, because the analysis starts next week.\n\nKind regards,\nMaciej Bujalski"
+ },
+ {
+  "id": "W-21",
+  "typ": "mail_praca",
+  "grupa": "W pracy",
+  "rejestr": "neutralny",
+  "min_slow": 70,
+  "max_slow": 160,
+  "tytul": "Status update: the data pipeline",
+  "polecenie": "You are a data engineer. You are building a daily pipeline that loads orders from the shop's system to the warehouse. Write a short status update for your team lead: what is done, what is in progress, what the problems are and when you expect to finish.",
+  "wskazowki": "Status projektu: zrobione / w toku / problemy / termin. Używaj czasów: have finished (Present Perfect), am working on (Continuous). Krótko i rzeczowo, z liczbami.",
+  "punkty": [
+   "what is done",
+   "what is in progress",
+   "a problem or risk",
+   "the expected date"
+  ],
+  "wzor": "Hi Marta,\n\nHere is a short update on the orders pipeline.\n\nFirst of all, I have finished the extraction and the cleaning steps, and they have been running every night for a week without errors. In addition, at the moment I am working on the tests, because we want to be sure that no order is lost on the way to the warehouse.\n\nThere is one risk. The source system sometimes sends the same order twice, so I am adding a step to remove duplicates. However, this makes the load about 10 minutes longer, which is still acceptable.\n\nIf nothing changes, I will finish everything by 15 January. Please let me know if you would like to see a demo earlier.\n\nBest,\nMaciej"
+ },
+ {
+  "id": "W-22",
+  "typ": "mail_praca",
+  "grupa": "W pracy",
+  "rejestr": "neutralny",
+  "min_slow": 70,
+  "max_slow": 160,
+  "tytul": "Email: apologising for an error in a dashboard",
+  "polecenie": "Yesterday you published a dashboard for the sales team, but the revenue for the last week was too high by about 8% because of a wrong filter. Write an email to the sales team. Apologise, explain what went wrong, say what is already fixed and how you will avoid it in the future.",
+  "wskazowki": "Przeprosiny w pracy: krótko przeproś (I apologise for..., I am sorry for...), wyjaśnij błąd bez zrzucania winy, podaj poprawione liczby i środek zapobiegawczy. Ton spokojny i profesjonalny.",
+  "punkty": [
+   "an apology",
+   "what went wrong",
+   "what is fixed now",
+   "how you will prevent it"
+  ],
+  "wzor": "Hi everyone,\n\nI am sorry for the mistake in yesterday's sales dashboard. The revenue for last week was too high by about 8%, and I apologise for any confusion this may have caused.\n\nIn fact, the problem was a wrong filter. The dashboard included test orders, so the total was 412,000 instead of 381,000 zloty. I have already removed these orders, and the correct numbers are visible now.\n\nTo avoid this in the future, I will add an automatic check that compares the dashboard with the finance data before every release. Moreover, a colleague will review each new filter.\n\nPlease use the updated numbers and let me know if you see anything strange. Thank you for your understanding.\n\nBest regards,\nMaciej"
+ },
+ {
+  "id": "W-23",
+  "typ": "mail_praca",
+  "grupa": "W pracy",
+  "rejestr": "neutralny",
+  "min_slow": 100,
+  "max_slow": 190,
+  "tytul": "Email: proposing an A/B test",
+  "polecenie": "You think that showing the estimated delivery date on the product page could increase the number of orders. Write an email to the product manager. Propose an A/B test: describe the idea, how the test would work, how long it would take and what you need from the team.",
+  "wskazowki": "Propozycja testu A/B: hipoteza, grupy (A i B), metryka sukcesu, czas trwania i prośba o zasoby. Użyj: I would like to propose..., we should..., Could you...",
+  "punkty": [
+   "the idea and the expected effect",
+   "how the test would work",
+   "how long it would take",
+   "what you need"
+  ],
+  "wzor": "Dear Piotr,\n\nI would like to propose an A/B test for the product page. My idea is to show the estimated delivery date next to the price. I believe that customers will buy more often when they know exactly when the parcel will arrive.\n\nIn order to measure this, half of the visitors would see the new information, whereas the other half would see the page as it is now. The main measure of success would be the share of visits that end with an order, which is currently 3.2%. Because we have about 40,000 visits per day, two weeks should be enough to get a reliable result.\n\nTherefore, we should ask the developers to prepare the change and the logging of the test. Could you please check if this is possible before the end of the month?\n\nI can prepare a plan with all the details, if you like.\n\nKind regards,\nMaciej Bujalski"
+ },
+ {
+  "id": "W-24",
+  "typ": "mail_praca",
+  "grupa": "W pracy",
+  "rejestr": "neutralny",
+  "min_slow": 120,
+  "max_slow": 210,
+  "tytul": "Onboarding notes for a new colleague",
+  "polecenie": "A new data analyst is joining your team next Monday. Write a friendly email to them with the most important information for the first week: who they will work with, what tools they will use, what to do on the first day and who to ask for help.",
+  "wskazowki": "Mail powitalny dla nowej osoby: ciepły, ale profesjonalny ton. Uporządkuj informacje: pierwszy dzień, narzędzia, ludzie, gdzie szukać pomocy. Użyj zwrotów: Welcome to the team, feel free to ask.",
+  "punkty": [
+   "a welcome",
+   "the first day",
+   "tools and people",
+   "who to ask for help"
+  ],
+  "wzor": "Hi Kasia,\n\nWelcome to the team! We are really happy that you are joining us on Monday, and I would like to tell you a few things that will help you in the first week.\n\nTo begin with, on the first day, you will get your laptop and the access to our systems. After that, at 11:00 you will meet Anna, our team lead, and then we will have lunch together. We mostly use SQL, Python and Power BI, so for example you can look at our shared notebooks before you start.\n\nDuring the first week, you will work with me on a small report about returns. It is a good way to learn our data without any pressure. Moreover, the data engineers have a short guide to the warehouse, and I will send you the link.\n\nPlease feel free to ask me about anything, even if it seems obvious. I am sitting next to you, so it is easy.\n\nSee you on Monday,\nMaciej"
+ },
+ {
+  "id": "W-25",
+  "typ": "mail_praca",
+  "grupa": "W pracy",
+  "rejestr": "neutralny",
+  "min_slow": 80,
+  "max_slow": 170,
+  "tytul": "Meeting follow-up with action items",
+  "polecenie": "You have just had a meeting with the marketing and logistics teams about the results of the November campaign. Write a follow-up email to all participants. Thank them, summarise the main decisions and list the action items with names and deadlines.",
+  "wskazowki": "Mail po spotkaniu: podziękuj, 2-3 zdania podsumowania decyzji, potem lista zadań (kto, co, do kiedy). Zakończ prośbą o korektę, jeśli coś pominięto. Listę można zapisać w akapicie.",
+  "punkty": [
+   "thanks and the main decisions",
+   "action items with names",
+   "deadlines",
+   "a request for corrections"
+  ],
+  "wzor": "Hi all,\n\nThank you for your time today. Here is a short summary of what we agreed.\n\nFirstly, we decided to continue the campaign in December, because the November results were better than expected: orders from the campaign increased by 14%. Secondly, we will focus on the cities where delivery takes less than two days.\n\nThe action items are as follows. Ola will prepare the new list of cities by Wednesday. Bartek will check if the warehouses can handle more orders, and he will tell us by Friday. I will update the campaign report with the new data by next Monday.\n\nFinally, please let me know if I missed anything or if you would like to change a deadline. Our next meeting is on 9 January.\n\nBest regards,\nMaciej"
+ },
+ {
+  "id": "W-26",
+  "typ": "mail_praca",
+  "grupa": "W pracy",
+  "rejestr": "neutralny",
+  "min_slow": 80,
+  "max_slow": 170,
+  "tytul": "Answering a recruiter's email",
+  "polecenie": "A recruiter from a logistics company has written to you about a data analyst position. You are interested, but you can talk only after 5 p.m. and you would like to know the salary range and whether the work is remote. Write a polite reply.",
+  "wskazowki": "Odpowiedź rekruterowi: podziękuj, wyraź zainteresowanie, zaproponuj termin rozmowy i zadaj 2 konkretne pytania (widełki, praca zdalna). Ton uprzejmy i profesjonalny, nie za długo.",
+  "punkty": [
+   "thank the recruiter",
+   "say you are interested",
+   "propose a time to talk",
+   "ask about salary and remote work"
+  ],
+  "wzor": "Dear Ms Wójcik,\n\nThank you for your message about the data analyst position. I am very interested in the role, because it matches my experience with SQL, Python and reporting.\n\nMoreover, I would be happy to talk to you. Unfortunately, I am at work during the day, so I can speak only after 5 p.m. Therefore, would Thursday or Friday at 5:30 p.m. suit you?\n\nBefore we speak, could you please tell me what the salary range for this position is? In addition, I would like to know whether the job is fully on site or whether it is possible to work remotely a few days a week.\n\nThank you in advance, and I look forward to hearing from you.\n\nKind regards,\nMaciej Bujalski"
+ },
+ {
+  "id": "W-27",
+  "typ": "mail_praca",
+  "grupa": "W pracy",
+  "rejestr": "neutralny",
+  "min_slow": 60,
+  "max_slow": 150,
+  "tytul": "LinkedIn message to a hiring manager",
+  "polecenie": "You have seen a job advert for a data engineer in an e-commerce company. Write a short message on LinkedIn to the hiring manager. Introduce yourself, say why the role interests you, mention one achievement and ask for a short conversation.",
+  "wskazowki": "Wiadomość na LinkedIn: krótka (nie więcej niż kilka zdań w akapicie), konkretna, z jednym osiągnięciem z liczbą. Zakończ prośbą o rozmowę. Przyjazny, ale profesjonalny ton.",
+  "punkty": [
+   "who you are",
+   "why this role",
+   "one achievement",
+   "a request for a conversation"
+  ],
+  "wzor": "Hi Michał,\n\nMy name is Maciej Bujalski and I am a data analyst with four years of experience. I saw your advert for a data engineer, and I would like to introduce myself.\n\nThe role interests me because I want to work more with pipelines and data quality. For example, in my current job I built a daily process that loads about 200,000 rows and checks them automatically. As a result, the number of errors in our reports fell by 40%.\n\nFinally, I would be grateful for a short conversation, even 15 minutes, to learn more about your team. Could we arrange a call next week?\n\nBest regards,\nMaciej"
+ },
+ {
+  "id": "W-28",
+  "typ": "podsumowanie",
+  "grupa": "W pracy",
+  "rejestr": "neutralny",
+  "min_slow": 70,
+  "max_slow": 160,
+  "tytul": "Summary of a KPI analysis: on-time delivery",
+  "polecenie": "You have analysed the on-time delivery rate of a courier company for the last quarter. Write a short summary for the management team. Give the key number, compare it with the previous quarter, explain the main reason and recommend what to do.",
+  "wskazowki": "Podsumowanie KPI: wniosek w pierwszym zdaniu, liczby w porównaniu z poprzednim okresem, przyczyna, rekomendacja. Czasowniki trendów: improved, fell, remained stable.",
+  "punkty": [
+   "the key finding",
+   "numbers compared with the previous quarter",
+   "the main reason",
+   "your recommendation"
+  ],
+  "wzor": "Key finding: the on-time delivery rate improved from 91.5% to 94.2% in the last quarter, which is the best result this year.\n\nThe number of parcels delivered late fell from 18,300 to 11,900, while the total volume remained stable at about 215,000 parcels. The improvement is visible mainly in big cities, where the new evening delivery slots reduced failed first attempts by 22%. On the other hand, small towns did not improve at all.\n\nTherefore, I recommend that we extend the evening slots to ten more smaller towns and that we check the results after one month. The next step is to prepare a cost estimate, because evening deliveries are more expensive."
+ },
+ {
+  "id": "W-29",
+  "typ": "podsumowanie",
+  "grupa": "W pracy",
+  "rejestr": "neutralny",
+  "min_slow": 110,
+  "max_slow": 200,
+  "tytul": "Incident post-mortem summary",
+  "polecenie": "Last week, the nightly data load failed for three days in a row and the morning reports were empty. You have found the cause and fixed it. Write a short post-mortem summary for the team: what happened, the impact (with numbers), the cause and what you will change to avoid it.",
+  "wskazowki": "Post-mortem: bez szukania winnych (blameless). Kolejność: co się stało, skutki z liczbami, przyczyna, naprawa, działania zapobiegawcze. Użyj przeszłości prostej (failed, found, fixed) i planów (we will add).",
+  "punkty": [
+   "what happened",
+   "the impact with numbers",
+   "the root cause",
+   "how to prevent it"
+  ],
+  "wzor": "Summary: between 5 and 7 December, the nightly data load failed, and the morning reports for sales and delivery were empty for three days.\n\nThe incident affected about 60 report users. As a result, the managers had to wait until noon for the data on 3 mornings, and one weekly report was sent with a delay of 2 days. We fixed the load on 7 December at 11:30.\n\nThe cause was a change in the source system. A new column was added to the orders table, and our process did not expect it, so it stopped. Nobody noticed it for a while, because we had no alert for failed loads.\n\nTo prevent this, we will add an automatic alert to the team channel and a test that checks the structure of the data before every load. In addition, I recommend that we ask the owners of the source system to inform us about any planned changes."
  }
 ]

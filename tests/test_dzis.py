@@ -111,3 +111,28 @@ def test_phrasal_z_osobnego_pliku_jako_zdanie_z_luka():
     assert (z[0].tresc, z[0].odpowiedz, z[0].podpowiedz) in {
         ("They ____ the meeting.", "called off", "odwołać"), ("Don't ____ your homework.", "put off", "odłożyć")}
     assert z[0].temat in {"call off", "put off"}  # klucz karty SM-2
+
+
+def test_dluzsza_lekcja_ma_wiecej_zadan():
+    karty = {}
+    krotka = uloz_lekcje(SLOWKA, GRAMATYKA, ZDANIA, karty, DZIS, {}, random.Random(1))
+    dluga = uloz_lekcje(SLOWKA, GRAMATYKA, ZDANIA, karty, DZIS, {}, random.Random(1), mnoznik=2)
+    assert len(dluga) > len(krotka)
+    assert sum(z.rodzaj == "slowko" for z in dluga) == 2 * sum(z.rodzaj == "slowko" for z in krotka)
+
+
+def test_lekcja_ma_tez_slowka_w_druga_strone():
+    zadania = uloz_lekcje(SLOWKA, GRAMATYKA, ZDANIA, {}, DZIS, {}, random.Random(3), mnoznik=2)
+    en_pl = [z for z in zadania if z.rodzaj == "slowko_en"]
+    assert en_pl
+    for z in en_pl:  # treść po angielsku, odpowiedź to polskie tłumaczenie
+        w = SLOWKA.set_index("slowo").loc[z.tresc]
+        assert z.odpowiedz == w["tlumaczenie"]
+
+
+def test_nowe_slowka_najpierw_z_mojego_poziomu():
+    slowka = SLOWKA.assign(poziom=["A2"] * 6 + ["B2"] * 6)
+    zadania = uloz_lekcje(slowka, GRAMATYKA, ZDANIA, {}, DZIS, {}, random.Random(5), poziom="B2")
+    nowe = [z.temat for z in zadania if z.rodzaj == "slowko"]
+    poziomy = slowka.set_index("slowo").loc[nowe, "poziom"]
+    assert (poziomy == "B2").all()

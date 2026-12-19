@@ -5,6 +5,7 @@ Renderowana jest tylko wybrana sekcja. Wcześniej st.tabs budował wszystkie 11 
 
 SEKCJE = {
     "Dziś": "dzis",
+    "Mapa": "mapa",
     "Podręcznik": "podrecznik",
     "Kurs": "kurs",
     "Słówka": "slowka",
@@ -29,12 +30,51 @@ DOMYSLNA = "Dziś"
 # Menu w dwóch rzędach: najpierw grupa (5 przycisków mieści się w jednym rzędzie na telefonie), potem jej sekcje.
 # Wcześniej 18 przycisków naraz zajmowało pół ekranu telefonu.
 GRUPY = {
-    "Dziś": ["Dziś", "Postępy"],
-    "Nauka": ["Podręcznik", "Kurs", "Słówka", "Zdania", "Gramatyka"],
-    "Słowa": ["Słowotwórstwo", "Phrasal verbs", "Pisownia"],
-    "Umiejętności": ["Czytanie", "Pisanie", "Mówienie", "Słuchanie i wymowa", "Rozmowa"],
-    "Testy": ["B2 First", "Test poziomujący", "Egzamin", "Quiz"],
+    "Start": ["Dziś", "Mapa", "Postępy"],
+    "Nauka": ["Podręcznik", "Kurs", "Gramatyka", "Słowotwórstwo", "Phrasal verbs"],
+    "Słowa": ["Słówka", "Zdania", "Pisownia", "Quiz"],
+    "Mówię i piszę": ["Rozmowa", "Mówienie", "Pisanie", "Czytanie", "Słuchanie i wymowa"],
+    "Testy": ["Test poziomujący", "B2 First", "Egzamin"],
 }
+
+# Jedno zdanie „do czego to służy”, widoczne pod menu i na Mapie
+OPISY = {
+    "Dziś": "Start dnia: plan na dziś, lekcja dnia (15–45 zadań) i Twoja ścieżka.",
+    "Mapa": "Wszystko, co jest w aplikacji, w jednym miejscu: co gdzie jest i do czego służy.",
+    "Postępy": "Wykresy: ile się uczysz, poziom z testów, najsłabsze słówka i tematy.",
+    "Podręcznik": "Lekcje po kolei jak w książce: teoria po polsku, ćwiczenia i test na koniec.",
+    "Kurs": "Słownictwo w 22 rozdziałach (ogólne i techniczne) z testem po każdym rozdziale.",
+    "Gramatyka": "Czasy i konstrukcje: krótka zasada i zdania z luką z jednego tematu.",
+    "Słowotwórstwo": "Rodziny słów (decide → decision → decisive) i zadania jak w B2 First.",
+    "Phrasal verbs": "Czasowniki z partykułą (get up, call off) w zdaniach, z tłumaczeniem.",
+    "Słówka": "Fiszki z powtórkami: polskie słowo → angielskie; wracają wtedy, gdy zaczynasz zapominać.",
+    "Zdania": "Gotowe zwroty do pracy i rozmowy kwalifikacyjnej na fiszkach.",
+    "Pisownia": "Pisanie słów i zdań bez błędów: litera po literze, z zasadami.",
+    "Quiz": "Szybkie sprawdzenie: słówka w obie strony, luki, czasowniki nieregularne.",
+    "Rozmowa": "Próbna rozmowa kwalifikacyjna: 50 pytań, wzorowe odpowiedzi, Twoje odpowiedzi zapisane.",
+    "Mówienie": "Swoboda mówienia: monologi na czas, pytania, historie z pracy (STAR), shadowing.",
+    "Pisanie": "Maile, eseje, raporty i podsumowania analiz z listą kontrolną i bankiem zwrotów.",
+    "Czytanie": "45 tekstów A2–C1 z pytaniami; słówka z tekstu możesz dodać do nauki.",
+    "Słuchanie i wymowa": "Dyktando ze słuchu i czytanie na głos z oceną wymowy.",
+    "Test poziomujący": "40 pytań A2–C1: Twój poziom CEFR; od wyniku zależy poziom materiałów.",
+    "B2 First": "Przygotowanie do certyfikatu: części Use of English i próbny test na czas.",
+    "Egzamin": "Sprawdzian całego poziomu (A2, B1 lub B2): czy możesz iść wyżej.",
+}
+
+# Umiejętność dnia: codziennie inna, rozmowa kwalifikacyjna najczęściej
+_UMIEJETNOSC_DNIA = ["Rozmowa", "Mówienie", "Pisanie", "Rozmowa", "Czytanie", "Mówienie", "B2 First"]
+
+
+def plan_dnia(dzien, test_na_czas: bool) -> list[tuple[str, str]]:
+    """Kolejne kroki na dziś: (sekcja, co zrobić). Bez aktualnego testu poziomującego zaczynamy od niego."""
+    kroki = []
+    if not test_na_czas:
+        kroki.append(("Test poziomujący", "Zrób test, żeby materiały były na Twoim poziomie (15 minut, raz w miesiącu)."))
+    kroki += [("Dziś", "Lekcja dnia: powtórki słówek, gramatyka, zdania na głos, słowotwórstwo, phrasal verbs."),
+              ("Podręcznik", "Jedna lekcja z Podręcznika: nowy temat krok po kroku.")]
+    u = _UMIEJETNOSC_DNIA[dzien.weekday()]
+    kroki.append((u, f"Umiejętność dnia: {OPISY[u][0].lower()}{OPISY[u][1:]}"))
+    return kroki
 _GRUPA = {s: g for g, sekcje in GRUPY.items() for s in sekcje}
 _NAZWY = {adres: nazwa for nazwa, adres in SEKCJE.items()}
 

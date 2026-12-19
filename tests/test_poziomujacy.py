@@ -93,3 +93,12 @@ def test_zapis_i_historia_testow(con):
     h = testy_poziomujace(con)
     assert list(h["poziom"]) == ["B1", "B1+"]  # od najstarszego: do wykresu
     assert list(h["dobre"]) == [22, 25]
+
+
+def test_poziom_nauki_z_wyniku_testu():
+    from interview_english.poziomujacy import poziom_nauki
+    assert poziom_nauki("A1") == "A2"
+    assert poziom_nauki("A2+") == "B1"
+    assert poziom_nauki("B1") == "B1"
+    assert poziom_nauki("B1+") == "B2"
+    assert poziom_nauki("C1") == "B2"

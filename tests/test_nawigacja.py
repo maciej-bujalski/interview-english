@@ -34,3 +34,25 @@ def test_grupa_sekcji():
         for s in sekcje:
             assert grupa_sekcji(s) == grupa
     assert grupa_sekcji("nie ma takiej") == grupa_sekcji(DOMYSLNA)
+
+
+def test_kazda_sekcja_ma_opis_do_czego_sluzy():
+    from interview_english.nawigacja import OPISY
+
+    assert set(OPISY) == set(SEKCJE)
+    assert all(10 < len(o) < 140 for o in OPISY.values())
+
+
+def test_plan_dnia_zaczyna_od_testu_gdy_go_nie_bylo():
+    from datetime import date
+
+    from interview_english.nawigacja import plan_dnia
+
+    bez_testu = plan_dnia(date(2026, 12, 21), test_na_czas=False)
+    assert bez_testu[0][0] == "Test poziomujący"
+    z_testem = plan_dnia(date(2026, 12, 21), test_na_czas=True)
+    assert [k[0] for k in z_testem[:2]] == ["Dziś", "Podręcznik"]
+    assert all(k[0] in SEKCJE for k in z_testem)
+    # codziennie inna umiejętność, a w tygodniu jest i rozmowa, i mówienie, i pisanie
+    dni = {plan_dnia(date(2026, 12, 21 + i), True)[-1][0] for i in range(7)}
+    assert {"Rozmowa", "Mówienie", "Pisanie"} <= dni

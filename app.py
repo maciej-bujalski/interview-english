@@ -6,7 +6,9 @@ from datetime import date, datetime, timedelta
 import html
 import json
 import os
+import threading
 import random
+import re
 
 import altair as alt
 
@@ -37,7 +39,7 @@ from interview_english.baza import testy_poziomujace, zapisz_test_poziomujacy
 from interview_english.baza import kursor, moje_odpowiedzi, najlepsze, polacz, wyniki, zapisz_wynik, wczytaj_karty, zapisz_karte, zapisz_moja, zapisz_odpowiedz
 from interview_english.korekta import popraw
 from interview_english.wymowa import SKRYPT_ODSLUCHU, przycisk_bez_ramki
-from interview_english.nawigacja import GRUPY, SEKCJE, do_adresu, grupa_sekcji, z_adresu
+from interview_english.nawigacja import GRUPY, OPISY, SEKCJE, do_adresu, grupa_sekcji, plan_dnia, z_adresu
 from interview_english import rekruter
 from interview_english.rozmowa import ocen_odpowiedz, ulozona_rozmowa
 from interview_english.statystyki import dzienne, nowe_dzisiaj, podsumowanie, slabe, wyniki_gramatyki
@@ -68,6 +70,8 @@ OCENY = [("Nie pamiętam", 1), ("Trudne", 3), ("Dobrze", 4), ("Łatwe", 5)]
 # --- nagłówek i motyw (wybór trzymany w adresie: ?motyw=jasny) ---
 if "ciemny" not in st.session_state:
     st.session_state.ciemny = st.query_params.get("motyw", "ciemny") != "jasny"
+if "_poziom_nowy" in st.session_state:  # ustawiony po teście poziomującym (przed narysowaniem przełącznika)
+    st.session_state.poziom = st.session_state.pop("_poziom_nowy")
 if "poziom" not in st.session_state:
     st.session_state.poziom = st.query_params.get("poziom", "B1")
 lewa, srodek, prawa = st.columns([2, 2, 1.3], vertical_alignment="center")
@@ -141,6 +145,20 @@ st.markdown(f"""<style>
   table.lista .prawo {{ text-align: right; font-variant-numeric: tabular-nums; }}
   .stApp .wynik-ok {{ color: {m["ok"]} !important; font-weight: 600; }}
   .stApp .wynik-zle {{ color: {m["zle"]} !important; font-weight: 600; }}
+  .stApp .ty-zle {{ color: {m["zle"]}; text-decoration: line-through; font-weight: 600; }}
+  .stApp .ty-dobrze {{ color: {m["ok"]}; font-weight: 700; }}
+  .stApp tr.blad td {{ background: color-mix(in srgb, {m["zle"]} 12%, transparent); }}
+  .stApp tr.blad td:first-child {{ border-left: 4px solid {m["zle"]}; }}
+  .stApp .opis-sekcji {{ font-size: .9rem; opacity: .75; margin: -.3rem 0 .6rem; }}
+  .stApp p.krok {{ margin: .2rem 0; line-height: 1.3; }}
+  .stApp .tlumaczenie {{ opacity: .8; font-style: italic; margin-top: -.4rem; }}
+  .przeglad {{ border-left: 4px solid {m["ok"]}; padding: .45rem .7rem; margin: .35rem 0; border-radius: 4px;
+              display: flex; flex-direction: column; gap: .1rem; background: color-mix(in srgb, {m["ok"]} 8%, transparent); }}
+  .przeglad.zle {{ border-left-color: {m["zle"]}; background: color-mix(in srgb, {m["zle"]} 14%, transparent); }}
+  .przeglad .rodz {{ font-size: .78rem; opacity: .7; }}
+  .przeglad .pop {{ font-weight: 600; }}
+  .przeglad.zle .twoja {{ color: {m["zle"]}; text-decoration: line-through; }}
+  .przeglad .tl {{ font-style: italic; opacity: .8; font-size: .9rem; }}
 
   /* kontrolki */
   .stButton button, [data-testid="stFormSubmitButton"] button {{ background: transparent; color: {m["tekst"]};
@@ -272,14 +290,27 @@ def baza():
                 os.environ[klucz] = st.secrets[klucz]
     except FileNotFoundError:
         pass
-    return polacz()
+    glowne = polacz()
+    return glowne, glowne.execute("SELECT current_database()").fetchone()[0], threading.Lock()
 
 
-# Jedno połączenie z bazą na cały serwer, ale każda sesja (karta przeglądarki) dostaje własny kursor:
-# DuckDB nie pozwala dwóm wątkom naraz używać tego samego połączenia (ResourceInUseException).
-if "con" not in st.session_state:
-    st.session_state.con = kursor(baza())
-con = st.session_state.con
+# Jedno połączenie z bazą na cały serwer, ale każde uruchomienie skryptu dostaje własny, świeży kursor:
+# DuckDB nie pozwala dwóm wątkom naraz używać tego samego kursora (ResourceInUseException), a szybkie
+# kliknięcia potrafią uruchomić nowy przebieg, zanim stary skończy zapytanie.
+_glowne, _nazwa_bazy, _blokada = baza()
+with _blokada:
+    con = kursor(_glowne, _nazwa_bazy, schemat="schemat_ok" not in st.session_state)
+st.session_state.schemat_ok = True
+
+# bez poziomu w adresie (pierwsze wejście) poziom materiałów bierzemy z ostatniego testu poziomującego
+if "poziom_z_testu" not in st.session_state:
+    st.session_state.poziom_z_testu = True
+    _testy = testy_poziomujace(con)
+    if "poziom" not in st.query_params and len(_testy):
+        _nowy = tp.poziom_nauki(_testy["poziom"].iloc[-1])
+        if _nowy != poziom:
+            st.session_state._poziom_nowy = _nowy
+            st.rerun()
 
 
 @st.cache_resource
@@ -1009,8 +1040,11 @@ def egzamin() -> None:
                     f'<p class="pl">{q.e_dobre} / {len(q.e_zadania)}</p><p class="ex">'
                     f'{"Zaliczony. Możesz przejść na wyższy poziom." if wynik >= ZALICZENIE else "Jeszcze nie. Powtórz błędy poniżej i spróbuj za kilka dni."}</p></div>',
                     unsafe_allow_html=True)
-        for z, odp in q.e_bledy:
-            st.markdown(f"{z.tresc}  \nTwoja odpowiedź: ~~{odp or '(pusto)'}~~ · poprawnie: **{z.odpowiedz}**")
+        st.markdown("".join(
+            f'<div class="przeglad zle"><span>{html.escape(z.tresc)}</span>'
+            f'<span>Twoja: <span class="ty-zle">{html.escape(odp or "(pusto)")}</span> · poprawnie: '
+            f'<span class="ty-dobrze">{html.escape(z.odpowiedz)}</span></span></div>' for z, odp in q.e_bledy),
+            unsafe_allow_html=True)
         if st.button("Zamknij", key="e_koniec", width="stretch"):
             del q.e_zadania
             st.rerun()
@@ -1089,7 +1123,9 @@ st.markdown(f'<p class="pasek">Seria: <b>{_p["seria"]}</b> dni · dziś <b>{_p["
 
 
 ETYKIETY_ZADAN = {"slowko": "Słówko: napisz po angielsku", "gramatyka": "Gramatyka", "zdanie": "Powiedz po angielsku na głos",
-                  "slowotworstwo": "Słowotwórstwo: utwórz słowo od podanego (jak w B2 First)", "phrasal": "Phrasal verb: wpisz w odpowiedniej formie"}
+                  "slowotworstwo": "Słowotwórstwo: utwórz słowo od podanego (jak w B2 First)", "phrasal": "Phrasal verb: wpisz w odpowiedniej formie",
+                  "slowko_en": "Słówko: napisz po polsku"}
+DLUGOSCI = {"Krótka, 15 zadań": 1, "Średnia, 30 zadań": 2, "Długa, 45 zadań": 3}
 
 
 def ekran_dzis() -> None:
@@ -1102,21 +1138,24 @@ def ekran_dzis() -> None:
     lvl, w_poziomie, potrzeba = poziom_gracza(xp)
     lekcje = liczba_lekcji(con)
     opanowane = sum(1 for k, v in karty.items() if ":" not in k and v.interwal >= 21)
+    plan_na_dzis()
     st.markdown(f'<div class="kafle"><div><b>{lvl}</b>poziom gracza</div><div><b>{xp_dnia(con, dzis)}</b>XP dziś</div>'
                 f'<div><b>{_p["seria"]}</b>dni z rzędu</div><div><b>{lekcje}</b>lekcji</div></div>', unsafe_allow_html=True)
     st.progress(w_poziomie / potrzeba, text=f"Do poziomu {lvl + 1}: {w_poziomie} / {potrzeba} XP")
 
     st.markdown("#### Lekcja dnia")
     # lekcję układamy już tutaj, żeby opis mówił, co w niej naprawdę jest (słowotwórstwo dopiero od B2)
-    if q.get("l_plan_poziom") != (poziom, lekcje):
+    dlugosc = st.segmented_control("Długość lekcji", list(DLUGOSCI), default=list(DLUGOSCI)[1], key="l_dlugosc",
+                                   label_visibility="collapsed") or list(DLUGOSCI)[1]
+    if q.get("l_plan_poziom") != (poziom, lekcje, dlugosc):
         q.l_plan = uloz_lekcje(slowka, gramatyka, zdania, karty, dzis, wyniki_gramatyki(con), random.Random(),
-                               rodziny=rodziny, phrasal=phrasale)
-        q.l_plan_poziom = (poziom, lekcje)
+                               rodziny=rodziny, phrasal=phrasale, mnoznik=DLUGOSCI[dlugosc], poziom=poziom)
+        q.l_plan_poziom = (poziom, lekcje, dlugosc)
     st.markdown(f'<p class="lekcja-plan">{html.escape(opis_lekcji(q.l_plan))}</p>', unsafe_allow_html=True)
-    if st.button("Zacznij lekcję dnia", key="l_start", width="stretch"):
+    if st.button("Zacznij lekcję", key="l_start", type="primary", width="stretch") or q.pop("l_auto_start", False):
         q.l_zadania = q.pop("l_plan")
         q.pop("l_plan_poziom", None)
-        q.l_nr, q.l_dobre, q.l_ostatnia, q.l_odkryte, q.l_xp = 0, 0, None, False, None
+        q.l_nr, q.l_dobre, q.l_ostatnia, q.l_odkryte, q.l_xp, q.l_hist = 0, 0, None, False, None, []
         q.l_odznaki_przed = {o.nazwa for o in odznaki(_p["seria"], opanowane, xp, lekcje) if o.zdobyta}
         st.rerun()
 
@@ -1128,6 +1167,37 @@ def ekran_dzis() -> None:
         f'<span class="odznaka{" ma" if o.zdobyta else ""}" title="{html.escape(o.opis)}">{html.escape(o.nazwa)}</span>'
         for o in lista) + "</div>", unsafe_allow_html=True)
     st.caption(f"Zdobyte: {sum(o.zdobyta for o in lista)} z {len(lista)}. Na komputerze najedź na odznakę, żeby zobaczyć warunek.")
+
+
+def plan_na_dzis() -> None:
+    """Co robić po kolei: od tego zaczynasz, nie trzeba szukać w menu."""
+    h = testy_poziomujace(con)
+    ostatni = h["czas"].iloc[-1].date() if len(h) else None
+    kroki = plan_dnia(dzis, test_na_czas=not tp.czy_pora(ostatni, dzis))
+    st.markdown(f"#### Plan na dziś · poziom materiałów {poziom}")
+    for n, (sekcja_k, opis) in enumerate(kroki, 1):
+        a, b = st.columns([4, 1.3], vertical_alignment="center")
+        a.markdown(f'<p class="krok"><b>{n}. {html.escape(sekcja_k if sekcja_k != "Dziś" else "Lekcja dnia")}</b><br>'
+                   f'<small>{html.escape(opis)}</small></p>', unsafe_allow_html=True)
+        if sekcja_k == "Dziś":
+            b.caption("poniżej")
+        else:
+            b.button("Otwórz", key=f"plan_{n}", width="stretch", on_click=idz_do, args=(sekcja_k,))
+
+
+def mapa_aplikacji() -> None:
+    """Spis całej aplikacji: każda grupa menu, każda sekcja z opisem i przyciskiem."""
+    st.markdown("#### Co gdzie jest")
+    st.caption("Nie wiesz, od czego zacząć? Ekran Dziś ma plan na każdy dzień. Tu jest wszystko inne.")
+    for grupa_m, sekcje_m in GRUPY.items():
+        st.markdown(f"##### {grupa_m}")
+        for s_m in sekcje_m:
+            if s_m == "Mapa":
+                continue
+            a, b = st.columns([4, 1.3], vertical_alignment="center")
+            a.markdown(f'<p class="krok"><b>{html.escape(s_m)}</b><br><small>{html.escape(OPISY[s_m])}</small></p>',
+                       unsafe_allow_html=True)
+            b.button("Otwórz", key=f"mapa_{do_adresu(s_m)}", width="stretch", on_click=idz_do, args=(s_m,))
 
 
 def sciezka_podrecznika() -> None:
@@ -1158,9 +1228,11 @@ def lekcja_dnia() -> None:
     q = st.session_state
     zadania = q.l_zadania
     if q.l_ostatnia:
-        dobra, tekst = q.l_ostatnia
+        dobra, tekst, *reszta = q.l_ostatnia
+        tl = reszta[0] if reszta else ""
         st.markdown(f'<p class="{"wynik-ok" if dobra else "wynik-zle"}">{"Dobrze" if dobra else "Źle. Poprawnie"}: '
-                    f'{html.escape(tekst)}</p>', unsafe_allow_html=True)
+                    f'{html.escape(tekst)}</p>' + (f'<p class="tlumaczenie">{html.escape(tl)}</p>' if tl else ""),
+                    unsafe_allow_html=True)
 
     if q.l_nr >= len(zadania):
         koniec_lekcji()
@@ -1176,13 +1248,18 @@ def lekcja_dnia() -> None:
         tresc = f'<p class="zdanie">{html.escape(z.tresc)}</p><p class="en">{html.escape(z.podpowiedz)}</p>'
     elif z.rodzaj == "gramatyka":
         tresc = f'<p class="zdanie">{html.escape(z.tresc)}</p>'
+    elif z.rodzaj == "slowko_en":
+        tresc = f'<p class="en">{html.escape(z.tresc)}</p>'
     else:
         tresc = f'<p class="pl">{html.escape(z.tresc)}</p>'
     st.markdown(f'<div class="karta"><span class="kat">{etykieta}</span>{tresc}{podpowiedz}</div>', unsafe_allow_html=True)
 
-    def dalej(dobra: bool, tekst: str) -> None:
+    def dalej(dobra: bool, tekst: str, wpisane: str = "") -> None:
         q.l_dobre += dobra
-        q.l_ostatnia, q.l_odkryte = (dobra, tekst), False
+        q.l_ostatnia, q.l_odkryte = (dobra, tekst, z.tlumaczenie), False
+        q.setdefault("l_hist", []).append({"rodzaj": ETYKIETY_ZADAN[z.rodzaj].split(":")[0], "zadanie": z.tresc,
+                                           "wpisane": wpisane, "poprawnie": tekst, "dobra": dobra,
+                                           "tlumaczenie": z.tlumaczenie})
         q.l_nr += 1
         st.rerun()
 
@@ -1199,7 +1276,7 @@ def lekcja_dnia() -> None:
         for kolumna, (napis, ok) in ((a, ("Powiedziałem dobrze", True)), (b, ("Jeszcze nie", False))):
             if kolumna.button(napis, key=f"l_ocena{q.l_nr}{ok}", width="stretch"):
                 zapisz_odpowiedz(con, f"zdania:{z.odpowiedz}", "lekcja_zdania", ok)
-                dalej(ok, z.odpowiedz)
+                dalej(ok, z.odpowiedz, "(na głos)")
         return
 
     with st.form(f"l{q.l_nr}", clear_on_submit=True, border=False):
@@ -1207,7 +1284,12 @@ def lekcja_dnia() -> None:
         if st.form_submit_button("Sprawdź", width="stretch"):
             literowki = z.rodzaj == "slowko"
             dobra = sprawdz(odp, z.odpowiedz, literowki=literowki)
-            if z.rodzaj == "slowko":  # słówka z lekcji to te same karty SM-2 co w fiszkach
+            if z.rodzaj == "slowko_en":  # wystarczy jedno z polskich znaczeń (oddzielone przecinkiem lub ukośnikiem)
+                warianty = [v.strip() for v in re.split(r"[,/;]", z.odpowiedz) if v.strip()]
+                dobra = any(sprawdz(odp, v, literowki=True) for v in warianty)
+                zapisz_odpowiedz(con, z.temat, "en_pl", dobra)
+                tekst = f"{z.tresc} → {z.odpowiedz}"
+            elif z.rodzaj == "slowko":  # słówka z lekcji to te same karty SM-2 co w fiszkach
                 nowa = ocen(karty.get(z.odpowiedz, Karta(z.odpowiedz)), 4 if dobra else 1, dzis)
                 karty[z.odpowiedz] = nowa
                 zapisz_karte(con, nowa)
@@ -1224,7 +1306,7 @@ def lekcja_dnia() -> None:
             else:
                 zapisz_odpowiedz(con, f"gramatyka:{z.temat}", "gramatyka", dobra)
                 tekst = z.tresc.replace("____", z.odpowiedz.split("/")[0].strip())
-            dalej(dobra, tekst)
+            dalej(dobra, tekst, odp)
 
 
 def koniec_lekcji() -> None:
@@ -1244,10 +1326,34 @@ def koniec_lekcji() -> None:
     if nowe:
         st.markdown("Nowe odznaki: " + "".join(f'<span class="odznaka ma">{html.escape(o.nazwa)}</span> ' for o in nowe),
                     unsafe_allow_html=True)
-    if st.button("Wróć do ekranu Dziś", key="l_koniec", width="stretch"):
-        for k in ("l_zadania", "l_ostatnia"):
+    przeglad_lekcji(q.get("l_hist", []))
+    a, b = st.columns(2)
+    if a.button("Następna lekcja", key="l_nastepna", type="primary", width="stretch"):
+        for k in ("l_zadania", "l_ostatnia", "l_hist"):
+            q.pop(k, None)
+        q.l_auto_start = True
+        st.rerun()
+    if b.button("Wróć do ekranu Dziś", key="l_koniec", width="stretch"):
+        for k in ("l_zadania", "l_ostatnia", "l_hist"):
             q.pop(k, None)
         st.rerun()
+
+
+def przeglad_lekcji(hist: list[dict]) -> None:
+    """Przegląd po lekcji: każde zadanie z moją odpowiedzią; błędy na czerwono i na górze, żeby od razu je widzieć."""
+    if not hist:
+        return
+    bledy = [h for h in hist if not h["dobra"]]
+    st.markdown(f"#### Przegląd lekcji · {len(bledy)} do poprawy" if bledy else "#### Przegląd lekcji · wszystko dobrze")
+    wiersze = []
+    for h in bledy + [h for h in hist if h["dobra"]]:
+        klasa = "ok" if h["dobra"] else "zle"
+        twoja = (f'<span class="twoja">Twoja odpowiedź: {html.escape(h["wpisane"] or "(pusto)")}</span>'
+                 if not h["dobra"] else "")
+        tl = f'<span class="tl">{html.escape(h["tlumaczenie"])}</span>' if h["tlumaczenie"] else ""
+        wiersze.append(f'<div class="przeglad {klasa}"><span class="rodz">{html.escape(h["rodzaj"])}</span>'
+                       f'<span class="pop">{html.escape(h["poprawnie"])}</span>{twoja}{tl}</div>')
+    st.markdown("".join(wiersze), unsafe_allow_html=True)
 
 
 def ocen_karte_modulu(klucz: str, tryb: str, dobra: bool) -> None:
@@ -1270,6 +1376,12 @@ def zdanie_z_luka(zdanie: str, haslo: str, wpisane: str | None = None) -> str:
             f'<p class="zdanie">{html.escape(przed)}{srodek}{html.escape(po)}</p>')
 
 
+def tlumaczenie_zdania(w: dict) -> str:
+    """Polskie tłumaczenie całego zdania (kolumna zdanie_pl), pokazywane po odpowiedzi, dobrej czy złej."""
+    tl = w.get("zdanie_pl")
+    return f'<p class="tlumaczenie">{html.escape(tl)}</p>' if isinstance(tl, str) and tl else ""
+
+
 def wyjasnienie_slowotworstwa(w: dict) -> str:
     """Po odpowiedzi: cała rodzina słów, reguła afiksu i porada, po czym poznać potrzebną część mowy."""
     f = sl.formy(w)
@@ -1277,7 +1389,7 @@ def wyjasnienie_slowotworstwa(w: dict) -> str:
     z = sl.zasada(w["odpowiedz"], w["czesc"], afiksy)
     regula = (f'<p class="ex"><b>{html.escape(z["afiks"])}</b> · {html.escape(z["tworzy"])}. {html.escape(z["zasada"])}</p>'
               if z else '<p class="ex">Bez typowej końcówki: tę formę zapamiętaj w całości.</p>')
-    return (f'<p class="ex">{html.escape(w["haslo"].lower())}: {html.escape(w["znaczenie"])}</p><p class="ex">{rodzina}</p>'
+    return (f'{tlumaczenie_zdania(w)}<p class="ex">{html.escape(w["haslo"].lower())}: {html.escape(w["znaczenie"])}</p><p class="ex">{rodzina}</p>'
             f'{regula}<p class="ex">{html.escape(sl.PORADY[w["czesc"]])}</p>')
 
 
@@ -1367,7 +1479,7 @@ def slowotworstwo_test() -> None:
         st.markdown(f'<div class="karta"><span class="kat">{i} · {"dobrze" if ok else "źle"}</span>'
                     f'{zdanie_z_luka(w["zdanie"], w["haslo"], w["odpowiedz"].split("/")[0])}'
                     f'{"" if ok else f"<p class=wynik-zle>Twoja odpowiedź: {html.escape(o or chr(8212))}</p>"}'
-                    f'{"" if ok else wyjasnienie_slowotworstwa(w)}</div>', unsafe_allow_html=True)
+                    f'{tlumaczenie_zdania(w) if ok else wyjasnienie_slowotworstwa(w)}</div>', unsafe_allow_html=True)
     if st.button("Nowy zestaw", key="sl_nowy", width="stretch"):
         for k in ("sl_test", "sl_odp"):
             q.pop(k, None)
@@ -1422,7 +1534,7 @@ def wyjasnienie_phrasala(w: dict) -> str:
     zwykly = (f'<p class="ex">Zwykły czasownik: <b>{html.escape(w["zwykly"])}</b> (bardziej formalny, częściej w piśmie)</p>'
               if isinstance(w.get("zwykly"), str) else "")
     g = pv.grupa(w["czasownik"])
-    return (f'<p class="en">{html.escape(w["wzor"])}</p>'
+    return (f'{tlumaczenie_zdania(w)}<p class="en">{html.escape(w["wzor"])}</p>'
             f'<p class="ex"><b>{r}</b>. {html.escape(pv.RODZAJE[r])}</p>{zwykly}'
             f'<p class="ex">{"Partykuła <b>" + g + "</b>: " if g != "inne" else ""}{html.escape(pv.ZNACZENIE_GRUP[g])}</p>')
 
@@ -1806,9 +1918,10 @@ def b2_omowienie(z: dict, odp: list) -> int:
             opis = f'<span class="{klasa}">dobrze</span> {html.escape(b2.poprawna(part, l))}'
         else:
             opis = (f'<span class="{klasa}">{p} / {max_l}</span> ' if part == 4 else f'<span class="{klasa}">źle</span> ')
-            opis += (f'Ty: {html.escape(twoja or "—")} · poprawnie: <b>{html.escape(b2.poprawna(part, l))}</b>'
+            opis += (f'Ty: <span class="ty-zle">{html.escape(twoja or "—")}</span> · poprawnie: '
+                     f'<span class="ty-dobrze">{html.escape(b2.poprawna(part, l))}</span>'
                      f'<br><small>{html.escape(b2_wyjasnienie(part, l))}</small>')
-        wiersze.append(f'<tr><td class="prawo">{n}</td><td>{opis}{zdanie}</td></tr>')
+        wiersze.append(f'<tr{"" if p == max_l else " class=\'blad\'"}><td class="prawo">{n}</td><td>{opis}{zdanie}</td></tr>')
     st.markdown(f'<table class="lista">{"".join(wiersze)}</table>', unsafe_allow_html=True)
     return punkty
 
@@ -2286,6 +2399,14 @@ def test_poziomujacy() -> None:
                                 json.dumps({k: list(v) for k, v in wyniki_p.items()}))
         zapisz_xp(con, "poziomujacy", tp.XP_ZA_TEST)
         q.tp_zapisany = True
+    nauka = tp.poziom_nauki(poziom_t)
+    if nauka != poziom:
+        if st.button(f"Ucz się od teraz na poziomie {nauka} (słówka, lekcje i zadania pod Twój wynik)",
+                     key="tp_ustaw", type="primary", width="stretch"):
+            q._poziom_nowy = nauka
+            st.rerun()
+    else:
+        st.caption(f"Materiały są już ustawione na poziom {nauka}, dopasowany do Twojego wyniku.")
     st.markdown(f'<div class="karta"><span class="kat">Twój poziom</span><p class="pl">{poziom_t}</p>'
                 f'<p class="ex">{html.escape(tp.rada(poziom_t))}</p></div>'
                 + '<div class="kafle">' + "".join(f'<div><b>{d} / {w}</b>{p}</div>' for p, (d, w) in wyniki_p.items())
@@ -2296,8 +2417,8 @@ def test_poziomujacy() -> None:
     if bledy:
         with st.expander(f"Błędy z wyjaśnieniami ({len(bledy)})"):
             wiersze = "".join(
-                f'<tr><td class="prawo">{n}</td><td>{html.escape(p["zdanie"].replace("___", p["opcje"][p["poprawna"]]))}'
-                f'<br><small>Ty: {html.escape(p["opcje"][o]) if o is not None else "—"} · {p["poziom"]} · '
+                f'<tr class="blad"><td class="prawo">{n}</td><td>{html.escape(p["zdanie"]).replace("___", "<span class=ty-dobrze>" + html.escape(p["opcje"][p["poprawna"]]) + "</span>")}'
+                f'<br><small>Ty: <span class="ty-zle">{html.escape(p["opcje"][o]) if o is not None else "—"}</span> · {p["poziom"]} · '
                 f'{html.escape(p["wyjasnienie"])}</small></td></tr>' for n, p, o in bledy)
             st.markdown(f'<table class="lista">{wiersze}</table>', unsafe_allow_html=True)
     h = testy_poziomujace(con)
@@ -2341,9 +2462,12 @@ if len(GRUPY[grupa]) > 1:
 sekcja = q_.wybrana
 q_.ostatnie_w_grupie[grupa] = sekcja
 st.query_params["sekcja"] = do_adresu(sekcja)
+st.markdown(f'<p class="opis-sekcji">{html.escape(OPISY[sekcja])}</p>', unsafe_allow_html=True)
 
 if sekcja == "Dziś":
     ekran_dzis()
+elif sekcja == "Mapa":
+    mapa_aplikacji()
 elif sekcja == "Podręcznik":
     podrecznik()
 elif sekcja == "Kurs":
