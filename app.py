@@ -12,6 +12,13 @@ import altair as alt
 import streamlit as st
 from streamlit_mic_recorder import mic_recorder
 
+import sys
+
+from interview_english.odswiez import przeladuj_zmienione
+
+# po wdrożeniu nowej wersji serwer w chmurze trzyma stare moduły w pamięci: przeładuj te, których plik się zmienił
+przeladuj_zmienione(dict(sys.modules), "interview_english.")
+
 from interview_english.fiszki import Karta, do_powtorki, ocen
 from interview_english.materialy import POZIOMY, TEMATY, cwiczenia, do_poziomu, postep_rozdzialow, wczytaj
 from interview_english.baza import kursor, moje_odpowiedzi, najlepsze, polacz, wyniki, zapisz_wynik, wczytaj_karty, zapisz_karte, zapisz_moja, zapisz_odpowiedz

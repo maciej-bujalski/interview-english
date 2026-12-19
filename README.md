@@ -77,6 +77,7 @@ Darmowe aplikacje na Streamlit Cloud usypiają po kilku dniach bez użycia; wted
 - `src/interview_english/rekruter.py`: rozmowa z AI w roli rekrutera
 - `src/interview_english/wymowa.py`: przycisk odsłuchu (Web Speech API), jeden skrypt na stronę zamiast iframe
 - `src/interview_english/nawigacja.py`: sekcje menu i ich adresy w URL
+- `src/interview_english/odswiez.py`: przeładowanie zmienionych modułów po wdrożeniu (Streamlit Cloud trzyma stare w pamięci)
 - `src/interview_english/statystyki.py`: seria dni, aktywność dzienna (`generate_series` + `LEFT JOIN`), słabe słowa, limit nowych
 - `src/interview_english/dyktando.py`: porównanie zapisu ze wzorem (`difflib.SequenceMatcher` na słowach)
 - `src/interview_english/czytanie.py`: teksty (`dane/teksty.json`), zaznaczanie słowniczka, ocena odpowiedzi
