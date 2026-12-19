@@ -71,3 +71,14 @@ def test_xp_suma_dzien_i_lekcje(con):
     assert suma_xp(con) == 210
     assert xp_dnia(con, date(2026, 12, 19)) == 90
     assert liczba_lekcji(con) == 2
+
+
+def test_kursor_dotwarza_nowe_tabele_na_starym_polaczeniu(tmp_path):
+    # w chmurze połączenie żyje dłużej niż wersja kodu: po wdrożeniu nowa tabela musi powstać przy nowej sesji
+    import duckdb
+
+    from interview_english.baza import kursor, suma_xp
+
+    stare = duckdb.connect(str(tmp_path / "stara.duckdb"))
+    stare.execute("CREATE TABLE karty (slowo VARCHAR PRIMARY KEY, powtorzenia INTEGER, interwal INTEGER, latwosc DOUBLE, termin DATE)")
+    assert suma_xp(kursor(stare)) == 0
