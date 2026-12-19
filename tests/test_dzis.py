@@ -89,3 +89,12 @@ def test_opis_lekcji_tylko_z_dostepnymi_zadaniami():
     assert "5 słówek" in opis and "1 zadanie ze słowotwórstwa" in opis
     bez = uloz_lekcje(SLOWKA, GRAMATYKA[GRAMATYKA["temat"] != "Słowotwórstwo"], ZDANIA, {}, DZIS, {}, random.Random(1))
     assert "słowotwórstwa" not in opis_lekcji(bez)
+
+
+def test_slowotworstwo_z_rodzin_slow_gdy_podane():
+    rodziny = pd.DataFrame({"haslo": ["DECIDE", "HAPPY"], "zdanie": ["We made a ____.", "Money can't buy ____."],
+                            "odpowiedz": ["decision", "happiness"], "czesc": ["rzeczownik", "rzeczownik"]})
+    bez = GRAMATYKA[GRAMATYKA["temat"] != "Słowotwórstwo"]
+    lekcja = uloz_lekcje(SLOWKA, bez, ZDANIA, {}, DZIS, {}, random.Random(4), rodziny=rodziny)
+    z = next(z for z in lekcja if z.rodzaj == "slowotworstwo")
+    assert (z.podpowiedz, z.odpowiedz) in {("DECIDE", "decision"), ("HAPPY", "happiness")}

@@ -22,6 +22,7 @@ przeladuj_zmienione(dict(sys.modules), "interview_english.")
 from interview_english.fiszki import Karta, do_powtorki, ocen
 from interview_english.materialy import POZIOMY, TEMATY, cwiczenia, do_poziomu, postep_rozdzialow, wczytaj
 from interview_english.baza import liczba_lekcji, suma_xp, xp_dnia, zapisz_xp
+from interview_english import slowotworstwo as sl
 from interview_english.dzis import odznaki, opis_lekcji, poziom_gracza, uloz_lekcje, xp_za_lekcje
 from interview_english.baza import kursor, moje_odpowiedzi, najlepsze, polacz, wyniki, zapisz_wynik, wczytaj_karty, zapisz_karte, zapisz_moja, zapisz_odpowiedz
 from interview_english.korekta import popraw
@@ -148,6 +149,10 @@ st.markdown(f"""<style>
   /* puste kontenery ze stylami i skryptem nie zostawiają odstępu */
   [data-testid="stElementContainer"]:has(> [data-testid="stHtml"] > script:only-child),
   [data-testid="stElementContainer"]:has(> [data-testid="stMarkdown"] style) {{ display: none; }}
+  /* słowotwórstwo: luka podkreślona zakreślaczem, słowo-klucz jak naklejka nad zdaniem */
+  .luka {{ border-bottom: 2px solid {m["zakreslacz"]}; padding: 0 .2rem; }}
+  .stApp .klucz {{ display: inline-block; margin: .1rem 0 .3rem; padding: .15rem .55rem; border: 1px dashed {m["linia"]}; border-radius: 3px;
+      font: 600 .9rem Figtree, system-ui, sans-serif; letter-spacing: .05em; color: {m["tekst"]}; }}
   /* ekran Dziś: odznaki jak naklejki w zeszycie, zdobyte zakreślone */
   .odznaki {{ display: flex; flex-wrap: wrap; gap: .45rem; margin: .4rem 0 1rem; }}
   .odznaka {{ border: 1px dashed {m["linia"]}; border-radius: 3px; padding: .3rem .65rem; font-size: .88rem; color: {m["przygaszony"]}; }}
@@ -222,6 +227,8 @@ dzis = date.today()
 slowka = do_poziomu(wczytaj("slowka"), poziom)
 zdania = do_poziomu(wczytaj("zdania"), poziom)
 gramatyka = do_poziomu(wczytaj("gramatyka"), poziom)
+rodziny = do_poziomu(wczytaj("rodziny"), poziom)
+afiksy = wczytaj("afiksy")
 tematy = wczytaj("tematy").set_index("temat")
 pytania = do_poziomu(wczytaj("pytania"), poziom)
 
@@ -1022,7 +1029,8 @@ def ekran_dzis() -> None:
     st.markdown("#### Lekcja dnia")
     # lekcję układamy już tutaj, żeby opis mówił, co w niej naprawdę jest (słowotwórstwo dopiero od B2)
     if q.get("l_plan_poziom") != (poziom, lekcje):
-        q.l_plan = uloz_lekcje(slowka, gramatyka, zdania, karty, dzis, wyniki_gramatyki(con), random.Random())
+        q.l_plan = uloz_lekcje(slowka, gramatyka, zdania, karty, dzis, wyniki_gramatyki(con), random.Random(),
+                               rodziny=rodziny)
         q.l_plan_poziom = (poziom, lekcje)
     st.markdown(f'<p class="lekcja-plan">{html.escape(opis_lekcji(q.l_plan))}</p>', unsafe_allow_html=True)
     if st.button("Zacznij lekcję dnia", key="l_start", width="stretch"):
@@ -1097,6 +1105,10 @@ def lekcja_dnia() -> None:
                 zapisz_karte(con, nowa)
                 zapisz_odpowiedz(con, z.odpowiedz, "fiszki", dobra, 4 if dobra else 1)
                 tekst = f"{z.tresc} → {z.odpowiedz}"
+            elif z.rodzaj == "slowotworstwo":  # ta sama karta SM-2 co w sekcji Słowotwórstwo
+                dobra = sl.sprawdz(odp, z.odpowiedz)
+                ocen_slowotworstwo(z.podpowiedz, dobra)
+                tekst = f"{z.podpowiedz} → " + z.tresc.replace("____", z.odpowiedz.split("/")[0])
             elif z.rodzaj == "phrasal":
                 zapisz_odpowiedz(con, z.odpowiedz, "pl_en", dobra)
                 tekst = f"{z.tresc} → {z.odpowiedz}. {z.przyklad}"
@@ -1129,6 +1141,160 @@ def koniec_lekcji() -> None:
         st.rerun()
 
 
+def ocen_slowotworstwo(haslo: str, dobra: bool) -> None:
+    klucz = sl.PREFIKS + haslo
+    nowa = ocen(karty.get(klucz, Karta(klucz)), 4 if dobra else 1, dzis)
+    karty[klucz] = replace(nowa, slowo=klucz)
+    zapisz_karte(con, karty[klucz])
+    zapisz_odpowiedz(con, klucz, "slowotworstwo", dobra)
+
+
+def zdanie_z_luka(zdanie: str, haslo: str, wpisane: str | None = None) -> str:
+    """Zdanie jak w arkuszu B2 First: słowo-klucz wielkimi literami (nad zdaniem, wygodniej na telefonie) i luka."""
+    srodek = f'<span class="luka">{html.escape(wpisane) if wpisane else "&nbsp;" * 8}</span>'
+    przed, _, po = zdanie.partition("____")
+    return (f'<span class="klucz">{html.escape(haslo)}</span>'
+            f'<p class="zdanie">{html.escape(przed)}{srodek}{html.escape(po)}</p>')
+
+
+def wyjasnienie_slowotworstwa(w: dict) -> str:
+    """Po odpowiedzi: cała rodzina słów, reguła afiksu i porada, po czym poznać potrzebną część mowy."""
+    f = sl.formy(w)
+    rodzina = " · ".join(f'<b>{sl.NAZWY[c]}</b>: {html.escape(", ".join(f[c]))}' for c in sl.CZESCI if f[c])
+    z = sl.zasada(w["odpowiedz"], w["czesc"], afiksy)
+    regula = (f'<p class="ex"><b>{html.escape(z["afiks"])}</b> · {html.escape(z["tworzy"])}. {html.escape(z["zasada"])}</p>'
+              if z else '<p class="ex">Bez typowej końcówki: tę formę zapamiętaj w całości.</p>')
+    return (f'<p class="ex">{html.escape(w["haslo"].lower())}: {html.escape(w["znaczenie"])}</p><p class="ex">{rodzina}</p>'
+            f'{regula}<p class="ex">{html.escape(sl.PORADY[w["czesc"]])}</p>')
+
+
+def slowotworstwo() -> None:
+    """Słowotwórstwo jak w B2 First Part 3: powtórki SM-2, test 8 luk, rodziny słów i zasady."""
+    tryb = st.segmented_control("Ćwiczenie", ["Powtórki", "Test jak B2 First", "Rodziny słów", "Zasady"],
+                                default="Powtórki", key="sl_tryb", label_visibility="collapsed") or "Powtórki"
+    if tryb == "Powtórki":
+        slowotworstwo_powtorki()
+    elif tryb == "Test jak B2 First":
+        slowotworstwo_test()
+    elif tryb == "Rodziny słów":
+        slowotworstwo_rodziny()
+    else:
+        slowotworstwo_zasady()
+
+
+def slowotworstwo_powtorki() -> None:
+    q = st.session_state
+    df = rodziny.set_index("haslo", drop=False)
+    wolne = max(0, q.limit_nowych - nowe_dzisiaj(con, "slowotworstwo", dzis))
+    na_dzis = sl.kolejka(rodziny, karty, dzis, wolne)
+    zalegle = sum(1 for h in na_dzis if sl.PREFIKS + h in karty)
+    st.markdown(f'<div class="kafle"><div><b>{zalegle}</b>do powtórki</div><div><b>{len(na_dzis) - zalegle}</b>nowe na dziś</div>'
+                f'<div><b>{sl.opanowane(rodziny, karty)} / {len(rodziny)}</b>opanowane</div></div>', unsafe_allow_html=True)
+    st.caption("Od słowa zapisanego wielkimi literami utwórz formę, która pasuje do luki. Pisownia się liczy.")
+
+    if "sl_wynik" in q:  # po odpowiedzi: wyjaśnienie, potem następne
+        haslo, wpisane, dobra = q.sl_wynik
+        if haslo not in df.index:  # zmiana poziomu na niższy w trakcie
+            del q.sl_wynik
+            st.rerun()
+        w = df.loc[haslo].to_dict()
+        wzor = w["odpowiedz"].split("/")[0]
+        twoja = "" if dobra or not wpisane.strip() else f' (Ty: {litery_html(wpisane.strip().lower(), wzor)})'
+        st.markdown(f'<p class="{"wynik-ok" if dobra else "wynik-zle"}">{"Dobrze" if dobra else "Poprawnie: " + html.escape(w["odpowiedz"])}{twoja}</p>'
+                    f'<div class="karta"><span class="kat">{sl.NAZWY[w["czesc"]]}</span>'
+                    f'{zdanie_z_luka(w["zdanie"], w["haslo"], w["odpowiedz"].split("/")[0])}'
+                    f'{wyjasnienie_slowotworstwa(w)}</div>', unsafe_allow_html=True)
+        if st.button("Następne", key="sl_dalej", width="stretch"):
+            del q.sl_wynik
+            st.rerun()
+        return
+    if not na_dzis:
+        st.markdown("Na dziś wszystko. Zrób test jak w B2 First albo przejrzyj rodziny słów.")
+        return
+
+    w = df.loc[na_dzis[0]].to_dict()
+    st.markdown(f'<div class="karta"><span class="kat">Słowotwórstwo · {w["poziom"]}</span>'
+                f'{zdanie_z_luka(w["zdanie"], w["haslo"])}</div>', unsafe_allow_html=True)
+    with st.form(f"sl_{w['haslo']}", clear_on_submit=True, border=False):
+        odp = st.text_input("Słowo w luce", autocomplete="off")
+        if st.form_submit_button("Sprawdź", width="stretch"):
+            dobra = sl.sprawdz(odp, w["odpowiedz"])
+            ocen_slowotworstwo(w["haslo"], dobra)
+            q.sl_wynik = (w["haslo"], odp, dobra)
+            st.rerun()
+
+
+def slowotworstwo_test() -> None:
+    q = st.session_state
+    if "sl_test" not in q or q.get("sl_test_poziom") != poziom:
+        q.sl_test, q.sl_test_poziom, q.sl_odp = sl.zestaw(rodziny, 8, random.Random()), poziom, None
+    zestaw = q.sl_test
+    st.caption("Jak w B2 First, Use of English Part 3: 8 zdań, w każdym utwórz słowo od podanego. "
+               "Na egzaminie jeden punkt za każdą lukę, pisownia musi być poprawna.")
+    if q.sl_odp is None:
+        with st.form("sl_test_form", border=False):
+            odp = []
+            for i, w in enumerate(zestaw, 1):
+                st.markdown(f'<div class="karta"><span class="kat">{i}</span>{zdanie_z_luka(w["zdanie"], w["haslo"])}</div>',
+                            unsafe_allow_html=True)
+                odp.append(st.text_input(f"Luka {i}", key=f"sl_t{i}", autocomplete="off", label_visibility="collapsed",
+                                         placeholder=f"Luka {i}"))
+            if st.form_submit_button("Sprawdź test", width="stretch"):
+                q.sl_odp = odp
+                dobre = sum(sl.sprawdz(o, w["odpowiedz"]) for o, w in zip(odp, zestaw))
+                zapisz_wynik(con, "slowotworstwo", "B2 First Part 3", dobre, len(zestaw))
+                st.rerun()
+        return
+
+    dobre = sum(sl.sprawdz(o, w["odpowiedz"]) for o, w in zip(q.sl_odp, zestaw))
+    st.markdown(f'<div class="kafle"><div><b>{dobre} / {len(zestaw)}</b>punktów</div>'
+                f'<div><b>{round(100 * dobre / len(zestaw))}%</b>wynik</div></div>', unsafe_allow_html=True)
+    for i, (o, w) in enumerate(zip(q.sl_odp, zestaw), 1):
+        ok = sl.sprawdz(o, w["odpowiedz"])
+        st.markdown(f'<div class="karta"><span class="kat">{i} · {"dobrze" if ok else "źle"}</span>'
+                    f'{zdanie_z_luka(w["zdanie"], w["haslo"], w["odpowiedz"].split("/")[0])}'
+                    f'{"" if ok else f"<p class=wynik-zle>Twoja odpowiedź: {html.escape(o or chr(8212))}</p>"}'
+                    f'{"" if ok else wyjasnienie_slowotworstwa(w)}</div>', unsafe_allow_html=True)
+    if st.button("Nowy zestaw", key="sl_nowy", width="stretch"):
+        for k in ("sl_test", "sl_odp"):
+            q.pop(k, None)
+        st.rerun()
+
+
+def slowotworstwo_rodziny() -> None:
+    q = st.session_state
+    szukaj = st.text_input("Szukaj słowa (po angielsku albo po polsku)", key="sl_szukaj", autocomplete="off").strip().lower()
+    df = rodziny
+    if szukaj:
+        df = df[df.apply(lambda w: szukaj in " ".join(str(v) for v in w.values).lower(), axis=1)]
+    ile = q.setdefault("sl_ile", 30)
+    st.caption(f"Rodziny słów na poziomie do {poziom}: {len(df)}. Ukośnik oddziela kilka form tej samej części mowy.")
+    # karty zamiast st.dataframe: tabela ma swój kolor (czarna w jasnym motywie) i na telefonie trzeba ją przewijać w bok
+    karty_html = []
+    for w in df.head(ile).to_dict("records"):
+        f = sl.formy(w)
+        formy_html = "<br>".join(f'<b>{sl.NAZWY[c]}</b>: {html.escape(", ".join(f[c]))}' for c in sl.CZESCI if f[c])
+        karty_html.append(f'<div class="karta"><span class="kat">{w["poziom"]} · {html.escape(w["znaczenie"])}</span>'
+                          f'<p class="en">{html.escape(w["haslo"].lower())}</p><p class="ex">{formy_html}</p></div>')
+    st.markdown("".join(karty_html), unsafe_allow_html=True)
+    if len(df) > ile and st.button(f"Pokaż więcej ({len(df) - ile})", key="sl_wiecej", width="stretch"):
+        q.sl_ile = ile + 30
+        st.rerun()
+
+
+def slowotworstwo_zasady() -> None:
+    st.caption("Przedrostek (na początku) zmienia znaczenie, zwykle na przeciwne. Przyrostek (na końcu) zmienia część mowy.")
+    for typ, naglowek in (("przedrostek", "Przedrostki"), ("przyrostek", "Przyrostki")):
+        st.markdown(f"#### {naglowek}")
+        wiersze = afiksy[afiksy["typ"] == typ]
+        # jedna karta na to, co afiks tworzy (np. wszystkie przyrostki rzeczowników razem): krócej na telefonie
+        st.markdown("".join(
+            f'<div class="karta"><span class="kat">{html.escape(tworzy)}</span>' + "".join(
+                f'<p class="ex"><b>{html.escape(w.afiks)}</b> {html.escape(w.zasada)}<br>np. {html.escape(w.przyklady)}</p>'
+                for w in grupa.itertuples()) + "</div>"
+            for tworzy, grupa in wiersze.groupby("tworzy", sort=False)), unsafe_allow_html=True)
+
+
 def zapamietaj_sekcje() -> None:
     # kliknięcie wybranej już sekcji odznacza ją w kontrolce; wtedy zostajemy tam, gdzie byliśmy
     if st.session_state.sekcja is None:
@@ -1157,6 +1323,8 @@ elif sekcja == "Zdania":
     talia("zdania", zdania, "en", "pl", "en", None)
 elif sekcja == "Gramatyka":
     lekcja_gramatyki()
+elif sekcja == "Słowotwórstwo":
+    slowotworstwo()
 elif sekcja == "Słuchanie i mówienie":
     if st.segmented_control("Ćwiczenie", ["Dyktando", "Czytaj na głos (wymowa)"], default="Dyktando",
                             key="sl_tryb", label_visibility="collapsed") == "Czytaj na głos (wymowa)":

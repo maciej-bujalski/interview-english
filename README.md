@@ -4,6 +4,9 @@ Aplikacja do nauki angielskiego pod rozmowy rekrutacyjne na stanowiska analityka
 Trzy poziomy (A2, B1, B2), a w nich:
 - **Dziś** (ekran startowy): lekcja dnia jednym przyciskiem, ok. 10 minut: powtórki słówek (SM-2), jeden temat gramatyki,
   zdania do powiedzenia na głos, słowotwórstwo jak w B2 First i phrasal verb; punkty XP, poziom gracza, seria dni i odznaki,
+- **Słowotwórstwo** (167 rodzin słów, A2–B2): ćwiczenia jak w B2 First Part 3 (słowo-klucz wielkimi literami, zdanie
+  z luką), powtórki SM-2, test 8 luk z wynikiem, rodziny słów z wyszukiwarką i 46 przedrostków i przyrostków z zasadami
+  po polsku; po każdej odpowiedzi cała rodzina słów, reguła afiksu i porada, po czym poznać potrzebną część mowy,
 - **Czytanie**: 30 tekstów z życia i z pracy (A2–B2) z pytaniami do zrozumienia, słowniczkiem i odsłuchem,
 - **Pisownia**: 70 słów, w których najczęściej robi się błędy (necessary, receive, Wednesday...) ze słuchu i z powtórkami SM-2,
   33 ćwiczenia z reguł (stop → stopped, study → studied, make → making) i pisanie całych zdań; błędne litery podświetlone,
@@ -87,6 +90,7 @@ Darmowe aplikacje na Streamlit Cloud usypiają po kilku dniach bez użycia; wted
 - `src/interview_english/mowa.py`: rozpoznawanie mowy, ocena wymowy, tempo mówienia
 - `src/interview_english/korektor.py`: korekta przez LanguageTool i zaznaczanie błędów w tekście
 - `src/interview_english/egzamin.py`: układanie egzaminu poziomu
+- `src/interview_english/slowotworstwo.py`: rodziny słów (`dane/rodziny.csv`), dopasowanie afiksu do odpowiedzi (`dane/afiksy.csv`, najdłuższe dopasowanie), kolejka SM-2, zestaw jak w egzaminie
 - `src/interview_english/dzis.py`: lekcja dnia (zaległe powtórki najpierw, temat gramatyki jeszcze nie ćwiczony albo najsłabszy), XP, poziom gracza, odznaki
 - `src/interview_english/materialy.py`: wczytanie materiałów, filtr poziomu (wybrany i niższe), losowanie ćwiczeń
 - `src/interview_english/fiszki.py`: algorytm SM-2. Ocena 0-5 po każdej odpowiedzi zmienia współczynnik łatwości

@@ -45,3 +45,19 @@ def test_wczytaj_czyta_plik_raz_i_zwraca_kopie(monkeypatch):
     assert len(odczyty) == 1
     assert drugi.loc[0, "temat"] == TEMATY[0]  # zmiana kopii nie psuje pamięci podręcznej
     mat._plik.cache_clear()
+
+
+def test_wczytaj_widzi_zmieniony_plik(tmp_path, monkeypatch):
+    # w chmurze proces serwera żyje między wdrożeniami: po git pull nowe dane muszą się wczytać
+    import os
+
+    import interview_english.materialy as mat
+
+    monkeypatch.setattr(mat, "DANE", tmp_path)
+    plik = tmp_path / "proba.csv"
+    plik.write_text("a,poziom\n1,A2\n", encoding="utf-8")
+    assert len(mat.wczytaj("proba")) == 1
+    plik.write_text("a,poziom\n1,A2\n2,B1\n", encoding="utf-8")
+    os.utime(plik, (1, 2_000_000_000))  # inna data zmiany, nawet gdy zapis był w tej samej sekundzie
+    assert len(mat.wczytaj("proba")) == 2
+    mat._plik.cache_clear()

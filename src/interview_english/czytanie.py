@@ -11,13 +11,13 @@ PLIK = Path(__file__).resolve().parents[2] / "dane" / "teksty.json"
 
 
 @lru_cache(maxsize=None)
-def _teksty(sciezka: Path) -> list[dict]:
+def _teksty(sciezka: Path, zmiana: float) -> list[dict]:
     return json.loads(sciezka.read_text(encoding="utf-8"))
 
 
 def wczytaj_teksty(sciezka: Path = PLIK) -> list[dict]:
-    """Teksty czytane z dysku raz; zwracana jest głęboka kopia, więc zmiany nie psują pamięci podręcznej."""
-    return copy.deepcopy(_teksty(sciezka))
+    """Teksty czytane z dysku raz (do zmiany pliku); zwracana jest głęboka kopia, więc zmiany nie psują pamięci podręcznej."""
+    return copy.deepcopy(_teksty(sciezka, sciezka.stat().st_mtime))
 
 
 def podswietl(tekst: str, slowniczek: list[list[str]]) -> str:

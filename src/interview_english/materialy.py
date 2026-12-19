@@ -30,13 +30,16 @@ TEMATY = (
 
 
 @lru_cache(maxsize=None)
-def _plik(nazwa: str) -> pd.DataFrame:
-    return pd.read_csv(DANE / f"{nazwa}.csv", encoding="utf-8", keep_default_na=False, na_values=[""])
+def _plik(sciezka: Path, zmiana: float) -> pd.DataFrame:
+    return pd.read_csv(sciezka, encoding="utf-8", keep_default_na=False, na_values=[""])
 
 
 def wczytaj(nazwa: str) -> pd.DataFrame:
-    """Plik z dane/ czytany z dysku tylko raz na cały serwer; każdy dostaje własną kopię (bezpieczne zmiany)."""
-    return _plik(nazwa).copy()
+    """Plik z dane/ czytany z dysku tylko raz na cały serwer; każdy dostaje własną kopię (bezpieczne zmiany).
+
+    Data zmiany pliku jest częścią klucza pamięci: po wdrożeniu (git pull w tym samym procesie) nowe dane się wczytają."""
+    sciezka = DANE / f"{nazwa}.csv"
+    return _plik(sciezka, sciezka.stat().st_mtime).copy()
 
 
 def do_poziomu(df: pd.DataFrame, poziom: str) -> pd.DataFrame:

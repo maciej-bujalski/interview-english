@@ -9,6 +9,7 @@ SEKCJE = {
     "Słówka": "slowka",
     "Zdania": "zdania",
     "Gramatyka": "gramatyka",
+    "Słowotwórstwo": "slowotworstwo",
     "Czytanie": "czytanie",
     "Pisownia": "pisownia",
     "Słuchanie i mówienie": "sluchanie",

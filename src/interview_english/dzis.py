@@ -78,7 +78,8 @@ def xp_za_lekcje(dobre: int, wszystkie: int) -> int:
 
 
 def uloz_lekcje(slowka: pd.DataFrame, gramatyka: pd.DataFrame, zdania: pd.DataFrame, karty: dict[str, Karta],
-                dzis: date, wyniki_gram: dict[str, tuple[int, int]], los: random.Random) -> list[Zadanie]:
+                dzis: date, wyniki_gram: dict[str, tuple[int, int]], los: random.Random,
+                rodziny: pd.DataFrame | None = None) -> list[Zadanie]:
     zadania: list[Zadanie] = []
 
     # phrasal verb: najpierw wybieramy go, żeby nie pojawił się drugi raz wśród słówek
@@ -112,9 +113,14 @@ def uloz_lekcje(slowka: pd.DataFrame, gramatyka: pd.DataFrame, zdania: pd.DataFr
         zadania.append(Zadanie("zdanie", w.pl, w.en))
 
     # słowotwórstwo: zdanie z luką i słowo-klucz wielkimi literami (format B2 First Part 3)
-    slowotw = gramatyka[gramatyka["temat"] == SLOWOTWORSTWO]
-    for w in slowotw.sample(min(ILE["slowotworstwo"], len(slowotw)), random_state=_ziarno(los)).itertuples():
-        zadania.append(Zadanie("slowotworstwo", w.zdanie, w.odpowiedz, w.podpowiedz, temat=SLOWOTWORSTWO))
+    # źródło: rodziny słów (wszystkie poziomy), a gdy ich nie podano, ćwiczenia z gramatyki
+    if rodziny is not None and len(rodziny):
+        for w in rodziny.sample(ILE["slowotworstwo"], random_state=_ziarno(los)).itertuples():
+            zadania.append(Zadanie("slowotworstwo", w.zdanie, w.odpowiedz, w.haslo, temat=SLOWOTWORSTWO))
+    else:
+        slowotw = gramatyka[gramatyka["temat"] == SLOWOTWORSTWO]
+        for w in slowotw.sample(min(ILE["slowotworstwo"], len(slowotw)), random_state=_ziarno(los)).itertuples():
+            zadania.append(Zadanie("slowotworstwo", w.zdanie, w.odpowiedz, w.podpowiedz, temat=SLOWOTWORSTWO))
 
     if p is not None:
         zadania.append(Zadanie("phrasal", p["tlumaczenie"], p["slowo"], przyklad=p["przyklad"], temat=p["slowo"]))
