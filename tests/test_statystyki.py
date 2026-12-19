@@ -104,3 +104,13 @@ def test_stan_kluczy_ostatnia_odpowiedz_decyduje():
     assert list(s.index) == ["b", "a"]  # do poprawy najpierw; "c" nieruszane, "z" spoza listy
     assert bool(s.loc["a", "ostatnia_dobra"]) and not bool(s.loc["b", "ostatnia_dobra"])
     assert s.loc["a", "dobre"] == 1 and s.loc["a", "bledy"] == 1
+
+
+def test_nowe_dzisiaj_z_tylko_z_tej_zakladki():
+    from interview_english.statystyki import nowe_dzisiaj_z
+
+    c = polacz(":memory:")
+    zapisz_odpowiedz(c, "query", "kurs_slowka", True, czas=datetime(2026, 12, 18, 8))
+    zapisz_odpowiedz(c, "join", "slowka", True, czas=datetime(2026, 12, 18, 9))
+    assert nowe_dzisiaj_z(c, ["query", "join"], DZIS, tryb="slowka") == 1
+    assert nowe_dzisiaj_z(c, ["query", "join"], DZIS) == 2

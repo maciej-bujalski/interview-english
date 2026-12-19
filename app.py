@@ -446,7 +446,7 @@ def talia(nazwa: str, df, klucz: str, przod: str, tyl: str, opis: str | None, pr
     # SM-2 działa najlepiej z kilkoma nowymi kartami dziennie: reszta nowych czeka na kolejne dni.
     # Limit liczymy osobno dla tej talii (np. jednego rozdziału), żeby inny rozdział nie zjadał limitu.
     limit = limit_dzialu(w, "w tym rozdziale" if prefiks else "w tej talii")
-    wolne = max(0, limit - nowe_dzisiaj_z(con, [id_karty(k) for k in df.index], dzis))
+    wolne = max(0, limit - nowe_dzisiaj_z(con, [id_karty(k) for k in df.index], dzis, tryb=w))
     nowe = [k for k in do_nauki if k.termin is None][:wolne]
     kolejka = zalegle + nowe
 
@@ -487,7 +487,8 @@ def talia(nazwa: str, df, klucz: str, przod: str, tyl: str, opis: str | None, pr
                 klucz_bazy = id_karty(karta.slowo)
                 karty[klucz_bazy] = replace(nowa, slowo=klucz_bazy)
                 zapisz_karte(con, karty[klucz_bazy])
-                zapisz_odpowiedz(con, klucz_bazy, "fiszki" if nazwa == "slowka" else nazwa, ocena >= 3, ocena)
+                # tryb = zakładka (slowka, kurs_slowka, zdania), żeby każda liczyła swój limit nowych
+                zapisz_odpowiedz(con, klucz_bazy, w, ocena >= 3, ocena)
                 st.session_state[f"odkryta_{w}"] = False
                 st.rerun(scope="fragment")
 
@@ -501,9 +502,11 @@ def lekcja_gramatyki() -> None:
         if t not in wyniki:
             return t
         dobre, wszystkie = wyniki[t]
-        return f"{t}  ·  dotąd {dobre} z {wszystkie} odpowiedzi dobrze"
+        return f"{t}  ·  łącznie zrobione zdania: {wszystkie}, dobrze: {dobre}"
 
     temat = st.selectbox("Temat (po kolei od podstaw)", dostepne, key="temat", format_func=etykieta)
+    st.caption("Przy temacie: ile zdań z tego tematu zrobiłeś łącznie, we wszystkich podejściach. "
+               "Liczba 1/8 niżej to postęp w bieżącym zestawie.")
     info = tematy.loc[temat]
     st.markdown(f'<div class="karta"><span class="kat">{temat} · {info["poziom"]}</span>'
                 f'<p class="zasada">{info["zasada"]}</p><p class="ex">{info["przyklad"]}</p></div>',
