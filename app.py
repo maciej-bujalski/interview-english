@@ -34,7 +34,7 @@ from interview_english.baza import prace, zapisz_prace, wypowiedzi, zapisz_wypow
 from interview_english.baza import kursor, moje_odpowiedzi, najlepsze, polacz, wyniki, zapisz_wynik, wczytaj_karty, zapisz_karte, zapisz_moja, zapisz_odpowiedz
 from interview_english.korekta import popraw
 from interview_english.wymowa import SKRYPT_ODSLUCHU, przycisk_bez_ramki
-from interview_english.nawigacja import SEKCJE, do_adresu, z_adresu
+from interview_english.nawigacja import GRUPY, SEKCJE, do_adresu, grupa_sekcji, z_adresu
 from interview_english import rekruter
 from interview_english.rozmowa import ocen_odpowiedz, ulozona_rozmowa
 from interview_english.statystyki import dzienne, nowe_dzisiaj, podsumowanie, slabe, wyniki_gramatyki
@@ -193,12 +193,46 @@ st.markdown(f"""<style>
   button.stoper[data-stan="koniec"] {{ border-color: {m["zle"]}; color: {m["zle"]}; }}
   .stApp .sytuacja {{ font-family: Literata, Georgia, serif; line-height: 1.55; color: {m["tekst"]}; margin: .35rem 0; }}
   .stApp .sytuacja b {{ font-family: Figtree, system-ui, sans-serif; color: {m["przygaszony"]}; font-weight: 600; margin-right: .3rem; }}
+  /* ścieżka lekcji na ekranie Dziś: kółka jak naklejki, zaliczone zakreślone, następna w obwódce markera */
+  .sciezka {{ position: relative; margin: .4rem 0 1rem; padding: .2rem 0; }}
+  .sciezka .punkt {{ display: flex; align-items: center; gap: .75rem; margin: .55rem 0; padding-left: calc((var(--x) + 2) * 1.7rem); }}
+  .sciezka .kolko {{ flex: 0 0 auto; width: 2.9rem; height: 2.9rem; border-radius: 50%; display: grid; place-items: center;
+      font: 600 1rem Figtree, system-ui, sans-serif; border: 2px dashed {m["linia"]}; color: {m["przygaszony"]}; background: {m["panel"]}; }}
+  .sciezka .podpis {{ flex: 1 1 auto; min-width: 0; font-size: .92rem; color: {m["przygaszony"]}; max-width: 16rem; line-height: 1.3; }}
+  .sciezka .zaliczona .kolko {{ background: {m["zakreslacz"]}; border: 2px solid {m["zakreslacz"]}; color: {m["na_zakreslaczu"]}; }}
+  .sciezka .zaliczona .podpis {{ color: {m["tekst"]}; }}
+  .sciezka .nastepna .kolko {{ width: 3.4rem; height: 3.4rem; border: 3px solid {m["zakreslacz"]}; color: {m["tekst"]};
+      box-shadow: 0 0 0 5px {m["panel"]}, 0 0 0 6px {m["linia"]}; }}
+  .sciezka .nastepna .podpis {{ color: {m["tekst"]}; font-weight: 600; font-family: Literata, Georgia, serif; font-size: 1rem; }}
+  .sciezka .otwarta .kolko {{ border-style: solid; color: {m["tekst"]}; }}
+  .sciezka .zamknieta {{ opacity: .6; }}
+  .sciezka .etap-poziomu {{ font: 600 .8rem Figtree, system-ui, sans-serif; color: {m["przygaszony"]}; letter-spacing: .04em;
+      border-bottom: 1px dashed {m["linia"]}; padding-bottom: .2rem; margin: .8rem 0 .3rem; }}
+  .st-key-l_mapa button {{ border-color: {m["zakreslacz"]}; }}
+  /* jasny motyw: listy wyboru, rozwijane panele i ramki komponentów dostają kolory motywu zamiast ciemnych domyślnych */
+  [data-testid="stSelectbox"] [role="group"] {{ background: {m["panel"]}; border: 1px solid {m["linia"]}; border-radius: 3px; }}
+  [data-testid="stSelectbox"] input[role="combobox"] {{ color: {m["tekst"]}; -webkit-text-fill-color: {m["tekst"]}; }}
+  [data-testid="stSelectbox"] svg {{ color: {m["przygaszony"]}; fill: {m["przygaszony"]}; }}
+  [role="listbox"] {{ background: {m["panel"]} !important; border: 1px solid {m["linia"]}; }}
+  [role="listbox"] [role="option"] {{ color: {m["tekst"]}; }}
+  [role="listbox"] [role="option"][data-focused], [role="listbox"] [role="option"][aria-selected="true"] {{ background: {m["linia"]}; }}
+  [data-testid="stExpander"] details {{ border-color: {m["linia"]}; background: transparent; }}
+  [data-testid="stExpander"] summary {{ color: {m["tekst"]}; }}
+  .stTextArea textarea::placeholder, .stTextInput input::placeholder {{ color: {m["przygaszony"]}; opacity: .8; }}
+  [data-testid="stProgressBarTrack"] {{ background: {m["linia"]}; }}
+  [data-testid="stProgressBarTrack"] > div {{ background: {m["zakreslacz"]}; }}
+  {"" if ciemny else ".stCustomComponentV1 { filter: invert(.94) hue-rotate(180deg); border-radius: 3px; }"}
   button.sluchaj {{ background: none; border: 1px solid {m["linia"]}; color: {m["tekst"]}; border-radius: 3px;
       padding: .4rem 1rem; font: 500 .95rem Figtree, system-ui, sans-serif; cursor: pointer; min-height: 2.5rem; margin: .2rem 0; }}
   button.sluchaj:hover {{ border-color: {m["tekst"]}; }}
   /* menu sekcji: przyciski zawijają się w kilka rzędów, wygodne pod kciuk */
-  .st-key-sekcja [data-testid="stButtonGroup"] > div {{ flex-wrap: wrap; gap: .35rem; }}
-  .st-key-sekcja [data-testid="stButtonGroup"] button {{ min-height: 2.6rem; padding: 0 .85rem; }}
+  .st-key-menu_grupa [data-testid="stButtonGroup"] > div, [class*="st-key-menu_"] [data-testid="stButtonGroup"] > div {{ flex-wrap: wrap; gap: .35rem; }}
+  [class*="st-key-menu_"] [data-testid="stButtonGroup"] button {{ min-height: 2.75rem; padding: 0 .9rem; }}
+  /* grupa menu jak zakładka zeszytu: wybrana zakreślona; sekcje pod nią mniejsze, wybrana podkreślona markerem */
+  .st-key-menu_grupa {{ margin-bottom: -.4rem; }}
+  .st-key-menu_grupa [data-testid="stButtonGroup"] button p {{ font-weight: 600; }}
+  [class*="st-key-menu_"]:not(.st-key-menu_grupa) [data-testid="stButtonGroup"] button {{ border-style: dashed; }}
+  [class*="st-key-menu_"]:not(.st-key-menu_grupa) [data-testid="stButtonGroup"] button[kind$="Active"] {{ border-style: solid; }}
   :focus-visible {{ outline: 2px solid {m["zakreslacz"]} !important; outline-offset: 2px; }}
   @media (prefers-reduced-motion: reduce) {{ * {{ transition: none !important; animation: none !important; }} }}
 
@@ -215,6 +249,10 @@ st.markdown(f"""<style>
     [data-testid="stHorizontalBlock"]:has(.stButton) {{ flex-wrap: wrap; gap: .5rem; }}
     [data-testid="stHorizontalBlock"]:has(.stButton) > div {{ flex: 1 1 calc(50% - .5rem) !important; min-width: calc(50% - .5rem) !important; }}
     .stButton button, [data-testid="stFormSubmitButton"] button {{ min-height: 3rem; }}
+    .st-key-menu_grupa [data-testid="stButtonGroup"] > div {{ gap: .25rem; }}
+    .st-key-menu_grupa [data-testid="stButtonGroup"] button {{ padding: 0 .5rem; }}
+    .st-key-menu_grupa [data-testid="stButtonGroup"] button p {{ font-size: .86rem; }}
+    .sciezka .punkt {{ padding-left: calc((var(--x) + 2) * 1.25rem); }}
   }}
 </style>""", unsafe_allow_html=True)
 
@@ -1074,12 +1112,38 @@ def ekran_dzis() -> None:
         q.l_odznaki_przed = {o.nazwa for o in odznaki(_p["seria"], opanowane, xp, lekcje) if o.zdobyta}
         st.rerun()
 
+    sciezka_podrecznika()
+
     st.markdown("#### Odznaki")
     lista = odznaki(_p["seria"], opanowane, xp, lekcje)
     st.markdown('<div class="odznaki">' + "".join(
         f'<span class="odznaka{" ma" if o.zdobyta else ""}" title="{html.escape(o.opis)}">{html.escape(o.nazwa)}</span>'
         for o in lista) + "</div>", unsafe_allow_html=True)
     st.caption(f"Zdobyte: {sum(o.zdobyta for o in lista)} z {len(lista)}. Na komputerze najedź na odznakę, żeby zobaczyć warunek.")
+
+
+def sciezka_podrecznika() -> None:
+    """Mapa postępu jak w Duolingo: fragment ścieżki Podręcznika wokół następnej lekcji."""
+    lekcje = pd_.wczytaj_lekcje()
+    ukonczone = pd_.zaliczone(najlepsze(con, "podrecznik"))
+    nastepna = pd_.nastepna(lekcje, ukonczone)
+    punkty = pd_.mapa(lekcje, ukonczone, pd_.dostepne(lekcje, ukonczone), nastepna)
+    st.markdown(f"#### Twoja ścieżka · {len(ukonczone)} z {len(punkty)} lekcji")
+    wiersze = []
+    for p in pd_.okno(punkty, przed=2, po=4):
+        if p["nowy_poziom"]:
+            wiersze.append(f'<div class="etap-poziomu">Poziom {p["poziom"]}</div>')
+        znak = "✓" if p["stan"] == "zaliczona" else str(p["nr"])
+        wiersze.append(f'<div class="punkt {p["stan"]}" style="--x:{p["przesuniecie"]}"><span class="kolko">{znak}</span>'
+                       f'<span class="podpis">{html.escape(p["tytul"])}</span></div>')
+    st.markdown(f'<div class="sciezka">{"".join(wiersze)}</div>', unsafe_allow_html=True)
+
+    def do_lekcji() -> None:
+        st.session_state.pd_wybor = nastepna
+        st.session_state.pop("pd_stan", None)
+        idz_do("Podręcznik")
+    st.button(f"Następna lekcja: {pd_.wczytaj_lekcje().set_index('lekcja').loc[nastepna, 'tytul']}", key="l_mapa",
+              width="stretch", on_click=do_lekcji)
 
 
 def lekcja_dnia() -> None:
@@ -2152,18 +2216,37 @@ def mowienie_historia(dane: dict) -> None:
             st.markdown(f'<article class="tekst">{html.escape(r.tekst)}</article>', unsafe_allow_html=True)
 
 
-def zapamietaj_sekcje() -> None:
-    # kliknięcie wybranej już sekcji odznacza ją w kontrolce; wtedy zostajemy tam, gdzie byliśmy
-    if st.session_state.sekcja is None:
-        st.session_state.sekcja = st.session_state.ostatnia_sekcja
-    st.session_state.ostatnia_sekcja = st.session_state.sekcja
+def wybierz_grupe() -> None:
+    q = st.session_state
+    if q.menu_grupa is not None:  # kliknięcie wybranej już grupy odznacza ją; wtedy nic się nie zmienia
+        q.wybrana = q.ostatnie_w_grupie.get(q.menu_grupa, GRUPY[q.menu_grupa][0])
 
 
-if "sekcja" not in st.session_state:
-    st.session_state.sekcja = st.session_state.ostatnia_sekcja = z_adresu(st.query_params.get("sekcja"))
-# Renderuje się tylko wybrana sekcja (st.tabs budował wszystkie 11 zakładek przy każdym kliknięciu)
-sekcja = st.segmented_control("Sekcja", list(SEKCJE), key="sekcja", on_change=zapamietaj_sekcje,
-                              label_visibility="collapsed") or st.session_state.ostatnia_sekcja
+def wybierz_sekcje(klucz: str) -> None:
+    if st.session_state[klucz] is not None:
+        st.session_state.wybrana = st.session_state[klucz]
+
+
+def idz_do(nazwa: str) -> None:
+    """Przejście do sekcji z przycisku na stronie (np. z mapy na ekranie Dziś)."""
+    st.session_state.wybrana = nazwa
+
+
+q_ = st.session_state
+if "wybrana" not in q_:
+    q_.wybrana = z_adresu(st.query_params.get("sekcja"))
+    q_.ostatnie_w_grupie = {}
+# Renderuje się tylko wybrana sekcja. Menu: rząd grup, pod nim sekcje wybranej grupy (stan ustawiamy przed rysowaniem)
+grupa = grupa_sekcji(q_.wybrana)
+q_.menu_grupa = grupa
+st.segmented_control("Grupa", list(GRUPY), key="menu_grupa", on_change=wybierz_grupe, label_visibility="collapsed")
+if len(GRUPY[grupa]) > 1:
+    klucz_menu = f"menu_{do_adresu(GRUPY[grupa][0])}"
+    q_[klucz_menu] = q_.wybrana
+    st.segmented_control("Sekcja", GRUPY[grupa], key=klucz_menu, on_change=wybierz_sekcje, args=(klucz_menu,),
+                         label_visibility="collapsed")
+sekcja = q_.wybrana
+q_.ostatnie_w_grupie[grupa] = sekcja
 st.query_params["sekcja"] = do_adresu(sekcja)
 
 if sekcja == "Dziś":
@@ -2186,7 +2269,7 @@ elif sekcja == "Słowotwórstwo":
     slowotworstwo()
 elif sekcja == "Phrasal verbs":
     phrasal_verbs()
-elif sekcja == "Słuchanie i mówienie":
+elif sekcja == "Słuchanie i wymowa":
     if st.segmented_control("Ćwiczenie", ["Dyktando", "Czytaj na głos (wymowa)"], default="Dyktando",
                             key="sl_tryb", label_visibility="collapsed") == "Czytaj na głos (wymowa)":
         czytaj_na_glos()

@@ -141,3 +141,31 @@ def test_rozwiazanie_do_pokazania_po_odpowiedzi():
     assert pd_.rozwiazanie(pd_.Zadanie("slowko", "zapytanie", "query")) == "zapytanie → query"
     assert pd_.rozwiazanie(pd_.Zadanie("gramatyka", "She ____ SQL.", "uses/is using")) == "She uses SQL."
     assert pd_.rozwiazanie(pd_.Zadanie("phrasal", "I ____ early.", "got up", "wstać")) == "I got up early. (wstać)"
+
+
+def test_mapa_sciezki_stany_i_zygzak():
+    import pandas as pd
+
+    from interview_english.podrecznik import mapa
+
+    lekcje = pd.DataFrame({"lekcja": [f"L{i}" for i in range(1, 11)], "poziom": ["A2"] * 5 + ["B1"] * 5,
+                           "tytul": [f"Lekcja {i}" for i in range(1, 11)]})
+    punkty = mapa(lekcje, ukonczone={"L1", "L2"}, otwarte={"L1", "L2", "L3"}, nastepna="L3")
+    assert [p["stan"] for p in punkty[:4]] == ["zaliczona", "zaliczona", "nastepna", "zamknieta"]
+    assert [p["nr"] for p in punkty] == list(range(1, 11))
+    assert {p["przesuniecie"] for p in punkty} <= {-2, -1, 0, 1, 2}
+    assert punkty[0]["przesuniecie"] != punkty[2]["przesuniecie"]  # ścieżka się wije
+    assert punkty[5]["nowy_poziom"] and not punkty[4]["nowy_poziom"] and punkty[0]["nowy_poziom"]
+    tylko_b1 = mapa(lekcje, set(), {"L1"}, "L1", poziom="B1")
+    assert [p["nr"] for p in tylko_b1] == [6, 7, 8, 9, 10]
+    assert {p["stan"] for p in tylko_b1} == {"zamknieta"}
+
+
+def test_okno_mapy_wokol_nastepnej_lekcji():
+    from interview_english.podrecznik import okno
+
+    punkty = [{"nr": i, "stan": "nastepna" if i == 5 else "zaliczona" if i < 5 else "zamknieta"} for i in range(1, 21)]
+    assert [p["nr"] for p in okno(punkty, przed=2, po=3)] == [3, 4, 5, 6, 7, 8]
+    assert [p["nr"] for p in okno(punkty[:3], przed=2, po=3)] == [1, 2, 3]  # bez następnej: od początku
+    koniec = [{"nr": i, "stan": "zaliczona"} for i in range(1, 9)] + [{"nr": 9, "stan": "nastepna"}]
+    assert [p["nr"] for p in okno(koniec, przed=2, po=3)] == [4, 5, 6, 7, 8, 9]  # przy końcu okno się nie kurczy

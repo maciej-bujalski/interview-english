@@ -153,3 +153,29 @@ def rozwiazanie(z: Zadanie) -> str:
         return f"{z.tresc} → {z.odpowiedz}"
     zdanie = z.tresc.replace("____", z.odpowiedz.split("/")[0].strip())
     return f"{zdanie} ({z.podpowiedz})" if z.rodzaj == "phrasal" else zdanie
+
+
+ZYGZAK = (0, 1, 2, 1, 0, -1, -2, -1)  # przesunięcie kolejnych punktów ścieżki: wije się jak w Duolingo
+
+
+def mapa(lekcje: pd.DataFrame, ukonczone: set[str], otwarte: set[str], nastepna: str,
+         poziom: str | None = None) -> list[dict]:
+    """Punkty ścieżki lekcji: numer, tytuł, stan (zaliczona / nastepna / otwarta / zamknieta), przesunięcie
+    w bok i znacznik początku poziomu. Z poziomem tylko lekcje tego poziomu (numery zostają z całej książki)."""
+    punkty, poprzedni = [], None
+    for nr, w in enumerate(lekcje.itertuples(), 1):
+        if poziom is None or w.poziom == poziom:
+            stan = ("zaliczona" if w.lekcja in ukonczone else "nastepna" if w.lekcja == nastepna
+                    else "otwarta" if w.lekcja in otwarte else "zamknieta")
+            punkty.append({"nr": nr, "lekcja": w.lekcja, "tytul": w.tytul, "poziom": w.poziom, "stan": stan,
+                           "przesuniecie": ZYGZAK[len(punkty) % len(ZYGZAK)], "nowy_poziom": w.poziom != poprzedni})
+        poprzedni = w.poziom
+    return punkty
+
+
+def okno(punkty: list[dict], przed: int = 2, po: int = 4) -> list[dict]:
+    """Fragment ścieżki wokół następnej lekcji (na ekran telefonu), zawsze przed + 1 + po punktów, jeśli tyle jest."""
+    i = next((k for k, p in enumerate(punkty) if p["stan"] == "nastepna"), 0)
+    dlugosc = przed + 1 + po
+    start = max(0, min(i - przed, len(punkty) - dlugosc))
+    return punkty[start:start + dlugosc]

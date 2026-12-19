@@ -16,7 +16,7 @@ SEKCJE = {
     "Pisanie": "pisanie",
     "Mówienie": "mowienie",
     "Pisownia": "pisownia",
-    "Słuchanie i mówienie": "sluchanie",
+    "Słuchanie i wymowa": "sluchanie",
     "Quiz": "quiz",
     "Rozmowa": "rozmowa",
     "Egzamin": "egzamin",
@@ -24,6 +24,17 @@ SEKCJE = {
     "Postępy": "postepy",
 }
 DOMYSLNA = "Dziś"
+
+# Menu w dwóch rzędach: najpierw grupa (5 przycisków mieści się w jednym rzędzie na telefonie), potem jej sekcje.
+# Wcześniej 18 przycisków naraz zajmowało pół ekranu telefonu.
+GRUPY = {
+    "Dziś": ["Dziś", "Postępy"],
+    "Nauka": ["Podręcznik", "Kurs", "Słówka", "Zdania", "Gramatyka"],
+    "Słowa": ["Słowotwórstwo", "Phrasal verbs", "Pisownia"],
+    "Umiejętności": ["Czytanie", "Pisanie", "Mówienie", "Słuchanie i wymowa", "Rozmowa"],
+    "Testy": ["B2 First", "Egzamin", "Quiz"],
+}
+_GRUPA = {s: g for g, sekcje in GRUPY.items() for s in sekcje}
 _NAZWY = {adres: nazwa for nazwa, adres in SEKCJE.items()}
 
 
@@ -34,3 +45,8 @@ def do_adresu(nazwa: str) -> str:
 def z_adresu(adres: str | None) -> str:
     """Nazwa sekcji z parametru w adresie; nieznany lub pusty parametr daje sekcję domyślną."""
     return _NAZWY.get(adres or "", DOMYSLNA)
+
+
+def grupa_sekcji(nazwa: str) -> str:
+    """Grupa menu, do której należy sekcja; nieznana nazwa daje grupę sekcji domyślnej."""
+    return _GRUPA.get(nazwa, _GRUPA[DOMYSLNA])

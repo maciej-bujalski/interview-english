@@ -63,6 +63,11 @@ Trzy poziomy (A2, B1, B2), a w nich:
 
 Słówka i zdania powtarzane są metodą SM-2 (spaced repetition).
 
+**Wygląd na telefonie i tablecie**: menu w dwóch rzędach, najpierw 5 grup (Dziś, Nauka, Słowa, Umiejętności, Testy),
+pod nimi sekcje wybranej grupy; aplikacja pamięta ostatnią sekcję w każdej grupie. Na ekranie Dziś mapa ścieżki
+Podręcznika jak w Duolingo (wijąca się ścieżka lekcji: zaliczone zakreślone, następna w obwódce, przycisk prosto do niej).
+Jasny motyw ma własne kolory list wyboru, paska postępu i ramki nagrywania.
+
 **Szybkość na telefonie i tablecie**: menu sekcji renderuje tylko wybraną część (zamiast 11 zakładek naraz),
 wybrana sekcja zapisuje się w adresie (`?sekcja=slowka`), pliki z materiałami czytane są z dysku raz,
 przyciski „Posłuchaj” to zwykły HTML bez osobnych ramek iframe, a fiszki odświeżają tylko siebie (`st.fragment`).
@@ -105,7 +110,7 @@ Darmowe aplikacje na Streamlit Cloud usypiają po kilku dniach bez użycia; wted
   (włącza się, gdy ustawiony jest `ANTHROPIC_API_KEY`)
 - `src/interview_english/rekruter.py`: rozmowa z AI w roli rekrutera
 - `src/interview_english/wymowa.py`: przycisk odsłuchu (Web Speech API), jeden skrypt na stronę zamiast iframe
-- `src/interview_english/nawigacja.py`: sekcje menu i ich adresy w URL
+- `src/interview_english/nawigacja.py`: sekcje menu, ich grupy i adresy w URL
 - `src/interview_english/odswiez.py`: przeładowanie zmienionych modułów po wdrożeniu (Streamlit Cloud trzyma stare w pamięci)
 - `src/interview_english/statystyki.py`: seria dni, aktywność dzienna (`generate_series` + `LEFT JOIN`), słabe słowa, limit nowych
 - `src/interview_english/dyktando.py`: porównanie zapisu ze wzorem (`difflib.SequenceMatcher` na słowach)
