@@ -49,6 +49,14 @@ CREATE TABLE IF NOT EXISTS xp (
     zrodlo VARCHAR,    -- lekcja (lekcja dnia); później także inne ćwiczenia
     punkty INTEGER
 );
+CREATE TABLE IF NOT EXISTS prace (
+    czas TIMESTAMP,
+    zadanie VARCHAR,   -- id zadania z dane/pisanie.json, np. W-01
+    tekst VARCHAR,
+    slowa INTEGER,
+    spelnione INTEGER, -- ile punktów listy kontrolnej spełnionych
+    wszystkie INTEGER
+);
 """
 
 
@@ -138,3 +146,14 @@ def xp_dnia(con: duckdb.DuckDBPyConnection, dzien) -> int:
 
 def liczba_lekcji(con: duckdb.DuckDBPyConnection) -> int:
     return con.execute("SELECT COUNT(*) FROM xp WHERE zrodlo = 'lekcja'").fetchone()[0]
+
+
+def zapisz_prace(con: duckdb.DuckDBPyConnection, zadanie: str, tekst: str, slowa: int, spelnione: int,
+                 wszystkie: int, czas: datetime | None = None) -> None:
+    con.execute("INSERT INTO prace VALUES (?, ?, ?, ?, ?, ?)",
+                [czas or datetime.now(), zadanie, tekst, slowa, spelnione, wszystkie])
+
+
+def prace(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
+    """Wszystkie zapisane prace pisemne, najnowsze na górze."""
+    return con.execute("SELECT * FROM prace ORDER BY czas DESC").df()

@@ -1,0 +1,301 @@
+[
+ {
+  "id": "W-01",
+  "typ": "esej",
+  "grupa": "B2 First",
+  "rejestr": "neutralny",
+  "min_slow": 140,
+  "max_slow": 190,
+  "tytul": "Should every young person go to university?",
+  "polecenie": "In your English class you have been talking about education. Now your English teacher has asked you to write an essay. Write an essay using all the notes and giving reasons for your point of view.\n\nEvery young person should go to university. Do you agree?\n\nNotes. Write about:\n1. job opportunities\n2. the cost of studying\n3. ........ (your own idea)",
+  "wskazowki": "Esej to egzamin Part 1 (obowiązkowy). Omów oba podane punkty i jeden własny, w osobnych akapitach. Na końcu jasno napisz, czy się zgadzasz. Styl neutralny, bez skrótów potocznych.",
+  "punkty": [
+   "job opportunities",
+   "the cost of studying",
+   "your own idea (e.g. other ways to learn)",
+   "your opinion"
+  ],
+  "wzor": "It is often said that a university degree is the key to a successful life. However, I am not convinced that it is the right choice for every young person.\n\nFirstly, graduates usually have more job opportunities. Many employers, for example banks and IT companies, still expect a degree, and people with one tend to earn more. On the other hand, there are well-paid jobs, such as electricians or programmers, which do not require a diploma.\n\nSecondly, studying is expensive. Even when education is free, students have to pay for accommodation and food, so many of them have to work while they study. As a result, some leave university with debts or without finishing their course.\n\nWhat is more, there are other ways to learn. Online courses and apprenticeships allow people to gain practical skills much faster.\n\nIn conclusion, I believe that university is a great option for those who know what they want to study, but it should not be the only path. Young people should choose what suits their talents and plans."
+ },
+ {
+  "id": "W-02",
+  "typ": "esej",
+  "grupa": "B2 First",
+  "rejestr": "neutralny",
+  "min_slow": 140,
+  "max_slow": 190,
+  "tytul": "Is working from home better than working in an office?",
+  "polecenie": "In your English class you have been talking about work and technology. Now your English teacher has asked you to write an essay. Write an essay using all the notes and giving reasons for your point of view.\n\nWorking from home is better than working in an office. Do you agree?\n\nNotes. Write about:\n1. productivity\n2. contact with colleagues\n3. ........ (your own idea)",
+  "wskazowki": "Pokaż obie strony, ale na końcu wybierz stanowisko. Dobre łączniki: on the other hand, whereas, as a result, in conclusion. Każdy punkt z notatek w osobnym akapicie.",
+  "punkty": [
+   "productivity",
+   "contact with colleagues",
+   "your own idea (e.g. commuting)",
+   "your opinion"
+  ],
+  "wzor": "Since the pandemic, millions of people have been working from home. While some say it is the future of work, others miss the office.\n\nTo begin with, many people are more productive at home. There are fewer interruptions, and employees can organise their day in the way that suits them. However, not everyone has a quiet room, and working at the kitchen table can be tiring.\n\nOn the other hand, contact with colleagues is much easier in an office. New employees, in particular, learn faster when they can simply ask the person sitting next to them. Video calls help, but they cannot fully replace a quick chat over coffee.\n\nAnother important point is commuting. Working from home saves time and money, and it is also better for the environment because there is less traffic.\n\nIn conclusion, I think the best solution is a mix of both. In my opinion, two or three days at home and the rest in the office give people both freedom and a sense of belonging to a team."
+ },
+ {
+  "id": "W-03",
+  "typ": "esej",
+  "grupa": "B2 First",
+  "rejestr": "neutralny",
+  "min_slow": 140,
+  "max_slow": 190,
+  "tytul": "Has technology made our lives more stressful?",
+  "polecenie": "In your English class you have been talking about modern life. Now your English teacher has asked you to write an essay. Write an essay using all the notes and giving reasons for your point of view.\n\nTechnology has made our lives more stressful. Do you agree?\n\nNotes. Write about:\n1. being available all the time\n2. saving time\n3. ........ (your own idea)",
+  "wskazowki": "Zacznij od ogólnego zdania o temacie, nie od „I agree”. W zakończeniu powtórz opinię innymi słowami. Unikaj słów potocznych (lots of, stuff): pisz many, things, a large number of.",
+  "punkty": [
+   "being available all the time",
+   "saving time",
+   "your own idea (e.g. health)",
+   "your opinion"
+  ],
+  "wzor": "Nowadays, it is hard to imagine a day without a smartphone or a laptop. Technology is everywhere, but does it make us happier or more stressed?\n\nFirstly, we are available all the time. Work emails and messages arrive in the evening and at weekends, so many people find it difficult to relax. Consequently, the line between work and private life is disappearing.\n\nOn the other hand, technology saves us a great deal of time. We can pay bills, do the shopping and book a doctor in a few minutes instead of standing in queues. For instance, parcel lockers mean we no longer have to wait at home for a courier.\n\nMoreover, technology can help us look after our health. Apps remind us to drink water, count our steps and even teach us how to meditate.\n\nAll things considered, I believe technology itself is not the problem. It is the way we use it that causes stress, so we should learn to switch off our phones from time to time."
+ },
+ {
+  "id": "W-04",
+  "typ": "esej",
+  "grupa": "B2 First",
+  "rejestr": "neutralny",
+  "min_slow": 140,
+  "max_slow": 190,
+  "tytul": "Are big cities better places to live than small towns?",
+  "polecenie": "In your English class you have been talking about where people live. Now your English teacher has asked you to write an essay. Write an essay using all the notes and giving reasons for your point of view.\n\nBig cities are better places to live than small towns. Do you agree?\n\nNotes. Write about:\n1. jobs and entertainment\n2. the cost of living\n3. ........ (your own idea)",
+  "wskazowki": "Dobre słownictwo do tematu: cost of living, public transport, peace and quiet, air pollution, community. Porównuj: whereas, compared with, much more expensive than.",
+  "punkty": [
+   "jobs and entertainment",
+   "the cost of living",
+   "your own idea (e.g. quality of life)",
+   "your opinion"
+  ],
+  "wzor": "More and more people are moving from small towns to big cities. But is city life really better?\n\nFirst of all, big cities offer more jobs and entertainment. Most large companies have their offices there, and in the evening there are cinemas, concerts and restaurants to choose from. In small towns, by contrast, young people often have to commute or move away to find work.\n\nHowever, living in a city is expensive. Rents in Warsaw or Kraków are much higher than in a small town, whereas salaries are not always high enough to cover them. As a result, many young people share flats for years.\n\nFurthermore, the quality of life is not only about money. Small towns are quieter, the air is cleaner and people usually know their neighbours, which gives a strong sense of community.\n\nTo sum up, both have advantages. Personally, I would choose a big city while I am young and building my career, but I can imagine moving to a smaller town later, when peace and quiet become more important to me."
+ },
+ {
+  "id": "W-05",
+  "typ": "email",
+  "grupa": "B2 First",
+  "rejestr": "formalny",
+  "min_slow": 140,
+  "max_slow": 190,
+  "tytul": "Application: volunteer at a technology conference",
+  "polecenie": "You have seen this advertisement on a website:\n\nVOLUNTEERS WANTED. We are looking for volunteers to help at an international data and technology conference in Warsaw next summer. Write to us and tell us why you would be a good volunteer, what experience you have and which days you are available.\n\nWrite your email of application.",
+  "wskazowki": "Mail formalny: Dear Sir or Madam na początku, Yours faithfully na końcu, bez skrótów (I am, I have). Odpowiedz na wszystkie trzy pytania z ogłoszenia, każde w osobnym akapicie.",
+  "punkty": [
+   "why you would be a good volunteer",
+   "your experience",
+   "which days you are available"
+  ],
+  "wzor": "Dear Sir or Madam,\n\nI am writing to apply for the position of volunteer at the data and technology conference, which I saw advertised on your website.\n\nFirstly, I believe I would be a good volunteer because I am organised and I enjoy working with people. I am also very interested in data analysis, so the conference topics are close to my heart. Moreover, my English is at an upper-intermediate level, which would allow me to help foreign guests.\n\nAs for my experience, I have worked for several years in a large bank, where I often prepared reports and presented them to colleagues. In addition, last year I helped to organise a charity run in my town, so I know how important it is to stay calm when many things happen at once.\n\nI am available on all days of the conference except Sunday morning.\n\nI would be grateful if you could send me more information about the training for volunteers. I look forward to hearing from you.\n\nYours faithfully,\nMaciej Bujalski"
+ },
+ {
+  "id": "W-06",
+  "typ": "email",
+  "grupa": "B2 First",
+  "rejestr": "nieformalny",
+  "min_slow": 140,
+  "max_slow": 190,
+  "tytul": "Reply to a friend who is visiting Poland",
+  "polecenie": "You have received this email from your English-speaking friend, Tom:\n\n\"I'm coming to Poland for a week in May! What should I see? Is it easy to travel between cities? And will you have time to meet up?\"\n\nWrite your email to Tom.",
+  "wskazowki": "Mail nieformalny: Hi Tom, skróty (I'm, you'll) są naturalne. Odpowiedz na trzy pytania przyjaciela. Zakończ ciepło: Can't wait to see you! Best wishes.",
+  "punkty": [
+   "what to see",
+   "travelling between cities",
+   "meeting up"
+  ],
+  "wzor": "Hi Tom,\n\nThanks for your email! It's great news that you're coming to Poland. May is a perfect time because the weather is usually warm and sunny.\n\nFirst of all, you have to see Kraków. The old town is beautiful, and it's only a short trip from there to the salt mine in Wieliczka. If you like big cities, spend a day or two in Warsaw as well. For example, the Museum of the Warsaw Uprising is really moving.\n\nAs for travelling, it's very easy. Trains between the biggest cities are fast and comfortable, and tickets are quite cheap if you buy them online. However, try to book a few days in advance, especially for Friday evenings.\n\nOf course I'll have time to meet up! I could take a few days off, so we could go to the mountains together. Therefore, let me know your dates as soon as possible.\n\nCan't wait to see you!\n\nBest wishes,\nMaciek"
+ },
+ {
+  "id": "W-07",
+  "typ": "email",
+  "grupa": "B2 First",
+  "rejestr": "formalny",
+  "min_slow": 140,
+  "max_slow": 190,
+  "tytul": "Complaint about a late delivery",
+  "polecenie": "You ordered a new laptop from an online shop. It was supposed to arrive in two days, but it arrived a week later and the box was damaged. When you called customer service, nobody could help you.\n\nWrite an email of complaint to the shop. Explain what happened, how it affected you and what you would like the shop to do.",
+  "wskazowki": "Skarga ma być stanowcza, ale uprzejma. Fakty po kolei (daty, numer zamówienia), potem skutki, na końcu konkretne żądanie (zwrot kosztów dostawy, rabat). Bez skrótów.",
+  "punkty": [
+   "what happened",
+   "how it affected you",
+   "what you want the shop to do"
+  ],
+  "wzor": "Dear Sir or Madam,\n\nI am writing to complain about the delivery of my order number 48213, which I placed on your website on 2 December.\n\nAccording to your website, the laptop was supposed to arrive within two days. However, it was delivered a week later, and the box was badly damaged. Although the laptop itself seems to work, I am worried that it may have been dropped.\n\nThe delay caused me serious problems. I needed the laptop for an online course, and as a result I missed two classes. Furthermore, when I called your customer service, I was put on hold for twenty minutes and nobody could tell me where my parcel was.\n\nTherefore, I would like you to refund the delivery cost and to confirm in writing that the warranty covers any damage caused during transport. I would also appreciate an explanation of what went wrong.\n\nI look forward to your reply.\n\nYours faithfully,\nMaciej Bujalski"
+ },
+ {
+  "id": "W-08",
+  "typ": "artykul",
+  "grupa": "B2 First",
+  "rejestr": "nieformalny",
+  "min_slow": 140,
+  "max_slow": 190,
+  "tytul": "Article: The app I can't live without",
+  "polecenie": "You see this announcement on an English-language website:\n\nARTICLES WANTED: The app I can't live without. Which app do you use every day? Why is it so useful for you? Is there anything you would change about it? The best articles will be published on our website.\n\nWrite your article.",
+  "wskazowki": "Artykuł ma zaciekawić: krótki tytuł, pytanie do czytelnika na początku, luźniejszy styl, przykłady z życia. Odpowiedz na wszystkie pytania z ogłoszenia.",
+  "punkty": [
+   "which app you use",
+   "why it is useful",
+   "what you would change"
+  ],
+  "wzor": "My pocket language teacher\n\nHave you ever tried to learn a language and given up after two weeks? I have, many times. That's why the app I can't live without is a simple flashcard app.\n\nEvery morning, while I'm waiting for the tram, I spend ten minutes revising new words. The app shows me only the words I'm about to forget, so I don't waste time on the easy ones. As a result, I've learnt more vocabulary in three months than in a year of classes.\n\nWhat I love most is that it fits into real life. For example, I can add a word I hear at work and practise it the same evening. In addition, the app shows my progress on a chart, which keeps me motivated.\n\nHowever, it isn't perfect. I'd like it to have more speaking exercises, because knowing a word and saying it in a meeting are two different things.\n\nSo, if you want to improve your English without spending hours on it, why not give it a try?"
+ },
+ {
+  "id": "W-09",
+  "typ": "artykul",
+  "grupa": "B2 First",
+  "rejestr": "neutralny",
+  "min_slow": 140,
+  "max_slow": 190,
+  "tytul": "Article: A skill everyone should learn",
+  "polecenie": "You see this announcement in an international student magazine:\n\nA SKILL EVERYONE SHOULD LEARN. Tell us about one skill you think everyone should have. How did you learn it? How has it helped you?\n\nWrite your article.",
+  "wskazowki": "Tytuł w pierwszej linii, bez kropki. Zacznij od pytania albo zaskakującego zdania. Opowiedz własną historię: jak się nauczyłeś i co ci to dało. Zakończ zachętą dla czytelnika.",
+  "punkty": [
+   "which skill",
+   "how you learnt it",
+   "how it has helped you"
+  ],
+  "wzor": "Why everyone should speak the language of data\n\nWhat do a shop owner, a nurse and a football coach have in common? They all make decisions every day, and good decisions need data. That is why I think everyone should learn basic data analysis.\n\nI started learning it almost by accident. At work I had to prepare the same report every week, so I decided to try a free online course in Excel and later in SQL. At first it was hard, but after a few months I could answer questions in minutes instead of hours.\n\nThis skill has helped me in many ways. For instance, I now notice when a chart in the news is misleading. Moreover, I have become much more confident in meetings, because I can support my opinion with numbers. It even helped me plan my home budget.\n\nThe good news is that you do not need to be a mathematician. Therefore, if you have never tried it, start with a small question about your own life and look for the answer in the data. You might be surprised by what you find."
+ },
+ {
+  "id": "W-10",
+  "typ": "recenzja",
+  "grupa": "B2 First",
+  "rejestr": "neutralny",
+  "min_slow": 140,
+  "max_slow": 190,
+  "tytul": "Review: a film or series that made you think",
+  "polecenie": "You see this announcement on an English-language website:\n\nREVIEWS WANTED: A film or series that made you think. Tell us what it is about, what you liked and did not like about it, and who you would recommend it to.\n\nWrite your review.",
+  "wskazowki": "Recenzja: krótko o czym (bez zdradzania zakończenia), co się podobało i co nie, na końcu rekomendacja (I would recommend it to...). Przymiotniki: gripping, moving, predictable.",
+  "punkty": [
+   "what it is about",
+   "what you liked",
+   "what you did not like",
+   "who you would recommend it to"
+  ],
+  "wzor": "If you are looking for a series that is both entertaining and thought-provoking, The Algorithm might be exactly what you need.\n\nThe story follows Ana, a young data scientist who builds a system that decides which customers get a loan. At first, she is proud of her work. However, she soon discovers that the system treats some people unfairly, and she has to decide whether to tell her boss.\n\nWhat I liked most was the acting. The main character is so believable that you feel her doubts. In addition, the series explains complicated ideas, such as bias in data, in a simple and natural way. For example, one short scene in a supermarket says more about statistics than many lectures.\n\nThe only drawback is the ending, which felt rushed and a little predictable. Moreover, some episodes in the middle are too slow.\n\nOverall, it is well worth watching. I would definitely recommend it to anyone who works with technology, but also to people who simply enjoy a good story with a moral question at its heart."
+ },
+ {
+  "id": "W-11",
+  "typ": "recenzja",
+  "grupa": "B2 First",
+  "rejestr": "neutralny",
+  "min_slow": 140,
+  "max_slow": 190,
+  "tytul": "Review: an online course you have taken",
+  "polecenie": "Your college magazine is publishing reviews of online courses. Write a review of an online course you have taken. Describe the course, say what was good and bad about it, and say whether you would recommend it to other students.\n\nWrite your review.",
+  "wskazowki": "Opisz kurs konkretnie (długość, forma, prowadzący), oceń plusy i minusy, zakończ jasną rekomendacją. Dobre zwroty: well organised, easy to follow, value for money, the only drawback is.",
+  "punkty": [
+   "describe the course",
+   "good points",
+   "bad points",
+   "recommendation"
+  ],
+  "wzor": "Last spring I took an eight-week online course called SQL for Beginners, and I can honestly say it changed the way I work.\n\nThe course consists of short video lessons, each about ten minutes long, followed by exercises on a real database. The teacher explains every topic clearly and uses examples from everyday business, such as sales and deliveries.\n\nThe biggest advantage is that you learn by doing. Instead of reading long theory, you write queries from the very first lesson. Furthermore, the exercises check your answers automatically, so you know immediately whether you are right. As a result, I was able to use SQL at work after only three weeks.\n\nHowever, the course is not perfect. The last module, about database design, is much harder than the rest and the videos are too fast. In addition, there is no forum where you can ask questions, which is frustrating when you get stuck.\n\nAll in all, it is great value for money. I would recommend it to any student who wants to work with data, but I would suggest finding a study partner for the final module."
+ },
+ {
+  "id": "W-12",
+  "typ": "raport",
+  "grupa": "B2 First",
+  "rejestr": "formalny",
+  "min_slow": 140,
+  "max_slow": 190,
+  "tytul": "Report: improving the staff canteen",
+  "polecenie": "Your manager has asked you to write a report about the staff canteen. You asked your colleagues for their opinions. In your report you should say what colleagues like about the canteen, what they do not like, and recommend changes.\n\nWrite your report.",
+  "wskazowki": "Raport ma nagłówki (Introduction, What staff like, Problems, Recommendations), styl formalny, bez skrótów. Pierwsze zdanie: The aim of this report is to... Podawaj wyniki ankiety: the majority of, a few.",
+  "punkty": [
+   "what colleagues like",
+   "what they do not like",
+   "recommended changes"
+  ],
+  "wzor": "Introduction\nThe aim of this report is to present the opinions of staff about the company canteen and to suggest improvements. It is based on a survey completed by 64 employees.\n\nWhat staff like\nThe majority of respondents are satisfied with the quality of the food. In particular, they appreciate the daily soup and the vegetarian options. Furthermore, prices are considered reasonable compared with restaurants nearby.\n\nProblems\nHowever, there are two main problems. Firstly, the canteen is too small at lunchtime, so many employees have to wait more than fifteen minutes for a table. Secondly, the choice of meals is limited for people who start work early, because hot food is only served after twelve.\n\nRecommendations\nTaking everything into account, I would recommend introducing two lunch breaks at different times in order to reduce queues. In addition, it would be useful to offer simple hot breakfasts from eight o'clock. If these changes are made, I believe the canteen will be even more popular with staff."
+ },
+ {
+  "id": "W-13",
+  "typ": "raport",
+  "grupa": "B2 First",
+  "rejestr": "formalny",
+  "min_slow": 140,
+  "max_slow": 190,
+  "tytul": "Report: English lessons for employees",
+  "polecenie": "Your company is thinking of offering English lessons to employees. Your manager has asked you to write a report. Explain why employees need English, what kind of lessons would be most useful, and what problems the company should expect.\n\nWrite your report.",
+  "wskazowki": "Nagłówki na każdą część polecenia. Styl bezosobowy (It is recommended that..., Many employees...). Na końcu rekomendacja.",
+  "punkty": [
+   "why employees need English",
+   "what kind of lessons",
+   "possible problems",
+   "recommendation"
+  ],
+  "wzor": "Introduction\nThis report examines whether English lessons for employees would be useful and how they should be organised.\n\nWhy English is needed\nMany of our employees work with international clients and suppliers. For example, the logistics team writes emails in English every day, and the IT department uses English documentation. Moreover, all internal training on new software is currently in English.\n\nSuitable lessons\nAccording to the employees I spoke to, the most useful lessons would focus on speaking and writing emails rather than grammar. In addition, small groups of four to six people at a similar level would allow everyone to participate actively. Online lessons would be convenient for staff who work in different locations.\n\nPossible problems\nThe main difficulty is time. Employees are busy, so lessons during working hours might affect their tasks. Furthermore, people at very different levels may find it hard to learn together.\n\nRecommendations\nIt is recommended that the company runs a placement test first and then offers two short lessons a week. Therefore, lessons should be held early in the morning in order to avoid conflicts with meetings."
+ },
+ {
+  "id": "W-14",
+  "typ": "mail_praca",
+  "grupa": "W pracy",
+  "rejestr": "neutralny",
+  "min_slow": 100,
+  "max_slow": 180,
+  "tytul": "Client email: the dashboard will be late",
+  "polecenie": "You are a data analyst. You promised a client a sales dashboard by Friday, but you have not received access to their database yet. Write an email to the client. Explain the situation, say what you have already done, ask for what you need and propose a new date.",
+  "wskazowki": "Mail do klienta: uprzejmie i konkretnie. Najpierw sedno (będzie opóźnienie), potem co już zrobione, prośba (Could you please...) i nowy termin. Skróty są w porządku, slang nie.",
+  "punkty": [
+   "the dashboard will be late and why",
+   "what you have already done",
+   "what you need from the client",
+   "a new date"
+  ],
+  "wzor": "Dear Ms Kowalska,\n\nI'm writing to let you know that the sales dashboard will not be ready by Friday, as we originally planned. The reason is that we still don't have access to your sales database.\n\nIn the meantime, we have prepared the layout of the dashboard and tested it on sample data. As a result, the work that remains is mainly connecting it to your data and checking the numbers.\n\nCould you please ask your IT team to give us read-only access to the sales tables? In addition, it would help a lot if someone could confirm which stores should be included in the report.\n\nTherefore, if we receive access by Wednesday, I can deliver the dashboard next Monday. Please let me know if this works for you.\n\nKind regards,\nMaciej Bujalski\nData Analyst"
+ },
+ {
+  "id": "W-15",
+  "typ": "mail_praca",
+  "grupa": "W pracy",
+  "rejestr": "neutralny",
+  "min_slow": 100,
+  "max_slow": 180,
+  "tytul": "Email to your team lead: a problem with data quality",
+  "polecenie": "While preparing a weekly report, you noticed that about 5% of orders in the warehouse system have no delivery date. Write an email to your team lead. Describe the problem, explain how it affects the report and suggest what to do.",
+  "wskazowki": "Mail wewnętrzny: Hi + imię, rzeczowo. Opisz problem liczbami, skutek dla raportu i propozycję rozwiązania. Zakończ pytaniem albo propozycją spotkania.",
+  "punkty": [
+   "the problem (with numbers)",
+   "how it affects the report",
+   "your suggestion"
+  ],
+  "wzor": "Hi Anna,\n\nWhile preparing this week's delivery report, I noticed that about 5% of orders in the warehouse system have no delivery date. Most of them come from one warehouse in Poznań and were created after the system update on 12 December.\n\nThis affects the report because these orders are counted as not delivered. As a result, the on-time delivery rate looks about three points lower than it really is.\n\nFor now, I suggest that we exclude these orders and add a short note to the report. In addition, we should ask the IT team to check the update, because the problem may grow.\n\nCould we discuss this tomorrow after the stand-up? I can show you the examples I found.\n\nBest,\nMaciej"
+ },
+ {
+  "id": "W-16",
+  "typ": "podsumowanie",
+  "grupa": "W pracy",
+  "rejestr": "neutralny",
+  "min_slow": 120,
+  "max_slow": 200,
+  "tytul": "Summary of an analysis: delivery times in Q3",
+  "polecenie": "You have analysed delivery times for an online shop in the third quarter. Write a short summary for managers who will not read the full analysis. Include the key numbers, the main reason for the changes and your recommendation.",
+  "wskazowki": "Podsumowanie dla menedżerów: najważniejszy wniosek w pierwszym zdaniu, potem liczby i przyczyna, na końcu rekomendacja. Krótkie zdania, czasowniki trendów: increased by, fell, remained stable.",
+  "punkty": [
+   "the key finding",
+   "the key numbers",
+   "the main reason",
+   "your recommendation"
+  ],
+  "wzor": "Key finding: in Q3, the average delivery time increased from 1.8 to 2.4 days, mainly because of delays at one sorting centre.\n\nThe share of orders delivered the next day fell from 71% to 58%. However, delivery times remained stable in most regions. The problem is concentrated in the south of the country, where 82% of the delayed parcels passed through the Katowice sorting centre. This was mainly caused by staff shortages in August, when the number of orders peaked at 41,000 per week.\n\nTherefore, I recommend that we move part of the volume to the Kraków centre during busy weeks and agree on extra staff for the holiday season. The next step is to test this approach in November and to measure the results with the same report."
+ },
+ {
+  "id": "W-17",
+  "typ": "podsumowanie",
+  "grupa": "W pracy",
+  "rejestr": "neutralny",
+  "min_slow": 120,
+  "max_slow": 200,
+  "tytul": "Summary of an A/B test: a new notification in the app",
+  "polecenie": "Your team tested a new push notification that reminds customers to collect their parcel. Half of the users received the old message and half the new one. Write a summary of the results for the product team: what was tested, what the results were and what you recommend.",
+  "wskazowki": "Podsumowanie testu A/B: co porównywaliście, na ilu użytkownikach, wynik z liczbami i czy różnica jest istotna statystycznie, na końcu decyzja. Unikaj żargonu, którego zespół produktowy nie zna.",
+  "punkty": [
+   "what was tested",
+   "the results with numbers",
+   "whether the result is reliable",
+   "your recommendation"
+  ],
+  "wzor": "We tested a new reminder message for customers who had not collected their parcel within 24 hours. The test ran for two weeks and included 120,000 users, split equally between the old and the new message.\n\nThe results are clearly positive. With the new message, 64% of parcels were collected within the next 12 hours, compared with 57% for the old one. In addition, the number of parcels returned to the sender fell by 9%. The difference is statistically significant, so it is very unlikely to be a coincidence.\n\nHowever, the effect was smaller for customers over 60, who seem to prefer text messages. Therefore, I recommend that we switch all users to the new notification next week. As a next step, I suggest testing an SMS version for older customers."
+ }
+]

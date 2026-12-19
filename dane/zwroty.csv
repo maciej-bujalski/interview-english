@@ -1,0 +1,103 @@
+kategoria,rejestr,typy,en,pl
+Początek maila,formalny,email|mail_praca,Dear Sir or Madam,Szanowni Państwo (gdy nie znasz nazwiska; kończ wtedy Yours faithfully)
+Początek maila,formalny,email|mail_praca,Dear Ms Nowak,Szanowna Pani (Ms dla kobiety bez względu na stan cywilny)
+Początek maila,nieformalny,email,"Hi Tom, thanks for your email!","Cześć Tom, dzięki za maila!"
+Początek maila,nieformalny,email,It was great to hear from you.,Miło było dostać od ciebie wiadomość.
+Początek maila,nieformalny,email,Sorry I haven't written for so long.,"Przepraszam, że tak długo nie pisałem."
+Początek maila,neutralny,mail_praca,I hope you are well.,"Mam nadzieję, że wszystko u Ciebie dobrze."
+Początek maila,neutralny,mail_praca,Thank you for your quick reply.,Dziękuję za szybką odpowiedź.
+Początek maila,neutralny,mail_praca,Following our meeting on Monday,Nawiązując do naszego spotkania w poniedziałek
+Cel pisania,formalny,email|mail_praca,I am writing to apply for the position of,Piszę w sprawie stanowiska (aplikuję na)
+Cel pisania,formalny,email|mail_praca,I am writing to enquire about,Piszę z zapytaniem o
+Cel pisania,formalny,email,I am writing to complain about,"Piszę, żeby złożyć skargę na"
+Cel pisania,neutralny,mail_praca,I am writing to let you know that,"Piszę, żeby dać znać, że"
+Cel pisania,neutralny,mail_praca|podsumowanie,I would like to share the results of,Chciałbym przedstawić wyniki
+Cel pisania,nieformalny,email,I'm writing to tell you about,"Piszę, żeby opowiedzieć ci o"
+Prośba,formalny,email|mail_praca,I would be grateful if you could,"Byłbym wdzięczny, gdyby Pan/Pani mógł/mogła"
+Prośba,formalny,email|mail_praca,I would appreciate it if you could send me,Będę wdzięczny za przesłanie mi
+Prośba,neutralny,mail_praca,Could you please confirm,Czy mógłbyś potwierdzić
+Prośba,neutralny,mail_praca,Please let me know if,"Daj znać, proszę, jeśli"
+Prośba,neutralny,mail_praca,Would it be possible to,Czy byłoby możliwe
+Prośba,nieformalny,email,Could you do me a favour?,Możesz mi zrobić przysługę?
+Dodawanie,neutralny,wszystkie,In addition,Ponadto
+Dodawanie,formalny,esej|raport|email,Moreover,Co więcej
+Dodawanie,formalny,esej|raport,Furthermore,Ponadto
+Dodawanie,neutralny,esej|artykul|recenzja,What is more,Co więcej
+Dodawanie,neutralny,wszystkie,as well as,jak również
+Dodawanie,neutralny,esej|artykul,Apart from that,Poza tym
+Kontrast,neutralny,wszystkie,However,Jednak
+Kontrast,neutralny,wszystkie,Although,Chociaż
+Kontrast,neutralny,esej|artykul,On the other hand,Z drugiej strony
+Kontrast,formalny,esej|raport,Nevertheless,Mimo to
+Kontrast,neutralny,esej|recenzja|raport,Despite the fact that,"Pomimo tego, że"
+Kontrast,neutralny,esej|podsumowanie|raport,whereas,podczas gdy (zestawienie dwóch faktów)
+Kontrast,neutralny,recenzja,Even though the plot is predictable,Chociaż fabuła jest przewidywalna
+Przyczyna i skutek,neutralny,wszystkie,Therefore,Dlatego
+Przyczyna i skutek,neutralny,wszystkie,As a result,W rezultacie
+Przyczyna i skutek,formalny,esej|raport|podsumowanie,Consequently,W konsekwencji
+Przyczyna i skutek,neutralny,esej|raport|podsumowanie|mail_praca,due to,z powodu
+Przyczyna i skutek,neutralny,esej|artykul,This is why,Właśnie dlatego
+Przyczyna i skutek,neutralny,mail_praca|podsumowanie,This was mainly caused by,Głównie spowodowało to
+Przykłady,neutralny,wszystkie,For example,Na przykład
+Przykłady,neutralny,wszystkie,For instance,Na przykład
+Przykłady,neutralny,esej|artykul|raport,such as,taki jak
+Przykłady,neutralny,esej|artykul,A good example of this is,Dobrym przykładem jest
+Kolejność,neutralny,esej|raport|mail_praca,Firstly,Po pierwsze
+Kolejność,neutralny,esej|raport|mail_praca,Secondly,Po drugie
+Kolejność,neutralny,esej|artykul,To begin with,Na początek
+Kolejność,neutralny,esej|raport|mail_praca,Finally,Na koniec
+Opinia,neutralny,esej|artykul|recenzja,In my opinion,Moim zdaniem
+Opinia,neutralny,esej|artykul,I strongly believe that,"Jestem głęboko przekonany, że"
+Opinia,formalny,esej|raport,It could be argued that,"Można twierdzić, że"
+Opinia,neutralny,esej,Some people claim that,"Niektórzy twierdzą, że"
+Opinia,neutralny,esej,There is no doubt that,"Nie ma wątpliwości, że"
+Opinia,neutralny,esej|artykul,"From my point of view,",Z mojego punktu widzenia
+Opinia,nieformalny,email|artykul,"To be honest,",Szczerze mówiąc
+Wstęp eseju,neutralny,esej,It is often said that,"Często mówi się, że"
+Wstęp eseju,neutralny,esej,"Nowadays, more and more people",Obecnie coraz więcej ludzi
+Wstęp eseju,neutralny,esej,This essay will discuss whether,"Ten esej rozważa, czy"
+Zakończenie eseju,neutralny,esej,In conclusion,Podsumowując
+Zakończenie eseju,neutralny,esej|artykul,To sum up,Podsumowując
+Zakończenie eseju,neutralny,esej,All things considered,Biorąc wszystko pod uwagę
+Zakończenie eseju,neutralny,esej,"On balance, I believe that","Po rozważeniu wszystkiego uważam, że"
+Artykuł,nieformalny,artykul,Have you ever wondered why,"Czy zastanawiałeś się kiedyś, dlaczego"
+Artykuł,nieformalny,artykul,Imagine a world where,"Wyobraź sobie świat, w którym"
+Artykuł,nieformalny,artykul,Let me tell you about,Opowiem ci o
+Artykuł,neutralny,artykul,So what can we do about it?,Co więc możemy z tym zrobić?
+Artykuł,nieformalny,artykul,Believe it or not,Wierz lub nie
+Artykuł,neutralny,artykul,Why not give it a try?,Może spróbujesz?
+Recenzja,neutralny,recenzja,The film is set in,Akcja filmu toczy się w
+Recenzja,neutralny,recenzja,The story follows,Historia opowiada o (śledzi losy)
+Recenzja,neutralny,recenzja,What I liked most was,Najbardziej podobało mi się
+Recenzja,neutralny,recenzja,The only drawback is,Jedyną wadą jest
+Recenzja,neutralny,recenzja,It is well worth seeing,Zdecydowanie warto to zobaczyć
+Recenzja,neutralny,recenzja,I would definitely recommend it to,Zdecydowanie poleciłbym to
+Recenzja,neutralny,recenzja,It is not for everyone,Nie jest dla każdego
+Recenzja,neutralny,recenzja,The staff were friendly and helpful,Obsługa była miła i pomocna
+Raport,formalny,raport,The aim of this report is to,Celem tego raportu jest
+Raport,formalny,raport,This report is based on,Raport opiera się na
+Raport,formalny,raport|podsumowanie,The majority of respondents,Większość ankietowanych
+Raport,formalny,raport,A small number of students,Niewielka liczba studentów
+Raport,formalny,raport|podsumowanie,It is recommended that,"Zaleca się, żeby"
+Raport,formalny,raport,"Taking everything into account,",Biorąc wszystko pod uwagę
+Liczby i trendy,neutralny,podsumowanie|raport,increased by 12%,wzrosło o 12 %
+Liczby i trendy,neutralny,podsumowanie|raport,fell sharply,gwałtownie spadło
+Liczby i trendy,neutralny,podsumowanie|raport,remained stable,pozostało stabilne
+Liczby i trendy,neutralny,podsumowanie|mail_praca,compared with the previous month,w porównaniu z poprzednim miesiącem
+Liczby i trendy,neutralny,podsumowanie,peaked in,osiągnęło szczyt w
+Liczby i trendy,neutralny,podsumowanie,accounts for 40% of,stanowi 40 %
+Liczby i trendy,neutralny,podsumowanie,The data shows that,"Dane pokazują, że"
+Liczby i trendy,neutralny,podsumowanie,The key finding is that,"Najważniejszy wniosek jest taki, że"
+Kolejny krok,neutralny,podsumowanie|mail_praca,The next step is to,Kolejnym krokiem jest
+Kolejny krok,neutralny,podsumowanie|mail_praca|raport,I recommend that we,"Rekomenduję, żebyśmy"
+Kolejny krok,neutralny,mail_praca,I will keep you updated.,Będę informować na bieżąco.
+Kolejny krok,neutralny,mail_praca,Let's discuss this at our next meeting.,Omówmy to na kolejnym spotkaniu.
+Koniec maila,formalny,email|mail_praca,I look forward to hearing from you.,Czekam na odpowiedź.
+Koniec maila,formalny,email|mail_praca,Please do not hesitate to contact me if you have any questions.,W razie pytań proszę śmiało pisać.
+Koniec maila,formalny,email|mail_praca,Yours faithfully,Z poważaniem (po Dear Sir or Madam)
+Koniec maila,formalny,email|mail_praca,Yours sincerely,Z poważaniem (po Dear + nazwisko)
+Koniec maila,neutralny,mail_praca|email,Kind regards,Pozdrawiam serdecznie
+Koniec maila,neutralny,mail_praca,Thanks in advance,Z góry dziękuję
+Koniec maila,nieformalny,email,Can't wait to see you!,Nie mogę się doczekać spotkania!
+Koniec maila,nieformalny,email,Write back soon.,Odpisz szybko.
+Koniec maila,nieformalny,email,Best wishes,Pozdrawiam

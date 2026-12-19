@@ -13,6 +13,7 @@ SEKCJE = {
     "Słowotwórstwo": "slowotworstwo",
     "Phrasal verbs": "phrasal",
     "Czytanie": "czytanie",
+    "Pisanie": "pisanie",
     "Pisownia": "pisownia",
     "Słuchanie i mówienie": "sluchanie",
     "Quiz": "quiz",

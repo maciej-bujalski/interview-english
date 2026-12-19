@@ -19,6 +19,12 @@ Trzy poziomy (A2, B1, B2), a w nich:
   w lukę), Part 3 (słowotwórstwo w tekście) i Part 4 (przekształcenia 2–5 słów ze słowem-kluczem, 2 punkty za zdanie
   i 1 za połowę, skróty liczone jak dwa słowa); punktacja jak na egzaminie, porady do każdej części, wyjaśnienie
   po polsku przy każdym błędzie, próbny test 36 punktów na 45 minut z zegarem i historią prób,
+- **Pisanie** (17 zadań): jak w B2 First (esej, email formalny i nieformalny, artykuł, recenzja, raport, 140–190 słów)
+  i w pracy (mail do klienta, mail do przełożonego, podsumowanie analizy, wyniki testu A/B). Polecenie jak na egzaminie,
+  wskazówki po polsku, licznik słów na żywo z limitem, lista kontrolna (długość, akapity, różne łączniki, rejestr:
+  skróty i słowa potoczne w tekście formalnym, powitanie i pożegnanie, zakończenie i opinia w eseju, nagłówki w raporcie,
+  liczby i rekomendacja w podsumowaniu), korekta gramatyki LanguageTool, wzorcowa odpowiedź z zaznaczonymi łącznikami,
+  bank 102 zwrotów (po kategoriach, ze stylem i tłumaczeniem) i historia wszystkich prac w bazie,
 - **Czytanie**: 30 tekstów z życia i z pracy (A2–B2) z pytaniami do zrozumienia, słowniczkiem i odsłuchem,
 - **Pisownia**: 70 słów, w których najczęściej robi się błędy (necessary, receive, Wednesday...) ze słuchu i z powtórkami SM-2,
   33 ćwiczenia z reguł (stop → stopped, study → studied, make → making) i pisanie całych zdań; błędne litery podświetlone,
@@ -109,12 +115,15 @@ Darmowe aplikacje na Streamlit Cloud usypiają po kilku dniach bez użycia; wted
   odblokowanie lekcji, XP za test
 - `src/interview_english/b2first.py`: zestawy B2 First (`dane/b2first.json`, luki [1]–[8] w tekście), ocena każdej części,
   punktacja Part 4 po połówkach, liczenie słów jak Cambridge, układanie próbnego testu (najpierw nierobione zestawy), zegar
+- `src/interview_english/pisanie.py`: zadania pisemne (`dane/pisanie.json`) i bank zwrotów (`dane/zwroty.csv`), liczenie
+  słów i akapitów, wykrywanie łączników i skrótów (bez dopełniacza `company's`), lista kontrolna zależna od rodzaju tekstu
+  i stylu, zaznaczanie łączników we wzorze, licznik słów w przeglądarce; test pilnuje, że każdy wzór przechodzi całą listę
 - `src/interview_english/dzis.py`: lekcja dnia (zaległe powtórki najpierw, temat gramatyki jeszcze nie ćwiczony albo najsłabszy), XP, poziom gracza, odznaki
 - `src/interview_english/materialy.py`: wczytanie materiałów, filtr poziomu (wybrany i niższe), losowanie ćwiczeń
 - `src/interview_english/fiszki.py`: algorytm SM-2. Ocena 0-5 po każdej odpowiedzi zmienia współczynnik łatwości
   i odstęp do następnej powtórki (1 dzień, 6 dni, potem odstęp × łatwość). Ocena poniżej 3 zaczyna kartę od nowa.
 - `src/interview_english/baza.py`: DuckDB z tabelami `karty` (stan SM-2 każdego słowa), `odpowiedzi`
-  (każda odpowiedź z fiszek i quizu), `xp` (punkty za lekcje) i innymi. Lokalnie plik `dane/nauka.duckdb`, w chmurze ta sama baza w MotherDuck
+  (każda odpowiedź z fiszek i quizu), `xp` (punkty za lekcje), `prace` (teksty z sekcji Pisanie) i innymi. Lokalnie plik `dane/nauka.duckdb`, w chmurze ta sama baza w MotherDuck
   (wystarczy zmienna `MOTHERDUCK_TOKEN`), więc telefon, tablet i komputer mają wspólne postępy.
 - `src/interview_english/eksport.py`: zapytania SQL w DuckDB → `powerbi/dane/*.csv` (odpowiedzi, podsumowanie dzienne
   po kategoriach, status każdego słowa: nowe / w nauce / opanowane)

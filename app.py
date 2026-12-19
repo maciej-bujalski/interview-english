@@ -26,8 +26,10 @@ from interview_english import slowotworstwo as sl
 from interview_english import phrasal as pv
 from interview_english import podrecznik as pd_
 from interview_english import b2first as b2
+from interview_english import pisanie as pis
 from interview_english.b2first import SKRYPT_ZEGARA
 from interview_english.dzis import odznaki, opis_lekcji, poziom_gracza, uloz_lekcje, xp_za_lekcje
+from interview_english.baza import prace, zapisz_prace
 from interview_english.baza import kursor, moje_odpowiedzi, najlepsze, polacz, wyniki, zapisz_wynik, wczytaj_karty, zapisz_karte, zapisz_moja, zapisz_odpowiedz
 from interview_english.korekta import popraw
 from interview_english.wymowa import SKRYPT_ODSLUCHU, przycisk_bez_ramki
@@ -173,6 +175,16 @@ st.markdown(f"""<style>
   .karta.pulapka::before {{ background: {m["zle"]}; }}
   .st-key-pd_dalej button, .st-key-pd_start button, .st-key-b2_dalej button, .st-key-b2_start button {{ background: {m["zakreslacz"]}; border-color: {m["zakreslacz"]}; min-height: 3rem; }}
   .st-key-pd_dalej button p, .st-key-pd_start button p, .st-key-b2_dalej button p, .st-key-b2_start button p {{ color: {m["na_zakreslaczu"]} !important; font-weight: 600; }}
+  /* pisanie: polecenie jak kartka z egzaminu, licznik słów pod polem, wzór z łącznikami zakreślonymi markerem */
+  .stApp .polecenie {{ white-space: pre-line; font-family: Literata, Georgia, serif; line-height: 1.6; color: {m["tekst"]}; margin: .5rem 0; }}
+  .stApp .licznik {{ font-size: .9rem; color: {m["przygaszony"]}; margin: -.4rem 0 .6rem; }}
+  .stApp .licznik b {{ font-variant-numeric: tabular-nums; color: {m["tekst"]}; }}
+  .stApp .licznik[data-stan="ok"] b {{ color: {m["ok"]}; }}
+  .stApp .licznik[data-stan="duzo"] b {{ color: {m["zle"]}; }}
+  .stApp .wzor mark {{ color: {m["na_zakreslaczu"]}; background: {m["zakreslacz"]}; padding: 0 .12em; border-radius: 2px; }}
+  .stApp .zwrot {{ font-family: Literata, Georgia, serif; font-weight: 600; }}
+  .st-key-pis_sprawdz button {{ background: {m["zakreslacz"]}; border-color: {m["zakreslacz"]}; min-height: 3rem; }}
+  .st-key-pis_sprawdz button p {{ color: {m["na_zakreslaczu"]} !important; font-weight: 600; }}
   button.sluchaj {{ background: none; border: 1px solid {m["linia"]}; color: {m["tekst"]}; border-radius: 3px;
       padding: .4rem 1rem; font: 500 .95rem Figtree, system-ui, sans-serif; cursor: pointer; min-height: 2.5rem; margin: .2rem 0; }}
   button.sluchaj:hover {{ border-color: {m["tekst"]}; }}
@@ -1842,6 +1854,110 @@ def b2_historia_prob() -> None:
         st.markdown(f'**Poprzednie próby**<table class="lista"><tr><th>kiedy</th><th class="prawo">punkty</th>'
                     f'<th class="prawo">wynik</th></tr>{wiersze}</table>', unsafe_allow_html=True)
 
+NAZWY_REJESTRU = {"formalny": "formalny", "neutralny": "neutralny", "nieformalny": "nieformalny"}
+
+
+def pisanie() -> None:
+    """Pisanie: zadania jak w B2 First i w pracy, licznik słów, lista kontrolna, LanguageTool, wzór i bank zwrotów."""
+    tryb = st.segmented_control("Pisanie", ["Zadania", "Bank zwrotów", "Moje prace"], default="Zadania",
+                                key="pis_tryb", label_visibility="collapsed") or "Zadania"
+    if tryb == "Bank zwrotów":
+        pisanie_zwroty()
+    elif tryb == "Moje prace":
+        pisanie_historia()
+    else:
+        pisanie_zadanie()
+
+
+def pisanie_zadanie() -> None:
+    q = st.session_state
+    grupa = st.segmented_control("Grupa", list(pis.GRUPY), default=pis.GRUPY[0], key="pis_grupa",
+                                 label_visibility="collapsed") or pis.GRUPY[0]
+    zadania = [z for z in pis.wczytaj_zadania() if z["grupa"] == grupa]
+    ile = prace(con)["zadanie"].value_counts().to_dict()
+
+    def etykieta(i: int) -> str:
+        z = zadania[i]
+        n = ile.get(z["id"], 0)
+        return f'{pis.TYPY[z["typ"]]}: {z["tytul"]}' + (f"   napisane {n}×" if n else "")
+
+    i = st.selectbox("Zadanie", range(len(zadania)), format_func=etykieta, key=f"pis_wybor_{grupa}")
+    z = zadania[i]
+    punkty = "".join(f"<li>{html.escape(pk)}</li>" for pk in z["punkty"])
+    st.markdown(f'<div class="karta"><span class="kat">{pis.TYPY[z["typ"]]} · styl {NAZWY_REJESTRU[z["rejestr"]]} · '
+                f'{z["min_slow"]}–{z["max_slow"]} słów</span><p class="polecenie">{html.escape(z["polecenie"])}</p>'
+                f'<p class="ex">{html.escape(z["wskazowki"])}</p>'
+                f'<span class="kat">Co musi się znaleźć w tekście</span><ul class="bledy">{punkty}</ul></div>',
+                unsafe_allow_html=True)
+    with st.expander("Przydatne zwroty do tego tekstu"):
+        tabela_zwrotow(pis.zwroty_dla(pis.wczytaj_zwroty(), z["typ"]))
+
+    klucz = f"pis_{z['id']}"
+    tekst = st.text_area("Twój tekst", key=klucz, height=340, placeholder="Pisz tutaj. Akapity oddzielaj pustą linią.")
+    n = pis.liczba_slow(tekst)
+    st.html(f'<p class="licznik" data-min="{z["min_slow"]}" data-max="{z["max_slow"]}" '
+            f'data-stan="{pis.stan_limitu(n, z["min_slow"], z["max_slow"])}">Słowa: <b>{n}</b> · limit '
+            f'{z["min_slow"]}–{z["max_slow"]}</p>' + pis.SKRYPT_LICZNIKA, unsafe_allow_javascript=True)
+
+    wynik = q.get(f"{klucz}_wynik")
+    if st.button("Sprawdź pracę", key="pis_sprawdz", width="stretch"):
+        if not tekst.strip():
+            st.caption("Najpierw napisz tekst w polu powyżej.")
+        else:
+            lista = pis.lista_kontrolna(tekst, z)
+            zapisz_prace(con, z["id"], tekst, n, sum(k.ok for k in lista), len(lista))
+            zapisz_xp(con, "pisanie", pis.xp_za_prace(lista))
+            q[f"{klucz}_wynik"] = wynik = {"tekst": tekst, "lista": lista}
+            q.pop(f"lt_{klucz}", None)
+    if wynik:
+        lista = wynik["lista"]
+        if wynik["tekst"] != tekst:
+            st.caption("Tekst zmienił się od sprawdzenia. Kliknij „Sprawdź pracę” jeszcze raz.")
+        st.markdown(f'<div class="kafle"><div><b>{pis.liczba_slow(wynik["tekst"])}</b>słów</div>'
+                    f'<div><b>{sum(k.ok for k in lista)} / {len(lista)}</b>lista kontrolna</div>'
+                    f'<div><b>+{pis.xp_za_prace(lista)}</b>XP</div></div>', unsafe_allow_html=True)
+        wiersze = "".join(f'<tr><td><span class="{"wynik-ok" if k.ok else "wynik-zle"}">{"tak" if k.ok else "nie"}</span></td>'
+                          f'<td><b>{html.escape(k.nazwa)}</b><br><small>{html.escape(k.porada)}</small></td></tr>'
+                          for k in lista)
+        st.markdown(f'<table class="lista">{wiersze}</table>', unsafe_allow_html=True)
+        st.caption("Lista sprawdza formę tekstu. Treść oceń sam: czy odpowiedziałeś na każdy punkt polecenia?")
+        sprawdz_gramatyke(wynik["tekst"], klucz)
+    with st.expander("Wzorcowa odpowiedź (łączniki zaznaczone)"):
+        st.markdown(f'<article class="tekst wzor">{pis.podswietl_laczniki(z["wzor"])}</article>', unsafe_allow_html=True)
+        st.caption(f"{pis.liczba_slow(z['wzor'])} słów. Przeczytaj po napisaniu własnej wersji i porównaj strukturę akapitów.")
+
+
+def tabela_zwrotow(df) -> None:
+    wiersze = "".join(f'<tr><td><span class="zwrot">{html.escape(r.en)}</span><br><small>{html.escape(r.pl)}</small></td>'
+                      f'<td><small>{html.escape(r.rejestr)}</small></td></tr>' for r in df.itertuples())
+    st.markdown(f'<table class="lista">{wiersze}</table>', unsafe_allow_html=True)
+
+
+def pisanie_zwroty() -> None:
+    zwroty = pis.wczytaj_zwroty()
+    st.caption(f"{len(zwroty)} zwrotów do maili, esejów, recenzji, raportów i podsumowań w pracy, z tłumaczeniem i stylem.")
+    typ = st.selectbox("Rodzaj tekstu", ["wszystkie"] + list(pis.TYPY), key="pis_zw_typ",
+                       format_func=lambda t: "Wszystkie rodzaje" if t == "wszystkie" else pis.TYPY[t])
+    if typ != "wszystkie":
+        zwroty = pis.zwroty_dla(zwroty, typ)
+    for kategoria, grupa in zwroty.groupby("kategoria", sort=False):
+        st.markdown(f'<p class="kat-spis">{html.escape(kategoria)}</p>', unsafe_allow_html=True)
+        tabela_zwrotow(grupa)
+
+
+def pisanie_historia() -> None:
+    h = prace(con)
+    if h.empty:
+        st.markdown("Nie masz jeszcze zapisanych prac. Każda sprawdzona praca zapisuje się tutaj z wynikiem listy kontrolnej.")
+        return
+    tytuly = {z["id"]: z["tytul"] for z in pis.wczytaj_zadania()}
+    razem = f'{int(h["slowa"].sum()):,}'.replace(",", " ")
+    st.markdown(f'<div class="kafle"><div><b>{len(h)}</b>prac</div><div><b>{razem}</b>słów razem</div>'
+                f'<div><b>{h["zadanie"].nunique()}</b>różnych zadań</div></div>', unsafe_allow_html=True)
+    for r in h.head(30).itertuples():
+        with st.expander(f"{r.czas:%d.%m.%Y %H:%M} · {tytuly.get(r.zadanie, r.zadanie)} · {r.slowa} słów · {r.spelnione} / {r.wszystkie}"):
+            st.markdown(f'<article class="tekst">{pis.podswietl_laczniki(r.tekst)}</article>', unsafe_allow_html=True)
+
 
 def zapamietaj_sekcje() -> None:
     # kliknięcie wybranej już sekcji odznacza ją w kontrolce; wtedy zostajemy tam, gdzie byliśmy
@@ -1896,6 +2012,8 @@ elif sekcja == "Egzamin":
     egzamin()
 elif sekcja == "B2 First":
     b2_first()
+elif sekcja == "Pisanie":
+    pisanie()
 else:
     postepy(_p)
 # ustawienia zapamiętane w adresie, żeby przetrwały odświeżenie strony
