@@ -1,6 +1,7 @@
 """Materiały do nauki: słówka, gramatyka, zdania. Każdy plik ma kolumnę poziom (A2 / B1 / B2)."""
 
 import random
+from functools import lru_cache
 from pathlib import Path
 
 import pandas as pd
@@ -28,8 +29,14 @@ TEMATY = (
 )
 
 
-def wczytaj(nazwa: str) -> pd.DataFrame:
+@lru_cache(maxsize=None)
+def _plik(nazwa: str) -> pd.DataFrame:
     return pd.read_csv(DANE / f"{nazwa}.csv", encoding="utf-8", keep_default_na=False, na_values=[""])
+
+
+def wczytaj(nazwa: str) -> pd.DataFrame:
+    """Plik z dane/ czytany z dysku tylko raz na cały serwer; każdy dostaje własną kopię (bezpieczne zmiany)."""
+    return _plik(nazwa).copy()
 
 
 def do_poziomu(df: pd.DataFrame, poziom: str) -> pd.DataFrame:

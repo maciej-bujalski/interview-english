@@ -25,3 +25,13 @@ def test_oceniaj():
     pytania = [{"poprawna": 1}, {"poprawna": 0}, {"poprawna": 2}]
     assert oceniaj([1, 0, 0], pytania) == 2
     assert oceniaj([None, 0, 2], pytania) == 2
+
+
+def test_teksty_czytane_raz_i_kopia_jest_niezalezna():
+    pierwsze = wczytaj_teksty()
+    pierwsze[0]["tytul"] = "zepsute"
+    drugie = wczytaj_teksty()
+    assert drugie[0]["tytul"] != "zepsute"
+    from interview_english.czytanie import _teksty
+
+    assert _teksty.cache_info().hits >= 1  # plik czytany raz, potem z pamięci

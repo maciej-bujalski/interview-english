@@ -10,14 +10,14 @@ import random
 import altair as alt
 
 import streamlit as st
-import streamlit.components.v1 as components
 from streamlit_mic_recorder import mic_recorder
 
 from interview_english.fiszki import Karta, do_powtorki, ocen
 from interview_english.materialy import POZIOMY, TEMATY, cwiczenia, do_poziomu, postep_rozdzialow, wczytaj
 from interview_english.baza import kursor, moje_odpowiedzi, najlepsze, polacz, wyniki, zapisz_wynik, wczytaj_karty, zapisz_karte, zapisz_moja, zapisz_odpowiedz
 from interview_english.korekta import popraw
-from interview_english.wymowa import przycisk_html
+from interview_english.wymowa import SKRYPT_ODSLUCHU, przycisk_bez_ramki
+from interview_english.nawigacja import SEKCJE, do_adresu, z_adresu
 from interview_english import rekruter
 from interview_english.rozmowa import ocen_odpowiedz, ulozona_rozmowa
 from interview_english.statystyki import dzienne, nowe_dzisiaj, podsumowanie, slabe, wyniki_gramatyki
@@ -136,6 +136,15 @@ st.markdown(f"""<style>
   .stTabs [data-baseweb="tab"] p {{ font-size: 1rem; }}
   .stTabs [aria-selected="true"] p {{ font-weight: 600; }}
   .stTabs [data-baseweb="tab-highlight"] {{ background: {m["zakreslacz"]}; height: 3px; }}
+  /* puste kontenery ze stylami i skryptem nie zostawiają odstępu */
+  [data-testid="stElementContainer"]:has(> [data-testid="stHtml"] > script:only-child),
+  [data-testid="stElementContainer"]:has(> [data-testid="stMarkdown"] style) {{ display: none; }}
+  button.sluchaj {{ background: none; border: 1px solid {m["linia"]}; color: {m["tekst"]}; border-radius: 3px;
+      padding: .4rem 1rem; font: 500 .95rem Figtree, system-ui, sans-serif; cursor: pointer; min-height: 2.5rem; margin: .2rem 0; }}
+  button.sluchaj:hover {{ border-color: {m["tekst"]}; }}
+  /* menu sekcji: przyciski zawijają się w kilka rzędów, wygodne pod kciuk */
+  .st-key-sekcja [data-testid="stButtonGroup"] > div {{ flex-wrap: wrap; gap: .35rem; }}
+  .st-key-sekcja [data-testid="stButtonGroup"] button {{ min-height: 2.6rem; padding: 0 .85rem; }}
   :focus-visible {{ outline: 2px solid {m["zakreslacz"]} !important; outline-offset: 2px; }}
   @media (prefers-reduced-motion: reduce) {{ * {{ transition: none !important; animation: none !important; }} }}
 
@@ -154,6 +163,9 @@ st.markdown(f"""<style>
     .stButton button, [data-testid="stFormSubmitButton"] button {{ min-height: 3rem; }}
   }}
 </style>""", unsafe_allow_html=True)
+
+# jeden skrypt odsłuchu na całą stronę (przyciski "Posłuchaj" to zwykły HTML, bez iframe)
+st.html(SKRYPT_ODSLUCHU, unsafe_allow_javascript=True)
 
 # --- dane ---
 @st.cache_resource
@@ -185,8 +197,9 @@ def klient_ai():
     return anthropic.Anthropic()
 
 
-def posluchaj(tekst: str, tempo: float = 0.9) -> None:
-    components.html(przycisk_html(tekst, m["tekst"], m["linia"], tempo), height=42)
+def posluchaj(tekst: str, tempo: float = 0.9, etykieta: str = "Posłuchaj") -> None:
+    # zwykły przycisk na stronie zamiast components.html: bez iframe, więc nic dodatkowego się nie ładuje
+    st.html(przycisk_bez_ramki(tekst, tempo, etykieta), width="content")
 
 
 dzis = date.today()
@@ -206,6 +219,7 @@ def filtr_kategorii(df, klucz: str):
     return df[df["kategoria"].isin(kategorie)] if kategorie else df
 
 
+@st.fragment
 def talia(nazwa: str, df, klucz: str, przod: str, tyl: str, opis: str | None, prefiks: str = "") -> None:
     """Fiszki z powtórkami SM-2 dla dowolnej talii (słówka albo całe zdania)."""
     # prefiks rozróżnia widżety, gdy ta sama talia jest w dwóch miejscach (zakładka Słówka i Kurs)
@@ -249,7 +263,7 @@ def talia(nazwa: str, df, klucz: str, przod: str, tyl: str, opis: str | None, pr
             st.caption("Powiedz zdanie na głos albo zapisz je w myślach, potem sprawdź.")
         if st.button("Pokaż odpowiedź", key=f"pokaz_{w}"):
             st.session_state[f"odkryta_{w}"] = True
-            st.rerun()
+            st.rerun(scope="fragment")
     else:
         posluchaj(wiersz[tyl] if tyl != klucz else karta.slowo)
         for kolumna, (etykieta, ocena) in zip(st.columns(len(OCENY)), OCENY):
@@ -260,7 +274,7 @@ def talia(nazwa: str, df, klucz: str, przod: str, tyl: str, opis: str | None, pr
                 zapisz_karte(con, karty[klucz_bazy])
                 zapisz_odpowiedz(con, klucz_bazy, "fiszki" if nazwa == "slowka" else nazwa, ocena >= 3, ocena)
                 st.session_state[f"odkryta_{w}"] = False
-                st.rerun()
+                st.rerun(scope="fragment")
 
 
 def lekcja_gramatyki() -> None:
@@ -823,7 +837,7 @@ def dyktando() -> None:
     with a:
         posluchaj(tekst, 0.9)
     with b:
-        components.html(przycisk_html(tekst, m["tekst"], m["linia"], 0.65).replace("Posłuchaj", "Wolniej"), height=42)
+        posluchaj(tekst, 0.65, "Wolniej")
 
     if q.d_wynik is None:
         with st.form(f"d{q.d_nr}", clear_on_submit=True, border=False):
@@ -929,8 +943,7 @@ def egzamin() -> None:
                     unsafe_allow_html=True)
 
 
-def postepy() -> None:
-    p = podsumowanie(con, dzis)
+def postepy(p: dict) -> None:
     cel = st.session_state.cel_dzienny
     skut = "–" if p["skutecznosc_7d"] is None else f'{p["skutecznosc_7d"]:.0%}'
     opanowane = sum(1 for k, v in karty.items() if ":" not in k and v.interwal >= 21)
@@ -950,7 +963,7 @@ def postepy() -> None:
                  alt.Tooltip("odpowiedzi:Q"), alt.Tooltip("dobre:Q")],
     ).properties(height=220, title=alt.Title("Ostatnie 30 dni", color=m["tekst"], anchor="start")
     ).configure_view(stroke=None).configure(background="transparent")
-    st.altair_chart(wykres, use_container_width=True)
+    st.altair_chart(wykres, width="stretch")
 
     s = slabe(con, 15)
     if len(s):
@@ -971,39 +984,52 @@ _p = podsumowanie(con, dzis)
 st.markdown(f'<p class="pasek">Seria: <b>{_p["seria"]}</b> dni · dziś <b>{_p["dzis"]}</b> / {st.session_state.cel_dzienny} odpowiedzi</p>',
             unsafe_allow_html=True)
 
-z_kurs, z_czytanie, z_pisownia, z_slowka, z_zdania, z_gramatyka, z_sluchanie, z_quiz, z_rozmowa, z_egzamin, z_postepy = st.tabs(
-    ["Kurs", "Czytanie", "Pisownia", "Słówka", "Zdania", "Gramatyka", "Słuchanie i mówienie", "Quiz", "Rozmowa", "Egzamin", "Postępy"])
-with z_kurs:
+
+def zapamietaj_sekcje() -> None:
+    # kliknięcie wybranej już sekcji odznacza ją w kontrolce; wtedy zostajemy tam, gdzie byliśmy
+    if st.session_state.sekcja is None:
+        st.session_state.sekcja = st.session_state.ostatnia_sekcja
+    st.session_state.ostatnia_sekcja = st.session_state.sekcja
+
+
+if "sekcja" not in st.session_state:
+    st.session_state.sekcja = st.session_state.ostatnia_sekcja = z_adresu(st.query_params.get("sekcja"))
+# Renderuje się tylko wybrana sekcja (st.tabs budował wszystkie 11 zakładek przy każdym kliknięciu)
+sekcja = st.segmented_control("Sekcja", list(SEKCJE), key="sekcja", on_change=zapamietaj_sekcje,
+                              label_visibility="collapsed") or st.session_state.ostatnia_sekcja
+st.query_params["sekcja"] = do_adresu(sekcja)
+
+if sekcja == "Kurs":
     kurs()
-with z_czytanie:
+elif sekcja == "Czytanie":
     czytanie()
-with z_pisownia:
+elif sekcja == "Pisownia":
     pisownia()
-with z_slowka:
+elif sekcja == "Słówka":
     talia("slowka", slowka, "slowo", "tlumaczenie", "slowo", "przyklad")
-with z_zdania:
+elif sekcja == "Zdania":
     talia("zdania", zdania, "en", "pl", "en", None)
-with z_gramatyka:
+elif sekcja == "Gramatyka":
     lekcja_gramatyki()
-with z_sluchanie:
+elif sekcja == "Słuchanie i mówienie":
     if st.segmented_control("Ćwiczenie", ["Dyktando", "Czytaj na głos (wymowa)"], default="Dyktando",
                             key="sl_tryb", label_visibility="collapsed") == "Czytaj na głos (wymowa)":
         czytaj_na_glos()
     else:
         dyktando()
-with z_quiz:
+elif sekcja == "Quiz":
     quiz()
-with z_rozmowa:
+elif sekcja == "Rozmowa":
     if klient_ai() is not None and st.segmented_control(
             "Tryb", ["Pytania z bazy", "Rozmowa z AI-rekruterem"], default="Pytania z bazy",
             key="tryb_rozmowy", label_visibility="collapsed") == "Rozmowa z AI-rekruterem":
         rozmowa_z_ai()
     else:
         probna_rozmowa()
-with z_egzamin:
+elif sekcja == "Egzamin":
     egzamin()
-with z_postepy:
-    postepy()
+else:
+    postepy(_p)
 # ustawienia zapamiętane w adresie, żeby przetrwały odświeżenie strony
 st.query_params["limit_nowych"] = st.session_state.limit_nowych
 st.query_params["cel_dzienny"] = st.session_state.cel_dzienny

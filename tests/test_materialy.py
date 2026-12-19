@@ -30,3 +30,18 @@ def test_pliki_materialow_sa_poprawne():
     assert gram["zdanie"].str.contains("____").all()
     assert (gram.groupby("temat").size() >= 12).all()
     assert wczytaj("tematy")["temat"].tolist() == list(TEMATY)
+
+
+def test_wczytaj_czyta_plik_raz_i_zwraca_kopie(monkeypatch):
+    import interview_english.materialy as mat
+
+    mat._plik.cache_clear()
+    odczyty = []
+    oryginal = mat.pd.read_csv
+    monkeypatch.setattr(mat.pd, "read_csv", lambda *a, **k: odczyty.append(1) or oryginal(*a, **k))
+    pierwszy = mat.wczytaj("tematy")
+    pierwszy.loc[0, "temat"] = "zepsute"
+    drugi = mat.wczytaj("tematy")
+    assert len(odczyty) == 1
+    assert drugi.loc[0, "temat"] == TEMATY[0]  # zmiana kopii nie psuje pamięci podręcznej
+    mat._plik.cache_clear()

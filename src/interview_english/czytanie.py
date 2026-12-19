@@ -1,15 +1,23 @@
 """Czytanie: krótkie teksty na poziomach A2-B2 z pytaniami do zrozumienia i słowniczkiem."""
 
+import copy
 import html
 import json
 import re
+from functools import lru_cache
 from pathlib import Path
 
 PLIK = Path(__file__).resolve().parents[2] / "dane" / "teksty.json"
 
 
-def wczytaj_teksty(sciezka: Path = PLIK) -> list[dict]:
+@lru_cache(maxsize=None)
+def _teksty(sciezka: Path) -> list[dict]:
     return json.loads(sciezka.read_text(encoding="utf-8"))
+
+
+def wczytaj_teksty(sciezka: Path = PLIK) -> list[dict]:
+    """Teksty czytane z dysku raz; zwracana jest głęboka kopia, więc zmiany nie psują pamięci podręcznej."""
+    return copy.deepcopy(_teksty(sciezka))
 
 
 def podswietl(tekst: str, slowniczek: list[list[str]]) -> str:

@@ -34,6 +34,10 @@ Trzy poziomy (A2, B1, B2), a w nich:
 
 Słówka i zdania powtarzane są metodą SM-2 (spaced repetition).
 
+**Szybkość na telefonie i tablecie**: menu sekcji renderuje tylko wybraną część (zamiast 11 zakładek naraz),
+wybrana sekcja zapisuje się w adresie (`?sekcja=slowka`), pliki z materiałami czytane są z dysku raz,
+przyciski „Posłuchaj” to zwykły HTML bez osobnych ramek iframe, a fiszki odświeżają tylko siebie (`st.fragment`).
+
 ![Fiszki](docs/fiszki.jpg)
 
 <img src="docs/telefon_kurs.jpg" width="220"> <img src="docs/telefon_czytanie.jpg" width="220"> <img src="docs/telefon_pisownia.jpg" width="220"> <img src="docs/telefon_gramatyka_lt.jpg" width="220"> <img src="docs/telefon_zdania.jpg" width="220"> <img src="docs/telefon_gramatyka.jpg" width="220"> <img src="docs/telefon_rozmowa.jpg" width="220"> <img src="docs/telefon_sluchanie.jpg" width="220"> <img src="docs/telefon_postepy.jpg" width="220">
@@ -71,7 +75,8 @@ Darmowe aplikacje na Streamlit Cloud usypiają po kilku dniach bez użycia; wted
 - `src/interview_english/korekta.py`: korekta odpowiedzi przez Anthropic API ze strukturą wyniku w Pydantic
   (włącza się, gdy ustawiony jest `ANTHROPIC_API_KEY`)
 - `src/interview_english/rekruter.py`: rozmowa z AI w roli rekrutera
-- `src/interview_english/wymowa.py`: przycisk odsłuchu (Web Speech API)
+- `src/interview_english/wymowa.py`: przycisk odsłuchu (Web Speech API), jeden skrypt na stronę zamiast iframe
+- `src/interview_english/nawigacja.py`: sekcje menu i ich adresy w URL
 - `src/interview_english/statystyki.py`: seria dni, aktywność dzienna (`generate_series` + `LEFT JOIN`), słabe słowa, limit nowych
 - `src/interview_english/dyktando.py`: porównanie zapisu ze wzorem (`difflib.SequenceMatcher` na słowach)
 - `src/interview_english/czytanie.py`: teksty (`dane/teksty.json`), zaznaczanie słowniczka, ocena odpowiedzi
