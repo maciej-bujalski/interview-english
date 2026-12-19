@@ -381,7 +381,6 @@ def filtr_kategorii(df, klucz: str):
     return df[df["kategoria"].isin(kategorie)] if kategorie else df
 
 
-@st.fragment
 def limit_dzialu(w: str, opis: str = "w tym dziale") -> int:
     """Własny dzienny limit nowych kart każdego działu (i każdego rozdziału Kursu), z przyciskiem „ucz się dziś więcej”."""
     q = st.session_state
@@ -429,6 +428,7 @@ def przerobione(opisy: dict[str, tuple[str, str]], w: str) -> None:
     st.markdown("".join(wiersze) or "Pusto.", unsafe_allow_html=True)
 
 
+@st.fragment
 def talia(nazwa: str, df, klucz: str, przod: str, tyl: str, opis: str | None, prefiks: str = "") -> None:
     """Fiszki z powtórkami SM-2 dla dowolnej talii (słówka albo całe zdania)."""
     # prefiks rozróżnia widżety, gdy ta sama talia jest w dwóch miejscach (zakładka Słówka i Kurs)
