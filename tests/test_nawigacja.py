@@ -1,4 +1,4 @@
-from interview_english.nawigacja import DOMYSLNA, SEKCJE, do_adresu, z_adresu
+from interview_english.nawigacja import DOMYSLNA, SEKCJE, do_adresu, z_adresu  # noqa: F401
 
 
 def test_sekcje_maja_unikalne_adresy_bez_polskich_znakow():
@@ -22,7 +22,7 @@ def test_kazda_sekcja_w_dokladnie_jednej_grupie_menu():
     from interview_english.nawigacja import GRUPY
 
     w_grupach = [s for sekcje in GRUPY.values() for s in sekcje]
-    assert sorted(w_grupach) == sorted(SEKCJE)
+    assert sorted(w_grupach) == sorted(s for s in SEKCJE if s != DOMYSLNA)  # menu główne nad grupami
     assert len(GRUPY) <= 5  # pierwszy rząd menu mieści się na telefonie
     assert all(len(s) <= 6 for s in GRUPY.values())
 
@@ -33,7 +33,8 @@ def test_grupa_sekcji():
     for grupa, sekcje in GRUPY.items():
         for s in sekcje:
             assert grupa_sekcji(s) == grupa
-    assert grupa_sekcji("nie ma takiej") == grupa_sekcji(DOMYSLNA)
+    assert grupa_sekcji("nie ma takiej") is None
+    assert grupa_sekcji(DOMYSLNA) is None
 
 
 def test_kazda_sekcja_ma_opis_do_czego_sluzy():
@@ -56,3 +57,14 @@ def test_plan_dnia_zaczyna_od_testu_gdy_go_nie_bylo():
     # codziennie inna umiejętność, a w tygodniu jest i rozmowa, i mówienie, i pisanie
     dni = {plan_dnia(date(2026, 12, 21 + i), True)[-1][0] for i in range(7)}
     assert {"Rozmowa", "Mówienie", "Pisanie"} <= dni
+
+
+def test_menu_glowne_jest_domyslne_a_stary_adres_mapy_nadal_dziala():
+    assert DOMYSLNA == "Menu"
+    assert z_adresu("mapa") == "Menu"
+
+
+def test_kazda_grupa_ma_opis():
+    from interview_english.nawigacja import GRUPY, OPISY_GRUP
+
+    assert set(OPISY_GRUP) == set(GRUPY)

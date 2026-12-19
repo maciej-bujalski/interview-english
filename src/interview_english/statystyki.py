@@ -66,3 +66,16 @@ def wyniki_gramatyki(con: duckdb.DuckDBPyConnection) -> dict[str, tuple[int, int
         SELECT replace(slowo, 'gramatyka:', ''), COUNT(*) FILTER (WHERE dobra), COUNT(*)
         FROM odpowiedzi WHERE tryb = 'gramatyka' GROUP BY 1""").fetchall()
     return {t: (d, w) for t, d, w in wiersze}
+
+
+def moje_bledy(con: duckdb.DuckDBPyConnection, dzis: date, dni: int = 30) -> pd.DataFrame:
+    """Wszystko, w czym pomyliłem się w ostatnich `dni` dniach (słówka, phrasal, słowotwórstwo, gramatyka...).
+
+    poprawione = ostatnia odpowiedź już dobra; niepoprawione idą na górę, potem najwięcej błędów i najnowsze."""
+    return con.execute("""
+        SELECT slowo, COUNT(*) FILTER (WHERE NOT dobra) AS bledy, arg_max(dobra, czas) AS poprawione,
+               max(czas) AS ostatnio
+        FROM odpowiedzi
+        WHERE czas >= CAST(? AS DATE) - CAST(? AS INTEGER)
+        GROUP BY slowo HAVING bledy > 0
+        ORDER BY poprawione, bledy DESC, ostatnio DESC""", [dzis, dni]).df()

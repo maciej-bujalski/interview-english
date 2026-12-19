@@ -61,3 +61,20 @@ def test_wyniki_gramatyki():
     for dobra in (True, True, False):
         zapisz_odpowiedz(con, "gramatyka:Passive", "gramatyka", dobra)
     assert wyniki_gramatyki(con) == {"Passive": (2, 3)}
+
+
+def test_moje_bledy_wszystkie_rodzaje_najpierw_jeszcze_nie_poprawione():
+    from interview_english.statystyki import moje_bledy
+
+    c = polacz(":memory:")
+    for czas, slowo, dobra in [(datetime(2026, 12, 10), "query", False), (datetime(2026, 12, 11), "query", True),
+                               (datetime(2026, 12, 12), "phrasal:give up", False),
+                               (datetime(2026, 12, 13), "slowotw:DECIDE", False),
+                               (datetime(2026, 12, 14), "slowotw:DECIDE", False),
+                               (datetime(2026, 12, 14), "deploy", True),
+                               (datetime(2026, 10, 1), "stare", False)]:
+        zapisz_odpowiedz(c, slowo, "x", dobra, czas=czas)
+    b = moje_bledy(c, DZIS, dni=30)
+    assert list(b["slowo"]) == ["slowotw:DECIDE", "phrasal:give up", "query"]
+    assert list(b["poprawione"]) == [False, False, True]
+    assert list(b["bledy"]) == [2, 1, 1]

@@ -4,8 +4,9 @@ Renderowana jest tylko wybrana sekcja. Wcześniej st.tabs budował wszystkie 11 
 """
 
 SEKCJE = {
+    "Menu": "menu",
     "Dziś": "dzis",
-    "Mapa": "mapa",
+    "Moje błędy": "bledy",
     "Podręcznik": "podrecznik",
     "Kurs": "kurs",
     "Słówka": "slowka",
@@ -25,12 +26,12 @@ SEKCJE = {
     "Test poziomujący": "poziom",
     "Postępy": "postepy",
 }
-DOMYSLNA = "Dziś"
+DOMYSLNA = "Menu"
 
 # Menu w dwóch rzędach: najpierw grupa (5 przycisków mieści się w jednym rzędzie na telefonie), potem jej sekcje.
 # Wcześniej 18 przycisków naraz zajmowało pół ekranu telefonu.
 GRUPY = {
-    "Start": ["Dziś", "Mapa", "Postępy"],
+    "Start": ["Dziś", "Moje błędy", "Postępy"],
     "Nauka": ["Podręcznik", "Kurs", "Gramatyka", "Słowotwórstwo", "Phrasal verbs"],
     "Słowa": ["Słówka", "Zdania", "Pisownia", "Quiz"],
     "Mówię i piszę": ["Rozmowa", "Mówienie", "Pisanie", "Czytanie", "Słuchanie i wymowa"],
@@ -40,7 +41,8 @@ GRUPY = {
 # Jedno zdanie „do czego to służy”, widoczne pod menu i na Mapie
 OPISY = {
     "Dziś": "Start dnia: plan na dziś, lekcja dnia (15–45 zadań) i Twoja ścieżka.",
-    "Mapa": "Wszystko, co jest w aplikacji, w jednym miejscu: co gdzie jest i do czego służy.",
+    "Menu": "Menu główne: plan na dziś i wszystkie działy aplikacji z opisem, co w nich jest.",
+    "Moje błędy": "Wszystko, w czym się pomyliłeś w ostatnich tygodniach, z poprawną odpowiedzią i tłumaczeniem.",
     "Postępy": "Wykresy: ile się uczysz, poziom z testów, najsłabsze słówka i tematy.",
     "Podręcznik": "Lekcje po kolei jak w książce: teoria po polsku, ćwiczenia i test na koniec.",
     "Kurs": "Słownictwo w 22 rozdziałach (ogólne i techniczne) z testem po każdym rozdziale.",
@@ -75,8 +77,15 @@ def plan_dnia(dzien, test_na_czas: bool) -> list[tuple[str, str]]:
     u = _UMIEJETNOSC_DNIA[dzien.weekday()]
     kroki.append((u, f"Umiejętność dnia: {OPISY[u][0].lower()}{OPISY[u][1:]}"))
     return kroki
+OPISY_GRUP = {
+    "Start": "Codzienna lekcja, powtórka Twoich błędów i postępy.",
+    "Nauka": "Nowy materiał krok po kroku: lekcje, rozdziały, gramatyka, słowotwórstwo, phrasal verbs.",
+    "Słowa": "Utrwalanie słówek i zwrotów: fiszki, pisownia, szybki quiz.",
+    "Mówię i piszę": "Swoboda po angielsku: rozmowa kwalifikacyjna, mówienie, pisanie, czytanie, słuchanie.",
+    "Testy": "Sprawdź, gdzie jesteś: test poziomujący, B2 First i egzaminy z poziomu.",
+}
 _GRUPA = {s: g for g, sekcje in GRUPY.items() for s in sekcje}
-_NAZWY = {adres: nazwa for nazwa, adres in SEKCJE.items()}
+_NAZWY = {adres: nazwa for nazwa, adres in SEKCJE.items()} | {"mapa": "Menu"}  # stary adres Mapy
 
 
 def do_adresu(nazwa: str) -> str:
@@ -88,6 +97,6 @@ def z_adresu(adres: str | None) -> str:
     return _NAZWY.get(adres or "", DOMYSLNA)
 
 
-def grupa_sekcji(nazwa: str) -> str:
-    """Grupa menu, do której należy sekcja; nieznana nazwa daje grupę sekcji domyślnej."""
-    return _GRUPA.get(nazwa, _GRUPA[DOMYSLNA])
+def grupa_sekcji(nazwa: str) -> str | None:
+    """Dział (grupa menu), do którego należy sekcja; menu główne i nieznana nazwa nie mają działu."""
+    return _GRUPA.get(nazwa)

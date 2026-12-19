@@ -39,10 +39,10 @@ from interview_english.baza import testy_poziomujace, zapisz_test_poziomujacy
 from interview_english.baza import kursor, moje_odpowiedzi, najlepsze, polacz, wyniki, zapisz_wynik, wczytaj_karty, zapisz_karte, zapisz_moja, zapisz_odpowiedz
 from interview_english.korekta import popraw
 from interview_english.wymowa import SKRYPT_ODSLUCHU, przycisk_bez_ramki
-from interview_english.nawigacja import GRUPY, OPISY, SEKCJE, do_adresu, grupa_sekcji, plan_dnia, z_adresu
+from interview_english.nawigacja import GRUPY, OPISY, OPISY_GRUP, SEKCJE, do_adresu, grupa_sekcji, plan_dnia, z_adresu
 from interview_english import rekruter
 from interview_english.rozmowa import ocen_odpowiedz, ulozona_rozmowa
-from interview_english.statystyki import dzienne, nowe_dzisiaj, podsumowanie, slabe, wyniki_gramatyki
+from interview_english.statystyki import dzienne, moje_bledy, nowe_dzisiaj, podsumowanie, slabe, wyniki_gramatyki
 from interview_english.czytanie import oceniaj, podswietl, teksty_dla_poziomu, wczytaj_teksty
 from interview_english.dyktando import porownaj
 from interview_english.korektor import oznacz, sprawdz_tekst
@@ -149,6 +149,26 @@ st.markdown(f"""<style>
   .stApp .ty-dobrze {{ color: {m["ok"]}; font-weight: 700; }}
   .stApp tr.blad td {{ background: color-mix(in srgb, {m["zle"]} 12%, transparent); }}
   .stApp tr.blad td:first-child {{ border-left: 4px solid {m["zle"]}; }}
+  /* menu główne: działy jak zakładki w segregatorze, każdy w swoim kolorze zakreślacza */
+  [class*="st-key-dzial_"] {{ background: {m["panel"]}; border-radius: 4px; padding: .9rem 1rem .6rem 1.1rem;
+                             margin-bottom: .9rem; gap: .2rem; }}
+  .st-key-dzial_dzis {{ border-left: 6px solid #f2d44b; }}
+  .dz-dzis {{ background: #f2d44b; }}
+  .st-key-dzial_podrecznik {{ border-left: 6px solid #6ea8fe; }}
+  .dz-podrecznik {{ background: #6ea8fe; }}
+  .st-key-dzial_slowka {{ border-left: 6px solid #7cc9a0; }}
+  .dz-slowka {{ background: #7cc9a0; }}
+  .st-key-dzial_rozmowa {{ border-left: 6px solid #f29b7b; }}
+  .dz-rozmowa {{ background: #f29b7b; }}
+  .st-key-dzial_poziom {{ border-left: 6px solid #b89cf2; }}
+  .dz-poziom {{ background: #b89cf2; }}
+  .stApp .dzial-tytul {{ font-family: Literata, Georgia, serif; font-size: 1.3rem; font-weight: 600; margin: 0; }}
+  .stApp .dzial-opis {{ color: {m["przygaszony"]}; font-size: .9rem; margin: 0 0 .5rem; }}
+  .stApp .sekcja-opis {{ color: {m["przygaszony"]}; font-size: .82rem; margin: .1rem .2rem .8rem; line-height: 1.35; }}
+  [class*="st-key-menu_do_"] button {{ justify-content: space-between; min-height: 2.8rem; }}
+  [class*="st-key-menu_do_"] button p {{ font-weight: 600; font-size: 1rem; }}
+  .stApp .okruszki {{ margin: 0; font-size: .95rem; }}
+  .stApp .dzial-znacznik {{ color: #141a2c !important; padding: .1rem .45rem; border-radius: 3px; font-weight: 600; }}
   .stApp .opis-sekcji {{ font-size: .9rem; opacity: .75; margin: -.3rem 0 .6rem; }}
   .stApp p.krok {{ margin: .2rem 0; line-height: 1.3; }}
   .stApp .tlumaczenie {{ opacity: .8; font-style: italic; margin-top: -.4rem; }}
@@ -329,6 +349,8 @@ def posluchaj(tekst: str, tempo: float = 0.9, etykieta: str = "Posłuchaj") -> N
 
 
 dzis = date.today()
+# pełne pliki (wszystkie poziomy) do opisu błędów; do nauki filtrujemy według poziomu
+wszystkie_slowka, wszystkie_rodziny, wszystkie_phrasal = wczytaj("slowka"), wczytaj("rodziny"), wczytaj("phrasal")
 slowka = do_poziomu(wczytaj("slowka"), poziom)
 zdania = do_poziomu(wczytaj("zdania"), poziom)
 gramatyka = do_poziomu(wczytaj("gramatyka"), poziom)
@@ -743,7 +765,8 @@ def kurs() -> None:
         zal = "   (test zaliczony)" if zaliczone.get(r, 0) >= ZALICZENIE else ""
         return f"{w['tytul']}: {procent:.0%}{zal}"
 
-    r = st.selectbox("Rozdział", rozdzialy["rozdzial"], key="rozdzial", format_func=etykieta)
+    r = st.selectbox("Rozdział (możesz wrócić do każdego, także już zaliczonego)", rozdzialy["rozdzial"], key="rozdzial",
+                     format_func=etykieta)
     info = rozdzialy.set_index("rozdzial").loc[r]
     p = postep.loc[r]
     st.markdown(f'<div class="kafle"><div><b>{p["opanowane"]}</b>opanowane</div><div><b>{p["w_nauce"]}</b>w nauce</div>'
@@ -756,6 +779,9 @@ def kurs() -> None:
                           f"<td>{w.poziom}</td></tr>" for w in slowka_r.itertuples())
         st.markdown(f'<table class="lista"><tr><th>słowo</th><th>znaczenie</th><th></th></tr>{wiersze}</table>',
                     unsafe_allow_html=True)
+
+    with st.expander("Moje błędy w tym rozdziale"):
+        lista_bledow(moje_bledy(con, dzis, 3650), set(slowka_r["slowo"]))
 
     tryb = st.segmented_control("Co robisz", ["Ucz się", "Test rozdziału"], default="Ucz się", key="kurs_tryb",
                                 label_visibility="collapsed")
@@ -1138,7 +1164,6 @@ def ekran_dzis() -> None:
     lvl, w_poziomie, potrzeba = poziom_gracza(xp)
     lekcje = liczba_lekcji(con)
     opanowane = sum(1 for k, v in karty.items() if ":" not in k and v.interwal >= 21)
-    plan_na_dzis()
     st.markdown(f'<div class="kafle"><div><b>{lvl}</b>poziom gracza</div><div><b>{xp_dnia(con, dzis)}</b>XP dziś</div>'
                 f'<div><b>{_p["seria"]}</b>dni z rzędu</div><div><b>{lekcje}</b>lekcji</div></div>', unsafe_allow_html=True)
     st.progress(w_poziomie / potrzeba, text=f"Do poziomu {lvl + 1}: {w_poziomie} / {potrzeba} XP")
@@ -1179,25 +1204,87 @@ def plan_na_dzis() -> None:
         a, b = st.columns([4, 1.3], vertical_alignment="center")
         a.markdown(f'<p class="krok"><b>{n}. {html.escape(sekcja_k if sekcja_k != "Dziś" else "Lekcja dnia")}</b><br>'
                    f'<small>{html.escape(opis)}</small></p>', unsafe_allow_html=True)
-        if sekcja_k == "Dziś":
-            b.caption("poniżej")
-        else:
-            b.button("Otwórz", key=f"plan_{n}", width="stretch", on_click=idz_do, args=(sekcja_k,))
+        b.button("Otwórz", key=f"plan_{n}", width="stretch", on_click=idz_do, args=(sekcja_k,),
+                 type="primary" if n == 1 else "secondary")
 
 
-def mapa_aplikacji() -> None:
-    """Spis całej aplikacji: każda grupa menu, każda sekcja z opisem i przyciskiem."""
-    st.markdown("#### Co gdzie jest")
-    st.caption("Nie wiesz, od czego zacząć? Ekran Dziś ma plan na każdy dzień. Tu jest wszystko inne.")
+def opis_bledu(klucz: str) -> tuple[str, str, str, str]:
+    """(rodzaj, poprawnie, znaczenie, tłumaczenie/przykład) dla klucza z tabeli odpowiedzi."""
+    rodzaj, _, reszta = klucz.partition(":") if ":" in klucz else ("", "", klucz)
+    if rodzaj == "phrasal":
+        w = wszystkie_phrasal.set_index("czasownik")
+        if reszta in w.index:
+            x = w.loc[reszta]
+            return ("Phrasal verb", x["wzor"], x["znaczenie"], x["zdanie"].replace("____", x["odpowiedz"].split("/")[0])
+                    + f' ({x.get("zdanie_pl", "")})')
+    if rodzaj == "slowotw":
+        w = wszystkie_rodziny.set_index("haslo")
+        if reszta in w.index:
+            x = w.loc[reszta]
+            return ("Słowotwórstwo", f'{reszta} → {x["odpowiedz"]}', x["znaczenie"],
+                    x["zdanie"].replace("____", x["odpowiedz"].split("/")[0]) + f' ({x.get("zdanie_pl", "")})')
+    if rodzaj == "gramatyka":
+        return ("Gramatyka", reszta, "temat do powtórki: otwórz Gramatykę i wybierz ten temat", "")
+    if rodzaj == "":
+        w = wszystkie_slowka.set_index("slowo")
+        if reszta in w.index:
+            x = w.loc[reszta]
+            return ("Słówko", reszta, x["tlumaczenie"], x["przyklad"])
+    nazwy = {"zdania": "Zdanie", "rozmowa": "Rozmowa", "pisownia_reg": "Pisownia", "pisanie": "Pisanie zdań",
+             "wymowa": "Wymowa", "dyktando": "Dyktando"}
+    return (nazwy.get(rodzaj, rodzaj.capitalize() or "Inne"), reszta, "", "")
+
+
+def lista_bledow(b, tylko_slowa: set | None = None) -> None:
+    """Błędy jako karty: czerwone jeszcze do poprawy, zielone już poprawione (ostatnio dobrze)."""
+    wiersze = []
+    for w in b.itertuples():
+        if tylko_slowa is not None and w.slowo not in tylko_slowa:
+            continue
+        rodzaj, poprawnie, znaczenie, dodatek = opis_bledu(w.slowo)
+        klasa = "ok" if w.poprawione else "zle"
+        stan = "już poprawione" if w.poprawione else "do poprawy"
+        wiersze.append(f'<div class="przeglad {klasa}"><span class="rodz">{html.escape(rodzaj)} · błędy: {w.bledy} · {stan}</span>'
+                       f'<span class="pop">{html.escape(str(poprawnie))}</span>'
+                       + (f'<span>{html.escape(str(znaczenie))}</span>' if znaczenie else "")
+                       + (f'<span class="tl">{html.escape(str(dodatek))}</span>' if dodatek else "") + "</div>")
+    st.markdown("".join(wiersze) or "Brak błędów. Tak trzymaj!", unsafe_allow_html=True)
+
+
+def moje_bledy_ekran() -> None:
+    dni = st.segmented_control("Okres", [7, 30, 90, 365], default=30, key="bl_dni",
+                               format_func=lambda d: f"{d} dni" if d < 365 else "rok") or 30
+    b = moje_bledy(con, dzis, dni)
+    if not len(b):
+        st.markdown("W tym okresie nie ma błędów. Zrób lekcję dnia albo test rozdziału.")
+        return
+    do_poprawy = int((~b["poprawione"]).sum())
+    st.markdown(f'<div class="kafle"><div><b>{do_poprawy}</b>do poprawy</div>'
+                f'<div><b>{len(b) - do_poprawy}</b>już poprawione</div></div>', unsafe_allow_html=True)
+    rodzaje = sorted({opis_bledu(k)[0] for k in b["slowo"]})
+    wybor = st.pills("Rodzaj", rodzaje, selection_mode="multi", key="bl_rodzaje", label_visibility="collapsed")
+    if wybor:
+        b = b[[opis_bledu(k)[0] in wybor for k in b["slowo"]]]
+    if st.toggle("Pokaż tylko te do poprawy", value=True, key="bl_tylko"):
+        b = b[~b["poprawione"]]
+    st.caption("Słówka, phrasal verbs i słowotwórstwo z błędami wracają same w powtórkach (lekcja dnia, fiszki).")
+    lista_bledow(b)
+
+
+def menu_glowne() -> None:
+    """Menu główne: plan na dziś, a pod nim działy jak zakładki w segregatorze; w każdym jego sekcje z opisem."""
+    plan_na_dzis()
+    st.markdown("#### Wszystkie działy")
     for grupa_m, sekcje_m in GRUPY.items():
-        st.markdown(f"##### {grupa_m}")
-        for s_m in sekcje_m:
-            if s_m == "Mapa":
-                continue
-            a, b = st.columns([4, 1.3], vertical_alignment="center")
-            a.markdown(f'<p class="krok"><b>{html.escape(s_m)}</b><br><small>{html.escape(OPISY[s_m])}</small></p>',
-                       unsafe_allow_html=True)
-            b.button("Otwórz", key=f"mapa_{do_adresu(s_m)}", width="stretch", on_click=idz_do, args=(s_m,))
+        with st.container(key=f"dzial_{do_adresu(sekcje_m[0])}"):
+            st.markdown(f'<p class="dzial-tytul">{html.escape(grupa_m)}</p>'
+                        f'<p class="dzial-opis">{html.escape(OPISY_GRUP[grupa_m])}</p>', unsafe_allow_html=True)
+            kolumny = st.columns(2, gap="small")
+            for i, s_m in enumerate(sekcje_m):
+                with kolumny[i % 2]:
+                    st.button(s_m, key=f"menu_do_{do_adresu(s_m)}", width="stretch", on_click=idz_do, args=(s_m,),
+                              icon=":material/chevron_right:", icon_position="right")
+                    st.markdown(f'<p class="sekcja-opis">{html.escape(OPISY[s_m])}</p>', unsafe_allow_html=True)
 
 
 def sciezka_podrecznika() -> None:
@@ -1724,7 +1811,7 @@ def podrecznik() -> None:
     wybor_otwarte = [i for i in ids if i in otwarte]
     if q.get("pd_wybor") not in wybor_otwarte:
         q.pd_wybor = nastepna
-    lekcja = st.selectbox("Lekcja", wybor_otwarte, key="pd_wybor", format_func=etykieta)
+    lekcja = st.selectbox("Lekcja (zaliczone możesz otworzyć jeszcze raz, żeby powtórzyć)", wybor_otwarte, key="pd_wybor", format_func=etykieta)
     w = info.loc[lekcja].to_dict() | {"lekcja": lekcja}
 
     stan = q.get("pd_stan")
@@ -2450,24 +2537,27 @@ q_ = st.session_state
 if "wybrana" not in q_:
     q_.wybrana = z_adresu(st.query_params.get("sekcja"))
     q_.ostatnie_w_grupie = {}
-# Renderuje się tylko wybrana sekcja. Menu: rząd grup, pod nim sekcje wybranej grupy (stan ustawiamy przed rysowaniem)
-grupa = grupa_sekcji(q_.wybrana)
-q_.menu_grupa = grupa
-st.segmented_control("Grupa", list(GRUPY), key="menu_grupa", on_change=wybierz_grupe, label_visibility="collapsed")
-if len(GRUPY[grupa]) > 1:
-    klucz_menu = f"menu_{do_adresu(GRUPY[grupa][0])}"
-    q_[klucz_menu] = q_.wybrana
-    st.segmented_control("Sekcja", GRUPY[grupa], key=klucz_menu, on_change=wybierz_sekcje, args=(klucz_menu,),
-                         label_visibility="collapsed")
+# Renderuje się tylko wybrana sekcja. Na górze pasek: powrót do menu głównego, dział i jego sekcje.
 sekcja = q_.wybrana
-q_.ostatnie_w_grupie[grupa] = sekcja
+grupa = grupa_sekcji(sekcja)
 st.query_params["sekcja"] = do_adresu(sekcja)
-st.markdown(f'<p class="opis-sekcji">{html.escape(OPISY[sekcja])}</p>', unsafe_allow_html=True)
+if grupa is not None:
+    a, b = st.columns([1.2, 3], vertical_alignment="center")
+    a.button("Menu główne", key="do_menu", icon=":material/apps:", width="stretch", on_click=idz_do, args=("Menu",))
+    b.markdown(f'<p class="okruszki"><span class="dzial-znacznik dz-{do_adresu(GRUPY[grupa][0])}">{html.escape(grupa)}</span>'
+               f' › <b>{html.escape(sekcja)}</b></p>', unsafe_allow_html=True)
+    if len(GRUPY[grupa]) > 1:
+        klucz_menu = f"menu_{do_adresu(GRUPY[grupa][0])}"
+        q_[klucz_menu] = sekcja
+        st.segmented_control("Sekcja", GRUPY[grupa], key=klucz_menu, on_change=wybierz_sekcje, args=(klucz_menu,),
+                             label_visibility="collapsed")
+    st.markdown(f'<p class="opis-sekcji">{html.escape(OPISY[sekcja])}</p>', unsafe_allow_html=True)
 
-if sekcja == "Dziś":
+if sekcja == "Menu":
+    menu_glowne()
+elif sekcja == "Dziś":
     ekran_dzis()
-elif sekcja == "Mapa":
-    mapa_aplikacji()
+
 elif sekcja == "Podręcznik":
     podrecznik()
 elif sekcja == "Kurs":
@@ -2511,6 +2601,8 @@ elif sekcja == "Mówienie":
     mowienie()
 elif sekcja == "Test poziomujący":
     test_poziomujacy()
+elif sekcja == "Moje błędy":
+    moje_bledy_ekran()
 else:
     postepy(_p)
 # ustawienia zapamiętane w adresie, żeby przetrwały odświeżenie strony
