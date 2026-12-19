@@ -57,9 +57,12 @@ def test_pula_bierze_najpierw_swoj_poziom_a_gdy_za_malo_dobiera_nizsze():
     slowka = M.slowka[M.slowka["rozdzial"] == "O1"]
     pula = pd_.pula(lekcja, M)
     assert {z.odpowiedz for z in pula} == set(slowka.loc[slowka["poziom"] == "A2", "slowo"])
-    # B2 w O12 ma za mało słówek: dochodzą B1 i A2
-    b2 = pd_.pula({"lekcja": "X", "poziom": "B2", "rodzaj": "slownictwo", "zakres": "O12"}, M)
-    assert len(b2) == (M.slowka["rozdzial"] == "O12").sum()
+    # gdy słówek z poziomu lekcji jest za mało, dochodzą niższe poziomy (wyższe nigdy)
+    n = pd_.MIN_PULA - 1
+    malo = pd.DataFrame({"poziom": ["B2"] * n + ["B1", "A2", "C1"]})
+    assert list(pd_._swoj_poziom(malo, "B2")["poziom"]) == ["B2"] * n + ["B1", "A2"]
+    dosc = pd.DataFrame({"poziom": ["B2"] * pd_.MIN_PULA + ["B1"]})
+    assert list(pd_._swoj_poziom(dosc, "B2")["poziom"]) == ["B2"] * pd_.MIN_PULA
 
 
 def test_pula_phrasal_i_slowotworstwa():

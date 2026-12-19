@@ -1,4 +1,4 @@
-from interview_english.czytanie import oceniaj, podswietl, wczytaj_teksty
+from interview_english.czytanie import POZIOMY_TEKSTOW, oceniaj, podswietl, teksty_dla_poziomu, wczytaj_teksty
 from interview_english.materialy import POZIOMY
 
 
@@ -7,7 +7,7 @@ def test_teksty_sa_poprawne():
     assert len(teksty) >= 12
     assert len({t["id"] for t in teksty}) == len(teksty)
     for t in teksty:
-        assert t["poziom"] in POZIOMY
+        assert t["poziom"] in POZIOMY_TEKSTOW
         assert len(t["pytania"]) >= 3
         for p in t["pytania"]:
             assert 0 <= p["poprawna"] < len(p["odpowiedzi"])
@@ -35,3 +35,22 @@ def test_teksty_czytane_raz_i_kopia_jest_niezalezna():
     from interview_english.czytanie import _teksty
 
     assert _teksty.cache_info().hits >= 1  # plik czytany raz, potem z pamięci
+
+
+def test_45_tekstow_takze_c1_dla_chetnych():
+    teksty = wczytaj_teksty()
+    assert len(teksty) >= 45
+    poziomy = [t["poziom"] for t in teksty]
+    assert poziomy.count("C1") >= 5 and all(poziomy.count(p) >= 10 for p in POZIOMY)
+    for t in teksty:
+        assert len(t["slowniczek"]) >= 4 and len(t["pytania"]) >= 3
+        if t["poziom"] == "C1":
+            assert len(t["tekst"].split()) >= 250, t["id"]  # C1: dłuższy tekst, jak na egzaminie
+
+
+def test_teksty_dla_poziomu():
+    teksty = [{"id": i, "poziom": p} for i, p in enumerate(["C1", "B2", "A2", "B1"])]
+    assert [t["poziom"] for t in teksty_dla_poziomu(teksty, "A2")] == ["A2"]
+    assert [t["poziom"] for t in teksty_dla_poziomu(teksty, "B1")] == ["A2", "B1"]
+    # na B2 dochodzą teksty C1 dla chętnych, na końcu listy
+    assert [t["poziom"] for t in teksty_dla_poziomu(teksty, "B2")] == ["A2", "B1", "B2", "C1"]

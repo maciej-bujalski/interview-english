@@ -1908,5 +1908,1040 @@
     "poprawna": 1
    }
   ]
+ },
+ {
+  "id": "a2-sasiad",
+  "tytul": "My new neighbour",
+  "poziom": "A2",
+  "temat": "codzienne",
+  "tekst": "Last month a new neighbour moved into the flat next to mine. Her name is Ewa and she is a nurse at the hospital in our town. She works long shifts, sometimes at night, so she often sleeps during the day.\n\nOn her first weekend, Ewa knocked on my door. She wanted to borrow a drill, because she needed to put up some shelves. I lent her the drill and helped her with the shelves. After that, she made coffee and we talked for an hour. We found out that we both love cycling.\n\nNow we sometimes go cycling together on Sundays. When I am away, Ewa waters my plants and takes my parcels from the courier. When she works at night, I keep the music quiet. I think we are going to be good friends.",
+  "slowniczek": [
+   [
+    "neighbour",
+    "sąsiad, sąsiadka"
+   ],
+   [
+    "shifts",
+    "zmiany (w pracy)"
+   ],
+   [
+    "to borrow",
+    "pożyczyć (od kogoś)"
+   ],
+   [
+    "shelves",
+    "półki"
+   ],
+   [
+    "to water",
+    "podlewać"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "What is Ewa's job?",
+    "odpowiedzi": [
+     "She is a teacher",
+     "She is a nurse",
+     "She is a courier",
+     "She is a doctor"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "Why did Ewa knock on the door?",
+    "odpowiedzi": [
+     "She wanted to borrow a drill",
+     "The music was too loud",
+     "She had a parcel",
+     "She wanted to go cycling"
+    ],
+    "poprawna": 0
+   },
+   {
+    "pytanie": "What does Ewa do when the writer is away?",
+    "odpowiedzi": [
+     "She cleans the flat",
+     "She feeds the cat",
+     "She waters the plants and takes parcels",
+     "Nothing"
+    ],
+    "poprawna": 2
+   }
+  ]
+ },
+ {
+  "id": "a2-urodziny",
+  "tytul": "A birthday dinner",
+  "poziom": "A2",
+  "temat": "codzienne",
+  "tekst": "It was my mum's sixtieth birthday on Saturday, so my brother and I booked a table at an Italian restaurant. We invited the whole family: our parents, our grandmother, two cousins and my brother's wife.\n\nThe restaurant was busy, but the waiter was very friendly. For a starter we shared some bread with olive oil. Then most of us ordered pasta, but my dad had a pizza with spicy sausage. My grandmother said her soup was a bit cold, so the waiter brought her a new one.\n\nAt the end, the waiter turned off the lights and brought a big chocolate cake with candles. Everybody sang 'Happy Birthday' and my mum was almost crying. We split the bill between my brother and me. It was expensive, but it was a lovely evening.",
+  "slowniczek": [
+   [
+    "booked a table",
+    "zarezerwowaliśmy stolik"
+   ],
+   [
+    "waiter",
+    "kelner"
+   ],
+   [
+    "starter",
+    "przystawka"
+   ],
+   [
+    "spicy",
+    "ostry"
+   ],
+   [
+    "split the bill",
+    "podzieliliśmy rachunek"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "Why did the family go to the restaurant?",
+    "odpowiedzi": [
+     "It was Christmas",
+     "It was the mum's birthday",
+     "It was a wedding",
+     "The brother got a new job"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What was the problem with the grandmother's soup?",
+    "odpowiedzi": [
+     "It was too spicy",
+     "It was too salty",
+     "It was a bit cold",
+     "It never came"
+    ],
+    "poprawna": 2
+   },
+   {
+    "pytanie": "Who paid for the dinner?",
+    "odpowiedzi": [
+     "The parents",
+     "The grandmother",
+     "The writer and the brother",
+     "The cousins"
+    ],
+    "poprawna": 2
+   }
+  ]
+ },
+ {
+  "id": "a2-paczka",
+  "tytul": "Where is my parcel?",
+  "poziom": "A2",
+  "temat": "logistyka",
+  "tekst": "On Monday I ordered new running shoes online. The shop sent me an email with a tracking number, and I chose delivery to a parcel locker near my house. The website said the parcel would arrive on Wednesday.\n\nOn Wednesday I checked the app many times, but the status didn't change. On Thursday morning I wrote to customer service. A woman answered after ten minutes. She said that there was a lot of snow in the south of Poland and many deliveries were late.\n\nIn the evening I got a text message with a code. I walked to the parcel locker, typed the code and the door opened. My shoes were inside! The delivery was one day late, but I wasn't angry, because the company told me what was happening.",
+  "slowniczek": [
+   [
+    "tracking number",
+    "numer śledzenia przesyłki"
+   ],
+   [
+    "parcel locker",
+    "paczkomat"
+   ],
+   [
+    "customer service",
+    "obsługa klienta"
+   ],
+   [
+    "status",
+    "status"
+   ],
+   [
+    "delivery",
+    "dostawa"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "Where did the writer want to get the parcel?",
+    "odpowiedzi": [
+     "At home",
+     "At work",
+     "At a parcel locker",
+     "At the post office"
+    ],
+    "poprawna": 2
+   },
+   {
+    "pytanie": "Why was the parcel late?",
+    "odpowiedzi": [
+     "The shop forgot it",
+     "There was a lot of snow",
+     "The address was wrong",
+     "The courier was ill"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "How did the writer feel at the end?",
+    "odpowiedzi": [
+     "Angry",
+     "Not angry",
+     "Very sad",
+     "Bored"
+    ],
+    "poprawna": 1
+   }
+  ]
+ },
+ {
+  "id": "b1-pierwszy-dzien",
+  "tytul": "My first week in a new team",
+  "poziom": "B1",
+  "temat": "praca",
+  "tekst": "I joined a new analytics team three weeks ago, and the first week was harder than I expected. On Monday nobody had prepared my laptop, so I spent the morning reading documentation on my phone. My manager apologised and said it happened because the IT department was short of staff.\n\nOn Tuesday I finally got access to the data warehouse. My onboarding buddy, Kasia, showed me the most important tables and explained the naming rules. She also told me which reports were used every day and which ones nobody had opened for months. That was more useful than any official presentation.\n\nBy Friday I had fixed my first small bug in a dashboard. It was only a wrong filter, but the sales team noticed the change and thanked me. Looking back, I learned that asking questions early saves a lot of time. I also learned that a good buddy can make the first week much less stressful.",
+  "slowniczek": [
+   [
+    "documentation",
+    "dokumentacja"
+   ],
+   [
+    "short of staff",
+    "z brakami kadrowymi"
+   ],
+   [
+    "onboarding",
+    "wdrożenie nowego pracownika"
+   ],
+   [
+    "buddy",
+    "opiekun, kolega do pomocy"
+   ],
+   [
+    "looking back",
+    "z perspektywy czasu"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "Why couldn't the writer work normally on Monday?",
+    "odpowiedzi": [
+     "The office was closed",
+     "The laptop wasn't ready",
+     "The manager was ill",
+     "There was no internet"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What did Kasia explain?",
+    "odpowiedzi": [
+     "How to write a CV",
+     "The most important tables and naming rules",
+     "How to fix laptops",
+     "The company's history"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What was the writer's first bug?",
+    "odpowiedzi": [
+     "A slow query",
+     "A wrong filter in a dashboard",
+     "A missing table",
+     "A broken laptop"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What is the main lesson?",
+    "odpowiedzi": [
+     "Ask questions early",
+     "Never trust documentation",
+     "Work late on Fridays",
+     "Avoid dashboards"
+    ],
+    "poprawna": 0
+   }
+  ]
+ },
+ {
+  "id": "b1-oszczedzanie",
+  "tytul": "How I started saving money",
+  "poziom": "B1",
+  "temat": "codzienne",
+  "tekst": "Two years ago I had a decent salary, but at the end of every month my account was almost empty. I didn't buy anything big, so I couldn't understand where the money went. One evening I downloaded my bank statements and put all my expenses into a spreadsheet.\n\nThe result was a surprise. I was spending almost six hundred złoty a month on takeaway food and coffee, and another hundred on subscriptions I never used. I cancelled three of them immediately. I also started cooking on Sundays for the whole week.\n\nThen I set up a standing order: on payday, ten percent of my salary goes to a savings account automatically. Because the money disappears before I see it, I don't miss it. After a year I had an emergency fund big enough for three months of living costs. It's not a fortune, but now an unexpected bill doesn't scare me any more.",
+  "slowniczek": [
+   [
+    "decent",
+    "przyzwoity"
+   ],
+   [
+    "bank statements",
+    "wyciągi bankowe"
+   ],
+   [
+    "subscriptions",
+    "subskrypcje"
+   ],
+   [
+    "standing order",
+    "zlecenie stałe"
+   ],
+   [
+    "emergency fund",
+    "poduszka finansowa"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "What did the writer do first?",
+    "odpowiedzi": [
+     "Asked a bank for advice",
+     "Put all expenses into a spreadsheet",
+     "Found a new job",
+     "Stopped drinking coffee"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What surprised the writer?",
+    "odpowiedzi": [
+     "How much rent cost",
+     "How much was spent on takeaway food and coffee",
+     "How low the salary was",
+     "How high the taxes were"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "Why doesn't the writer miss the saved money?",
+    "odpowiedzi": [
+     "It is moved automatically before it is seen",
+     "The salary went up",
+     "The bank adds a bonus",
+     "The writer stopped shopping"
+    ],
+    "poprawna": 0
+   }
+  ]
+ },
+ {
+  "id": "b1-szczyt",
+  "tytul": "Peak season at the sorting centre",
+  "poziom": "B1",
+  "temat": "logistyka",
+  "tekst": "Every year, the weeks between Black Friday and Christmas are the busiest time at our sorting centre. In a normal week we handle about two hundred thousand parcels a day. In December the number can be twice as high, and customers still expect next-day delivery.\n\nPreparation starts in September. We look at last year's data and the sales forecasts from our biggest online shops, and we calculate how many people we need on each shift. We hire extra staff, rent additional trucks and check that every scanner and conveyor belt works.\n\nDuring the peak, my job as an analyst is to watch the numbers every hour. If one route is falling behind, we move parcels to another truck or ask a team to stay longer. The most stressful day is usually the Monday after Black Friday. When everything goes well, nobody notices our work, and that is exactly how it should be.",
+  "slowniczek": [
+   [
+    "sorting centre",
+    "sortownia"
+   ],
+   [
+    "to handle",
+    "obsługiwać"
+   ],
+   [
+    "forecasts",
+    "prognozy"
+   ],
+   [
+    "conveyor belt",
+    "taśmociąg"
+   ],
+   [
+    "falling behind",
+    "mający opóźnienie"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "How many parcels does the centre handle on a normal day?",
+    "odpowiedzi": [
+     "About twenty thousand",
+     "About two hundred thousand",
+     "About two million",
+     "About four hundred"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "When does preparation for the peak start?",
+    "odpowiedzi": [
+     "In December",
+     "On Black Friday",
+     "In September",
+     "In January"
+    ],
+    "poprawna": 2
+   },
+   {
+    "pytanie": "What does the analyst do during the peak?",
+    "odpowiedzi": [
+     "Drives a truck",
+     "Watches the numbers every hour",
+     "Answers customer emails",
+     "Repairs scanners"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What does the last sentence mean?",
+    "odpowiedzi": [
+     "Good work is often invisible",
+     "The analysts are lazy",
+     "Nobody likes the centre",
+     "The work is not important"
+    ],
+    "poprawna": 0
+   }
+  ]
+ },
+ {
+  "id": "b2-dokumentacja",
+  "tytul": "Nobody reads the documentation",
+  "poziom": "B2",
+  "temat": "dane",
+  "tekst": "Ask any data team what they would improve, and documentation will be near the top of the list. Ask the same team when they last updated it, and the room goes quiet. Writing documentation feels like a chore that never delivers visible results, so it is the first thing to be dropped when deadlines get tight.\n\nThe cost of skipping it, however, is real. New analysts spend weeks working out which of three similar tables is the right one. Experienced colleagues answer the same questions again and again, and when they leave the company, their knowledge leaves with them. Mistakes follow: a report built on an outdated table can show numbers that look perfectly reasonable but are simply wrong.\n\nThe teams that handle this well tend to keep documentation close to the code. Descriptions of tables and columns live in the same repository as the transformations, so they are reviewed together and are less likely to drift apart. Some teams go further and refuse to approve a pull request if a new column has no description.\n\nNone of this requires expensive tools. What it requires is a shared agreement that a table without a description is not finished, in the same way that code without tests is not finished.",
+  "slowniczek": [
+   [
+    "chore",
+    "przykry obowiązek"
+   ],
+   [
+    "working out",
+    "ustalanie, rozgryzanie"
+   ],
+   [
+    "outdated",
+    "nieaktualny"
+   ],
+   [
+    "to drift apart",
+    "rozjechać się, oddalić"
+   ],
+   [
+    "shared agreement",
+    "wspólne ustalenie"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "Why is documentation often dropped?",
+    "odpowiedzi": [
+     "It is too expensive",
+     "It feels like a chore with no visible results",
+     "Managers forbid it",
+     "Tools don't support it"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What risk does the text mention when experienced people leave?",
+    "odpowiedzi": [
+     "Their knowledge leaves with them",
+     "The servers stop working",
+     "Salaries go up",
+     "Tests start failing"
+    ],
+    "poprawna": 0
+   },
+   {
+    "pytanie": "Why do good teams keep descriptions in the same repository?",
+    "odpowiedzi": [
+     "It is cheaper",
+     "They are reviewed together with the code",
+     "Managers can read them",
+     "It makes the code faster"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What does the author compare an undocumented table to?",
+    "odpowiedzi": [
+     "A slow query",
+     "Code without tests",
+     "An empty dashboard",
+     "A broken laptop"
+    ],
+    "poprawna": 1
+   }
+  ]
+ },
+ {
+  "id": "b2-granice",
+  "tytul": "Always online: setting boundaries at work",
+  "poziom": "B2",
+  "temat": "praca",
+  "tekst": "When Marek started working remotely, he was proud of answering messages within minutes, whatever the time of day. His manager praised his commitment, and for a few months he felt indispensable. Then the headaches started, followed by sleepless nights and a growing irritation with colleagues he actually liked.\n\nHis story is far from unusual. Because laptops and phones make it possible to work anywhere, many people end up working everywhere. The line between the office and home disappears, and so does the time the brain needs to recover. Research on burnout suggests that the problem is rarely the amount of work alone; it is the feeling of never being able to switch off.\n\nMarek's solution was surprisingly simple. He agreed with his team on 'core hours', when everyone is expected to be available, and he turned off notifications after six in the evening. For urgent issues, there is an on-call phone that rotates every week. At first he worried that people would see him as less committed. In fact, his work improved, because he was finally rested enough to concentrate.\n\nSetting boundaries is not about doing less. It is about making sure you can keep doing good work for years rather than months.",
+  "slowniczek": [
+   [
+    "commitment",
+    "zaangażowanie"
+   ],
+   [
+    "indispensable",
+    "niezastąpiony"
+   ],
+   [
+    "to switch off",
+    "wyłączyć się, odpocząć psychicznie"
+   ],
+   [
+    "core hours",
+    "godziny obowiązkowej dostępności"
+   ],
+   [
+    "to rotate",
+    "zmieniać się rotacyjnie"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "What did Marek do at the beginning of remote work?",
+    "odpowiedzi": [
+     "He answered messages at any time",
+     "He refused to answer messages",
+     "He worked only in the mornings",
+     "He asked for a pay rise"
+    ],
+    "poprawna": 0
+   },
+   {
+    "pytanie": "According to the text, what usually causes burnout?",
+    "odpowiedzi": [
+     "Low salaries",
+     "Never being able to switch off",
+     "Working in an office",
+     "Too many meetings only"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "How are urgent issues handled now?",
+    "odpowiedzi": [
+     "Marek answers them all",
+     "They wait until Monday",
+     "By an on-call phone that rotates",
+     "The manager handles them"
+    ],
+    "poprawna": 2
+   },
+   {
+    "pytanie": "What happened to Marek's work after the change?",
+    "odpowiedzi": [
+     "It got worse",
+     "It improved",
+     "He lost his job",
+     "Nothing changed"
+    ],
+    "poprawna": 1
+   }
+  ]
+ },
+ {
+  "id": "b2-zwroty",
+  "tytul": "The real cost of free returns",
+  "poziom": "B2",
+  "temat": "logistyka",
+  "tekst": "For online shoppers, free returns are one of the best inventions of the last twenty years. You can order a jacket in three sizes, keep the one that fits and send the others back without paying a penny. For retailers and the environment, however, the picture is far less attractive.\n\nEvery returned parcel has to be collected, transported, unpacked, checked and either put back into stock or sold at a discount. In fashion, return rates of thirty to forty percent are common, and the cost of handling a single return can be higher than the profit on the original sale. Some items are never resold at all, because checking and repackaging them costs more than they are worth.\n\nRetailers are responding in different ways. Some have introduced a small return fee, while others reward customers who keep what they order. Many are investing in better size guides and photos, on the assumption that the best return is the one that never happens. Data plays a key role here: by analysing why products come back, a shop can spot a misleading description or a size chart that runs small.\n\nFree returns are unlikely to disappear, because customers have got used to them. But the era of ordering five items to keep one may slowly be coming to an end.",
+  "slowniczek": [
+   [
+    "retailers",
+    "sprzedawcy detaliczni"
+   ],
+   [
+    "return rates",
+    "odsetek zwrotów"
+   ],
+   [
+    "resold",
+    "odsprzedany"
+   ],
+   [
+    "misleading",
+    "wprowadzający w błąd"
+   ],
+   [
+    "runs small",
+    "jest zaniżona (rozmiarówka)"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "Why can returns be a problem for retailers?",
+    "odpowiedzi": [
+     "Handling them can cost more than the profit",
+     "Customers never return anything",
+     "They are illegal",
+     "Couriers refuse to collect them"
+    ],
+    "poprawna": 0
+   },
+   {
+    "pytanie": "What is the typical return rate in fashion according to the text?",
+    "odpowiedzi": [
+     "Five to ten percent",
+     "Thirty to forty percent",
+     "About seventy percent",
+     "Less than one percent"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "How can data help reduce returns?",
+    "odpowiedzi": [
+     "By raising prices",
+     "By finding why products come back",
+     "By hiring more couriers",
+     "By hiding the returns page"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What does the author predict?",
+    "odpowiedzi": [
+     "Free returns will disappear next year",
+     "Ordering many items to keep one may become less common",
+     "Online shopping will stop",
+     "Return fees will be banned"
+    ],
+    "poprawna": 1
+   }
+  ]
+ },
+ {
+  "id": "b2-junior",
+  "tytul": "Getting your first data job",
+  "poziom": "B2",
+  "temat": "rekrutacja",
+  "tekst": "Job adverts for junior analysts often look discouraging. They ask for two years of experience, three programming languages and a degree in statistics, and they attract hundreds of applications within days. It is easy to conclude that the door is closed to anyone changing careers. In practice, recruiters are often more flexible than the adverts suggest.\n\nWhat they are really looking for is evidence that a candidate can take a messy question, find the right data and explain the answer clearly. A certificate proves that you have completed a course; a project proves that you can do the job. The most convincing portfolios are built around real problems: public transport delays, energy prices, or anything the candidate genuinely cares about.\n\nDomain knowledge is an underrated advantage. Someone who has spent years in a bank, a warehouse or a shop understands how the business works, which questions matter and where the data is likely to be wrong. That experience can be worth more than an extra programming language.\n\nFinally, people who get hired tend to apply selectively rather than sending the same CV everywhere. A short, tailored application that refers to the company's own products shows that you have done your homework, and it is much harder to ignore.",
+  "slowniczek": [
+   [
+    "discouraging",
+    "zniechęcający"
+   ],
+   [
+    "evidence",
+    "dowód"
+   ],
+   [
+    "convincing",
+    "przekonujący"
+   ],
+   [
+    "underrated",
+    "niedoceniany"
+   ],
+   [
+    "tailored",
+    "dopasowany"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "What are recruiters really looking for?",
+    "odpowiedzi": [
+     "Many certificates",
+     "Proof that you can solve a messy question and explain it",
+     "A degree from a famous university",
+     "Ten years of experience"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "Why is domain knowledge valuable?",
+    "odpowiedzi": [
+     "It replaces all technical skills",
+     "You understand the business and where data may be wrong",
+     "Recruiters don't check it",
+     "It is required by law"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What advice does the text give about applying?",
+    "odpowiedzi": [
+     "Send the same CV everywhere",
+     "Apply selectively with tailored applications",
+     "Only apply to big companies",
+     "Never mention your previous job"
+    ],
+    "poprawna": 1
+   }
+  ]
+ },
+ {
+  "id": "c1-dashboardy",
+  "tytul": "The dashboards nobody opens",
+  "poziom": "C1",
+  "temat": "dane",
+  "tekst": "Most organisations that have invested in business intelligence share an awkward secret: a large proportion of their dashboards are hardly ever opened. Usage statistics, where anyone bothers to check them, tend to follow the same pattern. A handful of reports are consulted daily, a few dozen occasionally, and the rest sit untouched, quietly consuming refresh time, storage and the attention of whoever has to maintain them.\n\nIt would be tempting to blame the users, but the causes usually lie elsewhere. Dashboards are frequently commissioned to answer a question that mattered at a particular moment, a product launch or a board meeting, and nobody thinks to retire them once that moment has passed. Others are built to satisfy a vague request for 'visibility' without anyone specifying which decision the numbers are supposed to inform. The result is a screen full of metrics that are accurate, attractive and largely irrelevant.\n\nThe more mature teams treat reports as products with a life cycle rather than as one-off deliverables. Before building anything, they ask who will use it, how often, and what they will do differently depending on what they see. They monitor usage and are prepared to archive reports that have not been opened for a quarter, notifying the owners first. Paradoxically, removing dashboards often increases trust in data, because the ones that remain are kept up to date and are known to be reliable.\n\nNone of this is technically demanding. It does, however, require analysts to have the confidence to question requests, and managers to accept that the value of a report lies not in its existence but in the decisions it changes.",
+  "slowniczek": [
+   [
+    "awkward",
+    "niezręczny, krępujący"
+   ],
+   [
+    "to commission",
+    "zlecić wykonanie"
+   ],
+   [
+    "to retire",
+    "wycofać z użycia"
+   ],
+   [
+    "deliverables",
+    "produkty (do oddania)"
+   ],
+   [
+    "paradoxically",
+    "paradoksalnie"
+   ],
+   [
+    "demanding",
+    "wymagający"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "What is the 'awkward secret' mentioned at the start?",
+    "odpowiedzi": [
+     "Most dashboards contain errors",
+     "Many dashboards are hardly ever opened",
+     "BI tools are too expensive",
+     "Users cannot read charts"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "According to the author, why do unused dashboards exist?",
+    "odpowiedzi": [
+     "Users are lazy",
+     "They are built for a moment or a vague request and never retired",
+     "The software is badly designed",
+     "Analysts hide them"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "Why might removing dashboards increase trust in data?",
+    "odpowiedzi": [
+     "The remaining ones are kept up to date and reliable",
+     "Managers stop asking questions",
+     "Fewer people use data",
+     "It saves money"
+    ],
+    "poprawna": 0
+   },
+   {
+    "pytanie": "What does the author believe gives a report its value?",
+    "odpowiedzi": [
+     "Its design",
+     "The number of metrics",
+     "The decisions it changes",
+     "The time it took to build"
+    ],
+    "poprawna": 2
+   }
+  ]
+ },
+ {
+  "id": "c1-algorytmy-rekrutacja",
+  "tytul": "When an algorithm reads your CV",
+  "poziom": "C1",
+  "temat": "rekrutacja",
+  "tekst": "For many candidates, the first reader of their application is no longer a person. Applicant tracking systems scan CVs for keywords, rank candidates and, in some cases, reject them before a recruiter has seen a single line. Supporters argue that such systems make it possible to process thousands of applications fairly and consistently. Critics point out that 'consistently' is not the same as 'fairly'.\n\nThe difficulty is that an algorithm learns from past decisions, and past decisions are not neutral. If a company has historically hired people with a particular kind of background, a model trained on those hires will tend to favour similar profiles, reproducing the bias while appearing objective. One widely reported experiment at a large technology firm was abandoned after the system was found to downgrade applications that mentioned women's organisations. Nobody had programmed it to discriminate; it had simply inferred the pattern from the data.\n\nFor job seekers, the practical implications are straightforward, if slightly depressing. A CV should mirror the wording of the advert where that wording is accurate, avoid elaborate layouts that the software may misread, and state skills explicitly rather than leaving them to be inferred. For employers, the lesson is more demanding. Automated screening needs to be audited regularly, with its decisions compared across groups of candidates, and a human should be able to explain why any individual was rejected.\n\nThe technology itself is neither good nor bad. What matters is whether the people using it understand its limitations, or whether they mistake speed for judgement.",
+  "slowniczek": [
+   [
+    "applicant tracking systems",
+    "systemy do zarządzania rekrutacją (ATS)"
+   ],
+   [
+    "to favour",
+    "faworyzować"
+   ],
+   [
+    "to downgrade",
+    "obniżać ocenę"
+   ],
+   [
+    "to infer",
+    "wywnioskować"
+   ],
+   [
+    "straightforward",
+    "prosty, jasny"
+   ],
+   [
+    "to audit",
+    "kontrolować, poddawać audytowi"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "What do critics say about these systems?",
+    "odpowiedzi": [
+     "They are too slow",
+     "Being consistent is not the same as being fair",
+     "They are too expensive",
+     "They read too few CVs"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "Why can an algorithm be biased?",
+    "odpowiedzi": [
+     "It was programmed to discriminate",
+     "It learns from past decisions that were not neutral",
+     "Recruiters change its settings",
+     "Candidates lie in their CVs"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "Which piece of advice for job seekers is given?",
+    "odpowiedzi": [
+     "Use a complex, creative layout",
+     "State skills explicitly",
+     "Avoid the words from the advert",
+     "Send a photo instead of a CV"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What does the final sentence warn against?",
+    "odpowiedzi": [
+     "Using technology at all",
+     "Confusing speed with good judgement",
+     "Hiring too slowly",
+     "Trusting human recruiters"
+    ],
+    "poprawna": 1
+   }
+  ]
+ },
+ {
+  "id": "c1-ostatnia-mila",
+  "tytul": "The last mile problem",
+  "poziom": "C1",
+  "temat": "logistyka",
+  "tekst": "In logistics, the most expensive part of a parcel's journey is often the shortest. A package may travel hundreds of kilometres overnight in a fully loaded lorry at a cost of a few groszy per kilometre, only for the final stretch, from a local depot to the customer's door, to account for roughly half of the total delivery cost. This is what the industry calls the last mile problem.\n\nThe reasons are easy to understand. On the motorway, one vehicle carries thousands of parcels; in a residential street, a courier stops every few minutes, looks for a parking space, climbs stairs and, all too often, finds that nobody is at home. Every failed delivery means another attempt or a trip to a pick-up point, which doubles the cost without adding any value for the customer.\n\nParcel lockers tackle the problem from an unusual angle. Instead of bringing the parcel to the customer, they persuade the customer to walk a few hundred metres to collect it. A courier can then drop dozens of parcels in one place in a matter of minutes, and the customer chooses when to pick them up. In countries where lockers have become common, the number of failed deliveries has fallen dramatically, and so has the number of vans circling residential areas.\n\nThe model is not without its challenges. Lockers have to be placed where people actually walk, sized for the parcels they will receive and kept running in winter. Deciding where to put the next thousand of them is, unsurprisingly, a problem that companies increasingly hand over to data scientists.",
+  "slowniczek": [
+   [
+    "final stretch",
+    "ostatni odcinek"
+   ],
+   [
+    "depot",
+    "baza, magazyn lokalny"
+   ],
+   [
+    "to account for",
+    "stanowić (część)"
+   ],
+   [
+    "to tackle",
+    "zmierzyć się z"
+   ],
+   [
+    "to persuade",
+    "przekonać"
+   ],
+   [
+    "unsurprisingly",
+    "nic dziwnego, że"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "What is surprising about the last mile?",
+    "odpowiedzi": [
+     "It is the fastest part",
+     "It is short but accounts for about half of the cost",
+     "It is always free",
+     "It uses the biggest lorries"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "Why are failed deliveries a problem?",
+    "odpowiedzi": [
+     "They add cost without adding value",
+     "Customers like them",
+     "They are illegal",
+     "They make lorries slower"
+    ],
+    "poprawna": 0
+   },
+   {
+    "pytanie": "How do parcel lockers change the situation?",
+    "odpowiedzi": [
+     "Couriers visit every house twice",
+     "Customers walk a short distance and couriers deliver many parcels at once",
+     "Parcels are delivered by drones",
+     "Customers pay more"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "Who increasingly decides where new lockers go?",
+    "odpowiedzi": [
+     "Local authorities",
+     "Customers by voting",
+     "Data scientists",
+     "Courier drivers"
+    ],
+    "poprawna": 2
+   }
+  ]
+ },
+ {
+  "id": "c1-liczby",
+  "tytul": "Why we trust numbers too much",
+  "poziom": "C1",
+  "temat": "spoleczenstwo",
+  "tekst": "A statement accompanied by a number feels more credible than the same statement without one. 'Sales improved' sounds like an opinion; 'sales improved by 12.4 percent' sounds like a fact. Yet the second sentence may be no more reliable than the first. The decimal point suggests a precision that the underlying data rarely possesses, and it discourages the obvious questions: improved compared with what, measured how, and over which period?\n\nPsychologists have long observed that people are reluctant to challenge figures, partly because doing so seems to require expertise they lack. Numbers carry an aura of objectivity that hides the many choices behind them. Somebody decided what to count, which records to exclude as errors, how to treat missing values and which time window to present. Each choice may be perfectly defensible, but together they can produce strikingly different results from the same raw data.\n\nThis is not an argument against measurement. Organisations that ignore data tend to make worse decisions, not better ones. It is an argument for a particular kind of scepticism: one that treats a figure as the beginning of a conversation rather than the end of it. A good analyst presents a result together with its limitations, compares like with like, and is willing to say that the data cannot answer a question.\n\nIronically, admitting uncertainty tends to increase credibility in the long run. A manager who has seen an analyst say 'we don't know yet' is far more likely to believe the same analyst when they say 'we are confident'.",
+  "slowniczek": [
+   [
+    "credible",
+    "wiarygodny"
+   ],
+   [
+    "to possess",
+    "posiadać"
+   ],
+   [
+    "reluctant",
+    "niechętny"
+   ],
+   [
+    "defensible",
+    "dający się uzasadnić"
+   ],
+   [
+    "scepticism",
+    "sceptycyzm"
+   ],
+   [
+    "ironically",
+    "jak na ironię"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "What effect does a precise number have, according to the text?",
+    "odpowiedzi": [
+     "It makes a statement seem more credible",
+     "It confuses everyone",
+     "It is always correct",
+     "It makes people ask more questions"
+    ],
+    "poprawna": 0
+   },
+   {
+    "pytanie": "What hides behind a number?",
+    "odpowiedzi": [
+     "Nothing important",
+     "Many choices about what and how to count",
+     "Only calculation errors",
+     "The analyst's salary"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What kind of scepticism does the author recommend?",
+    "odpowiedzi": [
+     "Ignoring all data",
+     "Treating a figure as the start of a conversation",
+     "Trusting only one's intuition",
+     "Rejecting all decimals"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "Why does admitting uncertainty help an analyst?",
+    "odpowiedzi": [
+     "It makes reports shorter",
+     "It increases credibility over time",
+     "Managers prefer bad news",
+     "It avoids extra work"
+    ],
+    "poprawna": 1
+   }
+  ]
+ },
+ {
+  "id": "c1-wielozadaniowosc",
+  "tytul": "The myth of multitasking",
+  "poziom": "C1",
+  "temat": "codzienne",
+  "tekst": "Few skills appear in job adverts as often as the ability to multitask. Candidates are expected to juggle several projects, respond promptly to messages and still produce work of high quality. The trouble is that, for tasks requiring genuine thought, the human brain is remarkably bad at doing two things at once. What we call multitasking is usually rapid switching between tasks, and every switch has a price.\n\nWhen we move from a spreadsheet to an email and back again, part of our attention remains with the previous task for some time. Researchers refer to this as attention residue. The effect is subtle: we do not notice that we are working more slowly or making more mistakes, which is precisely why the habit is so persistent. Studies of office workers suggest that, after an interruption, it can take well over twenty minutes to return fully to the original task.\n\nThe implications for anyone doing analytical work are considerable. Writing a complex query or debugging a pipeline requires holding a great deal of information in mind at once, and a single notification can make all of it collapse. Some teams have responded by protecting blocks of focused time, during which meetings are not scheduled and messaging apps are closed. Others simply agree that a reply within a few hours is perfectly acceptable.\n\nNone of this means that responsiveness is unimportant. It means recognising that constant availability has a cost, and that the most valuable work is often produced by the person who, for a couple of hours, is deliberately hard to reach.",
+  "slowniczek": [
+   [
+    "to juggle",
+    "żonglować, godzić wiele rzeczy"
+   ],
+   [
+    "promptly",
+    "niezwłocznie"
+   ],
+   [
+    "attention residue",
+    "resztki uwagi (przy zmianie zadań)"
+   ],
+   [
+    "persistent",
+    "uporczywy, trwały"
+   ],
+   [
+    "considerable",
+    "znaczny"
+   ],
+   [
+    "deliberately",
+    "celowo"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "What is 'multitasking' usually, according to the text?",
+    "odpowiedzi": [
+     "Doing two things at the same moment",
+     "Rapid switching between tasks",
+     "Working longer hours",
+     "Delegating tasks"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "Why is the habit so persistent?",
+    "odpowiedzi": [
+     "We don't notice that we work slower",
+     "Managers reward it with money",
+     "It is easy to stop",
+     "It improves quality"
+    ],
+    "poprawna": 0
+   },
+   {
+    "pytanie": "What have some teams done?",
+    "odpowiedzi": [
+     "Banned email completely",
+     "Protected blocks of focused time",
+     "Hired more people",
+     "Stopped using queries"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What is the author's final point?",
+    "odpowiedzi": [
+     "Responsiveness doesn't matter",
+     "Being hard to reach for a while can produce the most valuable work",
+     "Meetings are always useless",
+     "Everyone should work alone"
+    ],
+    "poprawna": 1
+   }
+  ]
  }
 ]

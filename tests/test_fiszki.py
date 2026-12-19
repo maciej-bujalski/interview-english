@@ -63,3 +63,15 @@ def test_plik_slowek_w_repo_jest_poprawny():
     assert df["slowo"].is_unique
     assert df.notna().all().all()
     assert set(df["kategoria"]) <= {"SQL", "Python", "BI", "ETL", "HR", "small talk", "codzienne", "praca"}
+
+
+def test_slowek_jest_okolo_1500_i_maja_porzadne_przyklady():
+    df = wczytaj_slowka()
+    assert len(df) >= 1450
+    assert df["slowo"].str.lower().str.strip().is_unique  # bez powtórek różniących się wielkością liter
+    assert set(df["poziom"]) == {"A2", "B1", "B2"}
+    for _, w in df.iterrows():
+        assert w["slowo"] == w["slowo"].strip() and w["tlumaczenie"].strip(), w["slowo"]
+        # zdanie od wielkiej litery (wyjątek: nazwa narzędzia dbt pisana małymi)
+        assert (w["przyklad"][0].isupper() or w["przyklad"].startswith("dbt ")) and w["przyklad"].rstrip()[-1] in ".?!", w["slowo"]
+        assert len(w["przyklad"].split()) >= 3, w["slowo"]

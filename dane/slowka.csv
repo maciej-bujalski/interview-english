@@ -613,7 +613,7 @@ to binge-watch,oglądać odcinek za odcinkiem,We binge-watched the whole series.
 What are you up to?,Co porabiasz?,"Hey, what are you up to this weekend?",small talk,B1,O6
 Long time no see,Kopę lat,Long time no see! How are you?,small talk,A2,O6
 Take care,Trzymaj się,"See you, take care!",small talk,A2,O6
-Cheers,Dzięki; na zdrowie,"Cheers, mate!",small talk,A2,O6
+Cheers,Dzięki; na zdrowie,"Cheers, see you tomorrow!",small talk,A2,O6
 No worries,Nie ma sprawy,"No worries, it happens.",small talk,A2,O6
 surprised,zaskoczony,I was surprised by the results.,codzienne,A2,O7
 nervous,"zdenerwowany, stremowany",I'm a bit nervous before the interview.,codzienne,A2,O7
@@ -929,3 +929,575 @@ salary expectations,oczekiwania finansowe,What are your salary expectations?,HR,
 to relocate,przeprowadzić się (za pracą),I'm ready to relocate.,HR,B2,T10
 portfolio,portfolio,You can see my projects in my portfolio.,HR,A2,T10
 to look forward to working,nie móc się doczekać pracy,I look forward to working with you.,HR,B1,T10
+nephew,"bratanek, siostrzeniec",My nephew is starting school in September.,codzienne,A2,O1
+niece,"bratanica, siostrzenica",I bought a book for my niece's birthday.,codzienne,A2,O1
+twins,bliźnięta,"My neighbours have twins, a boy and a girl.",codzienne,A2,O1
+stepfather,ojczym,My stepfather taught me how to ride a bike.,codzienne,B1,O1
+in-laws,teściowie,We spend Christmas with my in-laws this year.,codzienne,B1,O1
+elderly,"starszy, w podeszłym wieku",She helps her elderly neighbour with shopping.,codzienne,B1,O1
+teenager,nastolatek,"As a teenager, I wanted to be a pilot.",codzienne,A2,O1
+childhood,dzieciństwo,I spent my childhood in a small village.,codzienne,A2,O1
+blonde,blond,She has long blonde hair and blue eyes.,codzienne,A2,O1
+bald,łysy,My uncle went bald when he was thirty.,codzienne,A2,O1
+good-looking,"przystojny, ładny",He is a good-looking man in his forties.,codzienne,A2,O1
+overweight,z nadwagą,The doctor said I was a bit overweight.,codzienne,B1,O1
+freckles,piegi,The little girl has red hair and freckles.,codzienne,B1,O1
+cheerful,"pogodny, radosny",Our receptionist is always cheerful in the morning.,codzienne,A2,O1
+polite,uprzejmy,Please be polite when you talk to customers.,codzienne,A2,O1
+rude,niegrzeczny,It's rude to look at your phone during a conversation.,codzienne,A2,O1
+selfish,samolubny,It was selfish of him to take the last piece of cake.,codzienne,B1,O1
+sensitive,wrażliwy,"He is very sensitive, so be careful with criticism.",codzienne,B1,O1
+sensible,rozsądny,Saving some money every month is a sensible idea.,codzienne,B1,O1
+modest,skromny,She is very modest about her achievements.,codzienne,B1,O1
+reserved,"powściągliwy, zamknięty w sobie","He seems reserved at first, but he is very kind.",codzienne,B2,O1
+open-minded,otwarty na nowe,My manager is open-minded and listens to new ideas.,codzienne,B1,O1
+trustworthy,godny zaufania,We need a trustworthy person to manage the budget.,codzienne,B2,O1
+to rely on,polegać na,You can always rely on Anna when things go wrong.,codzienne,B1,O1
+to have a lot in common,mieć wiele wspólnego,My best friend and I have a lot in common.,codzienne,B1,O1
+to fall out with,pokłócić się z,I fell out with my brother about money.,codzienne,B2,O1
+semi-detached house,bliźniak,We live in a semi-detached house with a small garden.,codzienne,B1,O2
+block of flats,blok mieszkalny,I grew up in a block of flats on the tenth floor.,codzienne,A2,O2
+studio flat,kawalerka,A studio flat in the city centre is very expensive.,codzienne,B1,O2
+spare room,wolny pokój,We use the spare room as a home office.,codzienne,B1,O2
+hallway,"przedpokój, korytarz",Please leave your shoes in the hallway.,codzienne,A2,O2
+wardrobe,szafa,There is no space left in my wardrobe.,codzienne,A2,O2
+shelf,półka,"Put the books back on the shelf, please.",codzienne,A2,O2
+cupboard,szafka kuchenna,The cups are in the cupboard above the sink.,codzienne,A2,O2
+sink,zlew,The sink is full of dirty dishes again.,codzienne,A2,O2
+dishwasher,zmywarka,Can you empty the dishwasher before dinner?,codzienne,A2,O2
+microwave,mikrofalówka,I usually heat my lunch in the microwave.,codzienne,A2,O2
+oven,piekarnik,Bake the cake in the oven for forty minutes.,codzienne,A2,O2
+duvet,kołdra,I need a warmer duvet for the winter.,codzienne,B1,O2
+curtains,zasłony,"Close the curtains, the sun is too strong.",codzienne,A2,O2
+doorbell,dzwonek do drzwi,The doorbell rang while I was in the shower.,codzienne,A2,O2
+to water the plants,podlewać kwiaty,Could you water the plants while I'm away?,codzienne,A2,O2
+to make the bed,ścielić łóżko,My kids never make their beds in the morning.,codzienne,A2,O2
+to take out the rubbish,wynosić śmieci,It's your turn to take out the rubbish.,codzienne,A2,O2
+to hoover,odkurzać,I hoover the whole flat every Saturday.,codzienne,B1,O2
+mess,bałagan,"Sorry about the mess, we've just moved in.",codzienne,A2,O2
+to leak,przeciekać,The roof leaks every time it rains.,codzienne,B1,O2
+plumber,hydraulik,We called a plumber to fix the boiler.,codzienne,B1,O2
+utility bills,rachunki za media,Utility bills are included in the rent.,codzienne,B1,O2
+deposit,kaucja,The landlord kept part of our deposit.,codzienne,B1,O2
+housemate,współlokator,My housemate always leaves the lights on.,codzienne,B1,O2
+to settle in,zadomowić się,It took us a few weeks to settle in.,codzienne,B2,O2
+loaf of bread,bochenek chleba,Could you buy a loaf of bread on your way home?,codzienne,A2,O3
+dairy products,nabiał,I try not to eat too many dairy products.,codzienne,B1,O3
+frozen food,mrożonki,Frozen food is in the last aisle.,codzienne,A2,O3
+aisle,alejka (w sklepie),"Excuse me, which aisle is the rice in?",codzienne,B1,O3
+trolley,wózek sklepowy,The trolley was too heavy to push.,codzienne,A2,O3
+self-checkout,kasa samoobsługowa,I always use the self-checkout to save time.,codzienne,B1,O3
+loyalty card,karta lojalnościowa,Do you have a loyalty card with us?,codzienne,B1,O3
+best before date,data ważności,Check the best before date on the milk.,codzienne,B1,O3
+ingredients,składniki,What are the ingredients of this sauce?,codzienne,A2,O3
+recipe,przepis,I found a great recipe for pumpkin soup.,codzienne,A2,O3
+to boil,gotować (w wodzie),Boil the pasta for ten minutes.,codzienne,A2,O3
+to fry,smażyć,My dad fries eggs every Sunday morning.,codzienne,A2,O3
+to roast,"piec (mięso, warzywa)",We roasted a chicken with potatoes.,codzienne,B1,O3
+raw,surowy,Don't eat raw chicken.,codzienne,A2,O3
+well done,dobrze wysmażony,"I'd like my steak well done, please.",codzienne,B1,O3
+overcooked,"rozgotowany, przypalony",The rice was overcooked and sticky.,codzienne,B1,O3
+waiter,kelner,The waiter brought us the wrong dishes.,codzienne,A2,O3
+to share a dish,podzielić się daniem,Shall we share a dessert?,codzienne,A2,O3
+to split the bill,podzielić rachunek,"Let's split the bill, it's easier.",codzienne,B1,O3
+service charge,opłata za obsługę,A ten percent service charge is added to the bill.,codzienne,B1,O3
+to be full,być najedzonym,"No dessert for me, thanks, I'm full.",codzienne,A2,O3
+to complain about,"narzekać na, reklamować",We complained about the cold soup.,codzienne,B1,O3
+second-hand,używany,I bought a second-hand bike online.,codzienne,B1,O3
+to exchange,wymienić (towar),Can I exchange this shirt for a bigger size?,codzienne,A2,O3
+price tag,metka z ceną,There is no price tag on this jacket.,codzienne,B1,O3
+special offer,promocja,These biscuits are on special offer this week.,codzienne,B1,O3
+departure,"odlot, odjazd",The departure board shows a delay of two hours.,codzienne,A2,O4
+arrival,"przylot, przyjazd",What is the arrival time in London?,codzienne,A2,O4
+hand luggage,bagaż podręczny,You can only take one piece of hand luggage.,codzienne,A2,O4
+excess baggage,nadbagaż,I had to pay forty euros for excess baggage.,codzienne,B1,O4
+to cancel a flight,odwołać lot,They cancelled our flight because of the storm.,codzienne,A2,O4
+connecting flight,lot przesiadkowy,I almost missed my connecting flight in Frankfurt.,codzienne,B1,O4
+window seat,miejsce przy oknie,"Could I have a window seat, please?",codzienne,A2,O4
+aisle seat,miejsce przy przejściu,I prefer an aisle seat on long flights.,codzienne,B1,O4
+customs,odprawa celna,We waited an hour at customs.,codzienne,B1,O4
+travel insurance,ubezpieczenie podróżne,Don't forget to buy travel insurance.,codzienne,B1,O4
+accommodation,zakwaterowanie,The price includes flights and accommodation.,codzienne,B1,O4
+hostel,"schronisko, hostel",We stayed in a cheap hostel near the station.,codzienne,A2,O4
+fully booked,brak wolnych miejsc,"Sorry, the hotel is fully booked this weekend.",codzienne,B1,O4
+sea view,widok na morze,Our room had a beautiful sea view.,codzienne,A2,O4
+guided tour,wycieczka z przewodnikiem,We took a guided tour of the old town.,codzienne,B1,O4
+to explore,"zwiedzać, odkrywać",We spent the day exploring the city on foot.,codzienne,B1,O4
+off the beaten track,z dala od utartych szlaków,We like places off the beaten track.,codzienne,B2,O4
+round trip,podróż w obie strony,The round trip takes about six hours.,codzienne,B1,O4
+to give someone a lift,podwieźć kogoś,Can you give me a lift to the station?,codzienne,B1,O4
+roundabout,rondo,Take the second exit at the roundabout.,codzienne,B1,O4
+traffic lights,światła drogowe,Turn right at the traffic lights.,codzienne,A2,O4
+pedestrian crossing,przejście dla pieszych,Cross the street at the pedestrian crossing.,codzienne,B1,O4
+petrol station,stacja benzynowa,We stopped at a petrol station to buy coffee.,codzienne,A2,O4
+to run late,spóźniać się,"Sorry, I'm running late, the bus didn't come.",codzienne,B1,O4
+to be stuck,utknąć,We were stuck in traffic for an hour.,codzienne,B1,O4
+destination,cel podróży,Our final destination is Lisbon.,codzienne,B1,O4
+to sneeze,kichać,"I can't stop sneezing, I think I'm allergic to cats.",codzienne,A2,O5
+runny nose,katar,I have a runny nose and a sore throat.,codzienne,A2,O5
+stomach ache,ból brzucha,He had a stomach ache after the party.,codzienne,A2,O5
+dizzy,mający zawroty głowy,I felt dizzy and had to sit down.,codzienne,B1,O5
+to faint,zemdleć,She fainted because of the heat.,codzienne,B1,O5
+rash,wysypka,The cream gave me a red rash.,codzienne,B1,O5
+to swell,puchnąć,My ankle swelled after the fall.,codzienne,B1,O5
+bruise,siniak,I've got a big bruise on my knee.,codzienne,B1,O5
+to sprain an ankle,skręcić kostkę,I sprained my ankle playing football.,codzienne,B1,O5
+plaster,plaster,Put a plaster on that cut.,codzienne,A2,O5
+check-up,badanie kontrolne,I go for a check-up once a year.,codzienne,B1,O5
+GP,lekarz rodzinny,You should make an appointment with your GP.,codzienne,B1,O5
+waiting room,poczekalnia,The waiting room was full of people.,codzienne,A2,O5
+to get vaccinated,zaszczepić się,I got vaccinated against flu in October.,codzienne,B1,O5
+side effects,skutki uboczne,This medicine has no serious side effects.,codzienne,B1,O5
+pill,tabletka,Take one pill twice a day after meals.,codzienne,A2,O5
+to be in good shape,być w dobrej formie,My grandmother is still in good shape.,codzienne,B1,O5
+to do sport,uprawiać sport,I try to do sport at least twice a week.,codzienne,A2,O5
+muscles,mięśnie,My muscles hurt after yesterday's training.,codzienne,A2,O5
+to warm up,rozgrzewać się,Always warm up before you run.,codzienne,A2,O5
+balanced diet,zbilansowana dieta,A balanced diet is important when you work long hours.,codzienne,B1,O5
+to give up smoking,rzucić palenie,My dad gave up smoking ten years ago.,codzienne,B1,O5
+anxiety,"lęk, niepokój",Many people suffer from anxiety before exams.,codzienne,B2,O5
+to cope with,radzić sobie z,Exercise helps me cope with stress.,codzienne,B2,O5
+exhausted,wyczerpany,I was exhausted after the night shift.,codzienne,B1,O5
+to take a break,zrobić przerwę,Take a break every hour and look away from the screen.,codzienne,A2,O5
+gig,koncert (mały),We went to a great gig on Friday night.,small talk,B1,O6
+to be a big fan of,być wielkim fanem,I'm a big fan of detective stories.,small talk,A2,O6
+to take up,zacząć (hobby),I took up yoga last year.,small talk,B1,O6
+to go for a walk,iść na spacer,We usually go for a walk after dinner.,small talk,A2,O6
+cosy,przytulny,We found a cosy café near the river.,small talk,B1,O6
+to stay in,zostać w domu,"I'm tired, let's stay in tonight.",small talk,A2,O6
+to eat out,jeść na mieście,We eat out about once a week.,small talk,A2,O6
+to have a barbecue,zrobić grilla,"We're having a barbecue on Saturday, do you want to come?",small talk,A2,O6
+long weekend,długi weekend,Are you going anywhere for the long weekend?,small talk,A2,O6
+How was your weekend?,Jak minął weekend?,How was your weekend? Did you do anything nice?,small talk,A2,O6
+Not much,Nic specjalnego,"Not much, I just stayed at home and relaxed.",small talk,A2,O6
+Same here,"Ja też, u mnie tak samo","I'm exhausted. Same here, it's been a long week.",small talk,A2,O6
+Fair enough,"Racja, w porządku",You prefer tea? Fair enough.,small talk,B1,O6
+I know what you mean,"Wiem, o co ci chodzi","I know what you mean, mornings are hard for me too.",small talk,A2,O6
+That's a shame,Szkoda,You missed the concert? That's a shame.,small talk,A2,O6
+Lucky you!,Szczęściarz!,You're going to Spain? Lucky you!,small talk,A2,O6
+No way!,Niemożliwe!,No way! You met him at the airport?,small talk,A2,O6
+By the sound of it,"Z tego, co mówisz","By the sound of it, you had a great time.",small talk,B2,O6
+to catch up over coffee,nadrobić zaległości przy kawie,Let's catch up over coffee next week.,small talk,B1,O6
+to be up for something,mieć ochotę na coś,Are you up for a walk after work?,small talk,B1,O6
+nightlife,życie nocne,The city has great nightlife.,small talk,B1,O6
+to be fond of,lubić,I'm very fond of old films.,small talk,B1,O6
+to go sightseeing,zwiedzać,We went sightseeing in Kraków.,small talk,A2,O6
+outdoors,na świeżym powietrzu,I like spending time outdoors.,small talk,B1,O6
+to chill out,"wyluzować, odpocząć",I just want to chill out this weekend.,small talk,B1,O6
+small talk,rozmowa o niczym,I'm not very good at small talk.,small talk,B1,O6
+furthermore,ponadto,"The tool is cheap. Furthermore, it's easy to use.",codzienne,B2,O7
+nevertheless,niemniej jednak,"It was raining. Nevertheless, we went for a walk.",codzienne,B2,O7
+in spite of,pomimo,"In spite of the delay, we finished on time.",codzienne,B1,O7
+as long as,"o ile, pod warunkiem że",You can borrow my car as long as you drive carefully.,codzienne,B1,O7
+even though,mimo że,"Even though I was tired, I finished the report.",codzienne,B1,O7
+while,podczas gdy (kontrast),"While I like cities, my wife prefers the countryside.",codzienne,B1,O7
+consequently,w rezultacie,"The server failed and, consequently, the report was late.",codzienne,B2,O7
+in fact,"w rzeczywistości, właściwie","I thought it was hard, but in fact it was easy.",codzienne,B1,O7
+as well as,jak również,She speaks German as well as English.,codzienne,B1,O7
+first of all,"przede wszystkim, po pierwsze","First of all, thank you for coming.",codzienne,A2,O7
+finally,"w końcu, na koniec","Finally, I'd like to thank my team.",codzienne,A2,O7
+I'm convinced that,"jestem przekonany, że",I'm convinced that this is the right decision.,codzienne,B2,O7
+I doubt it,wątpię,Will he come on time? I doubt it.,codzienne,B1,O7
+I couldn't agree more,całkowicie się zgadzam,"I couldn't agree more, we need more testing.",codzienne,B1,O7
+That's not how I see it,Ja to widzę inaczej,"That's not how I see it, to be honest.",codzienne,B2,O7
+fair point,słuszna uwaga,"Fair point, I didn't think about the cost.",codzienne,B1,O7
+jealous,zazdrosny,He was jealous of his brother's success.,codzienne,B1,O7
+lonely,samotny,She felt lonely after moving to a new city.,codzienne,A2,O7
+embarrassed,zawstydzony,I was embarrassed when I forgot his name.,codzienne,B1,O7
+confused,zdezorientowany,"I'm confused, which version is the final one?",codzienne,A2,O7
+furious,wściekły,The client was furious about the delay.,codzienne,B1,O7
+delighted,zachwycony,We're delighted to welcome you to the team.,codzienne,B1,O7
+anxious,zaniepokojony,I always feel anxious before presentations.,codzienne,B1,O7
+fed up with,mający dość,I'm fed up with this slow computer.,codzienne,B1,O7
+to look on the bright side,patrzeć na dobre strony,"Look on the bright side, at least we learned something.",codzienne,B2,O7
+to keep calm,zachować spokój,Try to keep calm and explain the problem.,codzienne,B1,O7
+to get a pay rise,dostać podwyżkę,I got a pay rise after my performance review.,praca,B1,O8
+job security,stabilność zatrudnienia,Job security is more important to me than a high salary.,praca,B1,O8
+career prospects,perspektywy kariery,The company offers good career prospects.,praca,B2,O8
+fixed-term contract,umowa na czas określony,I started on a fixed-term contract for one year.,praca,B2,O8
+permanent contract,umowa na czas nieokreślony,"After probation, I got a permanent contract.",praca,B1,O8
+freelancer,wolny strzelec,She works as a freelancer for several clients.,praca,B1,O8
+self-employed,samozatrudniony,My brother has been self-employed for five years.,praca,B1,O8
+shift,zmiana (w pracy),He works the night shift at the warehouse.,praca,A2,O8
+to be on leave,być na urlopie,Marta is on leave until Monday.,praca,B1,O8
+maternity leave,urlop macierzyński,She is coming back from maternity leave in May.,praca,B1,O8
+redundancy,zwolnienie (redukcja etatu),Twenty people lost their jobs through redundancy.,praca,B2,O8
+to make someone redundant,zwolnić kogoś (redukcja),He was made redundant when the factory closed.,praca,B2,O8
+headquarters,siedziba główna,Our headquarters are in Kraków.,praca,B1,O8
+regional office,biuro regionalne,I work in the regional office in Gdańsk.,praca,B1,O8
+open-plan office,biuro typu open space,It's hard to focus in an open-plan office.,praca,B1,O8
+dress code,zasady ubioru,There is no strict dress code in our company.,praca,B1,O8
+career break,przerwa w karierze,She took a career break to travel.,praca,B2,O8
+to gain experience,zdobywać doświadczenie,I want to gain experience in data engineering.,praca,B1,O8
+to work your way up,piąć się po szczeblach kariery,He worked his way up from intern to director.,praca,B2,O8
+intern,stażysta,We have two interns in our team this summer.,praca,B1,O8
+internship,staż,I did a three-month internship at a bank.,praca,B1,O8
+job title,nazwa stanowiska,What is your current job title?,praca,B1,O8
+to step down,ustąpić ze stanowiska,The CEO stepped down after ten years.,praca,B2,O8
+colleague from another team,kolega z innego zespołu,I asked a colleague from another team for help.,praca,A2,O8
+to commute to work,dojeżdżać do pracy,I commute to work by train.,praca,A2,O8
+job satisfaction,satysfakcja z pracy,Job satisfaction matters more than money to me.,praca,B1,O8
+current account,rachunek bieżący,I opened a current account at a new bank.,codzienne,B1,O9
+savings account,konto oszczędnościowe,I move part of my salary to a savings account.,codzienne,B1,O9
+bank statement,wyciąg bankowy,Check your bank statement every month.,codzienne,B1,O9
+PIN number,numer PIN,Never tell anyone your PIN number.,codzienne,A2,O9
+overdraft,debet,I'm in my overdraft until payday.,codzienne,B2,O9
+to be in debt,mieć długi,Many students are in debt after university.,codzienne,B1,O9
+to pay off,spłacić,We paid off our car loan last year.,codzienne,B1,O9
+to lend money,pożyczać komuś pieniądze,Could you lend me fifty złoty until Friday?,codzienne,A2,O9
+instalment,rata,I'm paying for the laptop in twelve instalments.,codzienne,B1,O9
+down payment,"wkład własny, zaliczka",We need a twenty percent down payment for the flat.,codzienne,B2,O9
+to set aside,odkładać (pieniądze),I set aside some money every month for holidays.,codzienne,B1,O9
+emergency fund,poduszka finansowa,Experts recommend an emergency fund of six months' expenses.,codzienne,B2,O9
+financial advisor,doradca finansowy,We talked to a financial advisor about our pension.,codzienne,B2,O9
+stock market,giełda,The stock market fell sharply yesterday.,codzienne,B1,O9
+shares,akcje,She owns shares in a technology company.,codzienne,B1,O9
+to cut costs,ciąć koszty,The company needs to cut costs this year.,codzienne,B1,O9
+to make ends meet,wiązać koniec z końcem,It's hard to make ends meet on one salary.,codzienne,B2,O9
+well-off,zamożny,"They are quite well-off, they have two houses.",codzienne,B2,O9
+cash back,zwrot części kwoty,This card gives you two percent cash back.,codzienne,B1,O9
+contactless payment,płatność zbliżeniowa,Contactless payment is very popular in Poland.,codzienne,B1,O9
+to top up,doładować,I need to top up my phone.,codzienne,B1,O9
+VAT invoice,faktura VAT,Can I get a VAT invoice for this order?,codzienne,B1,O9
+tax return,zeznanie podatkowe,I have to send my tax return by the end of April.,codzienne,B1,O9
+hidden fees,ukryte opłaty,"Read the contract carefully, there may be hidden fees.",codzienne,B1,O9
+value for money,stosunek jakości do ceny,This phone is good value for money.,codzienne,B1,O9
+to go over budget,przekroczyć budżet,The project went over budget by ten percent.,codzienne,B2,O9
+to stand by,"wspierać, dotrzymać",I stand by my decision.,codzienne,B2,O10
+to bring forward,przesunąć na wcześniej,Can we bring the meeting forward to ten?,codzienne,B2,O10
+to come across,natknąć się na,I came across an interesting article about dbt.,codzienne,B1,O10
+to drop off,"podrzucić, zostawić",I'll drop off the parcel on my way to work.,codzienne,A2,O10
+to end up,skończyć (gdzieś),We ended up working until midnight.,codzienne,B1,O10
+to get across,przekazać (myśl),It's hard to get your idea across in a foreign language.,codzienne,B2,O10
+to hold on,poczekać chwilę,"Hold on, I'll check the numbers.",codzienne,A2,O10
+to keep up with,nadążać za,It's hard to keep up with all the new tools.,codzienne,B1,O10
+to leave out,pominąć,Don't leave out the most important result.,codzienne,B1,O10
+to let down,zawieść,I don't want to let my team down.,codzienne,B1,O10
+to look back on,wspominać,I look back on my first job with a smile.,codzienne,B2,O10
+to pick up,odebrać; nauczyć się,I picked up some Spanish on holiday.,codzienne,A2,O10
+to put up with,"znosić, tolerować",I can't put up with this noise any more.,codzienne,B2,O10
+to rule out,wykluczyć,We can't rule out a problem with the data.,codzienne,B2,O10
+to run through,"przejrzeć, omówić",Let's run through the agenda.,codzienne,B1,O10
+to point to,wskazywać na,The data points to a problem with the supplier.,codzienne,B2,O10
+to take on,podjąć się,I'd like to take on more responsibility.,codzienne,B1,O10
+to talk over,przedyskutować,Let's talk it over tomorrow.,codzienne,B1,O10
+to think over,przemyśleć,I need some time to think it over.,codzienne,B1,O10
+to turn out,okazać się,It turned out that the file was empty.,codzienne,B1,O10
+to wrap up,zakończyć,"Let's wrap up the meeting, we're out of time.",codzienne,B1,O10
+to write down,zapisać,Write down your password somewhere safe.,codzienne,A2,O10
+to cheer up,"pocieszyć, rozweselić","Cheer up, it's not the end of the world.",codzienne,A2,O10
+to calm down,uspokoić się,Calm down and tell me what happened.,codzienne,A2,O10
+to slow down,zwolnić,Could you slow down a bit? You're speaking too fast.,codzienne,A2,O10
+to speed up,przyspieszyć,We need to speed up the data load.,codzienne,B1,O10
+browser,przeglądarka,Open the link in a different browser.,codzienne,A2,O11
+search engine,wyszukiwarka,Most people use a search engine every day.,codzienne,B1,O11
+to bookmark,dodać do zakładek,I bookmarked this page for later.,codzienne,B1,O11
+cookies,ciasteczka (pliki cookie),The website asks you to accept cookies.,codzienne,B1,O11
+to subscribe,subskrybować,I subscribed to a podcast about data.,codzienne,B1,O11
+to unsubscribe,wypisać się,I unsubscribed from all newsletters.,codzienne,B1,O11
+to stream,odtwarzać strumieniowo,We streamed the match on a laptop.,codzienne,B1,O11
+storage space,miejsce na dysku,My phone is running out of storage space.,codzienne,B1,O11
+screenshot,zrzut ekranu,Send me a screenshot of the error.,codzienne,A2,O11
+to scroll,przewijać,I scrolled through the news on the bus.,codzienne,A2,O11
+to swipe,przesunąć palcem,Swipe left to delete the message.,codzienne,B1,O11
+touchscreen,ekran dotykowy,The touchscreen doesn't react when it's cold.,codzienne,A2,O11
+charger,ładowarka,Have you got a phone charger?,codzienne,A2,O11
+to be offline,być offline,The website was offline for two hours.,codzienne,A2,O11
+signal,zasięg,There's no signal in the basement.,codzienne,A2,O11
+data breach,wyciek danych,The data breach affected thousands of customers.,codzienne,B2,O11
+hacker,haker,Hackers stole the customers' passwords.,codzienne,B1,O11
+phishing,"phishing, wyłudzanie danych","Be careful, this email looks like phishing.",codzienne,B2,O11
+to encrypt,szyfrować,All files are encrypted before upload.,codzienne,B2,O11
+firewall,zapora sieciowa,The firewall blocked the connection.,codzienne,B2,O11
+user-friendly,łatwy w obsłudze,The new app is very user-friendly.,codzienne,B1,O11
+to go viral,stać się viralem,The video went viral in one day.,codzienne,B1,O11
+follower,obserwujący,She has ten thousand followers.,codzienne,A2,O11
+to post,publikować,He posts photos of his food every day.,codzienne,A2,O11
+comment,komentarz,Read the comments before you buy the product.,codzienne,A2,O11
+journalist,dziennikarz,The journalist checked all the facts.,codzienne,B1,O11
+global warming,globalne ocieplenie,Global warming causes more extreme weather.,codzienne,B1,O12
+carbon footprint,ślad węglowy,Flying increases your carbon footprint.,codzienne,B2,O12
+fossil fuels,paliwa kopalne,We still depend on fossil fuels.,codzienne,B2,O12
+solar panels,panele słoneczne,We put solar panels on our roof.,codzienne,B1,O12
+wind farm,farma wiatrowa,A new wind farm was built near the coast.,codzienne,B1,O12
+endangered species,zagrożone gatunki,The panda is an endangered species.,codzienne,B1,O12
+to cut down trees,wycinać drzewa,They cut down trees to build a road.,codzienne,B1,O12
+air quality,jakość powietrza,Air quality in winter is very poor here.,codzienne,B1,O12
+smog,smog,Smog is a big problem in Polish cities in winter.,codzienne,B1,O12
+reusable,wielokrotnego użytku,I always take a reusable bag to the shop.,codzienne,B1,O12
+to waste energy,marnować energię,"Turn off the lights, don't waste energy.",codzienne,A2,O12
+urban,miejski,Urban areas are growing quickly.,codzienne,B2,O12
+rural,wiejski,Many young people leave rural areas.,codzienne,B2,O12
+infrastructure,infrastruktura,The city invested in new infrastructure.,codzienne,B2,O12
+affordable housing,tanie mieszkania,There isn't enough affordable housing for young people.,codzienne,B2,O12
+homelessness,bezdomność,The charity helps people affected by homelessness.,codzienne,B2,O12
+to volunteer,pracować jako wolontariusz,I volunteer at an animal shelter.,codzienne,B1,O12
+charity,organizacja charytatywna,We gave money to a local charity.,codzienne,B1,O12
+inequality,nierówność,Income inequality is growing in many countries.,codzienne,B2,O12
+immigration,imigracja,Immigration is a hot topic in the election.,codzienne,B2,O12
+to raise awareness,zwiększać świadomość,The campaign raises awareness of mental health.,codzienne,B2,O12
+public opinion,opinia publiczna,Public opinion changed quickly after the scandal.,codzienne,B2,O12
+to ban,zakazać,The city banned old diesel cars from the centre.,codzienne,B1,O12
+fine,"grzywna, mandat",I got a fine for parking in the wrong place.,codzienne,A2,O12
+local authorities,władze lokalne,The local authorities promised a new park.,codzienne,B2,O12
+to benefit from,korzystać na,Everyone benefits from cleaner air.,codzienne,B1,O12
+table,tabela,The orders table has ten million rows.,SQL,A2,T1
+composite key,klucz złożony,We use a composite key of order ID and line number.,SQL,B2,T1
+surrogate key,klucz zastępczy,The surrogate key is just a number generated by the database.,SQL,B2,T1
+natural key,klucz naturalny,The tax number is a natural key for companies.,SQL,B2,T1
+normalisation,normalizacja,Normalisation removes repeated data from tables.,SQL,B2,T1
+denormalised,zdenormalizowany,Reporting tables are often denormalised for speed.,SQL,B2,T1
+one-to-many relationship,relacja jeden do wielu,There is a one-to-many relationship between customers and orders.,SQL,B1,T1
+lookup table,tabela słownikowa,The lookup table maps country codes to names.,SQL,B1,T1
+star schema,schemat gwiazdy,Our sales model uses a star schema.,SQL,B2,T1
+granularity,ziarnistość,The granularity of this table is one row per order line.,SQL,B2,T1
+timestamp,znacznik czasu,Every event has a timestamp in UTC.,SQL,B1,T1
+to truncate,wyczyścić (tabelę),We truncate the staging table before each load.,SQL,B2,T1
+transaction,transakcja,The transaction was rolled back after the error.,SQL,B1,T1
+to roll back,wycofać (zmiany),"If something fails, the database rolls back the changes.",SQL,B2,T1
+default value,wartość domyślna,The default value for status is 'new'.,SQL,B1,T1
+to rename a column,zmienić nazwę kolumny,We renamed the column to make it clearer.,SQL,A2,T1
+to add a column,dodać kolumnę,I added a column for the delivery date.,SQL,A2,T1
+case-sensitive,rozróżniający wielkość liter,Passwords are case-sensitive.,SQL,B1,T1
+character set,kodowanie znaków,Use a character set that supports Polish letters.,SQL,B2,T1
+data volume,wolumen danych,The data volume grows by ten percent a month.,SQL,B1,T1
+to archive,archiwizować,Old orders are archived after five years.,SQL,B1,T1
+read-only,tylko do odczytu,Analysts have read-only access to production.,SQL,B1,T1
+permissions,uprawnienia,You don't have permissions to edit this table.,SQL,B1,T1
+admin,administrator,Ask the admin to create an account for you.,SQL,A2,T1
+database engine,silnik bazy danych,DuckDB is a fast database engine for analytics.,SQL,B2,T1
+in-memory,w pamięci,"The query runs in-memory, so it's very fast.",SQL,B2,T1
+WHERE clause,klauzula WHERE,Add a WHERE clause to filter last year's orders.,SQL,B1,T2
+HAVING clause,klauzula HAVING,Use a HAVING clause to filter groups after aggregation.,SQL,B2,T2
+ORDER BY,sortowanie (ORDER BY),Use ORDER BY to show the newest orders first.,SQL,A2,T2
+ascending,rosnąco,Sort the list in ascending order.,SQL,B1,T2
+descending,malejąco,Sort customers by revenue in descending order.,SQL,B1,T2
+RIGHT JOIN,złączenie prawostronne,A RIGHT JOIN keeps all rows from the second table.,SQL,B1,T2
+FULL OUTER JOIN,pełne złączenie zewnętrzne,A FULL OUTER JOIN keeps rows from both tables.,SQL,B2,T2
+CROSS JOIN,iloczyn kartezjański,"Be careful, a CROSS JOIN can create millions of rows.",SQL,B2,T2
+self-join,złączenie tabeli z samą sobą,We used a self-join to find each employee's manager.,SQL,B2,T2
+to union,łączyć wyniki (UNION),We union data from two systems into one table.,SQL,B2,T2
+CASE WHEN,wyrażenie warunkowe,Use CASE WHEN to group orders into size bands.,SQL,B1,T2
+COALESCE,pierwsza niepusta wartość,COALESCE replaces NULL with a default value.,SQL,B2,T2
+LIMIT,ograniczenie liczby wierszy,Add LIMIT 100 while you test the query.,SQL,A2,T2
+to group,grupować,Group the sales by month.,SQL,A2,T2
+LAG and LEAD,poprzednia i następna wartość,LAG and LEAD compare each row with the previous one.,SQL,B2,T2
+moving average,średnia krocząca,A seven-day moving average smooths the daily noise.,SQL,B2,T2
+cumulative,skumulowany,The chart shows cumulative revenue since January.,SQL,B2,T2
+to deduplicate,usunąć duplikaty,We deduplicate events by ID and timestamp.,SQL,B2,T2
+date function,funkcja daty,Use a date function to get the first day of the month.,SQL,B1,T2
+to round,zaokrąglić,Round the result to two decimal places.,SQL,A2,T2
+string function,funkcja tekstowa,A string function removes spaces from names.,SQL,B1,T2
+query time,czas wykonania zapytania,The query time dropped from ten minutes to ten seconds.,SQL,B1,T2
+to slow down a query,spowalniać zapytanie,Too many joins slow down the query.,SQL,B1,T2
+temporary table,tabela tymczasowa,I saved the partial result in a temporary table.,SQL,B1,T2
+syntax error,błąd składni,There's a syntax error near the comma.,SQL,B1,T2
+to comment out,zakomentować,Comment out the last line and run it again.,SQL,B1,T2
+for loop,pętla for,The for loop goes through every file in the folder.,Python,A2,T3
+if statement,instrukcja warunkowa,Add an if statement to skip empty rows.,Python,A2,T3
+indentation,wcięcie,Python uses indentation instead of brackets.,Python,B1,T3
+tuple,krotka,A tuple can't be changed after it's created.,Python,B1,T3
+set,zbiór,Convert the list to a set to remove duplicates.,Python,B1,T3
+boolean,wartość logiczna,"The function returns a boolean, true or false.",Python,B1,T3
+float,liczba zmiennoprzecinkowa,Prices are stored as floats.,Python,B1,T3
+to iterate,iterować,We iterate over all rows in the file.,Python,B2,T3
+list comprehension,wyrażenie listowe,A list comprehension makes this code shorter.,Python,B2,T3
+lambda,funkcja anonimowa,Sort the list with a lambda function.,Python,B2,T3
+decorator,dekorator,The cache decorator stores results in memory.,Python,B2,T3
+type hints,adnotacje typów,Type hints make the code easier to read.,Python,B2,T3
+linter,linter,The linter found an unused import.,Python,B2,T3
+to format code,formatować kod,We format the code automatically before each commit.,Python,B1,T3
+docstring,opis funkcji (docstring),Write a short docstring for every public function.,Python,B2,T3
+test case,przypadek testowy,Add a test case for an empty file.,Python,B1,T3
+to pass,przejść (test),All tests pass on my machine.,Python,A2,T3
+to fail,"nie przejść, zawieść",Two tests failed after the update.,Python,A2,T3
+edge case,przypadek brzegowy,We forgot the edge case when the list is empty.,Python,B2,T3
+stack trace,ślad stosu,The stack trace shows where the error happened.,Python,B2,T3
+to log,logować,Log every failed request with its ID.,Python,B1,T3
+command line,wiersz poleceń,Run the script from the command line.,Python,B1,T3
+path,ścieżka,The file path is wrong.,Python,A2,T3
+to read a file,wczytać plik,The script reads a CSV file every morning.,Python,A2,T3
+to write to a file,zapisać do pliku,We write the results to a Parquet file.,Python,A2,T3
+open source,otwarte oprogramowanie,Pandas is an open source library.,Python,B1,T3
+outlier detection,wykrywanie wartości odstających,Outlier detection found three strange orders.,Python,B2,T4
+quartile,kwartyl,Half of the values are between the first and third quartile.,Python,B2,T4
+percentile,percentyl,The 95th percentile of delivery time is three days.,Python,B2,T4
+interquartile range,rozstęp międzykwartylowy,We used the interquartile range to find outliers.,Python,B2,T4
+mode,dominanta,The mode is the most common value.,Python,B1,T4
+histogram,histogram,The histogram shows the distribution of order values.,Python,B1,T4
+scatter plot,wykres punktowy,A scatter plot shows the link between price and sales.,Python,B1,T4
+box plot,wykres pudełkowy,The box plot shows outliers as dots.,Python,B2,T4
+weighted average,średnia ważona,We calculated a weighted average by number of orders.,Python,B2,T4
+population mean,średnia w populacji,We estimate the population mean from the sample.,Python,B2,T4
+sample size,wielkość próby,The sample size was too small for strong conclusions.,Python,B2,T4
+random sample,próba losowa,We took a random sample of a thousand customers.,Python,B1,T4
+null hypothesis,hipoteza zerowa,We could not reject the null hypothesis.,Python,B2,T4
+statistically significant,istotny statystycznie,The difference is statistically significant.,Python,B2,T4
+margin of error,margines błędu,The margin of error is two percentage points.,Python,B2,T4
+percentage point,punkt procentowy,Conversion grew by one percentage point.,Python,B2,T4
+to normalise,normalizować,We normalised the values to a scale from zero to one.,Python,B2,T4
+to segment,segmentować,We segmented customers by how often they buy.,Python,B2,T4
+cohort,kohorta,The January cohort has the best retention.,Python,B2,T4
+retention,utrzymanie (klientów),Customer retention fell after the price change.,Python,B2,T4
+churn,odejścia klientów,Churn is highest in the first month.,Python,B2,T4
+funnel,lejek,Most users leave the funnel at the payment step.,Python,B2,T4
+exploratory analysis,analiza eksploracyjna,Start with an exploratory analysis of the data.,Python,B2,T4
+to spot a pattern,dostrzec wzorzec,I spotted a pattern in weekend sales.,Python,B1,T4
+upward trend,trend wzrostowy,There is a clear upward trend since March.,Python,B1,T4
+downward trend,trend spadkowy,Returns show a downward trend.,Python,B1,T4
+model evaluation,ocena modelu,Model evaluation must use data the model has never seen.,Python,B2,T5
+validation set,zbiór walidacyjny,We tuned the model on the validation set.,Python,B2,T5
+F1 score,miara F1,The F1 score balances precision and recall.,Python,B2,T5
+ROC curve,krzywa ROC,The ROC curve shows the model at different thresholds.,Python,B2,T5
+threshold,próg,We changed the threshold to catch more fraud.,Python,B2,T5
+false positive,fałszywy alarm,Too many false positives annoy the customers.,Python,B2,T5
+false negative,przeoczony przypadek,A false negative means we missed a real problem.,Python,B2,T5
+imbalanced data,niezbalansowane dane,Fraud data is very imbalanced.,Python,B2,T5
+linear regression,regresja liniowa,We started with a simple linear regression.,Python,B2,T5
+logistic regression,regresja logistyczna,Logistic regression predicts the probability of churn.,Python,B2,T5
+neural network,sieć neuronowa,A neural network was too complex for this problem.,Python,B2,T5
+to scale features,skalować cechy,Scale the features before training the model.,Python,B2,T5
+encoding,kodowanie,One-hot encoding turns categories into columns.,Python,B2,T5
+missing value imputation,uzupełnianie braków,We used median imputation for missing values.,Python,B2,T5
+pipeline (ML),potok uczenia maszynowego,The ML pipeline cleans data and trains the model.,Python,B2,T5
+to generalise,uogólniać,A good model generalises to new data.,Python,B2,T5
+training data,dane treningowe,We need more training data from winter months.,Python,B1,T5
+model performance,jakość modelu,Model performance dropped after the holidays.,Python,B2,T5
+to monitor a model,monitorować model,We monitor the model every week.,Python,B2,T5
+explainability,wyjaśnialność,"The business wanted explainability, not just accuracy.",Python,B2,T5
+demand forecasting,prognozowanie popytu,Demand forecasting helps plan staff in warehouses.,Python,B2,T5
+anomaly detection,wykrywanie anomalii,Anomaly detection found unusual payments.,Python,B2,T5
+recommendation system,system rekomendacji,The recommendation system suggests similar products.,Python,B2,T5
+to label data,etykietować dane,Two people labelled the data by hand.,Python,B2,T5
+ground truth,prawdziwa wartość (wzorzec),We compared the predictions with the ground truth.,Python,B2,T5
+prediction error,błąd prognozy,The prediction error is largest around holidays.,Python,B2,T5
+upstream,na wcześniejszym etapie (źródła),An upstream change broke our pipeline.,ETL,B2,T6
+downstream,na dalszym etapie,Downstream reports depend on this table.,ETL,B2,T6
+dependency graph,graf zależności,The dependency graph shows which job runs first.,ETL,B2,T6
+DAG,graf zadań (DAG),Our Airflow DAG runs every night at two.,ETL,B2,T6
+backfill,uzupełnienie danych wstecz,We ran a backfill for the last three months.,ETL,B2,T6
+full load,pełne ładowanie,"A full load takes four hours, so we load increments.",ETL,B2,T6
+change data capture,przechwytywanie zmian (CDC),Change data capture sends only new and changed rows.,ETL,B2,T6
+schema change,zmiana schematu,A schema change in the source broke the job.,ETL,B2,T6
+data contract,kontrakt danych,The data contract defines the columns and their types.,ETL,B2,T6
+data validation,walidacja danych,Data validation runs after every load.,ETL,B2,T6
+to deduplicate records,usuwać zduplikowane rekordy,The job deduplicates records before saving them.,ETL,B2,T6
+raw layer,warstwa surowa,The raw layer keeps data exactly as it came.,ETL,B2,T6
+clean layer,warstwa oczyszczona,The clean layer has correct types and names.,ETL,B2,T6
+data mart,data mart (hurtownia tematyczna),The sales data mart is used by the finance team.,ETL,B2,T6
+object storage,magazyn obiektów,We keep Parquet files in object storage.,ETL,B2,T6
+cluster,klaster,The Spark cluster has eight nodes.,ETL,B2,T6
+to provision,przydzielić (zasoby),We provisioned a bigger machine for the night jobs.,ETL,B2,T6
+infrastructure as code,infrastruktura jako kod,"We use infrastructure as code, so every change is reviewed.",ETL,B2,T6
+CI/CD,ciągła integracja i wdrażanie,The CI/CD pipeline runs tests on every pull request.,ETL,B2,T6
+to containerise,konteneryzować,We containerised the app with Docker.,ETL,B2,T6
+runtime,czas wykonania,The job's runtime doubled last week.,ETL,B2,T6
+bottleneck,wąskie gardło,"The database was the bottleneck, not the network.",ETL,B2,T6
+to parallelise,zrównoleglić,We parallelised the load across four workers.,ETL,B2,T6
+cost optimisation,optymalizacja kosztów,Cost optimisation cut our cloud bill by a third.,ETL,B2,T6
+on-call,dyżur,"I'm on call this week, so my phone is always on.",ETL,B2,T6
+incident,"incydent, awaria",We wrote a short report after the incident.,ETL,B2,T6
+data model (BI),model danych w raporcie,A clean data model makes the report faster.,BI,B2,T7
+calculated column,kolumna obliczeniowa,Avoid too many calculated columns in Power BI.,BI,B2,T7
+DAX,język DAX,I wrote a DAX measure for year-to-date sales.,BI,B2,T7
+Power Query,Power Query,Power Query cleans the data before it reaches the model.,BI,B2,T7
+relationship,relacja,Check the relationship between the date and sales tables.,BI,B1,T7
+date table,tabela dat,Every Power BI model needs a date table.,BI,B2,T7
+row-level security,zabezpieczenia na poziomie wierszy,Row-level security shows each manager only their region.,BI,B2,T7
+scheduled refresh,odświeżanie zaplanowane,The scheduled refresh runs at six every morning.,BI,B2,T7
+to publish a report,opublikować raport,I published the report to the shared workspace.,BI,B1,T7
+workspace,obszar roboczy,Only our team has access to this workspace.,BI,B1,T7
+card visual,wizualizacja karty,A card visual shows the total revenue.,BI,B2,T7
+heat map,mapa cieplna,The heat map shows sales by day and hour.,BI,B1,T7
+waterfall chart,wykres kaskadowy,A waterfall chart explains the change in profit.,BI,B2,T7
+stacked bar chart,skumulowany wykres słupkowy,A stacked bar chart shows each region's share.,BI,B1,T7
+colour scale,skala kolorów,Use one colour scale for all charts.,BI,B1,T7
+to highlight,wyróżnić,Highlight the most important number in bold.,BI,B1,T7
+cluttered,przeładowany,"The dashboard is too cluttered, nobody can read it.",BI,B2,T7
+at a glance,na pierwszy rzut oka,The manager wants to see the status at a glance.,BI,B2,T7
+month-to-date,od początku miesiąca,Month-to-date sales are above target.,BI,B2,T7
+variance to target,odchylenie od celu,The table shows variance to target for every region.,BI,B2,T7
+to export to Excel,eksportować do Excela,Everybody still wants to export to Excel.,BI,A2,T7
+business user,użytkownik biznesowy,Business users don't want to write SQL.,BI,B1,T7
+single source of truth,jedno źródło prawdy,The warehouse should be a single source of truth.,BI,B2,T7
+data literacy,umiejętność pracy z danymi,We run workshops to improve data literacy.,BI,B2,T7
+executive summary,streszczenie dla zarządu,Start the report with a short executive summary.,BI,B2,T7
+to walk someone through,przeprowadzić kogoś przez,Let me walk you through the main findings.,BI,B2,T7
+courier company,firma kurierska,We work with three courier companies.,praca,A2,T8
+delivery address,adres dostawy,Please check the delivery address.,praca,A2,T8
+cash on delivery,płatność przy odbiorze,Cash on delivery is less popular than it used to be.,praca,B1,T8
+proof of delivery,potwierdzenie doręczenia,The courier takes a photo as proof of delivery.,praca,B2,T8
+failed delivery,nieudane doręczenie,"After a failed delivery, the parcel goes to a pick-up point.",praca,B1,T8
+next-day delivery,dostawa na następny dzień,Next-day delivery is free for members.,praca,B1,T8
+same-day delivery,dostawa tego samego dnia,We offer same-day delivery in big cities.,praca,B1,T8
+delivery window,okno dostawy,Customers can choose a two-hour delivery window.,praca,B2,T8
+to scan a parcel,zeskanować paczkę,Every parcel is scanned at each step.,praca,B1,T8
+shipping label,etykieta przewozowa,Print the shipping label and stick it on the box.,praca,A2,T8
+oversized parcel,paczka niewymiarowa,Oversized parcels can't go into lockers.,praca,B2,T8
+locker compartment,skrytka w paczkomacie,The parcel didn't fit into the locker compartment.,praca,B2,T8
+on-time delivery rate,odsetek dostaw na czas,The on-time delivery rate was 97 percent in November.,praca,B2,T8
+cross-border,transgraniczny,Cross-border shipments take longer because of customs.,praca,B2,T8
+distribution centre,centrum dystrybucyjne,The new distribution centre opened near Łódź.,praca,B1,T8
+picking,kompletacja zamówień,Picking is the most expensive step in the warehouse.,praca,B2,T8
+packing station,stanowisko pakowania,Each packing station handles about a hundred orders an hour.,praca,B2,T8
+returns process,proces zwrotów,We made the returns process faster and cheaper.,praca,B1,T8
+basket size,wielkość koszyka,Basket size grows before Christmas.,praca,B2,T8
+checkout,"kasa, finalizacja zamówienia",Many users leave at the checkout.,praca,B1,T8
+abandoned cart,porzucony koszyk,We send an email after an abandoned cart.,praca,B2,T8
+search ranking,pozycja w wynikach wyszukiwania,Good photos improve a product's search ranking.,praca,B2,T8
+promoted listing,oferta promowana,Sellers pay for promoted listings.,praca,B2,T8
+seller rating,ocena sprzedawcy,A low seller rating means fewer sales.,praca,B1,T8
+Black Friday,Black Friday,Order volume triples on Black Friday.,praca,A2,T8
+customer journey,ścieżka klienta,We mapped the whole customer journey from search to delivery.,praca,B2,T8
+standup update,krótka aktualizacja na stand-upie,My standup update is short: I'm still working on the report.,praca,B1,T9
+blocker,"przeszkoda, bloker",Do you have any blockers?,praca,B1,T9
+story points,punkty historyjki,We estimated the task at three story points.,praca,B2,T9
+user story,historyjka użytkownika,Each user story describes what the user needs.,praca,B2,T9
+acceptance criteria,kryteria akceptacji,The acceptance criteria were not clear.,praca,B2,T9
+definition of done,definicja ukończenia,Tests and documentation are part of our definition of done.,praca,B2,T9
+sprint planning,planowanie sprintu,We discussed priorities during sprint planning.,praca,B1,T9
+demo,prezentacja (demo),We show new features at the demo on Friday.,praca,A2,T9
+to raise a concern,zgłosić obawę,I'd like to raise a concern about the deadline.,praca,B2,T9
+to push back,"nie zgodzić się, stawić opór",Don't be afraid to push back if the deadline is unrealistic.,praca,B2,T9
+to loop someone in,włączyć kogoś (w wątek),Can you loop in Piotr? He knows the source system.,praca,B2,T9
+to touch base,skontaktować się na chwilę,Let's touch base after lunch.,praca,B2,T9
+to keep someone posted,informować kogoś na bieżąco,I'll keep you posted about the progress.,praca,B1,T9
+to be on the same page,mieć to samo zrozumienie,Let's make sure we're on the same page.,praca,B1,T9
+trade-off,kompromis,There's a trade-off between speed and accuracy.,praca,B2,T9
+workaround,obejście,We found a workaround until the bug is fixed.,praca,B2,T9
+handover,przekazanie (pracy),Write a handover note before your holiday.,praca,B2,T9
+to hand over,przekazać,I handed over my tasks to Ola.,praca,B1,T9
+pull request review,przegląd pull requesta,Could you do a pull request review today?,praca,B1,T9
+pair programming,programowanie w parach,Pair programming helps new people learn fast.,praca,B2,T9
+technical debt,dług techniczny,We spend one day each sprint on technical debt.,praca,B2,T9
+cross-functional team,zespół interdyscyplinarny,I work in a cross-functional team with designers and engineers.,praca,B2,T9
+time zone,strefa czasowa,Our colleagues in India are in a different time zone.,praca,A2,T9
+to be out of office,być poza biurem,I'll be out of office on Friday.,praca,A2,T9
+calendar invite,zaproszenie w kalendarzu,I'll send you a calendar invite for Tuesday.,praca,B1,T9
+to mute,wyciszyć,"You're on mute, we can't hear you.",praca,A2,T9
+to be a fast learner,szybko się uczyć,I'm a fast learner and I enjoy new tools.,HR,B1,T10
+transferable skills,umiejętności przenośne,Communication is one of my transferable skills.,HR,B2,T10
+hands-on experience,praktyczne doświadczenie,I have hands-on experience with SQL and Python.,HR,B2,T10
+track record,udokumentowane osiągnięcia,She has a strong track record in analytics.,HR,B2,T10
+to stand out,wyróżniać się,What makes you stand out from other candidates?,HR,B1,T10
+to be eager to,bardzo chcieć,I'm eager to learn from senior engineers.,HR,B2,T10
+to streamline,usprawnić,I streamlined the monthly reporting process.,HR,B2,T10
+to cut the time,skrócić czas,I cut the time of the report from two days to two hours.,HR,B1,T10
+measurable results,mierzalne wyniki,Give examples with measurable results.,HR,B2,T10
+to take the initiative,wykazać inicjatywę,I took the initiative to automate the checks.,HR,B2,T10
+under tight deadlines,przy napiętych terminach,I'm used to working under tight deadlines.,HR,B2,T10
+to learn from mistakes,uczyć się na błędach,I learned from that mistake and now I test everything.,HR,B1,T10
+constructive feedback,konstruktywna informacja zwrotna,I'm open to constructive feedback.,HR,B2,T10
+company culture,kultura firmy,What do you like about our company culture?,HR,B1,T10
+growth opportunities,możliwości rozwoju,Are there growth opportunities in this role?,HR,B2,T10
+team structure,struktura zespołu,Could you tell me more about the team structure?,HR,B1,T10
+next steps,kolejne kroki,What are the next steps in the process?,HR,A2,T10
+to be shortlisted,zostać zakwalifikowanym do kolejnego etapu,I was shortlisted for the final interview.,HR,B2,T10
+to turn down an offer,odrzucić ofertę,I turned down the offer because of the commute.,HR,B1,T10
+to accept an offer,przyjąć ofertę,I'm happy to accept the offer.,HR,A2,T10
+counteroffer,kontroferta,My employer made me a counteroffer.,HR,B2,T10
+notice,wypowiedzenie,I handed in my notice yesterday.,HR,B1,T10
+gap in my CV,przerwa w CV,I used the gap in my CV to learn programming.,HR,B2,T10
+to switch careers,zmienić zawód,I switched careers from banking to data.,HR,B1,T10
+reference letter,list polecający,My manager wrote a reference letter for me.,HR,B1,T10
+soft skills,umiejętności miękkie,Soft skills are as important as technical skills.,HR,B1,T10

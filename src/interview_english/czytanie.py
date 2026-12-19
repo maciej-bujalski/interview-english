@@ -1,4 +1,4 @@
-"""Czytanie: krótkie teksty na poziomach A2-B2 z pytaniami do zrozumienia i słowniczkiem."""
+"""Czytanie: teksty na poziomach A2-B2 (plus C1 dla chętnych) z pytaniami do zrozumienia i słowniczkiem."""
 
 import copy
 import html
@@ -8,6 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 
 PLIK = Path(__file__).resolve().parents[2] / "dane" / "teksty.json"
+POZIOMY_TEKSTOW = ("A2", "B1", "B2", "C1")  # C1 tylko w czytaniu, dla chętnych na poziomie B2
 
 
 @lru_cache(maxsize=None)
@@ -18,6 +19,13 @@ def _teksty(sciezka: Path, zmiana: float) -> list[dict]:
 def wczytaj_teksty(sciezka: Path = PLIK) -> list[dict]:
     """Teksty czytane z dysku raz (do zmiany pliku); zwracana jest głęboka kopia, więc zmiany nie psują pamięci podręcznej."""
     return copy.deepcopy(_teksty(sciezka, sciezka.stat().st_mtime))
+
+
+def teksty_dla_poziomu(teksty: list[dict], poziom: str) -> list[dict]:
+    """Teksty do wybranego poziomu włącznie, od najłatwiejszych; na B2 także teksty C1 (na końcu listy)."""
+    gora = POZIOMY_TEKSTOW.index(poziom) + (1 if poziom == "B2" else 0)
+    return sorted((t for t in teksty if POZIOMY_TEKSTOW.index(t["poziom"]) <= gora),
+                  key=lambda t: POZIOMY_TEKSTOW.index(t["poziom"]))
 
 
 def podswietl(tekst: str, slowniczek: list[list[str]]) -> str:

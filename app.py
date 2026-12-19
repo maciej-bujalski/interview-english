@@ -41,7 +41,7 @@ from interview_english.nawigacja import GRUPY, SEKCJE, do_adresu, grupa_sekcji, 
 from interview_english import rekruter
 from interview_english.rozmowa import ocen_odpowiedz, ulozona_rozmowa
 from interview_english.statystyki import dzienne, nowe_dzisiaj, podsumowanie, slabe, wyniki_gramatyki
-from interview_english.czytanie import oceniaj, podswietl, wczytaj_teksty
+from interview_english.czytanie import oceniaj, podswietl, teksty_dla_poziomu, wczytaj_teksty
 from interview_english.dyktando import porownaj
 from interview_english.korektor import oznacz, sprawdz_tekst
 from interview_english.mowa import ocen_wymowe, rozpoznaj, sekundy, slowa_na_minute
@@ -958,14 +958,14 @@ def dyktando() -> None:
 def czytanie() -> None:
     """Teksty z życia i z pracy: czytasz (albo słuchasz), odpowiadasz na pytania, wynik trafia do historii."""
     q = st.session_state
-    teksty = sorted((t for t in wczytaj_teksty() if POZIOMY.index(t["poziom"]) <= POZIOMY.index(poziom)),
-                    key=lambda t: POZIOMY.index(t["poziom"]))
+    teksty = teksty_dla_poziomu(wczytaj_teksty(), poziom)
     najlepsze_cz = najlepsze(con, "czytanie")
 
     def etykieta(i: int) -> str:
         t = teksty[i]
         wynik = najlepsze_cz.get(t["id"])
-        return f'{t["tytul"]} ({t["poziom"]})' + ("" if wynik is None else f"   najlepiej {wynik:.0%}")
+        dopisek = "C1, dla chętnych" if t["poziom"] == "C1" else t["poziom"]
+        return f'{t["tytul"]} ({dopisek})' + ("" if wynik is None else f"   najlepiej {wynik:.0%}")
 
     i = st.selectbox("Tekst", range(len(teksty)), format_func=etykieta, key="tekst")
     t = teksty[i]
