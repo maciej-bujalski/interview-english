@@ -5,6 +5,7 @@ Renderowana jest tylko wybrana sekcja. Wcześniej st.tabs budował wszystkie 11 
 
 SEKCJE = {
     "Dziś": "dzis",
+    "Podręcznik": "podrecznik",
     "Kurs": "kurs",
     "Słówka": "slowka",
     "Zdania": "zdania",

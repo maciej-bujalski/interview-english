@@ -24,6 +24,7 @@ from interview_english.materialy import POZIOMY, TEMATY, cwiczenia, do_poziomu, 
 from interview_english.baza import liczba_lekcji, suma_xp, xp_dnia, zapisz_xp
 from interview_english import slowotworstwo as sl
 from interview_english import phrasal as pv
+from interview_english import podrecznik as pd_
 from interview_english.dzis import odznaki, opis_lekcji, poziom_gracza, uloz_lekcje, xp_za_lekcje
 from interview_english.baza import kursor, moje_odpowiedzi, najlepsze, polacz, wyniki, zapisz_wynik, wczytaj_karty, zapisz_karte, zapisz_moja, zapisz_odpowiedz
 from interview_english.korekta import popraw
@@ -161,6 +162,13 @@ st.markdown(f"""<style>
   .stApp .lekcja-plan {{ color: {m["przygaszony"]}; margin: .2rem 0 .8rem; line-height: 1.6; }}
   .st-key-l_start button {{ background: {m["zakreslacz"]}; border-color: {m["zakreslacz"]}; min-height: 3.2rem; }}
   .st-key-l_start button p {{ color: {m["na_zakreslaczu"]} !important; font-weight: 600; font-size: 1.05rem; }}
+  /* podręcznik: spis treści jak w książce, zamknięte lekcje przygaszone, wynik zaliczonych zakreślony */
+  .stApp .kat-spis {{ font-family: Literata, Georgia, serif; font-weight: 600; margin: .8rem 0 .2rem; }}
+  table.spis tr.zamknieta td {{ color: {m["przygaszony"]}; opacity: .55; }}
+  table.spis .zal {{ background: {m["zakreslacz"]}; color: {m["na_zakreslaczu"]}; padding: 0 .3rem; border-radius: 2px; font-weight: 600; }}
+  .karta.pulapka::before {{ background: {m["zle"]}; }}
+  .st-key-pd_dalej button, .st-key-pd_start button {{ background: {m["zakreslacz"]}; border-color: {m["zakreslacz"]}; min-height: 3rem; }}
+  .st-key-pd_dalej button p, .st-key-pd_start button p {{ color: {m["na_zakreslaczu"]} !important; font-weight: 600; }}
   button.sluchaj {{ background: none; border: 1px solid {m["linia"]}; color: {m["tekst"]}; border-radius: 3px;
       padding: .4rem 1rem; font: 500 .95rem Figtree, system-ui, sans-serif; cursor: pointer; min-height: 2.5rem; margin: .2rem 0; }}
   button.sluchaj:hover {{ border-color: {m["tekst"]}; }}
@@ -1479,6 +1487,179 @@ def phrasal_lista() -> None:
         st.markdown("".join(f'<p><b>{r}</b>: {html.escape(o)}</p>' for r, o in pv.RODZAJE.items()), unsafe_allow_html=True)
 
 
+def podrecznik() -> None:
+    """Podręcznik: lekcje po kolei od A2 do B2 (teoria → ćwiczenia → test), zaliczony test otwiera następną."""
+    q = st.session_state
+    lekcje = pd_.wczytaj_lekcje()
+    ids = list(lekcje["lekcja"])
+    info = lekcje.set_index("lekcja")
+    wyniki_lekcji = najlepsze(con, "podrecznik")
+    ukonczone = pd_.zaliczone(wyniki_lekcji)
+    otwarte = pd_.dostepne(lekcje, ukonczone)
+    nastepna = pd_.nastepna(lekcje, ukonczone)
+
+    st.markdown(f'<div class="kafle"><div><b>{len(ukonczone)} / {len(ids)}</b>lekcji zaliczonych</div>'
+                f'<div><b>{info.loc[nastepna, "poziom"]}</b>Twój etap</div>'
+                f'<div><b>{ids.index(nastepna) + 1}</b>następna lekcja</div></div>', unsafe_allow_html=True)
+    st.progress(len(ukonczone) / len(ids), text="Ścieżka od A2 do B2: teoria, ćwiczenia i test w każdej lekcji")
+
+    def etykieta(lekcja: str) -> str:
+        w = info.loc[lekcja]
+        zal = f"  ·  zaliczona ({wyniki_lekcji[lekcja]:.0%})".replace("%", " %") if lekcja in ukonczone else ""
+        return f"{ids.index(lekcja) + 1}. {w['tytul']}{zal}"
+
+    with st.expander("Spis treści"):
+        st.markdown(spis_tresci(lekcje, ukonczone, otwarte, wyniki_lekcji), unsafe_allow_html=True)
+        st.caption("Zaliczony test (80 %) otwiera następną lekcję. Powtórka na końcu poziomu jest zawsze otwarta: "
+                   "jeśli znasz dany poziom, zalicz ją i przejdź dalej.")
+
+    wybor_otwarte = [i for i in ids if i in otwarte]
+    if q.get("pd_wybor") not in wybor_otwarte:
+        q.pd_wybor = nastepna
+    lekcja = st.selectbox("Lekcja", wybor_otwarte, key="pd_wybor", format_func=etykieta)
+    w = info.loc[lekcja].to_dict() | {"lekcja": lekcja}
+
+    stan = q.get("pd_stan")
+    if not stan or stan["lekcja"] != lekcja:
+        stan = q.pd_stan = {"lekcja": lekcja, "etap": "teoria"}
+
+    if stan["etap"] == "teoria":
+        teoria_lekcji(w, lekcje, ids.index(lekcja) + 1)
+        ile_cw, ile_testu = pd_.rozmiar(w)
+        napis = "Zacznij ćwiczenia" if ile_cw else f"Zacznij test ({ile_testu} pytań)"
+        if st.button(napis, key="pd_start", width="stretch"):
+            cw, test = pd_.uloz(pd_.pula(w, pd_.materialy(), lekcje), ile_cw, ile_testu, random.Random())
+            stan.update(etap="cwiczenia" if cw else "test", cw=cw, test=test, nr=0, dobre=0, ostatnia=None, zapisany=False)
+            st.rerun()
+        return
+
+    with st.expander("Teoria tej lekcji"):
+        teoria_lekcji(w, lekcje, ids.index(lekcja) + 1, krotko=True)
+    if stan["ostatnia"]:
+        dobra, tekst = stan["ostatnia"]
+        st.markdown(f'<p class="{"wynik-ok" if dobra else "wynik-zle"}">{"Dobrze" if dobra else "Źle. Poprawnie"}: '
+                    f'{html.escape(tekst)}</p>', unsafe_allow_html=True)
+
+    zadania = stan["cw"] if stan["etap"] == "cwiczenia" else stan["test"]
+    if stan["nr"] < len(zadania):
+        nazwa = "Ćwiczenie" if stan["etap"] == "cwiczenia" else "Test"
+        st.progress(stan["nr"] / len(zadania), text=f"{nazwa}: {stan['nr'] + 1} z {len(zadania)}")
+        zadanie_podrecznika(zadania[stan["nr"]], stan)
+        return
+
+    if stan["etap"] == "cwiczenia":
+        st.markdown(f'<div class="karta"><span class="kat">Ćwiczenia skończone</span><p class="pl">{stan["dobre"]} / {len(zadania)}</p>'
+                    f'<p class="ex">Teraz test: {len(stan["test"])} nowych pytań, do zaliczenia 80 %.</p></div>',
+                    unsafe_allow_html=True)
+        if st.button("Przejdź do testu", key="pd_test", width="stretch"):
+            stan.update(etap="test", nr=0, dobre=0, ostatnia=None)
+            st.rerun()
+        return
+    koniec_testu(w, stan, lekcje)
+
+
+def spis_tresci(lekcje, ukonczone: set, otwarte: set, wyniki_lekcji: dict) -> str:
+    czesci = []
+    for poziom, grupa in lekcje.groupby("poziom", sort=False):
+        wiersze = ""
+        for nr, w in grupa.iterrows():
+            if w["lekcja"] in ukonczone:
+                stan = f'<span class="zal">{wyniki_lekcji[w["lekcja"]]:.0%}</span>'.replace("%", " %")
+            else:
+                stan = "otwarta" if w["lekcja"] in otwarte else "zamknięta"
+            klasa = "" if w["lekcja"] in otwarte else ' class="zamknieta"'
+            wiersze += (f'<tr{klasa}><td class="prawo">{nr + 1}.</td><td>{html.escape(w["tytul"])}<br>'
+                        f'<small>{pd_.NAZWY[w["rodzaj"]]}</small></td><td class="prawo">{stan}</td></tr>')
+        czesci.append(f'<p class="kat-spis">Poziom {poziom}</p><table class="lista spis">{wiersze}</table>')
+    return "".join(czesci)
+
+
+def teoria_lekcji(w: dict, lekcje, nr: int, krotko: bool = False) -> None:
+    """Teoria jak na stronie podręcznika: zasada po polsku, przykłady, typowy błąd i materiał lekcji."""
+    przyklady = pd_.przyklady(w)
+    st.markdown(f'<div class="karta"><span class="kat">Lekcja {nr} · {pd_.NAZWY[w["rodzaj"]]} · {w["poziom"]}</span>'
+                f'<p class="pl">{html.escape(w["tytul"])}</p><p class="zasada">{html.escape(w["teoria"])}</p>'
+                + "".join(f'<p class="ex">{html.escape(p)}</p>' for p in przyklady) + "</div>", unsafe_allow_html=True)
+    if krotko:
+        return
+    posluchaj(" ".join(przyklady), etykieta="Posłuchaj przykładów")
+    if isinstance(w.get("pulapka"), str):
+        st.markdown(f'<div class="karta pulapka"><span class="kat">Typowy błąd</span>'
+                    f'<p class="zasada">{html.escape(w["pulapka"])}</p></div>', unsafe_allow_html=True)
+    if w["rodzaj"] == "slownictwo":
+        slowka_l = pd_.pula(w, pd_.materialy())
+        with st.expander(f"Słówka z lekcji ({len(slowka_l)})"):
+            wiersze = "".join(f"<tr><td><b>{html.escape(z.odpowiedz)}</b><br><small>{html.escape(z.przyklad)}</small></td>"
+                              f"<td>{html.escape(z.tresc)}</td></tr>" for z in slowka_l)
+            st.markdown(f'<table class="lista"><tr><th>słowo</th><th>znaczenie</th></tr>{wiersze}</table>',
+                        unsafe_allow_html=True)
+    elif w["rodzaj"] == "slowotworstwo":
+        with st.expander("Przedrostki i przyrostki z tej lekcji"):
+            st.markdown("".join(f'<p><b>{html.escape(a.afiks)}</b> ({html.escape(a.tworzy)}) {html.escape(a.zasada)}'
+                                f'<br><small>np. {html.escape(a.przyklady)}</small></p>'
+                                for a in pd_.afiksy_lekcji(w, afiksy).itertuples()), unsafe_allow_html=True)
+    elif w["rodzaj"] == "phrasal":
+        with st.expander("Co znaczą partykuły i gdzie stawiać dopełnienie"):
+            st.markdown("".join(f'<p><b>{g}</b>: {html.escape(pv.ZNACZENIE_GRUP[g])}</p>' for g in pd_.czesci(w["zakres"]))
+                        + "".join(f'<p><b>{r}</b>: {html.escape(o)}</p>' for r, o in pv.RODZAJE.items()),
+                        unsafe_allow_html=True)
+
+
+def zadanie_podrecznika(z, stan: dict) -> None:
+    """Jedno zadanie ćwiczeń albo testu: karta jak w lekcji dnia, odpowiedź wpisywana i sprawdzana od razu."""
+    if z.rodzaj == "phrasal":
+        tresc, opis = zdanie_phrasal(z.tresc, z.podpowiedz), "Phrasal verb w odpowiedniej formie"
+    elif z.rodzaj == "slowotworstwo":
+        tresc, opis = zdanie_z_luka(z.tresc, z.podpowiedz), "Utwórz słowo od słowa-klucza"
+    elif z.rodzaj == "gramatyka":
+        podp = f'<p class="ex">{html.escape(z.podpowiedz)}</p>' if z.podpowiedz else ""
+        tresc, opis = f'<p class="zdanie">{html.escape(z.tresc)}</p>{podp}', f"Gramatyka · {z.temat}"
+    else:
+        tresc, opis = f'<p class="pl">{html.escape(z.tresc)}</p>', "Po angielsku"
+    st.markdown(f'<div class="karta"><span class="kat">{html.escape(opis)}</span>{tresc}</div>', unsafe_allow_html=True)
+    with st.form(f"pd_{stan['lekcja']}_{stan['etap']}_{stan['nr']}", clear_on_submit=True, border=False):
+        odp = st.text_input("Twoja odpowiedź", autocomplete="off")
+        if st.form_submit_button("Sprawdź", width="stretch"):
+            dobra = pd_.sprawdz(z, odp)
+            zapisz_odpowiedz(con, f"podrecznik:{stan['lekcja']}", "podrecznik", dobra)
+            stan["dobre"] += dobra
+            stan["ostatnia"] = (dobra, pd_.rozwiazanie(z))
+            stan["nr"] += 1
+            st.rerun()
+
+
+def koniec_testu(w: dict, stan: dict, lekcje) -> None:
+    q = st.session_state
+    dobre, wszystkie = stan["dobre"], len(stan["test"])
+    zaliczony = dobre / wszystkie >= ZALICZENIE
+    if not stan["zapisany"]:  # wynik i XP zapisujemy raz, także gdy strona się odświeży
+        zapisz_wynik(con, "podrecznik", w["lekcja"], dobre, wszystkie)
+        stan["xp"] = pd_.xp_za_test(dobre, wszystkie)
+        zapisz_xp(con, "podrecznik", stan["xp"])
+        stan["zapisany"] = True
+    ids = list(lekcje["lekcja"])
+    dalej = ids[ids.index(w["lekcja"]) + 1] if w["lekcja"] != ids[-1] else None
+    if zaliczony:
+        opis = "Lekcja zaliczona." + (" Następna jest już otwarta." if dalej else " To była ostatnia lekcja podręcznika.")
+    else:
+        opis = "Do zaliczenia potrzeba 80 %. Przeczytaj jeszcze raz teorię i spróbuj ponownie: pytania będą inne."
+    st.markdown(f'<div class="karta"><span class="kat">Wynik testu</span><p class="pl">{dobre} / {wszystkie}</p>'
+                f'<p class="ex">{opis} +{stan["xp"]} XP.</p></div>', unsafe_allow_html=True)
+
+    def przejdz(lekcja: str) -> None:  # callback: zmiana wyboru lekcji zanim selectbox się narysuje
+        q.pd_wybor = lekcja
+        q.pop("pd_stan", None)
+
+    if zaliczony and dalej:
+        st.button("Następna lekcja", key="pd_dalej", width="stretch", type="primary", on_click=przejdz, args=(dalej,))
+    a, b = st.columns(2)
+    if a.button("Powtórz test", key="pd_znowu", width="stretch"):
+        stan.update(etap="test", nr=0, dobre=0, ostatnia=None, zapisany=False,
+                    test=pd_.uloz(pd_.pula(w, pd_.materialy(), lekcje), 0, len(stan["test"]), random.Random())[1])
+        st.rerun()
+    b.button("Wróć do teorii", key="pd_teoria", width="stretch", on_click=lambda: q.pop("pd_stan", None))
+
+
 def zapamietaj_sekcje() -> None:
     # kliknięcie wybranej już sekcji odznacza ją w kontrolce; wtedy zostajemy tam, gdzie byliśmy
     if st.session_state.sekcja is None:
@@ -1495,6 +1676,8 @@ st.query_params["sekcja"] = do_adresu(sekcja)
 
 if sekcja == "Dziś":
     ekran_dzis()
+elif sekcja == "Podręcznik":
+    podrecznik()
 elif sekcja == "Kurs":
     kurs()
 elif sekcja == "Czytanie":
