@@ -33,7 +33,7 @@ from interview_english import pisanie as pis
 from interview_english import mowienie as mw
 from interview_english import poziomujacy as tp
 from interview_english.b2first import SKRYPT_ZEGARA
-from interview_english.dzis import odznaki, opis_lekcji, poziom_gracza, uloz_lekcje, xp_za_lekcje
+from interview_english.dzis import odznaki, opis_lekcji, poziom_gracza, uloz_lekcje, xp_za_lekcje, przyklad_z_tlumaczeniem
 from interview_english.baza import prace, zapisz_prace, wypowiedzi, zapisz_wypowiedz
 from interview_english.baza import testy_poziomujace, zapisz_test_poziomujacy
 from interview_english.baza import kursor, moje_odpowiedzi, najlepsze, polacz, wyniki, zapisz_wynik, wczytaj_karty, zapisz_karte, zapisz_moja, zapisz_odpowiedz
@@ -42,7 +42,7 @@ from interview_english.wymowa import SKRYPT_ODSLUCHU, przycisk_bez_ramki
 from interview_english.nawigacja import GRUPY, OPISY, OPISY_GRUP, SEKCJE, do_adresu, grupa_sekcji, plan_dnia, z_adresu
 from interview_english import rekruter
 from interview_english.rozmowa import ocen_odpowiedz, ulozona_rozmowa
-from interview_english.statystyki import oznacz as oznacz_stan
+from interview_english.statystyki import oznacz as oznacz_stan, przebiegi, zapisz_przebieg
 from interview_english.statystyki import dzienne, moje_bledy, nowe_dzisiaj, nowe_dzisiaj_z, stan_kluczy, podsumowanie, slabe, wyniki_gramatyki
 from interview_english.czytanie import oceniaj, podswietl, teksty_dla_poziomu, wczytaj_teksty
 from interview_english.dyktando import porownaj
@@ -420,32 +420,25 @@ def przerobione(opisy: dict[str, tuple[str, str]], w: str) -> None:
                                  default=f"Do poprawy ({len(zle)})" if len(zle) else f"Nauczone ({len(dobrze)})",
                                  key=f"przer_{w}", label_visibility="collapsed") or ""
     dane = zle if widok.startswith("Do poprawy") else dobrze
-    wiersze = []
+    st.caption("Zaznacz ptaszek „Pamiętam”, a karta przejdzie do nauczonych. Odznacz go, a wróci do poprawy.")
     for x in dane.itertuples():
         przod, tyl = opisy[x.slowo]
         klasa = "ok" if x.ostatnia_dobra else "zle"
-        wiersze.append(f'<div class="przeglad {klasa}"><span class="rodz">dobrze {x.dobre} × · źle {x.bledy} ×</span>'
-                       f'<span class="pop">{html.escape(str(tyl))}</span><span>{html.escape(str(przod))}</span></div>')
-    st.markdown("".join(wiersze) or "Pusto.", unsafe_allow_html=True)
-    przelacz_pamiec({x.slowo: str(opisy[x.slowo][1]) for x in dane.itertuples()},
-                    pamietam=widok.startswith("Do poprawy"), w=w)
+        wiersz_z_ptaszkiem(x.slowo, bool(x.ostatnia_dobra), w,
+                           f'<div class="przeglad {klasa}"><span class="rodz">dobrze {x.dobre} × · źle {x.bledy} ×</span>'
+                           f'<span class="pop">{html.escape(str(tyl))}</span><span>{html.escape(str(przod))}</span></div>')
+    if not len(dane):
+        st.markdown("Pusto.")
 
 
-def przelacz_pamiec(etykiety: dict[str, str], pamietam: bool, w: str, zwin: bool = True) -> None:
-    """Ręczne przeniesienie: z „do poprawy” do nauczonych („już pamiętam”) albo z powrotem („jednak nie pamiętam”)."""
-    if not etykiety:
-        return
-    tekst = "Już pamiętam: przenieś do nauczonych" if pamietam else "Jednak nie pamiętam: wróć do poprawy"
-    with st.expander(tekst) if zwin else st.container():
-        if not zwin:
-            st.markdown(f"**{tekst}**")
-        wybrane = st.pills("Wybierz", list(etykiety), selection_mode="multi", format_func=etykiety.get,
-                           key=f"pam_{w}_{pamietam}", label_visibility="collapsed")
-        if st.button(f"{'Oznacz jako zapamiętane' if pamietam else 'Wróć do poprawy'} ({len(wybrane or [])})",
-                     key=f"pam_ok_{w}_{pamietam}", width="stretch", disabled=not wybrane):
-            oznacz_stan(con, list(wybrane), pamietam=pamietam)
-            st.session_state.pop(f"pam_{w}_{pamietam}", None)
-            st.rerun()
+def wiersz_z_ptaszkiem(klucz: str, pamietam: bool, w: str, karta_html: str) -> None:
+    """Karta z ptaszkiem „Pamiętam”: zaznaczenie przenosi do nauczonych, odznaczenie z powrotem do poprawy."""
+    def zmien() -> None:
+        oznacz_stan(con, [klucz], pamietam=st.session_state[f"pt_{w}_{klucz}"])
+
+    with st.container(key=f"wiersz_{w}_{abs(hash(klucz))}", horizontal=True, vertical_alignment="center"):
+        st.markdown(karta_html, unsafe_allow_html=True, width="stretch")
+        st.checkbox("Pamiętam", value=pamietam, key=f"pt_{w}_{klucz}", on_change=zmien, width="content")
 
 
 @st.fragment
@@ -874,9 +867,7 @@ def kurs() -> None:
     with st.expander("Moje błędy w tym rozdziale"):
         bl_r = moje_bledy(con, dzis, 3650)
         bl_r = bl_r[bl_r["slowo"].isin(set(slowka_r["slowo"]))]
-        lista_bledow(bl_r)
-        przelacz_pamiec({k: k for k in bl_r.loc[~bl_r["poprawione"].astype(bool), "slowo"]}, pamietam=True,
-                        w=f"bl_{r}", zwin=False)
+        lista_bledow(bl_r, w=f"bl_{r}")
 
     tryb = st.segmented_control("Co robisz", ["Ucz się", "Test rozdziału"], default="Ucz się", key="kurs_tryb",
                                 label_visibility="collapsed")
@@ -890,7 +881,7 @@ def test_rozdzialu(r: str, slowka_r) -> None:
     """10 losowych słówek z rozdziału PL → EN. Zaliczenie od 80%."""
     q = st.session_state
     if q.get("t_rozdzial") != r:
-        q.t_rozdzial, q.t_nr, q.t_dobre, q.t_ostatnia, q.t_zapisany = r, 0, 0, None, False
+        q.t_rozdzial, q.t_nr, q.t_dobre, q.t_ostatnia, q.t_zapisany, q.t_hist = r, 0, 0, None, False, []
         q.t_pytania = losuj_pytania(slowka_r, "pl_en", 10, random.Random())
     if q.t_ostatnia:
         dobra, tekst = q.t_ostatnia
@@ -900,6 +891,7 @@ def test_rozdzialu(r: str, slowka_r) -> None:
         wynik = q.t_dobre / len(q.t_pytania)
         if not q.t_zapisany:  # wynik testu trafia do historii raz
             zapisz_wynik(con, "rozdzial", r, q.t_dobre, len(q.t_pytania))
+            zapisz_przebieg(con, "Test rozdziału", r, q.get("t_hist", []))
             q.t_zapisany = True
         st.markdown(f'<div class="karta"><span class="kat">Wynik testu</span><p class="pl">{q.t_dobre} / {len(q.t_pytania)}</p>'
                     f'<p class="ex">{"Rozdział zaliczony!" if wynik >= 0.8 else "Do zaliczenia potrzeba 80%. Poucz się jeszcze i spróbuj ponownie."}</p></div>',
@@ -917,6 +909,8 @@ def test_rozdzialu(r: str, slowka_r) -> None:
             dobra = sprawdz(odp, p.odpowiedz)
             q.t_dobre += dobra
             q.t_ostatnia = (dobra, f"{p.tresc} → {p.odpowiedz}")
+            q.setdefault("t_hist", []).append({"rodzaj": "Słówko", "zadanie": p.tresc, "wpisane": odp, "dobra": dobra,
+                                               "poprawnie": f"{p.tresc} → {p.odpowiedz}", "tlumaczenie": ""})
             zapisz_odpowiedz(con, p.odpowiedz, "test_rozdzialu", dobra)
             q.t_nr += 1
             st.rerun()
@@ -1288,6 +1282,7 @@ def ekran_dzis() -> None:
         q.l_odznaki_przed = {o.nazwa for o in odznaki(_p["seria"], opanowane, xp, lekcje) if o.zdobyta}
         st.rerun()
 
+    zrobione_lekcje()
     sciezka_podrecznika()
 
     st.markdown("#### Odznaki")
@@ -1333,26 +1328,28 @@ def opis_bledu(klucz: str) -> tuple[str, str, str, str]:
         w = wszystkie_slowka.set_index("slowo")
         if reszta in w.index:
             x = w.loc[reszta]
-            return ("Słówko", reszta, x["tlumaczenie"], x["przyklad"])
+            return ("Słówko", reszta, x["tlumaczenie"], przyklad_z_tlumaczeniem(x["przyklad"], x.get("przyklad_pl")))
     nazwy = {"zdania": "Zdanie", "rozmowa": "Rozmowa", "pisownia_reg": "Pisownia", "pisanie": "Pisanie zdań",
              "wymowa": "Wymowa", "dyktando": "Dyktando"}
     return (nazwy.get(rodzaj, rodzaj.capitalize() or "Inne"), reszta, "", "")
 
 
-def lista_bledow(b, tylko_slowa: set | None = None) -> None:
-    """Błędy jako karty: czerwone jeszcze do poprawy, zielone już poprawione (ostatnio dobrze)."""
-    wiersze = []
+def lista_bledow(b, tylko_slowa: set | None = None, w: str = "bledy") -> None:
+    """Błędy jako karty: czerwone jeszcze do poprawy, zielone już poprawione (ostatnio dobrze); przy każdej ptaszek."""
+    sekcja = w
+    if not len(b):
+        st.markdown("Brak błędów. Tak trzymaj!")
     for w in b.itertuples():
         if tylko_slowa is not None and w.slowo not in tylko_slowa:
             continue
         rodzaj, poprawnie, znaczenie, dodatek = opis_bledu(w.slowo)
         klasa = "ok" if w.poprawione else "zle"
         stan = "już poprawione" if w.poprawione else "do poprawy"
-        wiersze.append(f'<div class="przeglad {klasa}"><span class="rodz">{html.escape(rodzaj)} · błędy: {w.bledy} · {stan}</span>'
-                       f'<span class="pop">{html.escape(str(poprawnie))}</span>'
-                       + (f'<span>{html.escape(str(znaczenie))}</span>' if znaczenie else "")
-                       + (f'<span class="tl">{html.escape(str(dodatek))}</span>' if dodatek else "") + "</div>")
-    st.markdown("".join(wiersze) or "Brak błędów. Tak trzymaj!", unsafe_allow_html=True)
+        wiersz_z_ptaszkiem(w.slowo, bool(w.poprawione), sekcja,
+                           f'<div class="przeglad {klasa}"><span class="rodz">{html.escape(rodzaj)} · błędy: {w.bledy} · {stan}</span>'
+                           f'<span class="pop">{html.escape(str(poprawnie))}</span>'
+                           + (f'<span>{html.escape(str(znaczenie))}</span>' if znaczenie else "")
+                           + (f'<span class="tl">{html.escape(str(dodatek))}</span>' if dodatek else "") + "</div>")
 
 
 def moje_bledy_ekran() -> None:
@@ -1373,8 +1370,8 @@ def moje_bledy_ekran() -> None:
         b = b[~b["poprawione"]]
     st.caption("Słówka, phrasal verbs i słowotwórstwo z błędami wracają same w powtórkach (lekcja dnia, fiszki).")
     lista_bledow(b)
-    przelacz_pamiec({k: f"{opis_bledu(k)[1]}" for k in b["slowo"]}, pamietam=True, w="bledy")
-    st.caption("„Już pamiętam” usuwa błąd z tej listy. Jeśli później znów się pomylisz, wróci tu sam.")
+    st.caption("Ptaszek „Pamiętam” usuwa błąd z tej listy i przenosi słowo do nauczonych. "
+               "Jeśli później znów się pomylisz, wróci tu sam.")
 
 
 def menu_glowne() -> None:
@@ -1509,6 +1506,7 @@ def koniec_lekcji() -> None:
     if q.l_xp is None:  # XP zapisujemy raz, także gdy strona się odświeży
         q.l_xp = xp_za_lekcje(q.l_dobre, len(q.l_zadania))
         zapisz_xp(con, "lekcja", q.l_xp)
+        zapisz_przebieg(con, "Lekcja dnia", f"{len(q.l_zadania)} zadań", q.get("l_hist", []))
     xp = suma_xp(con)
     opanowane = sum(1 for k, v in karty.items() if ":" not in k and v.interwal >= 21)
     nowe = [o for o in odznaki(_p["seria"], opanowane, xp, liczba_lekcji(con))
@@ -1532,6 +1530,19 @@ def koniec_lekcji() -> None:
         for k in ("l_zadania", "l_ostatnia", "l_hist"):
             q.pop(k, None)
         st.rerun()
+
+
+def zrobione_lekcje() -> None:
+    """Zrobione lekcje dnia, lekcje Podręcznika i testy rozdziałów: można wejść i zobaczyć, co się uzupełniało."""
+    lista = przebiegi(con)
+    with st.expander(f"Zrobione lekcje i testy ({len(lista)})"):
+        if not lista:
+            st.markdown("Tu pojawi się każda zrobiona lekcja i test, z Twoimi odpowiedziami.")
+            return
+        i = st.selectbox("Którą otworzyć", range(len(lista)), key="zrobione_wybor",
+                         format_func=lambda i: f'{lista[i]["czas"]:%d.%m %H:%M} · {lista[i]["rodzaj"]}: {lista[i]["nazwa"]}'
+                                               f' · {lista[i]["dobre"]}/{lista[i]["wszystkie"]}')
+        przeglad_lekcji(lista[i]["zadania"])
 
 
 def przeglad_lekcji(hist: list[dict]) -> None:
@@ -2042,6 +2053,9 @@ def zadanie_podrecznika(z, stan: dict) -> None:
             zapisz_odpowiedz(con, f"podrecznik:{stan['lekcja']}", "podrecznik", dobra)
             stan["dobre"] += dobra
             stan["ostatnia"] = (dobra, pd_.rozwiazanie(z), z.tlumaczenie)
+            stan.setdefault("hist", []).append({"rodzaj": "Ćwiczenie" if stan["etap"] == "cwiczenia" else "Test",
+                                                "zadanie": z.tresc, "wpisane": odp, "dobra": dobra,
+                                                "poprawnie": pd_.rozwiazanie(z), "tlumaczenie": z.tlumaczenie})
             stan["nr"] += 1
             st.rerun()
 
@@ -2052,6 +2066,7 @@ def koniec_testu(w: dict, stan: dict, lekcje) -> None:
     zaliczony = dobre / wszystkie >= ZALICZENIE
     if not stan["zapisany"]:  # wynik i XP zapisujemy raz, także gdy strona się odświeży
         zapisz_wynik(con, "podrecznik", w["lekcja"], dobre, wszystkie)
+        zapisz_przebieg(con, "Podręcznik", w["tytul"], stan.get("hist", []))
         stan["xp"] = pd_.xp_za_test(dobre, wszystkie)
         zapisz_xp(con, "podrecznik", stan["xp"])
         stan["zapisany"] = True

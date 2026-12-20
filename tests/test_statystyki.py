@@ -129,3 +129,16 @@ def test_oznacz_pamietam_usuwa_z_bledow_i_przenosi_do_nauczonych():
     oznacz(c, ["deploy"], pamietam=False, czas=datetime(2026, 12, 15))
     s = stan_kluczy(c, ["deploy"]).set_index("slowo")
     assert not bool(s.loc["deploy", "ostatnia_dobra"]) and s.loc["deploy", "bledy"] == 0
+
+
+def test_przebiegi_zapis_i_odczyt():
+    from interview_english.statystyki import przebiegi, zapisz_przebieg
+
+    c = polacz(":memory:")
+    hist = [{"rodzaj": "Gramatyka", "zadanie": "I ____ here.", "wpisane": "am", "poprawnie": "I am here.",
+             "dobra": True, "tlumaczenie": "Jestem tu."}]
+    zapisz_przebieg(c, "Lekcja dnia", "Średnia", hist, czas=datetime(2026, 12, 14, 10))
+    zapisz_przebieg(c, "Test rozdziału", "O1", [], czas=datetime(2026, 12, 15, 10))
+    p = przebiegi(c)
+    assert [x["rodzaj"] for x in p] == ["Test rozdziału", "Lekcja dnia"]
+    assert p[1]["zadania"] == hist and p[1]["dobre"] == 1 and p[1]["wszystkie"] == 1

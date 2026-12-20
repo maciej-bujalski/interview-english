@@ -1,5 +1,6 @@
 """Statystyki nauki liczone w SQL na tabeli odpowiedzi: seria dni, aktywność dzienna, słabe słowa."""
 
+import json
 from datetime import date, datetime, timedelta
 
 import duckdb
@@ -114,3 +115,19 @@ def oznacz(con: duckdb.DuckDBPyConnection, klucze: list[str], pamietam: bool, cz
     czas = czas or datetime.now()
     for k in klucze:
         con.execute("INSERT INTO odpowiedzi VALUES (?, ?, 'oznaczenie', ?, NULL)", [czas, k, pamietam])
+
+
+def zapisz_przebieg(con: duckdb.DuckDBPyConnection, rodzaj: str, nazwa: str, zadania: list[dict],
+                    czas: datetime | None = None) -> None:
+    """Zrobiona lekcja albo test ze wszystkimi odpowiedziami, żeby można było do niej wrócić."""
+    con.execute("INSERT INTO przebiegi VALUES (?, ?, ?, ?, ?, ?)",
+                [czas or datetime.now(), rodzaj, nazwa, sum(bool(z["dobra"]) for z in zadania), len(zadania),
+                 json.dumps(zadania, ensure_ascii=False)])
+
+
+def przebiegi(con: duckdb.DuckDBPyConnection, ile: int = 50) -> list[dict]:
+    """Ostatnie zrobione lekcje i testy, najnowsze pierwsze."""
+    wiersze = con.execute("SELECT czas, rodzaj, nazwa, dobre, wszystkie, zadania FROM przebiegi "
+                          "ORDER BY czas DESC LIMIT ?", [ile]).fetchall()
+    return [{"czas": c, "rodzaj": r, "nazwa": n, "dobre": d, "wszystkie": w, "zadania": json.loads(z)}
+            for c, r, n, d, w, z in wiersze]

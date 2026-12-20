@@ -65,6 +65,14 @@ CREATE TABLE IF NOT EXISTS wypowiedzi (
     sekundy DOUBLE,    -- długość nagrania; NULL, gdy tekst był wpisany
     slowa INTEGER
 );
+CREATE TABLE IF NOT EXISTS przebiegi (
+    czas TIMESTAMP,
+    rodzaj VARCHAR,    -- Lekcja dnia / Podręcznik / Test rozdziału
+    nazwa VARCHAR,     -- np. tytuł lekcji albo rozdział
+    dobre INTEGER,
+    wszystkie INTEGER,
+    zadania VARCHAR    -- JSON: każde zadanie z moją odpowiedzią, do późniejszego podglądu
+);
 CREATE TABLE IF NOT EXISTS poziom_testy (
     czas TIMESTAMP,
     poziom VARCHAR,    -- wynik w skali CEFR, np. B1+
