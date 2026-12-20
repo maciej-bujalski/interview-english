@@ -1,6 +1,6 @@
 """Interview English: słówka, gramatyka i zdania do nauki angielskiego (rozmowy rekrutacyjne w danych i na co dzień)."""
 
-from dataclasses import replace
+from dataclasses import asdict, replace
 from datetime import date, datetime, timedelta
 
 import html
@@ -33,7 +33,7 @@ from interview_english import pisanie as pis
 from interview_english import mowienie as mw
 from interview_english import poziomujacy as tp
 from interview_english.b2first import SKRYPT_ZEGARA
-from interview_english.dzis import odznaki, opis_lekcji, poziom_gracza, uloz_lekcje, xp_za_lekcje, przyklad_z_tlumaczeniem
+from interview_english.dzis import Zadanie, odznaki, opis_lekcji, poziom_gracza, uloz_lekcje, xp_za_lekcje, przyklad_z_tlumaczeniem
 from interview_english.baza import prace, zapisz_prace, wypowiedzi, zapisz_wypowiedz
 from interview_english.baza import testy_poziomujace, zapisz_test_poziomujacy
 from interview_english.baza import kursor, moje_odpowiedzi, najlepsze, polacz, wyniki, zapisz_wynik, wczytaj_karty, zapisz_karte, zapisz_moja, zapisz_odpowiedz
@@ -250,6 +250,17 @@ st.markdown(f"""<style>
   .sciezka .zamknieta {{ opacity: .6; }}
   .sciezka .etap-poziomu {{ font: 600 .8rem Figtree, system-ui, sans-serif; color: {m["przygaszony"]}; letter-spacing: .04em;
       border-bottom: 1px dashed {m["linia"]}; padding-bottom: .2rem; margin: .8rem 0 .3rem; }}
+  [class*="st-key-pkt_"] {{ gap: .75rem; margin: .2rem 0; }}
+  [class*="st-key-stan_"] button {{ width: 2.9rem; height: 2.9rem; min-height: 0; padding: 0; border-radius: 50% !important;
+      font: 600 1rem Figtree, system-ui, sans-serif; border: 2px dashed {m["przygaszony"]} !important; color: {m["przygaszony"]}; background: {m["panel"]}; }}
+  [class*="st-key-stan_zaliczona_"] button {{ background: {m["zakreslacz"]}; border: 2px solid {m["zakreslacz"]} !important; color: {m["na_zakreslaczu"]}; }}
+  [class*="st-key-stan_nastepna_"] button {{ width: 3.4rem; height: 3.4rem; border: 3px solid {m["zakreslacz"]} !important; color: {m["tekst"]};
+      box-shadow: 0 0 0 5px {m["panel"]}, 0 0 0 6px {m["linia"]}; }}
+  [class*="st-key-stan_otwarta_"] button {{ border-style: solid !important; color: {m["tekst"]}; }}
+  [class*="st-key-stan_zamknieta_"] {{ opacity: .6; }}
+  .stApp .podpis-zamknieta, .stApp .podpis-otwarta {{ color: {m["przygaszony"]}; font-size: .92rem; }}
+  .stApp .podpis-zaliczona {{ font-size: .92rem; }}
+  .stApp .podpis-nastepna {{ font-weight: 600; font-family: Literata, Georgia, serif; }}
   .st-key-l_mapa button {{ border-color: {m["zakreslacz"]}; }}
   /* jasny motyw: listy wyboru, rozwijane panele i ramki komponentów dostają kolory motywu zamiast ciemnych domyślnych */
   [data-testid="stSelectbox"] [role="group"] {{ background: {m["panel"]}; border: 1px solid {m["linia"]}; border-radius: 3px; }}
@@ -1391,29 +1402,72 @@ def menu_glowne() -> None:
 
 
 def sciezka_podrecznika() -> None:
-    """Mapa postępu jak w Duolingo: fragment ścieżki Podręcznika wokół następnej lekcji."""
+    """Mapa postępu jak w Duolingo: kliknij kółko, żeby zobaczyć lekcję, ostatnie podejście i powtórzyć albo iść dalej."""
+    q = st.session_state
     lekcje = pd_.wczytaj_lekcje()
+    info = lekcje.set_index("lekcja")
+    ids = list(lekcje["lekcja"])
     ukonczone = pd_.zaliczone(najlepsze(con, "podrecznik"), lekcje, najlepsze(con, "rozdzial"))
     nastepna = pd_.nastepna(lekcje, ukonczone)
     punkty = pd_.mapa(lekcje, ukonczone, pd_.dostepne(lekcje, ukonczone), nastepna)
     st.markdown(f"#### Twoja ścieżka · {len(ukonczone)} z {len(punkty)} lekcji")
-    wiersze = []
-    for p in pd_.okno(punkty, przed=2, po=4):
-        if p["nowy_poziom"]:
-            wiersze.append(f'<div class="etap-poziomu">Poziom {p["poziom"]}</div>')
-        znak = "✓" if p["stan"] == "zaliczona" else str(p["nr"])
-        wiersze.append(f'<div class="punkt {p["stan"]}" style="--x:{p["przesuniecie"]}"><span class="kolko">{znak}</span>'
-                       f'<span class="podpis">{html.escape(p["tytul"])}</span></div>')
-    st.markdown(f'<div class="sciezka">{"".join(wiersze)}</div>', unsafe_allow_html=True)
-    st.caption("Lekcja na ścieżce jest zaliczona po teście w Podręczniku na co najmniej 80 % "
-               "(przy słownictwie wystarczy też test rozdziału w Kursie). Lekcja dnia jej nie zalicza.")
+    st.caption("Kliknij kółko, żeby zobaczyć lekcję i swoje ostatnie odpowiedzi, powtórzyć ją albo przejść dalej.")
+    okno = pd_.okno(punkty, przed=2, po=4)
+    st.markdown("<style>" + "".join(f'.st-key-pkt_{p["lekcja"]} {{ padding-left: calc(({p["przesuniecie"]} + 2) * 1.5rem); }}'
+                                    for p in okno) + "</style>", unsafe_allow_html=True)
 
-    def do_lekcji() -> None:
-        st.session_state.pd_wybor = nastepna
-        st.session_state.pop("pd_stan", None)
+    def wybierz(lekcja: str) -> None:
+        q.sc_wybor = None if q.get("sc_wybor") == lekcja else lekcja
+
+    def otworz(lekcja: str) -> None:
+        q.pd_wybor = lekcja
+        q.pop("pd_stan", None)
         idz_do("Podręcznik")
-    st.button(f"Następna lekcja: {pd_.wczytaj_lekcje().set_index('lekcja').loc[nastepna, 'tytul']}", key="l_mapa",
-              width="stretch", on_click=do_lekcji)
+
+    with st.container(key="sciezka_klik"):
+        for p in okno:
+            if p["nowy_poziom"]:
+                st.markdown(f'<div class="sciezka"><div class="etap-poziomu">Poziom {p["poziom"]}</div></div>',
+                            unsafe_allow_html=True)
+            with st.container(key=f"pkt_{p['lekcja']}", horizontal=True, vertical_alignment="center"):
+                with st.container(key=f"stan_{p['stan']}_{p['lekcja']}", width="content"):
+                    st.button("✓" if p["stan"] == "zaliczona" else str(p["nr"]), key=f"kolko_{p['lekcja']}",
+                              on_click=wybierz, args=(p["lekcja"],))
+                st.markdown(f'<span class="podpis-{p["stan"]}">{html.escape(p["tytul"])}</span>', unsafe_allow_html=True)
+            if q.get("sc_wybor") == p["lekcja"]:
+                panel_lekcji(p, info, ids, otworz)
+
+    st.button(f"Następna lekcja: {info.loc[nastepna, 'tytul']}", key="l_mapa", width="stretch",
+              on_click=otworz, args=(nastepna,))
+    st.caption("Lekcja na ścieżce jest zaliczona po teście w Podręczniku na co najmniej 80 % "
+               "(przy słownictwie wystarczy też test rozdziału w Kursie).")
+
+
+def panel_lekcji(p: dict, info, ids: list[str], otworz) -> None:
+    """Po kliknięciu kółka: stan lekcji, ostatnie podejście z odpowiedziami i przyciski powtórz / dalej."""
+    lekcja = p["lekcja"]
+    w = info.loc[lekcja]
+    opis = {"zaliczona": "Zaliczona", "nastepna": "Do zrobienia teraz", "otwarta": "Otwarta",
+            "zamknieta": "Zamknięta: najpierw zalicz poprzednie lekcje"}[p["stan"]]
+    with st.container(border=True):
+        st.markdown(f"**{p['nr']}. {html.escape(w['tytul'])}** · {opis}")
+        ostatnie = [x for x in przebiegi(con, 500)
+                    if (x["rodzaj"] == "Podręcznik" and x["nazwa"] == w["tytul"])
+                    or (w["rodzaj"] == "slownictwo" and x["rodzaj"] == "Test rozdziału" and x["nazwa"] == w["zakres"])]
+        if ostatnie:
+            o = ostatnie[0]
+            st.caption(f'Ostatnie podejście: {o["czas"]:%d.%m %H:%M}, {o["dobre"]} z {o["wszystkie"]} dobrze.')
+            przeglad_lekcji(o["zadania"])
+        elif p["stan"] == "zaliczona":
+            st.caption("Ta lekcja była zrobiona, zanim aplikacja zaczęła zapisywać odpowiedzi. Powtórz ją, a następnym razem zobaczysz je tutaj.")
+        if p["stan"] != "zamknieta":
+            a, b = st.columns(2)
+            a.button("Powtórz lekcję" if p["stan"] == "zaliczona" else "Otwórz lekcję", key=f"pl_otworz_{lekcja}",
+                     width="stretch", type="primary", on_click=otworz, args=(lekcja,))
+            i = ids.index(lekcja)
+            if p["stan"] == "zaliczona" and i + 1 < len(ids):
+                b.button(f"Dalej: {info.loc[ids[i + 1], 'tytul']}", key=f"pl_dalej_{lekcja}", width="stretch",
+                         on_click=otworz, args=(ids[i + 1],))
 
 
 def lekcja_dnia() -> None:
@@ -1451,7 +1505,7 @@ def lekcja_dnia() -> None:
         q.l_ostatnia, q.l_odkryte = (dobra, tekst, z.tlumaczenie), False
         q.setdefault("l_hist", []).append({"rodzaj": ETYKIETY_ZADAN[z.rodzaj].split(":")[0], "zadanie": z.tresc,
                                            "wpisane": wpisane, "poprawnie": tekst, "dobra": dobra,
-                                           "tlumaczenie": z.tlumaczenie})
+                                           "tlumaczenie": z.tlumaczenie, "z": asdict(z)})
         q.l_nr += 1
         st.rerun()
 
@@ -1542,7 +1596,18 @@ def zrobione_lekcje() -> None:
         i = st.selectbox("Którą otworzyć", range(len(lista)), key="zrobione_wybor",
                          format_func=lambda i: f'{lista[i]["czas"]:%d.%m %H:%M} · {lista[i]["rodzaj"]}: {lista[i]["nazwa"]}'
                                                f' · {lista[i]["dobre"]}/{lista[i]["wszystkie"]}')
-        przeglad_lekcji(lista[i]["zadania"])
+        wybrana = lista[i]["zadania"]
+        if lista[i]["rodzaj"] == "Lekcja dnia" and wybrana and all("z" in h for h in wybrana):
+            def powtorz() -> None:
+                q = st.session_state
+                q.l_zadania = [Zadanie(**h["z"]) for h in wybrana]
+                q.l_nr, q.l_dobre, q.l_ostatnia, q.l_odkryte, q.l_xp, q.l_hist = 0, 0, None, False, None, []
+                q.l_odznaki_przed = {o.nazwa for o in odznaki(0, 0, 0, 0)}  # bez nowych odznak za powtórkę
+            st.button("Powtórz tę lekcję (te same zadania)", key="zrobione_powtorz", type="primary", width="stretch",
+                      on_click=powtorz)
+        elif lista[i]["rodzaj"] == "Lekcja dnia":
+            st.caption("Tę lekcję zapisano przed dodaniem powtórek: obejrzysz odpowiedzi, ale powtórzyć się jej nie da.")
+        przeglad_lekcji(wybrana)
 
 
 def przeglad_lekcji(hist: list[dict]) -> None:
