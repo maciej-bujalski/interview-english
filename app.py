@@ -42,6 +42,7 @@ from interview_english.wymowa import SKRYPT_ODSLUCHU, przycisk_bez_ramki
 from interview_english.nawigacja import GRUPY, OPISY, OPISY_GRUP, SEKCJE, do_adresu, grupa_sekcji, plan_dnia, z_adresu
 from interview_english import rekruter
 from interview_english.rozmowa import ocen_odpowiedz, ulozona_rozmowa
+from interview_english.statystyki import oznacz as oznacz_stan
 from interview_english.statystyki import dzienne, moje_bledy, nowe_dzisiaj, nowe_dzisiaj_z, stan_kluczy, podsumowanie, slabe, wyniki_gramatyki
 from interview_english.czytanie import oceniaj, podswietl, teksty_dla_poziomu, wczytaj_teksty
 from interview_english.dyktando import porownaj
@@ -426,6 +427,25 @@ def przerobione(opisy: dict[str, tuple[str, str]], w: str) -> None:
         wiersze.append(f'<div class="przeglad {klasa}"><span class="rodz">dobrze {x.dobre} × · źle {x.bledy} ×</span>'
                        f'<span class="pop">{html.escape(str(tyl))}</span><span>{html.escape(str(przod))}</span></div>')
     st.markdown("".join(wiersze) or "Pusto.", unsafe_allow_html=True)
+    przelacz_pamiec({x.slowo: str(opisy[x.slowo][1]) for x in dane.itertuples()},
+                    pamietam=widok.startswith("Do poprawy"), w=w)
+
+
+def przelacz_pamiec(etykiety: dict[str, str], pamietam: bool, w: str, zwin: bool = True) -> None:
+    """Ręczne przeniesienie: z „do poprawy” do nauczonych („już pamiętam”) albo z powrotem („jednak nie pamiętam”)."""
+    if not etykiety:
+        return
+    tekst = "Już pamiętam: przenieś do nauczonych" if pamietam else "Jednak nie pamiętam: wróć do poprawy"
+    with st.expander(tekst) if zwin else st.container():
+        if not zwin:
+            st.markdown(f"**{tekst}**")
+        wybrane = st.pills("Wybierz", list(etykiety), selection_mode="multi", format_func=etykiety.get,
+                           key=f"pam_{w}_{pamietam}", label_visibility="collapsed")
+        if st.button(f"{'Oznacz jako zapamiętane' if pamietam else 'Wróć do poprawy'} ({len(wybrane or [])})",
+                     key=f"pam_ok_{w}_{pamietam}", width="stretch", disabled=not wybrane):
+            oznacz_stan(con, list(wybrane), pamietam=pamietam)
+            st.session_state.pop(f"pam_{w}_{pamietam}", None)
+            st.rerun()
 
 
 @st.fragment
@@ -470,6 +490,8 @@ def talia(nazwa: str, df, klucz: str, przod: str, tyl: str, opis: str | None, pr
         odpowiedz = f'<p class="en">{wiersz[tyl] if tyl != klucz else karta.slowo}</p>'
         if opis:
             odpowiedz += f'<p class="ex">{wiersz[opis]}</p>'
+            if isinstance(wiersz.get(f"{opis}_pl"), str):
+                odpowiedz += f'<p class="tlumaczenie">{html.escape(wiersz[f"{opis}_pl"])}</p>'
     st.markdown(f'<div class="karta"><span class="kat">{wiersz["kategoria"]}, poziom {wiersz["poziom"]}</span>'
                 f'<p class="pl">{wiersz[przod]}</p>{odpowiedz}</div>', unsafe_allow_html=True)
 
@@ -517,10 +539,11 @@ def lekcja_gramatyki() -> None:
         q.g_zadania = cwiczenia(gramatyka, temat, 8, random.Random()).to_dict("records")
 
     if q.g_ostatnia:
-        dobra, tekst = q.g_ostatnia
+        dobra, tekst, *reszta = q.g_ostatnia
+        tl = reszta[0] if reszta else ""
         klasa = "wynik-ok" if dobra else "wynik-zle"
-        st.markdown(f'<p class="{klasa}">{"Dobrze" if dobra else "Źle. Poprawnie"}: {tekst}</p>',
-                    unsafe_allow_html=True)
+        st.markdown(f'<p class="{klasa}">{"Dobrze" if dobra else "Źle. Poprawnie"}: {html.escape(tekst)}</p>'
+                    + (f'<p class="tlumaczenie">{html.escape(tl)}</p>' if tl else ""), unsafe_allow_html=True)
 
     if q.g_nr >= len(q.g_zadania):
         st.markdown(f"**Wynik: {q.g_dobre} / {len(q.g_zadania)}**")
@@ -537,7 +560,8 @@ def lekcja_gramatyki() -> None:
         if st.form_submit_button("Sprawdź", width="stretch"):
             dobra = sprawdz(odp, z["odpowiedz"], literowki=False)
             q.g_dobre += dobra
-            q.g_ostatnia = (dobra, z["zdanie"].replace("____", z["odpowiedz"].split("/")[0].strip()))
+            q.g_ostatnia = (dobra, z["zdanie"].replace("____", z["odpowiedz"].split("/")[0].strip()),
+                            z.get("zdanie_pl") if isinstance(z.get("zdanie_pl"), str) else "")
             zapisz_odpowiedz(con, f"gramatyka:{temat}", "gramatyka", dobra)
             q.g_nr += 1
             st.rerun()
@@ -848,7 +872,11 @@ def kurs() -> None:
                     unsafe_allow_html=True)
 
     with st.expander("Moje błędy w tym rozdziale"):
-        lista_bledow(moje_bledy(con, dzis, 3650), set(slowka_r["slowo"]))
+        bl_r = moje_bledy(con, dzis, 3650)
+        bl_r = bl_r[bl_r["slowo"].isin(set(slowka_r["slowo"]))]
+        lista_bledow(bl_r)
+        przelacz_pamiec({k: k for k in bl_r.loc[~bl_r["poprawione"].astype(bool), "slowo"]}, pamietam=True,
+                        w=f"bl_{r}", zwin=False)
 
     tryb = st.segmented_control("Co robisz", ["Ucz się", "Test rozdziału"], default="Ucz się", key="kurs_tryb",
                                 label_visibility="collapsed")
@@ -1101,6 +1129,10 @@ def czytanie() -> None:
     st.markdown(f'<article class="tekst"><h3>{t["tytul"]}</h3>{podswietl(t["tekst"], t["slowniczek"])}</article>',
                 unsafe_allow_html=True)
     posluchaj(t["tekst"].replace("\n\n", " "))
+    if t.get("tekst_pl"):
+        with st.expander("Tłumaczenie tekstu (zajrzyj po przeczytaniu)"):
+            st.markdown("".join(f'<p class="tlumaczenie">{html.escape(a)}</p>' for a in t["tekst_pl"].split("\n\n")),
+                        unsafe_allow_html=True)
     st.caption("Zaznaczone słowa są w słowniczku. Na komputerze najedź na nie, żeby zobaczyć tłumaczenie.")
     with st.expander("Słowniczek"):
         st.markdown("".join(f"**{en}**: {pl}  \n" for en, pl in t["slowniczek"]))
@@ -1341,6 +1373,8 @@ def moje_bledy_ekran() -> None:
         b = b[~b["poprawione"]]
     st.caption("Słówka, phrasal verbs i słowotwórstwo z błędami wracają same w powtórkach (lekcja dnia, fiszki).")
     lista_bledow(b)
+    przelacz_pamiec({k: f"{opis_bledu(k)[1]}" for k in b["slowo"]}, pamietam=True, w="bledy")
+    st.caption("„Już pamiętam” usuwa błąd z tej listy. Jeśli później znów się pomylisz, wróci tu sam.")
 
 
 def menu_glowne() -> None:
@@ -1362,7 +1396,7 @@ def menu_glowne() -> None:
 def sciezka_podrecznika() -> None:
     """Mapa postępu jak w Duolingo: fragment ścieżki Podręcznika wokół następnej lekcji."""
     lekcje = pd_.wczytaj_lekcje()
-    ukonczone = pd_.zaliczone(najlepsze(con, "podrecznik"))
+    ukonczone = pd_.zaliczone(najlepsze(con, "podrecznik"), lekcje, najlepsze(con, "rozdzial"))
     nastepna = pd_.nastepna(lekcje, ukonczone)
     punkty = pd_.mapa(lekcje, ukonczone, pd_.dostepne(lekcje, ukonczone), nastepna)
     st.markdown(f"#### Twoja ścieżka · {len(ukonczone)} z {len(punkty)} lekcji")
@@ -1374,6 +1408,8 @@ def sciezka_podrecznika() -> None:
         wiersze.append(f'<div class="punkt {p["stan"]}" style="--x:{p["przesuniecie"]}"><span class="kolko">{znak}</span>'
                        f'<span class="podpis">{html.escape(p["tytul"])}</span></div>')
     st.markdown(f'<div class="sciezka">{"".join(wiersze)}</div>', unsafe_allow_html=True)
+    st.caption("Lekcja na ścieżce jest zaliczona po teście w Podręczniku na co najmniej 80 % "
+               "(przy słownictwie wystarczy też test rozdziału w Kursie). Lekcja dnia jej nie zalicza.")
 
     def do_lekcji() -> None:
         st.session_state.pd_wybor = nastepna
@@ -1557,8 +1593,13 @@ def slowotworstwo() -> None:
     tryb = st.segmented_control("Ćwiczenie", ["Powtórki", "Przerobione", "Test jak B2 First", "Rodziny słów", "Zasady"],
                                 default="Powtórki", key="sl_tryb", label_visibility="collapsed") or "Powtórki"
     if tryb == "Przerobione":
-        przerobione({sl.PREFIKS + w.haslo: (f"{w.haslo}: {w.zdanie}", f"{w.odpowiedz} ({w.znaczenie})")
-                     for w in rodziny.itertuples()}, "slowotworstwo")
+        def rodzina_tekst(w: dict) -> str:
+            f = sl.formy(w)
+            return "; ".join(f'{sl.NAZWY[c]}: {", ".join(f[c])}' for c in sl.CZESCI if f[c])
+        st.caption("Przy każdym haśle cała rodzina słów, żeby przy okazji utrwalać też pozostałe formy.")
+        przerobione({sl.PREFIKS + w["haslo"]: (f'{w["haslo"]} ({w["znaczenie"]}) · {rodzina_tekst(w)}',
+                                               f'{w["zdanie"].replace("____", w["odpowiedz"].split("/")[0])}')
+                     for w in rodziny.to_dict("records")}, "slowotworstwo")
     elif tryb == "Powtórki":
         slowotworstwo_powtorki()
     elif tryb == "Test jak B2 First":
@@ -1869,7 +1910,7 @@ def podrecznik() -> None:
     ids = list(lekcje["lekcja"])
     info = lekcje.set_index("lekcja")
     wyniki_lekcji = najlepsze(con, "podrecznik")
-    ukonczone = pd_.zaliczone(wyniki_lekcji)
+    ukonczone = pd_.zaliczone(wyniki_lekcji, lekcje, najlepsze(con, "rozdzial"))
     otwarte = pd_.dostepne(lekcje, ukonczone)
     nastepna = pd_.nastepna(lekcje, ukonczone)
 
@@ -1911,9 +1952,11 @@ def podrecznik() -> None:
     with st.expander("Teoria tej lekcji"):
         teoria_lekcji(w, lekcje, ids.index(lekcja) + 1, krotko=True)
     if stan["ostatnia"]:
-        dobra, tekst = stan["ostatnia"]
+        dobra, tekst, *reszta = stan["ostatnia"]
+        tl = reszta[0] if reszta else ""
         st.markdown(f'<p class="{"wynik-ok" if dobra else "wynik-zle"}">{"Dobrze" if dobra else "Źle. Poprawnie"}: '
-                    f'{html.escape(tekst)}</p>', unsafe_allow_html=True)
+                    f'{html.escape(tekst)}</p>' + (f'<p class="tlumaczenie">{html.escape(tl)}</p>' if tl else ""),
+                    unsafe_allow_html=True)
 
     zadania = stan["cw"] if stan["etap"] == "cwiczenia" else stan["test"]
     if stan["nr"] < len(zadania):
@@ -1998,7 +2041,7 @@ def zadanie_podrecznika(z, stan: dict) -> None:
             dobra = pd_.sprawdz(z, odp)
             zapisz_odpowiedz(con, f"podrecznik:{stan['lekcja']}", "podrecznik", dobra)
             stan["dobre"] += dobra
-            stan["ostatnia"] = (dobra, pd_.rozwiazanie(z))
+            stan["ostatnia"] = (dobra, pd_.rozwiazanie(z), z.tlumaczenie)
             stan["nr"] += 1
             st.rerun()
 
@@ -2361,14 +2404,16 @@ def mowienie_monolog(monologi: list[dict]) -> None:
                 f'<p class="sytuacja"><b>A</b>{html.escape(z["sytuacja_a"])}</p>'
                 f'<p class="sytuacja"><b>B</b>{html.escape(z["sytuacja_b"])}</p>'
                 f'<p class="zdanie">{html.escape(z["pytanie"])}</p>'
-                f'<p class="ex">{html.escape(z["polecenie"])}</p></div>', unsafe_allow_html=True)
+                f'<p class="ex">{html.escape(z["polecenie"])}</p>'
+                + "".join(f'<p class="tlumaczenie">{html.escape(z[k])}</p>' for k in ("pytanie_pl", "polecenie_pl") if z.get(k))
+                + '</div>', unsafe_allow_html=True)
     with st.expander("Zwroty do porównywania i zgadywania"):
         st.markdown("- **Porównanie:** Both situations show... · In the first one..., whereas in the second one... · "
                     "One big difference is that... · ...is more relaxing than...\n"
                     "- **Zgadywanie:** They might be... · It looks as if... · I imagine... · They're probably... · "
                     "He seems to be...\n"
                     "- **Twoje zdanie na koniec:** Personally, I'd prefer... because...")
-    nagraj_i_ocen("monolog", z["id"], z["wzor"])
+    nagraj_i_ocen("monolog", z["id"], z["wzor"], wzor_pl=z.get("wzor_pl", ""))
     nastepne_zadanie("mw_mono", len(monologi), f"mw_wynik_{z['id']}")
 
 
@@ -2381,9 +2426,11 @@ def mowienie_pytania(pytania_mw: list[dict]) -> None:
                "Part 4: opinia z uzasadnieniem i drugą stroną (30–60 sekund).")
     z = wybierz_zadanie(lista, f"mw_pyt{nr}", lambda z: f'{z["pytanie"]}  ·  {z["temat"]}')
     st.markdown(f'<div class="karta"><span class="kat">Part {nr} · {html.escape(z["temat"])}</span>'
-                f'<p class="zdanie">{html.escape(z["pytanie"])}</p></div>', unsafe_allow_html=True)
+                f'<p class="zdanie">{html.escape(z["pytanie"])}</p>'
+                + (f'<p class="tlumaczenie">{html.escape(z["pytanie_pl"])}</p>' if z.get("pytanie_pl") else "")
+                + '</div>', unsafe_allow_html=True)
     posluchaj(z["pytanie"], etykieta="Posłuchaj pytania")
-    nagraj_i_ocen("pytanie", z["id"], z["wzor"], sekundy=30 if nr == 1 else 60)
+    nagraj_i_ocen("pytanie", z["id"], z["wzor"], sekundy=30 if nr == 1 else 60, wzor_pl=z.get("wzor_pl", ""))
     nastepne_zadanie(f"mw_pyt{nr}", len(lista), f"mw_wynik_{z['id']}")
 
 
@@ -2392,14 +2439,16 @@ def mowienie_praca(praca: list[dict]) -> None:
     st.caption("Pytania z rozmów rekrutacyjnych, na które odpowiada się historią. Mów 1–2 minuty, w pierwszej osobie.")
     z = wybierz_zadanie(praca, "mw_praca", lambda z: z["polecenie"])
     st.markdown(f'<div class="karta"><span class="kat">Opowiedz · 1–2 minuty</span>'
-                f'<p class="zdanie">{html.escape(z["polecenie"])}</p><p class="ex">{html.escape(z["wskazowki"])}</p></div>',
+                f'<p class="zdanie">{html.escape(z["polecenie"])}</p>'
+                + (f'<p class="tlumaczenie">{html.escape(z["polecenie_pl"])}</p>' if z.get("polecenie_pl") else "")
+                + f'<p class="ex">{html.escape(z["wskazowki"])}</p></div>',
                 unsafe_allow_html=True)
     posluchaj(z["polecenie"], etykieta="Posłuchaj pytania")
-    nagraj_i_ocen("praca", z["id"], z["wzor"])
+    nagraj_i_ocen("praca", z["id"], z["wzor"], wzor_pl=z.get("wzor_pl", ""))
     nastepne_zadanie("mw_praca", len(praca), f"mw_wynik_{z['id']}")
 
 
-def nagraj_i_ocen(rodzaj: str, zadanie_id: str, wzor: str, sekundy: int | None = None) -> None:
+def nagraj_i_ocen(rodzaj: str, zadanie_id: str, wzor: str, sekundy: int | None = None, wzor_pl: str = "") -> None:
     """Stoper, nagranie (albo wpisany tekst), analiza wypowiedzi, zapis w bazie i przykładowa odpowiedź."""
     q = st.session_state
     klucz = f"mw_wynik_{zadanie_id}"
@@ -2443,6 +2492,8 @@ def nagraj_i_ocen(rodzaj: str, zadanie_id: str, wzor: str, sekundy: int | None =
     with st.expander("Przykładowa odpowiedź"):
         st.markdown(f'<article class="tekst wzor">{mw.podswietl(wzor)}</article>', unsafe_allow_html=True)
         posluchaj(wzor, etykieta="Posłuchaj wzoru")
+        if wzor_pl:
+            st.markdown(f'<p class="tlumaczenie">{html.escape(wzor_pl)}</p>', unsafe_allow_html=True)
         st.caption("Posłuchaj, potem powiedz swoją wersję jeszcze raz. Zaznaczone łączniki wpleć we własną odpowiedź.")
 
 
@@ -2586,7 +2637,9 @@ def test_poziomujacy() -> None:
             wiersze = "".join(
                 f'<tr class="blad"><td class="prawo">{n}</td><td>{html.escape(p["zdanie"]).replace("___", "<span class=ty-dobrze>" + html.escape(p["opcje"][p["poprawna"]]) + "</span>")}'
                 f'<br><small>Ty: <span class="ty-zle">{html.escape(p["opcje"][o]) if o is not None else "—"}</span> · {p["poziom"]} · '
-                f'{html.escape(p["wyjasnienie"])}</small></td></tr>' for n, p, o in bledy)
+                f'{html.escape(p["wyjasnienie"])}'
+                + (f'<br><i>{html.escape(p["zdanie_pl"])}</i>' if p.get("zdanie_pl") else "")
+                + '</small></td></tr>' for n, p, o in bledy)
             st.markdown(f'<table class="lista">{wiersze}</table>', unsafe_allow_html=True)
     h = testy_poziomujace(con)
     if len(h) > 1:

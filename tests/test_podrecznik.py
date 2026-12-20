@@ -172,3 +172,11 @@ def test_okno_mapy_wokol_nastepnej_lekcji():
     assert [p["nr"] for p in okno(punkty[:3], przed=2, po=3)] == [1, 2, 3]  # bez następnej: od początku
     koniec = [{"nr": i, "stan": "zaliczona"} for i in range(1, 9)] + [{"nr": 9, "stan": "nastepna"}]
     assert [p["nr"] for p in okno(koniec, przed=2, po=3)] == [4, 5, 6, 7, 8, 9]  # przy końcu okno się nie kurczy
+
+
+def test_lekcja_slownictwa_zaliczona_testem_rozdzialu_w_kursie():
+    from interview_english.podrecznik import wczytaj_lekcje, zaliczone
+
+    lekcje = wczytaj_lekcje()
+    assert "L02" in zaliczone({"L01": 0.9}, lekcje, {"O1": 0.85})
+    assert "L02" not in zaliczone({"L01": 0.9}, lekcje, {"O1": 0.5})

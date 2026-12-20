@@ -114,3 +114,18 @@ def test_nowe_dzisiaj_z_tylko_z_tej_zakladki():
     zapisz_odpowiedz(c, "join", "slowka", True, czas=datetime(2026, 12, 18, 9))
     assert nowe_dzisiaj_z(c, ["query", "join"], DZIS, tryb="slowka") == 1
     assert nowe_dzisiaj_z(c, ["query", "join"], DZIS) == 2
+
+
+def test_oznacz_pamietam_usuwa_z_bledow_i_przenosi_do_nauczonych():
+    from interview_english.statystyki import moje_bledy, oznacz, stan_kluczy
+
+    c = polacz(":memory:")
+    zapisz_odpowiedz(c, "child", "kurs", False, czas=datetime(2026, 12, 14))
+    zapisz_odpowiedz(c, "deploy", "kurs", True, czas=datetime(2026, 12, 14))
+    oznacz(c, ["child"], pamietam=True, czas=datetime(2026, 12, 15))
+    assert "child" not in set(moje_bledy(c, DZIS, dni=30)["slowo"])
+    s = stan_kluczy(c, ["child", "deploy"]).set_index("slowo")
+    assert bool(s.loc["child", "ostatnia_dobra"]) and s.loc["child", "bledy"] == 1 and s.loc["child", "dobre"] == 0
+    oznacz(c, ["deploy"], pamietam=False, czas=datetime(2026, 12, 15))
+    s = stan_kluczy(c, ["deploy"]).set_index("slowo")
+    assert not bool(s.loc["deploy", "ostatnia_dobra"]) and s.loc["deploy", "bledy"] == 0

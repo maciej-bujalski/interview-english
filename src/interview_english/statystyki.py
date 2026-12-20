@@ -1,6 +1,6 @@
 """Statystyki nauki liczone w SQL na tabeli odpowiedzi: seria dni, aktywność dzienna, słabe słowa."""
 
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 import duckdb
 import pandas as pd
@@ -73,11 +73,12 @@ def moje_bledy(con: duckdb.DuckDBPyConnection, dzis: date, dni: int = 30) -> pd.
 
     poprawione = ostatnia odpowiedź już dobra; niepoprawione idą na górę, potem najwięcej błędów i najnowsze."""
     return con.execute("""
-        SELECT slowo, COUNT(*) FILTER (WHERE NOT dobra) AS bledy, arg_max(dobra, czas) AS poprawione,
-               max(czas) AS ostatnio
+        SELECT slowo, COUNT(*) FILTER (WHERE NOT dobra AND tryb <> 'oznaczenie') AS bledy,
+               arg_max(dobra, czas) AS poprawione, max(czas) AS ostatnio
         FROM odpowiedzi
         WHERE czas >= CAST(? AS DATE) - CAST(? AS INTEGER)
-        GROUP BY slowo HAVING bledy > 0
+        GROUP BY slowo
+        HAVING bledy > 0 AND NOT (arg_max(tryb, czas) = 'oznaczenie' AND arg_max(dobra, czas))
         ORDER BY poprawione, bledy DESC, ostatnio DESC""", [dzis, dni]).df()
 
 
@@ -99,7 +100,17 @@ def stan_kluczy(con: duckdb.DuckDBPyConnection, klucze: list[str]) -> pd.DataFra
     if not klucze:
         return pd.DataFrame(columns=["slowo", "dobre", "bledy", "ostatnia_dobra", "ostatnio"])
     return con.execute("""
-        SELECT slowo, COUNT(*) FILTER (WHERE dobra) AS dobre, COUNT(*) FILTER (WHERE NOT dobra) AS bledy,
+        SELECT slowo, COUNT(*) FILTER (WHERE dobra AND tryb <> 'oznaczenie') AS dobre,
+               COUNT(*) FILTER (WHERE NOT dobra AND tryb <> 'oznaczenie') AS bledy,
                arg_max(dobra, czas) AS ostatnia_dobra, max(czas) AS ostatnio
         FROM odpowiedzi WHERE list_contains(?, slowo)
         GROUP BY slowo ORDER BY ostatnia_dobra, ostatnio DESC""", [list(klucze)]).df()
+
+
+def oznacz(con: duckdb.DuckDBPyConnection, klucze: list[str], pamietam: bool, czas: datetime | None = None) -> None:
+    """Ręczne oznaczenie: „już pamiętam” (znika z błędów, trafia do nauczonych) albo „nie pamiętam” (wraca do poprawy).
+
+    Zapisujemy to jako odpowiedź w trybie „oznaczenie”: liczy się jako ostatni stan, ale nie do licznika błędów i dobrych."""
+    czas = czas or datetime.now()
+    for k in klucze:
+        con.execute("INSERT INTO odpowiedzi VALUES (?, ?, 'oznaczenie', ?, NULL)", [czas, k, pamietam])

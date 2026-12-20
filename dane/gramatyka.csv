@@ -1,258 +1,258 @@
-temat,poziom,zdanie,odpowiedz,podpowiedz
-Present Simple,A2,She ____ SQL every day.,uses,use
-Present Simple,A2,I ____ not work on weekends.,do,do/does
-Present Simple,A2,____ your team use Power BI?,Does,do/does
-Present Simple,A2,The pipeline ____ every hour.,runs,run
-Present Simple,A2,He ____ not like long meetings.,does,do/does
-Present Simple,A2,We usually ____ reports on Mondays.,prepare,prepare
-Present Continuous,A2,Right now I ____ on a new dashboard.,am working / I'm working,work
-Present Continuous,A2,They ____ the database at the moment.,are migrating,migrate
-Present Continuous,A2,"Look, the job ____ again!",is failing,fail
-Present Continuous,A2,This month we ____ a new data model.,are building,build
-Present Continuous,A2,What ____ you doing now?,are,be
-Past Simple,A2,Last year I ____ a forecasting model.,built,build
-Past Simple,A2,We ____ the project in March.,finished,finish
-Past Simple,A2,I ____ the error yesterday.,found,find
-Past Simple,A2,____ you use Python in your last job?,Did,do
-Past Simple,A2,She ____ not attend the meeting.,did,do
-Past Simple,A2,"The report ____ too slow, so I optimised it.",was,be
-Past Simple,A2,I ____ SQL at university.,learnt / learned,learn
-Present Perfect,B1,I ____ with SQL for five years.,have worked / I've worked,work
-Present Perfect,B1,____ you ever used Airflow?,Have,have/has
-Present Perfect,B1,She ____ just finished the report.,has,have/has
-Present Perfect,B1,I ____ never worked with Spark.,have,have/has
-Present Perfect,B1,We have used Power BI ____ 2020.,since,for/since
-Present Perfect,B1,I have known him ____ three years.,for,for/since
-Present Perfect,B1,The data ____ already been loaded.,has,have/has
-Future,A2,"Don't worry, I ____ send you the file today.",will,will / going to
-Future,A2,Next year I am ____ to learn Spark.,going,will / going to
-Future,A2,I think the model ____ work well.,will,will / going to
-Future,A2,I ____ meeting the manager at 3 pm tomorrow.,am,be
-Future,A2,"If you need help, I ____ help you.",will,will
-Past Continuous,B1,I ____ working on the report when the server crashed.,was,be
-Past Continuous,B1,We ____ testing the pipeline all morning.,were,be
-Past Continuous,B1,"While she was cleaning the data, I ____ the dashboard.",was building,build
-Past Continuous,B1,What were you ____ at 5 pm yesterday?,doing,do
-Past Continuous,B1,The job ____ running when we noticed the bug.,was,be
-Conditionals,B1,"If I get this job, I ____ move to Warsaw.",will,will/would
-Conditionals,B1,"If I had more time, I ____ learn Scala.",would,will/would
-Conditionals,B1,"If the data ____ wrong, the report shows errors.",is,be
-Conditionals,B2,"If we had tested it, it ____ have failed.",wouldn't / would not,would/wouldn't
-Conditionals,B1,"If I ____ you, I would ask the manager.",were,be
-Conditionals,B2,"If I ____ known about the bug, I would have fixed it.",had,have
-Passive,B1,The data ____ loaded every night.,is,be
-Passive,B1,The model was ____ on two years of data.,trained,train
-Passive,B1,The report ____ sent to the managers yesterday.,was,be
-Passive,B1,Duplicates are ____ before the load.,removed,remove
-Passive,B2,The dashboard has ____ used by 200 people.,been,be
-Passive,B2,The pipeline will ____ moved to the cloud.,be,be
-Modal verbs,B1,I ____ write complex SQL queries.,can,can/must/should
-Modal verbs,B1,You ____ check the data before you send the report.,should,can/should/might
-Modal verbs,B1,"____ you repeat the question, please?",Could,could/must
-Modal verbs,B1,"The data ____ be incomplete, I'm not sure.",might / may,might/must
-Modal verbs,B1,We ____ follow GDPR rules.,must / have to,must/can
-Modal verbs,B1,I ____ to learn Spark for this job.,need / have,need/must
-Prepositions,A2,I was responsible ____ monthly reports.,for,for/of
-Prepositions,A2,I am interested ____ data engineering.,in,in/on
-Prepositions,A2,I am good ____ SQL.,at,at/in
-Prepositions,A2,I work ____ a team of five analysts.,in,in/on
-Prepositions,A2,The meeting is ____ Monday ____ 10 am.,on at,on/in/at
-Prepositions,A2,I have worked here ____ 2019.,since,for/since
-Prepositions,A2,I worked ____ that project for a year.,on,on/in
-Prepositions,A2,Thank you ____ your time.,for,for/of
-Słowotwórstwo,B2,The ____ of reports saved us ten hours a week.,automation,AUTOMATE
-Słowotwórstwo,B2,I made a big ____ in data quality.,improvement,IMPROVE
-Słowotwórstwo,B2,The ____ of the pipeline is very important.,reliability,RELIABLE
-Słowotwórstwo,B2,"The old data was ____ , so we cleaned it.",unreliable,RELIABLE
-Słowotwórstwo,B2,He is a very ____ analyst.,experienced,EXPERIENCE
-Słowotwórstwo,B2,Please send the report ____ .,immediately,IMMEDIATE
-Słowotwórstwo,B2,She works as a software ____ .,developer,DEVELOP
-Słowotwórstwo,B2,The ____ of the model was 87 percent.,accuracy,ACCURATE
-Słowotwórstwo,B2,This solution is not ____ for big data.,suitable,SUIT
-Słowotwórstwo,B2,We need to ____ the process.,simplify,SIMPLE
-Słowotwórstwo,B2,"The results were ____ , so we checked them again.",inconsistent,CONSISTENT
-Słowotwórstwo,B2,Good ____ with stakeholders is key.,communication,COMMUNICATE
-Articles,A2,I wrote ____ SQL query to find duplicates.,an,a/an/the
-Articles,A2,____ report I sent yesterday had an error.,The,a/an/the
-Articles,A2,She is ____ data engineer.,a,a/an/the
-Articles,A2,It took me ____ hour to fix the bug.,an,a/an/the
-Articles,A2,Can you send me ____ file we talked about?,the,a/an/the
-Articles,A2,I work for ____ international company.,an,a/an/the
-Comparatives,A2,The new pipeline is ____ than the old one.,faster,fast
-Comparatives,A2,This is the ____ important KPI.,most,much/many
-Comparatives,A2,Python is ____ than Excel for big data.,better,good
-Comparatives,A2,The results were ____ than we expected.,worse,bad
-Comparatives,B1,This model is more reliable ____ the previous one.,than,than/as
-Comparatives,B1,The query is not as fast ____ I hoped.,as,than/as
-Comparatives,B1,It was the ____ project I have ever done.,hardest,hard
-Gerund and infinitive,B1,I enjoy ____ problems with data.,solving,solve
-Gerund and infinitive,B1,I decided ____ Spark this year.,to learn,learn
-Gerund and infinitive,B1,We need ____ the pipeline.,to fix,fix
-Gerund and infinitive,B1,I'm good at ____ complex things.,explaining,explain
-Gerund and infinitive,B1,She avoided ____ manual work.,doing,do
-Gerund and infinitive,B1,I'm interested in ____ at InPost.,working,work
-Gerund and infinitive,B1,I'd like ____ more about the team.,to know,know
-Gerund and infinitive,B2,I finished ____ the report at midnight.,writing,write
-Question forms,A2,How long ____ you worked with SQL?,have,do/have/did
-Question forms,A2,What tools ____ you use in your last job?,did,do/did/have
-Question forms,A2,____ you work with Python every day?,Do,do/does/are
-Question forms,A2,Where ____ the data stored?,is,is/does
-Question forms,A2,Why ____ you want to change your job?,do,do/are
-Question forms,B1,"Who ____ the dashboard? (pytanie o podmiot, przeszłość)",built,build
-Question forms,B1,What ____ you doing when the error appeared?,were,was/were/did
-Reported speech,B2,"He said that the data ____ ready. (""The data is ready."")",was,be
-Reported speech,B2,"She said she ____ send the report. (""I will send..."")",would,will/would
-Reported speech,B2,"The manager asked me where I ____ . (""Where do you work?"")",worked,work
-Reported speech,B2,"They told us the job ____ failed. (""The job has failed."")",had,have/had
-Reported speech,B2,"He asked if I ____ Python. (""Do you know Python?"")",knew,know
-Present Simple,A2,My team ____ in Kraków.,works,work
-Present Simple,A2,How often ____ the job run?,does,do/does
-Present Continuous,A2,I ____ for a new job at the moment.,am looking / I'm looking,look
-Present Continuous,A2,She ____ not working today.,is,be
-Past Simple,A2,When ____ you start learning Python?,did,do
-Past Simple,A2,We ____ the data from three sources.,took,take
-Past Simple,A2,I ____ my manager about the problem.,told,tell
-Present Perfect,B1,How long ____ you lived in Warsaw?,have,have/has
-Present Perfect,B1,I have ____ finished the analysis.,just,just/yet
-Present Perfect,B1,Have you finished the report ____ ?,yet,just/yet
-Present Perfect,B1,I ____ been to London twice.,have,have/has
-Future,A2,The meeting ____ start at ten.,will,will
-Future,B1,I think it ____ rain tomorrow.,will,will / going to
-Future,B1,Look at the error log! The job is ____ to fail.,going,will / going to
-Past Continuous,B1,"While I ____ the report, my manager called.",was writing,write
-Past Continuous,B1,They were ____ the server when it crashed.,updating,update
-Conditionals,B1,"If you ____ the cache, the query is faster.",use,use
-Conditionals,B1,What would you do if the pipeline ____ at night?,failed,fail
-Conditionals,B2,"If I had studied IT, I ____ have become a developer.",would,would
-Passive,B1,The report is ____ every Monday.,sent,send
-Passive,B1,These dashboards were ____ by our team.,built,build
-Passive,B2,The data is ____ cleaned at the moment.,being,be
-Modal verbs,B1,You ____ not share customer data.,must,must/have to
-Modal verbs,B1,You don't ____ to come to the office every day.,have,must/have
-Modal verbs,B2,He ____ have forgotten about the meeting. (pewnie zapomniał),must,must/can't
-Prepositions,A2,I'm responsible ____ data quality.,for,for/of
-Prepositions,A2,It depends ____ the data.,on,on/of
-Prepositions,A2,I'm looking forward ____ hearing from you.,to,to/for
-Prepositions,A2,I'm not familiar ____ Kafka.,with,with/to
-Słowotwórstwo,B2,We need a ____ solution for millions of rows.,scalable,SCALE
-Słowotwórstwo,B2,The ____ of the project took six months.,implementation,IMPLEMENT
-Słowotwórstwo,B2,He is very ____ about data.,knowledgeable,KNOWLEDGE
-Słowotwórstwo,B2,The old system was ____ and slow.,inefficient,EFFICIENT
-Słowotwórstwo,B2,There was a ____ increase in sales.,significant,SIGNIFY
-Słowotwórstwo,B2,Our main ____ is the delivery time.,measurement,MEASURE
-Słowotwórstwo,B2,The ____ between the teams was excellent.,cooperation,COOPERATE
-Present Simple,A2,The shop ____ at nine on Saturdays.,opens,open
-Present Simple,A2,We ____ not have meetings on Fridays.,do,do/does
-Present Simple,A2,She ____ to work by bike.,goes,go
-Present Simple,A2,What time ____ the report usually arrive?,does,do/does
-Present Simple,A2,My manager ____ two languages.,speaks,speak
-Present Simple,A2,The data ____ from three systems.,comes,come
-Present Simple,A2,____ you like your job?,Do,do/does
-Present Continuous,A2,"Please be quiet, I ____ on a call.",am / I'm,be
-Present Continuous,A2,We ____ a new analyst this month.,are hiring,hire
-Present Continuous,A2,Prices ____ every week at the moment.,are rising,rise
-Present Continuous,A2,____ you still working on the dashboard?,Are,am/is/are
-Present Continuous,A2,The team ____ not using Excel any more.,is,be
-Present Continuous,B1,I ____ meeting the client tomorrow at ten.,am / I'm,be
-Present Continuous,A2,"Sorry, he ____ having lunch right now.",is,be
-Present Continuous,A2,"Look, it ____ snowing!",is,be
-Past Simple,A2,I ____ my first job in 2015.,got,get
-Past Simple,A2,We ____ a great time in Gdańsk.,had,have
-Past Simple,A2,She ____ the report to everyone by mistake.,sent,send
-Past Simple,A2,They ____ not finish the project on time.,did,do
-Past Simple,A2,I ____ a lot from that mistake.,learnt / learned,learn
-Present Perfect,B1,We ____ already sent the invoice.,have,have/has
-Present Perfect,B1,She has worked here ____ 2020.,since,for/since
-Present Perfect,B1,I've lived in Kraków ____ ten years.,for,for/since
-Present Perfect,B1,This is the best report I ____ ever seen.,have,have/has
-Future,A2,I promise I ____ be late again.,won't / will not,will not
-Future,B1,We ____ going to launch the app in May.,are,be
-Future,A2,____ you help me with this query?,Will,will
-Future,B1,The train ____ at 8:15. (rozkład jazdy),leaves,leave
-Future,B1,By the end of the year I ____ have finished the course.,will,will
-Future,A2,Maybe I ____ go to the gym after work.,will,will
-Future,B1,Look at those clouds. It's ____ to rain.,going,will / going to
-Past Continuous,B1,I ____ driving to work when you called.,was,was/were
-Past Continuous,B1,What ____ they discussing at the meeting?,were,was/were
-Past Continuous,B1,It ____ raining when we left the office.,was,was/were
-Past Continuous,B1,We were ____ dinner when the alert came.,having,have
-Past Continuous,B1,She wasn't ____ attention during the call.,paying,pay
-Past Continuous,B1,"While I ____ waiting, I read the documentation.",was,was/were
-Past Continuous,B1,The servers were ____ slowly all morning.,running,run
-Past Continuous,B1,"Sorry, I ____ listening. Can you repeat that?",wasn't / was not,was not
-Conditionals,A2,"If you heat ice, it ____ .",melts,melt
-Conditionals,B1,"If it ____ tomorrow, we will stay at home.",rains,rain
-Conditionals,B1,I would buy a house if I ____ enough money.,had,have
-Conditionals,B1,"If I ____ you, I would accept the offer.",were,be
-Conditionals,B2,"If they had asked me, I ____ have helped.",would,would
-Conditionals,B1,"Unless you test the code, it ____ break.",will / might,will
-Passive,B1,English ____ spoken all over the world.,is,be
-Passive,B1,The meeting was ____ by the director.,cancelled / canceled,cancel
-Passive,B1,The parcel ____ delivered tomorrow.,will be,will
-Passive,B2,The results have ____ checked twice.,been,be
-Passive,B1,This app was ____ in Python.,written,write
-Passive,B1,Customers ____ informed by email last week.,were,be
-Modal verbs,B1,"Could you ____ me the file, please?",send,send
-Modal verbs,B1,You ____ smoke here. It's not allowed.,can't / cannot / mustn't,can/can't
-Modal verbs,B1,I ____ speak German when I was a child.,could,can/could
-Modal verbs,B1,It ____ be true. That's impossible!,can't / cannot,must/can't
-Modal verbs,B1,____ I ask a question?,May / Can,may/must
-Modal verbs,B1,You ____ to wear a suit. Casual is fine.,don't have,must not/don't have
-Present Simple,A2,He never ____ coffee in the evening.,drinks,drink
-Articles,A2,I'm ____ only data analyst in my team.,the,a/an/the
-Articles,A2,She has ____ interview tomorrow.,an,a/an/the
-Articles,A2,"Can you open ____ window, please?",the,a/an/the
-Articles,A2,I usually have ____ sandwich for lunch.,a,a/an/the
-Articles,A2,He is ____ honest man.,an,a/an/the
-Articles,B1,____ Vistula is the longest river in Poland.,The,a/an/the
-Articles,B1,We met at ____ university of Warsaw.,the,a/an/the
-Articles,A2,I need ____ umbrella. It's raining.,an,a/an/the
-Articles,B1,Who is ____ best analyst in your company?,the,a/an/the
-Comparatives,A2,My new laptop is ____ than the old one.,lighter,light
-Comparatives,A2,This is the ____ expensive option.,most,more/most
-Comparatives,A2,Kraków is ____ than Warsaw.,smaller,small
-Comparatives,B1,The second test was ____ difficult than the first.,less,less/least
-Comparatives,B1,This is the ____ report I have ever read.,worst,bad
-Comparatives,B1,"The more you practise, the ____ you speak.",better,good
-Comparatives,B1,Our team is as big ____ theirs.,as,than/as
-Comparatives,A2,He works ____ than me.,harder,hard
-Gerund and infinitive,B1,I'm thinking about ____ my job.,changing,change
-Gerund and infinitive,B1,She promised ____ the report by Friday.,to send,send
-Gerund and infinitive,B1,Would you mind ____ the door?,closing,close
-Gerund and infinitive,B1,I'm looking forward to ____ from you.,hearing,hear
-Gerund and infinitive,B1,They agreed ____ the deadline.,to extend,extend
-Gerund and infinitive,B2,"I remember ____ that email, but I can't find it.",sending,send
-Gerund and infinitive,B2,Remember ____ the door when you leave.,to lock,lock
-Question forms,A2,Where ____ you born?,were,was/were/did
-Question forms,A2,How many people ____ in your team?,are,is/are/do
-Question forms,A2,What ____ you do yesterday?,did,do/did
-Question forms,B1,How long ____ it take to get to work?,does,do/does
-Question forms,B1,Have you ____ worked abroad?,ever,ever/never
-Question forms,B1,Could you tell me where the station ____ ?,is,is (szyk pytania pośredniego)
-Question forms,B1,Do you know what time the meeting ____ ?,starts,start
-Question forms,B1,"Which tool ____ you prefer, SQL or Python?",do,do/does
-Reported speech,B2,"She said she ____ tired. (""I am tired."")",was,be
-Reported speech,B2,"He told me he ____ finished the task. (""I have finished."")",had,have/had
-Reported speech,B2,"They said they ____ come later. (""We will come later."")",would,will/would
-Reported speech,B2,"She asked me ____ I liked my job. (""Do you like your job?"")",if / whether,if/that
-Reported speech,B2,"He asked what time the meeting ____ . (""What time does the meeting start?"")",started,start
-Reported speech,B2,My boss told me ____ check the numbers again.,to,to/that
-Reported speech,B2,"She said she ____ working on it. (""I'm working on it."")",was,be
-Reported speech,B2,"He said he ____ call me the next day. (""I'll call you tomorrow."")",would,will/would
-Reported speech,B2,"They asked me where I ____ before. (""Where did you work before?"")",had worked,work
-Reported speech,B2,"She told us not ____ late. (""Don't be late."")",to be,be
-Prepositions,A2,I'm good ____ explaining things.,at,at/in
-Prepositions,A2,She is married ____ an engineer.,to,to/with
-Prepositions,A2,I arrived ____ Warsaw last night.,in,in/to/at
-Prepositions,A2,We'll talk about it ____ the meeting.,at,at/on
-Prepositions,B1,I'm proud ____ my team.,of,of/for
-Prepositions,B1,She apologised ____ the delay.,for,for/of
-Passive,B1,The software ____ updated every month.,is,be
-Passive,B2,The new office is ____ built right now.,being,be
-Passive,B1,Was the report ____ yesterday?,sent,send
-Modal verbs,B1,"We ____ finish this today, the client is waiting.",must / have to,must/can
-Conditionals,B1,"If you need anything, just ____ me.",call / ask,call
-Conditionals,B2,"If I had known, I ____ have told you.",would,would
-Conditionals,B1,What would you do if you ____ the lottery?,won,win
-Past Simple,A2,Where ____ you go on holiday last year?,did,do
-Past Simple,A2,I ____ my keys this morning.,lost,lose
+temat,poziom,zdanie,odpowiedz,podpowiedz,zdanie_pl
+Present Simple,A2,She ____ SQL every day.,uses,use,Ona codziennie używa SQL-a.
+Present Simple,A2,I ____ not work on weekends.,do,do/does,Nie pracuję w weekendy.
+Present Simple,A2,____ your team use Power BI?,Does,do/does,Czy Twój zespół używa Power BI?
+Present Simple,A2,The pipeline ____ every hour.,runs,run,Pipeline uruchamia się co godzinę.
+Present Simple,A2,He ____ not like long meetings.,does,do/does,On nie lubi długich spotkań.
+Present Simple,A2,We usually ____ reports on Mondays.,prepare,prepare,Zwykle przygotowujemy raporty w poniedziałki.
+Present Continuous,A2,Right now I ____ on a new dashboard.,am working / I'm working,work,W tej chwili pracuję nad nowym dashboardem.
+Present Continuous,A2,They ____ the database at the moment.,are migrating,migrate,W tej chwili migrują bazę danych.
+Present Continuous,A2,"Look, the job ____ again!",is failing,fail,"Patrz, zadanie znowu się wywala!"
+Present Continuous,A2,This month we ____ a new data model.,are building,build,W tym miesiącu budujemy nowy model danych.
+Present Continuous,A2,What ____ you doing now?,are,be,Co teraz robisz?
+Past Simple,A2,Last year I ____ a forecasting model.,built,build,W zeszłym roku zbudowałem model prognozujący.
+Past Simple,A2,We ____ the project in March.,finished,finish,Skończyliśmy projekt w marcu.
+Past Simple,A2,I ____ the error yesterday.,found,find,Wczoraj znalazłem błąd.
+Past Simple,A2,____ you use Python in your last job?,Did,do,Czy używałeś Pythona w poprzedniej pracy?
+Past Simple,A2,She ____ not attend the meeting.,did,do,Nie uczestniczyła w spotkaniu.
+Past Simple,A2,"The report ____ too slow, so I optimised it.",was,be,"Raport był zbyt wolny, więc go zoptymalizowałem."
+Past Simple,A2,I ____ SQL at university.,learnt / learned,learn,Nauczyłem się SQL-a na studiach.
+Present Perfect,B1,I ____ with SQL for five years.,have worked / I've worked,work,Pracuję z SQL-em od pięciu lat.
+Present Perfect,B1,____ you ever used Airflow?,Have,have/has,Czy kiedykolwiek używałeś Airflow?
+Present Perfect,B1,She ____ just finished the report.,has,have/has,Właśnie skończyła raport.
+Present Perfect,B1,I ____ never worked with Spark.,have,have/has,Nigdy nie pracowałem ze Sparkiem.
+Present Perfect,B1,We have used Power BI ____ 2020.,since,for/since,Używamy Power BI od 2020 roku.
+Present Perfect,B1,I have known him ____ three years.,for,for/since,Znam go od trzech lat.
+Present Perfect,B1,The data ____ already been loaded.,has,have/has,Dane zostały już załadowane.
+Future,A2,"Don't worry, I ____ send you the file today.",will,will / going to,"Nie martw się, wyślę Ci plik dzisiaj."
+Future,A2,Next year I am ____ to learn Spark.,going,will / going to,W przyszłym roku zamierzam nauczyć się Sparka.
+Future,A2,I think the model ____ work well.,will,will / going to,"Myślę, że model będzie dobrze działał."
+Future,A2,I ____ meeting the manager at 3 pm tomorrow.,am,be,Jutro o 15:00 spotykam się z managerem.
+Future,A2,"If you need help, I ____ help you.",will,will,"Jeśli potrzebujesz pomocy, pomogę Ci."
+Past Continuous,B1,I ____ working on the report when the server crashed.,was,be,"Pracowałem nad raportem, kiedy serwer się zawiesił."
+Past Continuous,B1,We ____ testing the pipeline all morning.,were,be,Testowaliśmy pipeline przez cały ranek.
+Past Continuous,B1,"While she was cleaning the data, I ____ the dashboard.",was building,build,"Kiedy ona czyściła dane, ja budowałem dashboard."
+Past Continuous,B1,What were you ____ at 5 pm yesterday?,doing,do,Co robiłeś wczoraj o 17:00?
+Past Continuous,B1,The job ____ running when we noticed the bug.,was,be,"Zadanie działało, kiedy zauważyliśmy błąd."
+Conditionals,B1,"If I get this job, I ____ move to Warsaw.",will,will/would,"Jeśli dostanę tę pracę, przeprowadzę się do Warszawy."
+Conditionals,B1,"If I had more time, I ____ learn Scala.",would,will/would,"Gdybym miał więcej czasu, nauczyłbym się Scali."
+Conditionals,B1,"If the data ____ wrong, the report shows errors.",is,be,"Jeśli dane są błędne, raport pokazuje błędy."
+Conditionals,B2,"If we had tested it, it ____ have failed.",wouldn't / would not,would/wouldn't,"Gdybyśmy to przetestowali, by nie zawiodło."
+Conditionals,B1,"If I ____ you, I would ask the manager.",were,be,Na Twoim miejscu zapytałbym managera.
+Conditionals,B2,"If I ____ known about the bug, I would have fixed it.",had,have,"Gdybym wiedział o błędzie, naprawiłbym go."
+Passive,B1,The data ____ loaded every night.,is,be,Dane są ładowane co noc.
+Passive,B1,The model was ____ on two years of data.,trained,train,Model został wytrenowany na danych z dwóch lat.
+Passive,B1,The report ____ sent to the managers yesterday.,was,be,Raport został wysłany do managerów wczoraj.
+Passive,B1,Duplicates are ____ before the load.,removed,remove,Duplikaty są usuwane przed załadowaniem.
+Passive,B2,The dashboard has ____ used by 200 people.,been,be,Z dashboardu korzystało 200 osób.
+Passive,B2,The pipeline will ____ moved to the cloud.,be,be,Pipeline zostanie przeniesiony do chmury.
+Modal verbs,B1,I ____ write complex SQL queries.,can,can/must/should,Potrafię pisać złożone zapytania SQL.
+Modal verbs,B1,You ____ check the data before you send the report.,should,can/should/might,"Powinieneś sprawdzić dane, zanim wyślesz raport."
+Modal verbs,B1,"____ you repeat the question, please?",Could,could/must,Czy mógłbyś powtórzyć pytanie?
+Modal verbs,B1,"The data ____ be incomplete, I'm not sure.",might / may,might/must,"Dane mogą być niekompletne, nie jestem pewien."
+Modal verbs,B1,We ____ follow GDPR rules.,must / have to,must/can,Musimy przestrzegać przepisów RODO.
+Modal verbs,B1,I ____ to learn Spark for this job.,need / have,need/must,Muszę nauczyć się Sparka do tej pracy.
+Prepositions,A2,I was responsible ____ monthly reports.,for,for/of,Odpowiadałem za raporty miesięczne.
+Prepositions,A2,I am interested ____ data engineering.,in,in/on,Interesuję się inżynierią danych.
+Prepositions,A2,I am good ____ SQL.,at,at/in,Jestem dobry z SQL-a.
+Prepositions,A2,I work ____ a team of five analysts.,in,in/on,Pracuję w zespole pięciu analityków.
+Prepositions,A2,The meeting is ____ Monday ____ 10 am.,on at,on/in/at,Spotkanie jest w poniedziałek o 10:00.
+Prepositions,A2,I have worked here ____ 2019.,since,for/since,Pracuję tu od 2019 roku.
+Prepositions,A2,I worked ____ that project for a year.,on,on/in,Pracowałem nad tym projektem przez rok.
+Prepositions,A2,Thank you ____ your time.,for,for/of,Dziękuję za Twój czas.
+Słowotwórstwo,B2,The ____ of reports saved us ten hours a week.,automation,AUTOMATE,Automatyzacja raportów oszczędziła nam dziesięć godzin tygodniowo.
+Słowotwórstwo,B2,I made a big ____ in data quality.,improvement,IMPROVE,Znacznie poprawiłem jakość danych.
+Słowotwórstwo,B2,The ____ of the pipeline is very important.,reliability,RELIABLE,Niezawodność pipeline'u jest bardzo ważna.
+Słowotwórstwo,B2,"The old data was ____ , so we cleaned it.",unreliable,RELIABLE,"Stare dane były niewiarygodne, więc je wyczyściliśmy."
+Słowotwórstwo,B2,He is a very ____ analyst.,experienced,EXPERIENCE,Jest bardzo doświadczonym analitykiem.
+Słowotwórstwo,B2,Please send the report ____ .,immediately,IMMEDIATE,Proszę wysłać raport natychmiast.
+Słowotwórstwo,B2,She works as a software ____ .,developer,DEVELOP,Pracuje jako programistka.
+Słowotwórstwo,B2,The ____ of the model was 87 percent.,accuracy,ACCURATE,Dokładność modelu wyniosła 87 procent.
+Słowotwórstwo,B2,This solution is not ____ for big data.,suitable,SUIT,To rozwiązanie nie nadaje się do dużych zbiorów danych.
+Słowotwórstwo,B2,We need to ____ the process.,simplify,SIMPLE,Musimy uprościć ten proces.
+Słowotwórstwo,B2,"The results were ____ , so we checked them again.",inconsistent,CONSISTENT,"Wyniki były niespójne, więc sprawdziliśmy je ponownie."
+Słowotwórstwo,B2,Good ____ with stakeholders is key.,communication,COMMUNICATE,Dobra komunikacja z interesariuszami jest kluczowa.
+Articles,A2,I wrote ____ SQL query to find duplicates.,an,a/an/the,"Napisałem zapytanie SQL, żeby znaleźć duplikaty."
+Articles,A2,____ report I sent yesterday had an error.,The,a/an/the,"Raport, który wysłałem wczoraj, zawierał błąd."
+Articles,A2,She is ____ data engineer.,a,a/an/the,Jest inżynierką danych.
+Articles,A2,It took me ____ hour to fix the bug.,an,a/an/the,Naprawienie błędu zajęło mi godzinę.
+Articles,A2,Can you send me ____ file we talked about?,the,a/an/the,"Czy możesz przesłać mi plik, o którym rozmawialiśmy?"
+Articles,A2,I work for ____ international company.,an,a/an/the,Pracuję dla międzynarodowej firmy.
+Comparatives,A2,The new pipeline is ____ than the old one.,faster,fast,Nowy pipeline jest szybszy niż stary.
+Comparatives,A2,This is the ____ important KPI.,most,much/many,To najważniejszy wskaźnik KPI.
+Comparatives,A2,Python is ____ than Excel for big data.,better,good,Python jest lepszy niż Excel przy dużych zbiorach danych.
+Comparatives,A2,The results were ____ than we expected.,worse,bad,"Wyniki były gorsze, niż się spodziewaliśmy."
+Comparatives,B1,This model is more reliable ____ the previous one.,than,than/as,Ten model jest bardziej niezawodny niż poprzedni.
+Comparatives,B1,The query is not as fast ____ I hoped.,as,than/as,"Zapytanie nie jest tak szybkie, jak się spodziewałem."
+Comparatives,B1,It was the ____ project I have ever done.,hardest,hard,"To był najtrudniejszy projekt, jaki kiedykolwiek robiłem."
+Gerund and infinitive,B1,I enjoy ____ problems with data.,solving,solve,Lubię rozwiązywać problemy za pomocą danych.
+Gerund and infinitive,B1,I decided ____ Spark this year.,to learn,learn,Postanowiłem w tym roku nauczyć się Sparka.
+Gerund and infinitive,B1,We need ____ the pipeline.,to fix,fix,Musimy naprawić pipeline.
+Gerund and infinitive,B1,I'm good at ____ complex things.,explaining,explain,Dobrze wyjaśniam skomplikowane rzeczy.
+Gerund and infinitive,B1,She avoided ____ manual work.,doing,do,Unikała ręcznej pracy.
+Gerund and infinitive,B1,I'm interested in ____ at InPost.,working,work,Interesuje mnie praca w InPoście.
+Gerund and infinitive,B1,I'd like ____ more about the team.,to know,know,Chciałbym dowiedzieć się więcej o zespole.
+Gerund and infinitive,B2,I finished ____ the report at midnight.,writing,write,Skończyłem pisać raport o północy.
+Question forms,A2,How long ____ you worked with SQL?,have,do/have/did,Jak długo pracujesz z SQL-em?
+Question forms,A2,What tools ____ you use in your last job?,did,do/did/have,Jakich narzędzi używałeś w poprzedniej pracy?
+Question forms,A2,____ you work with Python every day?,Do,do/does/are,Czy pracujesz z Pythonem codziennie?
+Question forms,A2,Where ____ the data stored?,is,is/does,Gdzie przechowywane są dane?
+Question forms,A2,Why ____ you want to change your job?,do,do/are,Dlaczego chcesz zmienić pracę?
+Question forms,B1,"Who ____ the dashboard? (pytanie o podmiot, przeszłość)",built,build,Kto zbudował ten dashboard?
+Question forms,B1,What ____ you doing when the error appeared?,were,was/were/did,"Co robiłeś, kiedy pojawił się błąd?"
+Reported speech,B2,"He said that the data ____ ready. (""The data is ready."")",was,be,"Powiedział, że dane są gotowe."
+Reported speech,B2,"She said she ____ send the report. (""I will send..."")",would,will/would,"Powiedziała, że wyśle raport."
+Reported speech,B2,"The manager asked me where I ____ . (""Where do you work?"")",worked,work,"Manager zapytał mnie, gdzie pracuję."
+Reported speech,B2,"They told us the job ____ failed. (""The job has failed."")",had,have/had,"Powiedzieli nam, że zadanie się nie powiodło."
+Reported speech,B2,"He asked if I ____ Python. (""Do you know Python?"")",knew,know,"Zapytał, czy znam Pythona."
+Present Simple,A2,My team ____ in Kraków.,works,work,Mój zespół pracuje w Krakowie.
+Present Simple,A2,How often ____ the job run?,does,do/does,Jak często uruchamia się to zadanie?
+Present Continuous,A2,I ____ for a new job at the moment.,am looking / I'm looking,look,W tej chwili szukam nowej pracy.
+Present Continuous,A2,She ____ not working today.,is,be,Dzisiaj nie pracuje.
+Past Simple,A2,When ____ you start learning Python?,did,do,Kiedy zacząłeś uczyć się Pythona?
+Past Simple,A2,We ____ the data from three sources.,took,take,Pobraliśmy dane z trzech źródeł.
+Past Simple,A2,I ____ my manager about the problem.,told,tell,Powiedziałem managerowi o problemie.
+Present Perfect,B1,How long ____ you lived in Warsaw?,have,have/has,Jak długo mieszkasz w Warszawie?
+Present Perfect,B1,I have ____ finished the analysis.,just,just/yet,Właśnie skończyłem analizę.
+Present Perfect,B1,Have you finished the report ____ ?,yet,just/yet,Czy skończyłeś już raport?
+Present Perfect,B1,I ____ been to London twice.,have,have/has,Byłem w Londynie dwa razy.
+Future,A2,The meeting ____ start at ten.,will,will,Spotkanie zacznie się o dziesiątej.
+Future,B1,I think it ____ rain tomorrow.,will,will / going to,"Myślę, że jutro będzie padać."
+Future,B1,Look at the error log! The job is ____ to fail.,going,will / going to,Spójrz na log błędów! To zadanie się wywali.
+Past Continuous,B1,"While I ____ the report, my manager called.",was writing,write,"Kiedy pisałem raport, zadzwonił mój manager."
+Past Continuous,B1,They were ____ the server when it crashed.,updating,update,"Aktualizowali serwer, kiedy ten się zawiesił."
+Conditionals,B1,"If you ____ the cache, the query is faster.",use,use,"Jeśli użyjesz cache'a, zapytanie jest szybsze."
+Conditionals,B1,What would you do if the pipeline ____ at night?,failed,fail,"Co zrobiłbyś, gdyby pipeline zawiódł w nocy?"
+Conditionals,B2,"If I had studied IT, I ____ have become a developer.",would,would,"Gdybym studiował informatykę, zostałbym programistą."
+Passive,B1,The report is ____ every Monday.,sent,send,Raport jest wysyłany w każdy poniedziałek.
+Passive,B1,These dashboards were ____ by our team.,built,build,Te dashboardy zostały zbudowane przez nasz zespół.
+Passive,B2,The data is ____ cleaned at the moment.,being,be,Dane są właśnie czyszczone.
+Modal verbs,B1,You ____ not share customer data.,must,must/have to,Nie wolno udostępniać danych klientów.
+Modal verbs,B1,You don't ____ to come to the office every day.,have,must/have,Nie musisz przychodzić do biura codziennie.
+Modal verbs,B2,He ____ have forgotten about the meeting. (pewnie zapomniał),must,must/can't,Musiał zapomnieć o spotkaniu.
+Prepositions,A2,I'm responsible ____ data quality.,for,for/of,Odpowiadam za jakość danych.
+Prepositions,A2,It depends ____ the data.,on,on/of,To zależy od danych.
+Prepositions,A2,I'm looking forward ____ hearing from you.,to,to/for,Czekam na Twoją odpowiedź.
+Prepositions,A2,I'm not familiar ____ Kafka.,with,with/to,Nie znam Kafki.
+Słowotwórstwo,B2,We need a ____ solution for millions of rows.,scalable,SCALE,Potrzebujemy skalowalnego rozwiązania dla milionów wierszy.
+Słowotwórstwo,B2,The ____ of the project took six months.,implementation,IMPLEMENT,Wdrożenie projektu zajęło sześć miesięcy.
+Słowotwórstwo,B2,He is very ____ about data.,knowledgeable,KNOWLEDGE,Ma bardzo dużą wiedzę o danych.
+Słowotwórstwo,B2,The old system was ____ and slow.,inefficient,EFFICIENT,Stary system był nieefektywny i wolny.
+Słowotwórstwo,B2,There was a ____ increase in sales.,significant,SIGNIFY,Nastąpił znaczny wzrost sprzedaży.
+Słowotwórstwo,B2,Our main ____ is the delivery time.,measurement,MEASURE,Naszą główną miarą jest czas dostawy.
+Słowotwórstwo,B2,The ____ between the teams was excellent.,cooperation,COOPERATE,Współpraca między zespołami była doskonała.
+Present Simple,A2,The shop ____ at nine on Saturdays.,opens,open,Sklep otwiera się w soboty o dziewiątej.
+Present Simple,A2,We ____ not have meetings on Fridays.,do,do/does,Nie mamy spotkań w piątki.
+Present Simple,A2,She ____ to work by bike.,goes,go,Jeździ do pracy rowerem.
+Present Simple,A2,What time ____ the report usually arrive?,does,do/does,O której zwykle przychodzi raport?
+Present Simple,A2,My manager ____ two languages.,speaks,speak,Mój manager mówi w dwóch językach.
+Present Simple,A2,The data ____ from three systems.,comes,come,Dane pochodzą z trzech systemów.
+Present Simple,A2,____ you like your job?,Do,do/does,Czy lubisz swoją pracę?
+Present Continuous,A2,"Please be quiet, I ____ on a call.",am / I'm,be,"Proszę, bądź cicho, rozmawiam przez telefon."
+Present Continuous,A2,We ____ a new analyst this month.,are hiring,hire,W tym miesiącu zatrudniamy nowego analityka.
+Present Continuous,A2,Prices ____ every week at the moment.,are rising,rise,Ceny rosną w tej chwili co tydzień.
+Present Continuous,A2,____ you still working on the dashboard?,Are,am/is/are,Czy nadal pracujesz nad dashboardem?
+Present Continuous,A2,The team ____ not using Excel any more.,is,be,Zespół już nie używa Excela.
+Present Continuous,B1,I ____ meeting the client tomorrow at ten.,am / I'm,be,Jutro o dziesiątej spotykam się z klientem.
+Present Continuous,A2,"Sorry, he ____ having lunch right now.",is,be,"Przepraszam, on właśnie je lunch."
+Present Continuous,A2,"Look, it ____ snowing!",is,be,"Patrz, pada śnieg!"
+Past Simple,A2,I ____ my first job in 2015.,got,get,Pierwszą pracę dostałem w 2015 roku.
+Past Simple,A2,We ____ a great time in Gdańsk.,had,have,Świetnie się bawiliśmy w Gdańsku.
+Past Simple,A2,She ____ the report to everyone by mistake.,sent,send,Przez pomyłkę wysłała raport do wszystkich.
+Past Simple,A2,They ____ not finish the project on time.,did,do,Nie skończyli projektu na czas.
+Past Simple,A2,I ____ a lot from that mistake.,learnt / learned,learn,Wiele nauczyłem się na tym błędzie.
+Present Perfect,B1,We ____ already sent the invoice.,have,have/has,Wysłaliśmy już fakturę.
+Present Perfect,B1,She has worked here ____ 2020.,since,for/since,Pracuje tu od 2020 roku.
+Present Perfect,B1,I've lived in Kraków ____ ten years.,for,for/since,Mieszkam w Krakowie od dziesięciu lat.
+Present Perfect,B1,This is the best report I ____ ever seen.,have,have/has,"To najlepszy raport, jaki kiedykolwiek widziałem."
+Future,A2,I promise I ____ be late again.,won't / will not,will not,"Obiecuję, że już nie spóźnię się ponownie."
+Future,B1,We ____ going to launch the app in May.,are,be,W maju zamierzamy uruchomić aplikację.
+Future,A2,____ you help me with this query?,Will,will,Czy pomożesz mi z tym zapytaniem?
+Future,B1,The train ____ at 8:15. (rozkład jazdy),leaves,leave,Pociąg odjeżdża o 8:15.
+Future,B1,By the end of the year I ____ have finished the course.,will,will,Do końca roku skończę kurs.
+Future,A2,Maybe I ____ go to the gym after work.,will,will,Może po pracy pójdę na siłownię.
+Future,B1,Look at those clouds. It's ____ to rain.,going,will / going to,Spójrz na te chmury. Będzie padać.
+Past Continuous,B1,I ____ driving to work when you called.,was,was/were,"Jechałem do pracy, kiedy zadzwoniłeś."
+Past Continuous,B1,What ____ they discussing at the meeting?,were,was/were,O czym rozmawiali na spotkaniu?
+Past Continuous,B1,It ____ raining when we left the office.,was,was/were,"Padało, kiedy wychodziliśmy z biura."
+Past Continuous,B1,We were ____ dinner when the alert came.,having,have,"Jedliśmy kolację, kiedy przyszedł alert."
+Past Continuous,B1,She wasn't ____ attention during the call.,paying,pay,Nie zwracała uwagi podczas rozmowy.
+Past Continuous,B1,"While I ____ waiting, I read the documentation.",was,was/were,"Kiedy czekałem, czytałem dokumentację."
+Past Continuous,B1,The servers were ____ slowly all morning.,running,run,Serwery działały wolno przez cały ranek.
+Past Continuous,B1,"Sorry, I ____ listening. Can you repeat that?",wasn't / was not,was not,"Przepraszam, nie słuchałem. Możesz to powtórzyć?"
+Conditionals,A2,"If you heat ice, it ____ .",melts,melt,"Jeśli podgrzejesz lód, topnieje."
+Conditionals,B1,"If it ____ tomorrow, we will stay at home.",rains,rain,"Jeśli jutro będzie padać, zostaniemy w domu."
+Conditionals,B1,I would buy a house if I ____ enough money.,had,have,"Kupiłbym dom, gdybym miał dość pieniędzy."
+Conditionals,B1,"If I ____ you, I would accept the offer.",were,be,Na Twoim miejscu przyjąłbym tę ofertę.
+Conditionals,B2,"If they had asked me, I ____ have helped.",would,would,"Gdyby mnie poprosili, pomógłbym."
+Conditionals,B1,"Unless you test the code, it ____ break.",will / might,will,"Jeśli nie przetestujesz kodu, zepsuje się."
+Passive,B1,English ____ spoken all over the world.,is,be,Po angielsku mówi się na całym świecie.
+Passive,B1,The meeting was ____ by the director.,cancelled / canceled,cancel,Spotkanie zostało odwołane przez dyrektora.
+Passive,B1,The parcel ____ delivered tomorrow.,will be,will,Paczka zostanie dostarczona jutro.
+Passive,B2,The results have ____ checked twice.,been,be,Wyniki zostały sprawdzone dwukrotnie.
+Passive,B1,This app was ____ in Python.,written,write,Ta aplikacja została napisana w Pythonie.
+Passive,B1,Customers ____ informed by email last week.,were,be,Klienci zostali poinformowani e-mailem w zeszłym tygodniu.
+Modal verbs,B1,"Could you ____ me the file, please?",send,send,"Czy mógłbyś przesłać mi plik, proszę?"
+Modal verbs,B1,You ____ smoke here. It's not allowed.,can't / cannot / mustn't,can/can't,Nie wolno tu palić. To zabronione.
+Modal verbs,B1,I ____ speak German when I was a child.,could,can/could,"Kiedy byłem dzieckiem, potrafiłem mówić po niemiecku."
+Modal verbs,B1,It ____ be true. That's impossible!,can't / cannot,must/can't,To nie może być prawda. To niemożliwe!
+Modal verbs,B1,____ I ask a question?,May / Can,may/must,Czy mogę zadać pytanie?
+Modal verbs,B1,You ____ to wear a suit. Casual is fine.,don't have,must not/don't have,Nie musisz nosić garnituru. Luźny strój jest w porządku.
+Present Simple,A2,He never ____ coffee in the evening.,drinks,drink,Nigdy nie pije kawy wieczorem.
+Articles,A2,I'm ____ only data analyst in my team.,the,a/an/the,Jestem jedynym analitykiem danych w moim zespole.
+Articles,A2,She has ____ interview tomorrow.,an,a/an/the,Jutro ma rozmowę kwalifikacyjną.
+Articles,A2,"Can you open ____ window, please?",the,a/an/the,"Czy możesz otworzyć okno, proszę?"
+Articles,A2,I usually have ____ sandwich for lunch.,a,a/an/the,Na lunch zwykle jem kanapkę.
+Articles,A2,He is ____ honest man.,an,a/an/the,To uczciwy człowiek.
+Articles,B1,____ Vistula is the longest river in Poland.,The,a/an/the,Wisła jest najdłuższą rzeką w Polsce.
+Articles,B1,We met at ____ university of Warsaw.,the,a/an/the,Spotkaliśmy się na Uniwersytecie Warszawskim.
+Articles,A2,I need ____ umbrella. It's raining.,an,a/an/the,Potrzebuję parasola. Pada deszcz.
+Articles,B1,Who is ____ best analyst in your company?,the,a/an/the,Kto jest najlepszym analitykiem w Twojej firmie?
+Comparatives,A2,My new laptop is ____ than the old one.,lighter,light,Mój nowy laptop jest lżejszy od starego.
+Comparatives,A2,This is the ____ expensive option.,most,more/most,To najdroższa opcja.
+Comparatives,A2,Kraków is ____ than Warsaw.,smaller,small,Kraków jest mniejszy niż Warszawa.
+Comparatives,B1,The second test was ____ difficult than the first.,less,less/least,Drugi test był mniej trudny niż pierwszy.
+Comparatives,B1,This is the ____ report I have ever read.,worst,bad,"To najgorszy raport, jaki kiedykolwiek czytałem."
+Comparatives,B1,"The more you practise, the ____ you speak.",better,good,"Im więcej ćwiczysz, tym lepiej mówisz."
+Comparatives,B1,Our team is as big ____ theirs.,as,than/as,Nasz zespół jest tak duży jak ich.
+Comparatives,A2,He works ____ than me.,harder,hard,Pracuje ciężej ode mnie.
+Gerund and infinitive,B1,I'm thinking about ____ my job.,changing,change,Myślę o zmianie pracy.
+Gerund and infinitive,B1,She promised ____ the report by Friday.,to send,send,Obiecała wysłać raport do piątku.
+Gerund and infinitive,B1,Would you mind ____ the door?,closing,close,Czy mógłbyś zamknąć drzwi?
+Gerund and infinitive,B1,I'm looking forward to ____ from you.,hearing,hear,Czekam na Twoją odpowiedź.
+Gerund and infinitive,B1,They agreed ____ the deadline.,to extend,extend,Zgodzili się przedłużyć termin.
+Gerund and infinitive,B2,"I remember ____ that email, but I can't find it.",sending,send,"Pamiętam, że wysłałem tego maila, ale nie mogę go znaleźć."
+Gerund and infinitive,B2,Remember ____ the door when you leave.,to lock,lock,"Pamiętaj, żeby zamknąć drzwi na klucz, kiedy wychodzisz."
+Question forms,A2,Where ____ you born?,were,was/were/did,Gdzie się urodziłeś?
+Question forms,A2,How many people ____ in your team?,are,is/are/do,Ile osób jest w Twoim zespole?
+Question forms,A2,What ____ you do yesterday?,did,do/did,Co robiłeś wczoraj?
+Question forms,B1,How long ____ it take to get to work?,does,do/does,Jak długo zajmuje dojazd do pracy?
+Question forms,B1,Have you ____ worked abroad?,ever,ever/never,Czy kiedykolwiek pracowałeś za granicą?
+Question forms,B1,Could you tell me where the station ____ ?,is,is (szyk pytania pośredniego),"Czy możesz mi powiedzieć, gdzie jest stacja?"
+Question forms,B1,Do you know what time the meeting ____ ?,starts,start,"Czy wiesz, o której zaczyna się spotkanie?"
+Question forms,B1,"Which tool ____ you prefer, SQL or Python?",do,do/does,"Które narzędzie wolisz, SQL czy Pythona?"
+Reported speech,B2,"She said she ____ tired. (""I am tired."")",was,be,"Powiedziała, że jest zmęczona."
+Reported speech,B2,"He told me he ____ finished the task. (""I have finished."")",had,have/had,"Powiedział mi, że skończył zadanie."
+Reported speech,B2,"They said they ____ come later. (""We will come later."")",would,will/would,"Powiedzieli, że przyjdą później."
+Reported speech,B2,"She asked me ____ I liked my job. (""Do you like your job?"")",if / whether,if/that,"Zapytała mnie, czy lubię swoją pracę."
+Reported speech,B2,"He asked what time the meeting ____ . (""What time does the meeting start?"")",started,start,"Zapytał, o której zaczyna się spotkanie."
+Reported speech,B2,My boss told me ____ check the numbers again.,to,to/that,Szef kazał mi jeszcze raz sprawdzić liczby.
+Reported speech,B2,"She said she ____ working on it. (""I'm working on it."")",was,be,"Powiedziała, że nad tym pracuje."
+Reported speech,B2,"He said he ____ call me the next day. (""I'll call you tomorrow."")",would,will/would,"Powiedział, że zadzwoni do mnie następnego dnia."
+Reported speech,B2,"They asked me where I ____ before. (""Where did you work before?"")",had worked,work,"Zapytali mnie, gdzie wcześniej pracowałem."
+Reported speech,B2,"She told us not ____ late. (""Don't be late."")",to be,be,"Powiedziała nam, żebyśmy się nie spóźniali."
+Prepositions,A2,I'm good ____ explaining things.,at,at/in,Dobrze tłumaczę różne rzeczy.
+Prepositions,A2,She is married ____ an engineer.,to,to/with,Jest żoną inżyniera.
+Prepositions,A2,I arrived ____ Warsaw last night.,in,in/to/at,Przyjechałem do Warszawy wczoraj wieczorem.
+Prepositions,A2,We'll talk about it ____ the meeting.,at,at/on,Porozmawiamy o tym na spotkaniu.
+Prepositions,B1,I'm proud ____ my team.,of,of/for,Jestem dumny z mojego zespołu.
+Prepositions,B1,She apologised ____ the delay.,for,for/of,Przeprosiła za opóźnienie.
+Passive,B1,The software ____ updated every month.,is,be,Oprogramowanie jest aktualizowane co miesiąc.
+Passive,B2,The new office is ____ built right now.,being,be,Nowe biuro jest właśnie budowane.
+Passive,B1,Was the report ____ yesterday?,sent,send,Czy raport został wysłany wczoraj?
+Modal verbs,B1,"We ____ finish this today, the client is waiting.",must / have to,must/can,"Musimy to skończyć dzisiaj, klient czeka."
+Conditionals,B1,"If you need anything, just ____ me.",call / ask,call,"Jeśli czegoś potrzebujesz, po prostu do mnie zadzwoń."
+Conditionals,B2,"If I had known, I ____ have told you.",would,would,"Gdybym wiedział, powiedziałbym Ci."
+Conditionals,B1,What would you do if you ____ the lottery?,won,win,"Co byś zrobił, gdybyś wygrał na loterii?"
+Past Simple,A2,Where ____ you go on holiday last year?,did,do,Gdzie pojechałeś na wakacje w zeszłym roku?
+Past Simple,A2,I ____ my keys this morning.,lost,lose,Dziś rano zgubiłem klucze.

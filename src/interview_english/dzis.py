@@ -30,6 +30,17 @@ class Zadanie:
     tlumaczenie: str = ""  # polskie tłumaczenie całego zdania (słowotwórstwo, phrasal), pokazywane po odpowiedzi
 
 
+def _tekst(x) -> str:
+    """Pusta komórka z CSV (NaN) jako pusty tekst."""
+    return x if isinstance(x, str) else ""
+
+
+def przyklad_z_tlumaczeniem(przyklad, przyklad_pl) -> str:
+    """Zdanie z przykładem i jego tłumaczeniem, pokazywane po odpowiedzi na słówko."""
+    en, pl = _tekst(przyklad), _tekst(przyklad_pl)
+    return f"{en} ({pl})" if en and pl else en or pl
+
+
 @dataclass(frozen=True)
 class Odznaka:
     nazwa: str
@@ -110,12 +121,14 @@ def uloz_lekcje(slowka: pd.DataFrame, gramatyka: pd.DataFrame, zdania: pd.DataFr
     kolejka = zalegle + nowe
     for k in kolejka[:ile["slowko"]]:
         w = pula.loc[k.slowo]
-        zadania.append(Zadanie("slowko", w["tlumaczenie"], k.slowo, przyklad=w["przyklad"], temat=k.slowo))
+        zadania.append(Zadanie("slowko", w["tlumaczenie"], k.slowo, przyklad=w["przyklad"], temat=k.slowo,
+                               tlumaczenie=przyklad_z_tlumaczeniem(w["przyklad"], w.get("przyklad_pl"))))
     # w drugą stronę (angielskie słowo → polskie), żeby rozpoznawać słowa, a nie tylko je przywoływać
     reszta = kolejka[ile["slowko"]:] or kolejka
     for k in reszta[:ile["slowko_en"]]:
         w = pula.loc[k.slowo]
-        zadania.append(Zadanie("slowko_en", k.slowo, w["tlumaczenie"], przyklad=w["przyklad"], temat=k.slowo))
+        zadania.append(Zadanie("slowko_en", k.slowo, w["tlumaczenie"], przyklad=w["przyklad"], temat=k.slowo,
+                               tlumaczenie=przyklad_z_tlumaczeniem(w["przyklad"], w.get("przyklad_pl"))))
 
     # gramatyka: jeden temat dnia, 3 zdania z luką
     bez_slowotw = gramatyka[gramatyka["temat"] != SLOWOTWORSTWO]
@@ -124,7 +137,8 @@ def uloz_lekcje(slowka: pd.DataFrame, gramatyka: pd.DataFrame, zdania: pd.DataFr
     if temat:
         z_tematu = bez_slowotw[bez_slowotw["temat"] == temat]
         for w in z_tematu.sample(min(ile["gramatyka"], len(z_tematu)), random_state=_ziarno(los)).itertuples():
-            zadania.append(Zadanie("gramatyka", w.zdanie, w.odpowiedz, w.podpowiedz or "", temat=temat))
+            zadania.append(Zadanie("gramatyka", w.zdanie, w.odpowiedz, w.podpowiedz or "", temat=temat,
+                                   tlumaczenie=_tekst(getattr(w, "zdanie_pl", ""))))
 
     # zdania do powiedzenia na głos: samoocena po odkryciu wzoru
     for w in zdania.sample(min(ile["zdanie"], len(zdania)), random_state=_ziarno(los)).itertuples():

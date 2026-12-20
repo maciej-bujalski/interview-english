@@ -4,109 +4,169 @@
    "id": "M-01",
    "tytul": "Working in different places",
    "polecenie": "Here are two situations. They show people working in different places. I'd like you to compare the two situations and answer the question. You have about a minute.",
+   "polecenie_pl": "Oto dwie sytuacje. Pokazują one ludzi, którzy pracują w różnych miejscach. Chciałbym, żebyś porównał obie sytuacje i odpowiedział na pytanie. Masz na to około minuty.",
    "sytuacja_a": "A young man is working on a laptop in a busy café, with a cup of coffee next to him.",
+   "sytuacja_a_pl": "Jeden młody mężczyzna pracuje na laptopie w tętniącej życiem kawiarni, a obok stoi filiżanka kawy.",
    "sytuacja_b": "A team of five people is sitting around a table in a modern office, looking at a chart on a big screen.",
+   "sytuacja_b_pl": "Pięcioosobowy zespół siedzi przy stole w nowoczesnym biurze i patrzy na wykres na dużym ekranie.",
    "pytanie": "Why have the people chosen to work in these places?",
-   "wzor": "Both situations show people working, but in very different environments. In the first one, the man is on his own in a café, whereas in the second one a whole team is working together in an office. I think the man in the café might be a freelancer, or perhaps he just wanted a change from working at home. It looks quite noisy there, so it's probably not easy to concentrate. On the other hand, a café can be more relaxing than a home office. The team in the office have probably chosen to meet because they need to discuss something important, maybe the results of a project. In fact, it's much easier to explain a chart when everyone is in the same room. Personally, I'd prefer the office for teamwork, but a café for an hour of quiet work on my own."
+   "pytanie_pl": "Dlaczego ci ludzie wybrali właśnie te miejsca do pracy?",
+   "wzor": "Both situations show people working, but in very different environments. In the first one, the man is on his own in a café, whereas in the second one a whole team is working together in an office. I think the man in the café might be a freelancer, or perhaps he just wanted a change from working at home. It looks quite noisy there, so it's probably not easy to concentrate. On the other hand, a café can be more relaxing than a home office. The team in the office have probably chosen to meet because they need to discuss something important, maybe the results of a project. In fact, it's much easier to explain a chart when everyone is in the same room. Personally, I'd prefer the office for teamwork, but a café for an hour of quiet work on my own.",
+   "wzor_pl": "Obie sytuacje pokazują ludzi pracujących, ale w bardzo różnych środowiskach. Na pierwszym zdjęciu mężczyzna jest sam w kawiarni, a na drugim cały zespół pracuje razem w biurze. Myślę, że mężczyzna w kawiarni może być freelancerem albo po prostu chciał odmiany od pracy w domu. Wygląda tam dość głośno, więc pewnie nie jest łatwo się skupić. Z drugiej strony kawiarnia może być bardziej relaksująca niż domowe biuro. Zespół w biurze prawdopodobnie zebrał się, bo musi omówić coś ważnego, może wyniki projektu. Zresztą dużo łatwiej wyjaśnić wykres, gdy wszyscy są w jednym pokoju. Osobiście wolałbym biuro do pracy zespołowej, ale kawiarnię na godzinę spokojnej pracy w pojedynkę."
   },
   {
    "id": "M-02",
    "tytul": "Learning something new",
    "polecenie": "Here are two situations. They show people learning in different ways. I'd like you to compare the two situations and answer the question. You have about a minute.",
+   "polecenie_pl": "Oto dwie sytuacje. Pokazują one ludzi, którzy uczą się na różne sposoby. Chciałbym, żebyś porównał obie sytuacje i odpowiedział na pytanie. Masz na to około minuty.",
    "sytuacja_a": "A woman is sitting at home in the evening, watching an online course on her laptop and taking notes.",
+   "sytuacja_a_pl": "Kobieta siedzi wieczorem w domu, ogląda kurs online na laptopie i robi notatki.",
    "sytuacja_b": "A group of students is listening to a teacher in a classroom, and some of them are asking questions.",
+   "sytuacja_b_pl": "Grupa uczniów słucha nauczyciela w klasie, a niektórzy z nich zadają pytania.",
    "pytanie": "What are the advantages of learning in these ways?",
-   "wzor": "In both situations people are learning, but the way they do it is quite different. The woman in the first one is learning alone at home, while the students in the second one are in a classroom with a teacher. The woman might be working during the day, so an online course is probably the only option for her. The big advantage is that she can learn at her own pace and stop the video whenever she wants. However, she can't ask questions immediately. The students, on the other hand, can ask the teacher straight away, and it looks as if they are really interested in the topic. Learning in a group is also more motivating, I think. If I had to choose, I'd probably pick the classroom, because I need someone to keep me disciplined."
+   "pytanie_pl": "Jakie są zalety uczenia się w ten sposób?",
+   "wzor": "In both situations people are learning, but the way they do it is quite different. The woman in the first one is learning alone at home, while the students in the second one are in a classroom with a teacher. The woman might be working during the day, so an online course is probably the only option for her. The big advantage is that she can learn at her own pace and stop the video whenever she wants. However, she can't ask questions immediately. The students, on the other hand, can ask the teacher straight away, and it looks as if they are really interested in the topic. Learning in a group is also more motivating, I think. If I had to choose, I'd probably pick the classroom, because I need someone to keep me disciplined.",
+   "wzor_pl": "W obu sytuacjach ludzie się uczą, ale robią to zupełnie inaczej. Kobieta na pierwszym zdjęciu uczy się sama w domu, a uczniowie na drugim są w klasie z nauczycielem. Kobieta może pracować w ciągu dnia, więc kurs online jest dla niej prawdopodobnie jedyną opcją. Wielką zaletą jest to, że może uczyć się we własnym tempie i zatrzymać nagranie, kiedy chce. Nie może jednak zadać pytania od razu. Uczniowie natomiast mogą zapytać nauczyciela natychmiast i wygląda na to, że naprawdę interesuje ich temat. Myślę też, że nauka w grupie bardziej motywuje. Gdybym miał wybierać, prawdopodobnie wybrałbym klasę, bo potrzebuję kogoś, kto utrzyma mnie w dyscyplinie."
   },
   {
    "id": "M-03",
    "tytul": "Travelling",
    "polecenie": "Here are two situations. They show people travelling in different ways. I'd like you to compare the two situations and answer the question. You have about a minute.",
+   "polecenie_pl": "Oto dwie sytuacje. Pokazują one ludzi, którzy podróżują na różne sposoby. Chciałbym, żebyś porównał obie sytuacje i odpowiedział na pytanie. Masz na to około minuty.",
    "sytuacja_a": "A family with two small children is waiting at a crowded airport with a lot of luggage.",
+   "sytuacja_a_pl": "Rodzina z dwójką małych dzieci czeka na zatłoczonym lotnisku z dużą ilością bagażu.",
    "sytuacja_b": "Two friends are cycling along a quiet country road with small backpacks.",
+   "sytuacja_b_pl": "Dwoje przyjaciół jedzie rowerami spokojną wiejską drogą z małymi plecakami.",
    "pytanie": "What might the people be enjoying about travelling in these ways?",
-   "wzor": "Both situations show people on a trip, but the first one looks much more stressful than the second. In the first one, a family is waiting at a busy airport, whereas in the second one two friends are cycling through the countryside. The parents might be a bit tired, because travelling with small children is never easy. However, they are probably looking forward to a holiday by the sea, and the flight will get them there quickly. The cyclists, in contrast, seem very relaxed. I imagine they are enjoying the fresh air and the freedom to stop wherever they like. Of course, cycling is slower, so they can't go very far. Personally, I'd love to try a cycling holiday one day, although I'd probably fly to get to a nice region first."
+   "pytanie_pl": "Co ludziom może się podobać w podróżowaniu w ten sposób?",
+   "wzor": "Both situations show people on a trip, but the first one looks much more stressful than the second. In the first one, a family is waiting at a busy airport, whereas in the second one two friends are cycling through the countryside. The parents might be a bit tired, because travelling with small children is never easy. However, they are probably looking forward to a holiday by the sea, and the flight will get them there quickly. The cyclists, in contrast, seem very relaxed. I imagine they are enjoying the fresh air and the freedom to stop wherever they like. Of course, cycling is slower, so they can't go very far. Personally, I'd love to try a cycling holiday one day, although I'd probably fly to get to a nice region first.",
+   "wzor_pl": "Obie sytuacje pokazują ludzi w podróży, ale pierwsza wygląda na znacznie bardziej stresującą niż druga. Na pierwszym zdjęciu rodzina czeka na ruchliwym lotnisku, a na drugim dwoje przyjaciół jedzie rowerami przez wieś. Rodzice mogą być trochę zmęczeni, bo podróżowanie z małymi dziećmi nigdy nie jest łatwe. Pewnie jednak cieszą się na wakacje nad morzem, a lot szybko ich tam zabierze. Rowerzyści natomiast wydają się bardzo zrelaksowani. Wyobrażam sobie, że cieszą się świeżym powietrzem i swobodą zatrzymywania się, gdzie tylko chcą. Oczywiście jazda na rowerze jest wolniejsza, więc nie mogą zajechać zbyt daleko. Osobiście chętnie spróbowałbym kiedyś wakacji na rowerze, choć pewnie najpierw poleciałbym samolotem do ładnego regionu."
   },
   {
    "id": "M-04",
    "tytul": "Celebrating",
    "polecenie": "Here are two situations. They show people celebrating. I'd like you to compare the two situations and answer the question. You have about a minute.",
+   "polecenie_pl": "Oto dwie sytuacje. Pokazują one ludzi, którzy świętują. Chciałbym, żebyś porównał obie sytuacje i odpowiedział na pytanie. Masz na to około minuty.",
    "sytuacja_a": "A big family is having dinner together at home, with a birthday cake on the table.",
+   "sytuacja_a_pl": "Duża rodzina je razem kolację w domu, a na stole stoi tort urodzinowy.",
    "sytuacja_b": "A crowd of young people is dancing at an outdoor music festival in the evening.",
+   "sytuacja_b_pl": "Tłum młodych ludzi tańczy wieczorem na plenerowym festiwalu muzycznym.",
    "pytanie": "Why might these celebrations be important for the people?",
-   "wzor": "Both situations show people celebrating, but in very different ways. In the first one, a family is having a birthday dinner at home, while in the second one a crowd is enjoying a music festival. The family celebration is probably important because it's a chance for different generations to meet. Maybe the grandparents don't see the children very often, so it's a special day for them. The festival, on the other hand, looks louder and more energetic. The young people might be celebrating the end of exams or the start of summer. It seems to be more about having fun with friends than about family traditions. I think both are important in different ways. Personally, I prefer smaller celebrations, because you can actually talk to people."
+   "pytanie_pl": "Dlaczego te uroczystości mogą być dla ludzi ważne?",
+   "wzor": "Both situations show people celebrating, but in very different ways. In the first one, a family is having a birthday dinner at home, while in the second one a crowd is enjoying a music festival. The family celebration is probably important because it's a chance for different generations to meet. Maybe the grandparents don't see the children very often, so it's a special day for them. The festival, on the other hand, looks louder and more energetic. The young people might be celebrating the end of exams or the start of summer. It seems to be more about having fun with friends than about family traditions. I think both are important in different ways. Personally, I prefer smaller celebrations, because you can actually talk to people.",
+   "wzor_pl": "Obie sytuacje pokazują ludzi świętujących, ale w bardzo różny sposób. Na pierwszym zdjęciu rodzina je urodzinową kolację w domu, a na drugim tłum bawi się na festiwalu muzycznym. Rodzinne świętowanie jest prawdopodobnie ważne, bo to okazja, by spotkały się różne pokolenia. Może dziadkowie nie widują dzieci zbyt często, więc to dla nich wyjątkowy dzień. Festiwal wygląda natomiast głośniej i bardziej energicznie. Młodzi ludzie mogą świętować koniec egzaminów albo początek lata. Wydaje się, że chodzi tu bardziej o zabawę z przyjaciółmi niż o rodzinne tradycje. Myślę, że obie formy są ważne, każda na swój sposób. Osobiście wolę mniejsze uroczystości, bo można wtedy naprawdę porozmawiać z ludźmi."
   },
   {
    "id": "M-05",
    "tytul": "Shopping",
    "polecenie": "Here are two situations. They show people shopping in different ways. I'd like you to compare the two situations and answer the question. You have about a minute.",
+   "polecenie_pl": "Oto dwie sytuacje. Pokazują one ludzi, którzy robią zakupy na różne sposoby. Chciałbym, żebyś porównał obie sytuacje i odpowiedział na pytanie. Masz na to około minuty.",
    "sytuacja_a": "A man is ordering things on his phone while sitting on a sofa at home.",
+   "sytuacja_a_pl": "Mężczyzna zamawia coś w telefonie, siedząc na kanapie w domu.",
    "sytuacja_b": "A woman is choosing vegetables at a busy outdoor market and chatting with the seller.",
+   "sytuacja_b_pl": "Kobieta wybiera warzywa na ruchliwym targu pod gołym niebem i rozmawia ze sprzedawcą.",
    "pytanie": "Why have the people decided to shop in these ways?",
-   "wzor": "In both situations people are doing their shopping, but the first one is online and the second one is face to face. The man on the sofa is probably very busy, or perhaps he simply doesn't like crowded shops. Ordering on a phone takes a few minutes, and the parcel might be waiting in a parcel locker the next day. The woman at the market, in contrast, seems to enjoy the whole experience. She might want fresh, local food, and she can see and touch the vegetables before she buys them. It also looks as if she knows the seller, so it's a social activity for her as well. Overall, online shopping is definitely more convenient, whereas markets are more personal. I use both, but for food I prefer to see what I'm buying."
+   "pytanie_pl": "Dlaczego ci ludzie zdecydowali się robić zakupy w ten sposób?",
+   "wzor": "In both situations people are doing their shopping, but the first one is online and the second one is face to face. The man on the sofa is probably very busy, or perhaps he simply doesn't like crowded shops. Ordering on a phone takes a few minutes, and the parcel might be waiting in a parcel locker the next day. The woman at the market, in contrast, seems to enjoy the whole experience. She might want fresh, local food, and she can see and touch the vegetables before she buys them. It also looks as if she knows the seller, so it's a social activity for her as well. Overall, online shopping is definitely more convenient, whereas markets are more personal. I use both, but for food I prefer to see what I'm buying.",
+   "wzor_pl": "W obu sytuacjach ludzie robią zakupy, ale pierwsza jest online, a druga na żywo. Mężczyzna na kanapie jest prawdopodobnie bardzo zajęty albo po prostu nie lubi zatłoczonych sklepów. Zamówienie w telefonie zajmuje kilka minut, a następnego dnia paczka może już czekać w paczkomacie. Kobieta na targu natomiast wydaje się cieszyć całym doświadczeniem. Może chce świeżego, lokalnego jedzenia i może zobaczyć i dotknąć warzyw, zanim je kupi. Wygląda też na to, że zna sprzedawcę, więc jest to dla niej także zajęcie towarzyskie. Ogólnie zakupy online są zdecydowanie wygodniejsze, a targi bardziej osobiste. Korzystam z obu, ale jedzenie wolę kupować, widząc, co biorę."
   },
   {
    "id": "M-06",
    "tytul": "Keeping fit",
    "polecenie": "Here are two situations. They show people keeping fit. I'd like you to compare the two situations and answer the question. You have about a minute.",
+   "polecenie_pl": "Oto dwie sytuacje. Pokazują one ludzi, którzy dbają o kondycję. Chciałbym, żebyś porównał obie sytuacje i odpowiedział na pytanie. Masz na to około minuty.",
    "sytuacja_a": "A woman is running alone in a park early in the morning, listening to music.",
+   "sytuacja_a_pl": "Kobieta biega sama w parku wcześnie rano i słucha muzyki.",
    "sytuacja_b": "A group of people is doing a fitness class in a gym with an instructor.",
+   "sytuacja_b_pl": "Grupa ludzi ćwiczy na zajęciach fitness na siłowni z instruktorem.",
    "pytanie": "What might the people find difficult about keeping fit in these ways?",
-   "wzor": "Both situations show people doing exercise, but one person is alone and the others are in a group. The woman in the park is probably running before work, so she might find it hard to get up so early, especially in winter. Running alone also needs a lot of self-discipline, because nobody checks whether you go or not. The people in the gym, on the other hand, have an instructor who motivates them, which is easier in some ways. However, the class might be quite expensive, and they have to come at a fixed time. Some of them look rather tired, so maybe the exercises are harder than they expected. I think running is more flexible, whereas a class is more motivating. Personally, I'd choose running, because I like being outside."
+   "pytanie_pl": "Co ludzie mogą uważać za trudne w dbaniu o kondycję w ten sposób?",
+   "wzor": "Both situations show people doing exercise, but one person is alone and the others are in a group. The woman in the park is probably running before work, so she might find it hard to get up so early, especially in winter. Running alone also needs a lot of self-discipline, because nobody checks whether you go or not. The people in the gym, on the other hand, have an instructor who motivates them, which is easier in some ways. However, the class might be quite expensive, and they have to come at a fixed time. Some of them look rather tired, so maybe the exercises are harder than they expected. I think running is more flexible, whereas a class is more motivating. Personally, I'd choose running, because I like being outside.",
+   "wzor_pl": "Obie sytuacje pokazują ludzi ćwiczących, ale jedna osoba jest sama, a pozostali w grupie. Kobieta w parku prawdopodobnie biega przed pracą, więc może jej być trudno wstać tak wcześnie, zwłaszcza zimą. Bieganie w pojedynkę wymaga też dużej samodyscypliny, bo nikt nie sprawdza, czy przyjdziesz, czy nie. Ludzie na siłowni mają natomiast instruktora, który ich motywuje, co pod pewnymi względami jest łatwiejsze. Zajęcia mogą jednak być dość drogie, a oni muszą przychodzić o stałej porze. Niektórzy z nich wyglądają na dość zmęczonych, więc może ćwiczenia są trudniejsze, niż się spodziewali. Myślę, że bieganie jest bardziej elastyczne, a zajęcia bardziej motywujące. Osobiście wybrałbym bieganie, bo lubię być na świeżym powietrzu."
   },
   {
    "id": "M-07",
    "tytul": "Communicating",
    "polecenie": "Here are two situations. They show people communicating. I'd like you to compare the two situations and answer the question. You have about a minute.",
+   "polecenie_pl": "Oto dwie sytuacje. Pokazują one ludzi, którzy komunikują się. Chciałbym, żebyś porównał obie sytuacje i odpowiedział na pytanie. Masz na to około minuty.",
    "sytuacja_a": "Two colleagues are talking face to face over coffee in an office kitchen.",
+   "sytuacja_a_pl": "Dwoje współpracowników rozmawia twarzą w twarz przy kawie w biurowej kuchni.",
    "sytuacja_b": "A man is in a video call with several people, looking at his laptop screen at home.",
+   "sytuacja_b_pl": "Mężczyzna bierze udział w rozmowie wideo z kilkoma osobami i patrzy na ekran laptopa w domu.",
    "pytanie": "What are the advantages of communicating in these ways?",
-   "wzor": "Both situations show people communicating at work, but the first one is face to face and the second one is online. The colleagues in the kitchen seem very relaxed. They might be talking about a project, or perhaps just chatting about the weekend. The advantage is that it's natural and you can see the other person's reactions. The man in the video call, by contrast, is working from home, and he probably has colleagues in different cities or even countries. Video calls save a lot of travel time, which is a big advantage. However, it looks as if he's a bit bored, so maybe the meeting is too long. In my experience, online meetings are efficient, while face-to-face conversations are better for building relationships."
+   "pytanie_pl": "Jakie są zalety komunikowania się w ten sposób?",
+   "wzor": "Both situations show people communicating at work, but the first one is face to face and the second one is online. The colleagues in the kitchen seem very relaxed. They might be talking about a project, or perhaps just chatting about the weekend. The advantage is that it's natural and you can see the other person's reactions. The man in the video call, by contrast, is working from home, and he probably has colleagues in different cities or even countries. Video calls save a lot of travel time, which is a big advantage. However, it looks as if he's a bit bored, so maybe the meeting is too long. In my experience, online meetings are efficient, while face-to-face conversations are better for building relationships.",
+   "wzor_pl": "Obie sytuacje pokazują ludzi komunikujących się w pracy, ale pierwsza jest twarzą w twarz, a druga online. Współpracownicy w kuchni wydają się bardzo zrelaksowani. Mogą rozmawiać o projekcie albo po prostu gawędzić o weekendzie. Zaletą jest to, że jest to naturalne i widać reakcje drugiej osoby. Mężczyzna w rozmowie wideo pracuje natomiast z domu i prawdopodobnie ma współpracowników w różnych miastach, a nawet krajach. Rozmowy wideo oszczędzają dużo czasu na podróże, co jest wielką zaletą. Wygląda jednak na to, że trochę się nudzi, więc może spotkanie jest za długie. Z mojego doświadczenia spotkania online są wydajne, a rozmowy twarzą w twarz lepsze do budowania relacji."
   },
   {
    "id": "M-08",
    "tytul": "Helping others",
    "polecenie": "Here are two situations. They show people helping others. I'd like you to compare the two situations and answer the question. You have about a minute.",
+   "polecenie_pl": "Oto dwie sytuacje. Pokazują one ludzi, którzy pomagają innym. Chciałbym, żebyś porównał obie sytuacje i odpowiedział na pytanie. Masz na to około minuty.",
    "sytuacja_a": "A teenager is helping an elderly neighbour to carry shopping bags up the stairs.",
+   "sytuacja_a_pl": "Nastolatek pomaga starszej sąsiadce wnieść torby z zakupami po schodach.",
    "sytuacja_b": "A group of volunteers is collecting rubbish on a beach.",
+   "sytuacja_b_pl": "Grupa wolontariuszy zbiera śmieci na plaży.",
    "pytanie": "How might the people be feeling?",
-   "wzor": "Both situations show people helping, but in the first one it's one person helping a neighbour, whereas in the second one a group is helping the environment. The teenager might be a little tired, because the bags look heavy, but I imagine he feels good about helping. The elderly woman is probably very grateful, as it must be difficult for her to carry shopping on her own. The volunteers on the beach seem to be enjoying themselves. They're working together, so it's probably more fun than it looks. However, they might also feel a bit angry about how much rubbish people leave behind. I think both kinds of help are important. Actually, small things like helping a neighbour can make an even bigger difference to someone's day."
+   "pytanie_pl": "Jak mogą się czuć ci ludzie?",
+   "wzor": "Both situations show people helping, but in the first one it's one person helping a neighbour, whereas in the second one a group is helping the environment. The teenager might be a little tired, because the bags look heavy, but I imagine he feels good about helping. The elderly woman is probably very grateful, as it must be difficult for her to carry shopping on her own. The volunteers on the beach seem to be enjoying themselves. They're working together, so it's probably more fun than it looks. However, they might also feel a bit angry about how much rubbish people leave behind. I think both kinds of help are important. Actually, small things like helping a neighbour can make an even bigger difference to someone's day.",
+   "wzor_pl": "Obie sytuacje pokazują ludzi pomagających, ale w pierwszej jedna osoba pomaga sąsiadce, a w drugiej grupa pomaga środowisku. Nastolatek może być trochę zmęczony, bo torby wyglądają na ciężkie, ale wyobrażam sobie, że czuje się dobrze, że pomaga. Starsza pani jest prawdopodobnie bardzo wdzięczna, bo nieść zakupy samodzielnie musi być dla niej trudno. Wolontariusze na plaży wydają się dobrze bawić. Pracują razem, więc to pewnie przyjemniejsze, niż wygląda. Mogą jednak też być trochę źli z powodu tego, ile śmieci ludzie zostawiają. Myślę, że oba rodzaje pomocy są ważne. Właściwie małe rzeczy, jak pomoc sąsiadowi, mogą jeszcze bardziej zmienić czyjś dzień."
   },
   {
    "id": "M-09",
    "tytul": "Eating out",
    "polecenie": "Here are two situations. They show people eating in different places. I'd like you to compare the two situations and answer the question. You have about a minute.",
+   "polecenie_pl": "Oto dwie sytuacje. Pokazują one ludzi, którzy jedzą w różnych miejscach. Chciałbym, żebyś porównał obie sytuacje i odpowiedział na pytanie. Masz na to około minuty.",
    "sytuacja_a": "A couple is having dinner in an elegant restaurant with candles on the table.",
+   "sytuacja_a_pl": "Para je kolację w eleganckiej restauracji, a na stole płoną świece.",
    "sytuacja_b": "A group of office workers is eating sandwiches quickly at their desks.",
+   "sytuacja_b_pl": "Grupa pracowników biurowych szybko je kanapki przy swoich biurkach.",
    "pytanie": "Why are the people eating in these places?",
-   "wzor": "Both situations show people having a meal, but they are completely different. In the first one, a couple is having a romantic dinner in an elegant restaurant, while in the second one office workers are eating at their desks. The couple might be celebrating something special, perhaps an anniversary. It looks expensive, so it's probably not something they do every week. The office workers, on the other hand, seem to be in a hurry. They might have a deadline, or maybe there's no canteen in their building. Eating at your desk is quicker, but it isn't very healthy, because you never really take a break. I think it's important to leave the desk at lunchtime, even for ten minutes, although I know it isn't always possible."
+   "pytanie_pl": "Dlaczego ci ludzie jedzą w tych miejscach?",
+   "wzor": "Both situations show people having a meal, but they are completely different. In the first one, a couple is having a romantic dinner in an elegant restaurant, while in the second one office workers are eating at their desks. The couple might be celebrating something special, perhaps an anniversary. It looks expensive, so it's probably not something they do every week. The office workers, on the other hand, seem to be in a hurry. They might have a deadline, or maybe there's no canteen in their building. Eating at your desk is quicker, but it isn't very healthy, because you never really take a break. I think it's important to leave the desk at lunchtime, even for ten minutes, although I know it isn't always possible.",
+   "wzor_pl": "Obie sytuacje pokazują ludzi jedzących posiłek, ale są zupełnie różne. Na pierwszym zdjęciu para je romantyczną kolację w eleganckiej restauracji, a na drugim pracownicy biurowi jedzą przy biurkach. Para może świętować coś wyjątkowego, być może rocznicę. Wygląda drogo, więc pewnie nie robią tego co tydzień. Pracownicy biurowi wydają się natomiast spieszyć. Mogą mieć termin do dotrzymania albo w ich budynku nie ma stołówki. Jedzenie przy biurku jest szybsze, ale niezbyt zdrowe, bo nigdy naprawdę nie robisz przerwy. Myślę, że ważne jest, by w porze lunchu odejść od biurka, nawet na dziesięć minut, choć wiem, że nie zawsze jest to możliwe."
   },
   {
    "id": "M-10",
    "tytul": "Living in different places",
    "polecenie": "Here are two situations. They show people living in different places. I'd like you to compare the two situations and answer the question. You have about a minute.",
+   "polecenie_pl": "Oto dwie sytuacje. Pokazują one ludzi, którzy mieszkają w różnych miejscach. Chciałbym, żebyś porównał obie sytuacje i odpowiedział na pytanie. Masz na to około minuty.",
    "sytuacja_a": "A young couple is standing on the balcony of a small flat in the centre of a big city.",
+   "sytuacja_a_pl": "Młoda para stoi na balkonie małego mieszkania w centrum dużego miasta.",
    "sytuacja_b": "A family is working in the garden of a house in a small village.",
+   "sytuacja_b_pl": "Rodzina pracuje w ogrodzie domu w małej wsi.",
    "pytanie": "What might the people like about living in these places?",
-   "wzor": "Both situations show people at home, but the first one is in a big city and the second one is in a village. The young couple on the balcony probably like being close to everything, like work, restaurants and cinemas. They might not need a car at all, which saves money. However, their flat looks quite small, and the city is probably noisy. The family in the village, by contrast, have a lot of space and a big garden. I imagine the children love playing outside, and it seems much quieter there than in the city. On the other hand, they probably have to drive everywhere. I think the city is better for young people who are building a career, whereas a village is better for families with children."
+   "pytanie_pl": "Co ludziom może się podobać w mieszkaniu w tych miejscach?",
+   "wzor": "Both situations show people at home, but the first one is in a big city and the second one is in a village. The young couple on the balcony probably like being close to everything, like work, restaurants and cinemas. They might not need a car at all, which saves money. However, their flat looks quite small, and the city is probably noisy. The family in the village, by contrast, have a lot of space and a big garden. I imagine the children love playing outside, and it seems much quieter there than in the city. On the other hand, they probably have to drive everywhere. I think the city is better for young people who are building a career, whereas a village is better for families with children.",
+   "wzor_pl": "Obie sytuacje pokazują ludzi w domu, ale pierwszy jest w dużym mieście, a drugi na wsi. Młodej parze na balkonie prawdopodobnie podoba się, że jest blisko wszystkiego, jak praca, restauracje i kina. Mogą w ogóle nie potrzebować samochodu, co oszczędza pieniądze. Ich mieszkanie wygląda jednak dość mało, a miasto jest pewnie hałaśliwe. Rodzina na wsi ma natomiast dużo miejsca i duży ogród. Wyobrażam sobie, że dzieci uwielbiają bawić się na dworze, a wydaje się tam znacznie ciszej niż w mieście. Z drugiej strony prawdopodobnie muszą wszędzie dojeżdżać samochodem. Myślę, że miasto jest lepsze dla młodych ludzi budujących karierę, a wieś dla rodzin z dziećmi."
   },
   {
    "id": "M-11",
    "tytul": "Using technology",
    "polecenie": "Here are two situations. They show people using technology. I'd like you to compare the two situations and answer the question. You have about a minute.",
+   "polecenie_pl": "Oto dwie sytuacje. Pokazują one ludzi, którzy korzystają z technologii. Chciałbym, żebyś porównał obie sytuacje i odpowiedział na pytanie. Masz na to około minuty.",
    "sytuacja_a": "A grandfather is learning to use a tablet with the help of his granddaughter.",
+   "sytuacja_a_pl": "Dziadek uczy się obsługi tabletu z pomocą wnuczki.",
    "sytuacja_b": "A programmer is working with three monitors full of code in a dark room.",
+   "sytuacja_b_pl": "Programista pracuje przy trzech monitorach pełnych kodu w ciemnym pokoju.",
    "pytanie": "How useful is technology for the people in these situations?",
-   "wzor": "Both situations show people using technology, but for very different reasons. In the first one, a grandfather is learning to use a tablet, whereas in the second one a programmer is working with several screens. For the grandfather, the tablet might be very useful, because he could make video calls to his family or read the news. He seems a bit confused, but his granddaughter is patient, so he'll probably learn quickly. For the programmer, technology is his job, so it's absolutely essential. However, it looks as if he's been working for hours, and the dark room isn't very healthy. I think technology is more life-changing for the grandfather, while for the programmer it's just a normal working tool."
+   "pytanie_pl": "Jak przydatna jest technologia dla ludzi w tych sytuacjach?",
+   "wzor": "Both situations show people using technology, but for very different reasons. In the first one, a grandfather is learning to use a tablet, whereas in the second one a programmer is working with several screens. For the grandfather, the tablet might be very useful, because he could make video calls to his family or read the news. He seems a bit confused, but his granddaughter is patient, so he'll probably learn quickly. For the programmer, technology is his job, so it's absolutely essential. However, it looks as if he's been working for hours, and the dark room isn't very healthy. I think technology is more life-changing for the grandfather, while for the programmer it's just a normal working tool.",
+   "wzor_pl": "Obie sytuacje pokazują ludzi korzystających z technologii, ale z bardzo różnych powodów. Na pierwszym zdjęciu dziadek uczy się obsługi tabletu, a na drugim programista pracuje przy kilku ekranach. Dla dziadka tablet może być bardzo przydatny, bo mógłby rozmawiać z rodziną przez wideo albo czytać wiadomości. Wydaje się trochę zdezorientowany, ale jego wnuczka jest cierpliwa, więc pewnie szybko się nauczy. Dla programisty technologia jest pracą, więc jest absolutnie niezbędna. Wygląda jednak na to, że pracuje od wielu godzin, a ciemny pokój nie jest zbyt zdrowy. Myślę, że technologia bardziej zmienia życie dziadka, a dla programisty jest po prostu zwykłym narzędziem pracy."
   },
   {
    "id": "M-12",
    "tytul": "Dealing with stress",
    "polecenie": "Here are two situations. They show people in stressful situations. I'd like you to compare the two situations and answer the question. You have about a minute.",
+   "polecenie_pl": "Oto dwie sytuacje. Pokazują one ludzi, którzy są w stresujących sytuacjach. Chciałbym, żebyś porównał obie sytuacje i odpowiedział na pytanie. Masz na to około minuty.",
    "sytuacja_a": "A student is sitting an exam in a large hall, looking at the clock.",
+   "sytuacja_a_pl": "Student pisze egzamin w dużej sali i patrzy na zegar.",
    "sytuacja_b": "A manager is giving a presentation to a group of serious-looking clients.",
+   "sytuacja_b_pl": "Menedżerka prowadzi prezentację dla grupy poważnie wyglądających klientów.",
    "pytanie": "Why might the people be feeling stressed?",
-   "wzor": "Both situations show people under pressure, but in different settings. In the first one, a student is taking an exam, while in the second one a manager is presenting to clients. The student is looking at the clock, so he might be running out of time. Perhaps there's a question he can't answer, or maybe this exam is very important for his future. The manager, on the other hand, has to convince the clients, and they look quite serious. If they don't like the presentation, the company could lose an important contract. I think the manager's situation is more stressful, because other people depend on the result. Personally, I find presentations harder than exams, although practice makes them much easier."
+   "pytanie_pl": "Dlaczego ci ludzie mogą odczuwać stres?",
+   "wzor": "Both situations show people under pressure, but in different settings. In the first one, a student is taking an exam, while in the second one a manager is presenting to clients. The student is looking at the clock, so he might be running out of time. Perhaps there's a question he can't answer, or maybe this exam is very important for his future. The manager, on the other hand, has to convince the clients, and they look quite serious. If they don't like the presentation, the company could lose an important contract. I think the manager's situation is more stressful, because other people depend on the result. Personally, I find presentations harder than exams, although practice makes them much easier.",
+   "wzor_pl": "Obie sytuacje pokazują ludzi pod presją, ale w różnych okolicznościach. Na pierwszym zdjęciu student zdaje egzamin, a na drugim menedżer prezentuje coś klientom. Student patrzy na zegar, więc może brakować mu czasu. Być może jest pytanie, na które nie potrafi odpowiedzieć, albo ten egzamin jest bardzo ważny dla jego przyszłości. Menedżer musi natomiast przekonać klientów, a oni wyglądają dość poważnie. Jeśli prezentacja im się nie spodoba, firma może stracić ważny kontrakt. Myślę, że sytuacja menedżera jest bardziej stresująca, bo od wyniku zależą inni ludzie. Osobiście prezentacje są dla mnie trudniejsze niż egzaminy, choć praktyka bardzo je ułatwia."
   }
  ],
  "pytania": [
@@ -115,274 +175,354 @@
    "part": 1,
    "temat": "o sobie",
    "pytanie": "Where are you from?",
-   "wzor": "I'm from a small town near Kraków, but I've been living in Warsaw for about ten years now. Actually, I still go back to my hometown quite often, because my parents live there."
+   "pytanie_pl": "Skąd jesteś?",
+   "wzor": "I'm from a small town near Kraków, but I've been living in Warsaw for about ten years now. Actually, I still go back to my hometown quite often, because my parents live there.",
+   "wzor_pl": "Jestem z małego miasteczka niedaleko Krakowa, ale od około dziesięciu lat mieszkam w Warszawie. Właściwie wciąż dość często wracam w rodzinne strony, bo mieszkają tam moi rodzice."
   },
   {
    "id": "Q1-02",
    "part": 1,
    "temat": "o sobie",
    "pytanie": "What do you do?",
-   "wzor": "I work in a bank, in a team that prepares reports and analyses data. To be honest, it's quite interesting, because I get to answer real business questions, but I'd like to move into a more technical data role."
+   "pytanie_pl": "Czym się zajmujesz?",
+   "wzor": "I work in a bank, in a team that prepares reports and analyses data. To be honest, it's quite interesting, because I get to answer real business questions, but I'd like to move into a more technical data role.",
+   "wzor_pl": "Pracuję w banku, w zespole, który przygotowuje raporty i analizuje dane. Szczerze mówiąc, jest to dość interesujące, bo odpowiadam na prawdziwe pytania biznesowe, ale chciałbym przejść do bardziej technicznej roli związanej z danymi."
   },
   {
    "id": "Q1-03",
    "part": 1,
    "temat": "o sobie",
    "pytanie": "What do you like most about your job?",
-   "wzor": "I think what I like most is solving problems. When a report shows something strange, I enjoy finding out why. Also, my colleagues are really nice, which makes a big difference."
+   "pytanie_pl": "Co najbardziej lubisz w swojej pracy?",
+   "wzor": "I think what I like most is solving problems. When a report shows something strange, I enjoy finding out why. Also, my colleagues are really nice, which makes a big difference.",
+   "wzor_pl": "Myślę, że najbardziej lubię rozwiązywanie problemów. Kiedy raport pokazuje coś dziwnego, lubię dochodzić, dlaczego tak jest. Poza tym moi współpracownicy są naprawdę mili, co robi dużą różnicę."
   },
   {
    "id": "Q1-04",
    "part": 1,
    "temat": "o sobie",
    "pytanie": "Do you prefer working alone or in a team?",
-   "wzor": "It depends on the task. For writing code or analysing data, I prefer working alone, because I need to concentrate. However, I really enjoy working in a team when we're planning a project or solving a difficult problem."
+   "pytanie_pl": "Wolisz pracować sam czy w zespole?",
+   "wzor": "It depends on the task. For writing code or analysing data, I prefer working alone, because I need to concentrate. However, I really enjoy working in a team when we're planning a project or solving a difficult problem.",
+   "wzor_pl": "To zależy od zadania. Przy pisaniu kodu czy analizowaniu danych wolę pracować sam, bo muszę się skoncentrować. Naprawdę lubię jednak pracę w zespole, kiedy planujemy projekt albo rozwiązujemy trudny problem."
   },
   {
    "id": "Q1-05",
    "part": 1,
    "temat": "czas wolny",
    "pytanie": "What do you usually do at the weekend?",
-   "wzor": "Well, on Saturdays I usually do some sport, for example I go cycling if the weather is good. On Sundays I try to relax, so I meet friends or watch a film. Recently I've also been spending some time learning English."
+   "pytanie_pl": "Co zwykle robisz w weekend?",
+   "wzor": "Well, on Saturdays I usually do some sport, for example I go cycling if the weather is good. On Sundays I try to relax, so I meet friends or watch a film. Recently I've also been spending some time learning English.",
+   "wzor_pl": "Cóż, w soboty zwykle uprawiam jakiś sport, na przykład jeżdżę na rowerze, jeśli pogoda jest dobra. W niedziele staram się odpoczywać, więc spotykam się z przyjaciółmi albo oglądam film. Ostatnio poświęcam też trochę czasu na naukę angielskiego."
   },
   {
    "id": "Q1-06",
    "part": 1,
    "temat": "czas wolny",
    "pytanie": "Do you have any hobbies?",
-   "wzor": "Yes, I'm really into cycling, and I've recently started cooking more. I find cooking relaxing after a day in front of a computer. Actually, last month I tried to make sushi for the first time, and it wasn't bad at all."
+   "pytanie_pl": "Czy masz jakieś hobby?",
+   "wzor": "Yes, I'm really into cycling, and I've recently started cooking more. I find cooking relaxing after a day in front of a computer. Actually, last month I tried to make sushi for the first time, and it wasn't bad at all.",
+   "wzor_pl": "Tak, naprawdę lubię jazdę na rowerze, a ostatnio zacząłem więcej gotować. Uważam, że gotowanie relaksuje po całym dniu przed komputerem. Właściwie w zeszłym miesiącu po raz pierwszy spróbowałem zrobić sushi i wyszło wcale nieźle."
   },
   {
    "id": "Q1-07",
    "part": 1,
    "temat": "czas wolny",
    "pytanie": "How do you like to relax after work?",
-   "wzor": "Usually I go for a walk or do some exercise, because I sit all day at work. In the evening I like watching a series, preferably in English, so I can relax and learn at the same time."
+   "pytanie_pl": "Jak lubisz odpoczywać po pracy?",
+   "wzor": "Usually I go for a walk or do some exercise, because I sit all day at work. In the evening I like watching a series, preferably in English, so I can relax and learn at the same time.",
+   "wzor_pl": "Zwykle idę na spacer albo ćwiczę, bo w pracy siedzę cały dzień. Wieczorem lubię oglądać serial, najlepiej po angielsku, żeby jednocześnie odpoczywać i się uczyć."
   },
   {
    "id": "Q1-08",
    "part": 1,
    "temat": "nauka",
    "pytanie": "Why are you learning English?",
-   "wzor": "Mainly for my career. In data and IT almost everything is in English, from documentation to meetings. Besides, I'd like to feel confident when I travel and talk to people from other countries."
+   "pytanie_pl": "Dlaczego uczysz się angielskiego?",
+   "wzor": "Mainly for my career. In data and IT almost everything is in English, from documentation to meetings. Besides, I'd like to feel confident when I travel and talk to people from other countries.",
+   "wzor_pl": "Głównie ze względu na karierę. W danych i IT prawie wszystko jest po angielsku, od dokumentacji po spotkania. Poza tym chciałbym czuć się pewnie, gdy podróżuję i rozmawiam z ludźmi z innych krajów."
   },
   {
    "id": "Q1-09",
    "part": 1,
    "temat": "nauka",
    "pytanie": "What was your favourite subject at school?",
-   "wzor": "My favourite subject was maths, because I liked the feeling when a difficult problem finally made sense. I wasn't very good at languages back then, to be honest, which is why I'm catching up now."
+   "pytanie_pl": "Jaki był twój ulubiony przedmiot w szkole?",
+   "wzor": "My favourite subject was maths, because I liked the feeling when a difficult problem finally made sense. I wasn't very good at languages back then, to be honest, which is why I'm catching up now.",
+   "wzor_pl": "Moim ulubionym przedmiotem była matematyka, bo lubiłem to uczucie, gdy trudny problem w końcu nabierał sensu. Szczerze mówiąc, nie byłem wtedy zbyt dobry z języków, dlatego teraz nadrabiam."
   },
   {
    "id": "Q1-10",
    "part": 1,
    "temat": "codzienne",
    "pytanie": "How do you usually get to work?",
-   "wzor": "Most days I take the tram, which takes about twenty-five minutes. When the weather is nice, I sometimes cycle, because it's faster and I get some exercise at the same time."
+   "pytanie_pl": "Jak zwykle dojeżdżasz do pracy?",
+   "wzor": "Most days I take the tram, which takes about twenty-five minutes. When the weather is nice, I sometimes cycle, because it's faster and I get some exercise at the same time.",
+   "wzor_pl": "Przez większość dni jadę tramwajem, co zajmuje około dwudziestu pięciu minut. Gdy pogoda jest ładna, czasem jadę rowerem, bo jest szybciej i przy okazji mam trochę ruchu."
   },
   {
    "id": "Q1-11",
    "part": 1,
    "temat": "codzienne",
    "pytanie": "Do you prefer mornings or evenings?",
-   "wzor": "Definitely mornings. I'm much more productive before lunch, so I try to do the most difficult tasks first. In the evening I'm usually too tired to focus on anything serious."
+   "pytanie_pl": "Wolisz poranki czy wieczory?",
+   "wzor": "Definitely mornings. I'm much more productive before lunch, so I try to do the most difficult tasks first. In the evening I'm usually too tired to focus on anything serious.",
+   "wzor_pl": "Zdecydowanie poranki. Jestem znacznie bardziej produktywny przed południem, więc staram się robić najtrudniejsze zadania najpierw. Wieczorem jestem zwykle zbyt zmęczony, by skupić się na czymś poważnym."
   },
   {
    "id": "Q1-12",
    "part": 1,
    "temat": "codzienne",
    "pytanie": "What kind of food do you like?",
-   "wzor": "I like most kinds of food, but my favourite is Italian, especially pasta. I also enjoy traditional Polish dishes, like pierogi, although I don't have time to make them myself very often."
+   "pytanie_pl": "Jaką kuchnię lubisz?",
+   "wzor": "I like most kinds of food, but my favourite is Italian, especially pasta. I also enjoy traditional Polish dishes, like pierogi, although I don't have time to make them myself very often.",
+   "wzor_pl": "Lubię większość rodzajów jedzenia, ale moja ulubiona to włoska, zwłaszcza makaron. Lubię też tradycyjne polskie dania, jak pierogi, choć rzadko mam czas, żeby robić je sam."
   },
   {
    "id": "Q1-13",
    "part": 1,
    "temat": "codzienne",
    "pytanie": "Do you use social media a lot?",
-   "wzor": "Not really. I use LinkedIn for work and a messaging app to stay in touch with friends, but I try not to spend too much time scrolling. I've noticed that I feel better when I spend less time on my phone."
+   "pytanie_pl": "Czy dużo korzystasz z mediów społecznościowych?",
+   "wzor": "Not really. I use LinkedIn for work and a messaging app to stay in touch with friends, but I try not to spend too much time scrolling. I've noticed that I feel better when I spend less time on my phone.",
+   "wzor_pl": "Niespecjalnie. Używam LinkedIna do pracy i komunikatora, żeby być w kontakcie z przyjaciółmi, ale staram się nie spędzać zbyt dużo czasu na przewijaniu. Zauważyłem, że czuję się lepiej, gdy mniej siedzę w telefonie."
   },
   {
    "id": "Q1-14",
    "part": 1,
    "temat": "podróże",
    "pytanie": "Where did you go on your last holiday?",
-   "wzor": "Last summer I went to Croatia with friends. We rented a flat by the sea and spent most of the time swimming and exploring small towns on the coast. It was really relaxing, and the food was amazing."
+   "pytanie_pl": "Gdzie pojechałeś na ostatnie wakacje?",
+   "wzor": "Last summer I went to Croatia with friends. We rented a flat by the sea and spent most of the time swimming and exploring small towns on the coast. It was really relaxing, and the food was amazing.",
+   "wzor_pl": "Zeszłego lata pojechałem do Chorwacji z przyjaciółmi. Wynajęliśmy mieszkanie nad morzem i większość czasu spędziliśmy na pływaniu i zwiedzaniu małych miasteczek na wybrzeżu. Było naprawdę relaksująco, a jedzenie było wspaniałe."
   },
   {
    "id": "Q1-15",
    "part": 1,
    "temat": "podróże",
    "pytanie": "Would you like to live in another country?",
-   "wzor": "Maybe for a year or two, just for the experience. I think it would be great for my English and for my career. However, in the long term I'd probably come back, because my family and friends are here."
+   "pytanie_pl": "Czy chciałbyś mieszkać w innym kraju?",
+   "wzor": "Maybe for a year or two, just for the experience. I think it would be great for my English and for my career. However, in the long term I'd probably come back, because my family and friends are here.",
+   "wzor_pl": "Może przez rok czy dwa, dla samego doświadczenia. Myślę, że byłoby to świetne dla mojego angielskiego i kariery. Na dłuższą metę pewnie jednak bym wrócił, bo tu są moja rodzina i przyjaciele."
   },
   {
    "id": "Q1-16",
    "part": 1,
    "temat": "plany",
    "pytanie": "What are your plans for the next few years?",
-   "wzor": "My main goal is to change jobs and become a data analyst or a data engineer at a big tech company. To do that, I'm building a portfolio of projects and improving my English, so I can pass a B2 exam."
+   "pytanie_pl": "Jakie masz plany na najbliższe lata?",
+   "wzor": "My main goal is to change jobs and become a data analyst or a data engineer at a big tech company. To do that, I'm building a portfolio of projects and improving my English, so I can pass a B2 exam.",
+   "wzor_pl": "Moim głównym celem jest zmiana pracy i zostanie analitykiem danych albo inżynierem danych w dużej firmie technologicznej. Żeby to osiągnąć, buduję portfolio projektów i poprawiam angielski, żeby zdać egzamin na poziomie B2."
   },
   {
    "id": "Q4-01",
    "part": 4,
    "temat": "praca",
    "pytanie": "Do you think people will work fewer hours in the future?",
-   "wzor": "I think it's quite likely, at least in some jobs. Thanks to automation and AI tools, many tasks can be done much faster. In fact, some companies are already testing a four-day week. However, I'm not sure it will happen everywhere, because in jobs like healthcare or logistics you still need people there all the time."
+   "pytanie_pl": "Czy myślisz, że w przyszłości ludzie będą pracować mniej godzin?",
+   "wzor": "I think it's quite likely, at least in some jobs. Thanks to automation and AI tools, many tasks can be done much faster. In fact, some companies are already testing a four-day week. However, I'm not sure it will happen everywhere, because in jobs like healthcare or logistics you still need people there all the time.",
+   "wzor_pl": "Myślę, że to dość prawdopodobne, przynajmniej w niektórych zawodach. Dzięki automatyzacji i narzędziom AI wiele zadań można wykonać znacznie szybciej. Zresztą niektóre firmy już testują czterodniowy tydzień pracy. Nie jestem jednak pewien, czy tak będzie wszędzie, bo w zawodach takich jak opieka zdrowotna czy logistyka ludzie wciąż są potrzebni przez cały czas."
   },
   {
    "id": "Q4-02",
    "part": 4,
    "temat": "praca",
    "pytanie": "Is it better to have one job for life or to change jobs often?",
-   "wzor": "In my opinion, changing jobs every few years is better nowadays. You learn new skills, meet different people and usually earn more. On the other hand, changing too often can look bad on a CV, so I'd say the ideal is to stay long enough to really achieve something, maybe three or four years."
+   "pytanie_pl": "Czy lepiej mieć jedną pracę na całe życie, czy często ją zmieniać?",
+   "wzor": "In my opinion, changing jobs every few years is better nowadays. You learn new skills, meet different people and usually earn more. On the other hand, changing too often can look bad on a CV, so I'd say the ideal is to stay long enough to really achieve something, maybe three or four years.",
+   "wzor_pl": "Moim zdaniem zmiana pracy co kilka lat jest obecnie lepsza. Uczysz się nowych umiejętności, poznajesz różnych ludzi i zwykle więcej zarabiasz. Z drugiej strony zbyt częste zmiany mogą źle wyglądać w CV, więc powiedziałbym, że idealnie jest zostać wystarczająco długo, by naprawdę coś osiągnąć, może trzy lub cztery lata."
   },
   {
    "id": "Q4-03",
    "part": 4,
    "temat": "praca",
    "pytanie": "What makes a good manager?",
-   "wzor": "For me, a good manager is someone who listens to the team and trusts them. They should set clear goals, but not control every small detail. Also, a good manager gives honest feedback, both positive and negative, because that's how people improve."
+   "pytanie_pl": "Co sprawia, że ktoś jest dobrym menedżerem?",
+   "wzor": "For me, a good manager is someone who listens to the team and trusts them. They should set clear goals, but not control every small detail. Also, a good manager gives honest feedback, both positive and negative, because that's how people improve.",
+   "wzor_pl": "Dla mnie dobry menedżer to ktoś, kto słucha zespołu i mu ufa. Powinien wyznaczać jasne cele, ale nie kontrolować każdego drobiazgu. Dobry menedżer daje też szczery feedback, zarówno pozytywny, jak i negatywny, bo tak ludzie się rozwijają."
   },
   {
    "id": "Q4-04",
    "part": 4,
    "temat": "praca",
    "pytanie": "Should companies let employees work from home?",
-   "wzor": "I think they should, at least for part of the week. Working from home saves time and many people are more productive without interruptions. Having said that, meeting colleagues in person is important for teamwork, so a hybrid model seems to be the best solution for most companies."
+   "pytanie_pl": "Czy firmy powinny pozwalać pracownikom pracować z domu?",
+   "wzor": "I think they should, at least for part of the week. Working from home saves time and many people are more productive without interruptions. Having said that, meeting colleagues in person is important for teamwork, so a hybrid model seems to be the best solution for most companies.",
+   "wzor_pl": "Myślę, że powinny, przynajmniej przez część tygodnia. Praca z domu oszczędza czas, a wiele osób jest bardziej produktywnych bez przeszkód. Mimo to spotkania ze współpracownikami na żywo są ważne dla pracy zespołowej, więc model hybrydowy wydaje się najlepszym rozwiązaniem dla większości firm."
   },
   {
    "id": "Q4-05",
    "part": 4,
    "temat": "technologia",
    "pytanie": "Has technology made people less sociable?",
-   "wzor": "In some ways, yes. You often see a group of friends in a restaurant and everyone is looking at their phone. However, technology also helps us stay in touch with people who live far away. So I'd say it depends on how we use it, rather than on technology itself."
+   "pytanie_pl": "Czy technologia sprawiła, że ludzie są mniej towarzyscy?",
+   "wzor": "In some ways, yes. You often see a group of friends in a restaurant and everyone is looking at their phone. However, technology also helps us stay in touch with people who live far away. So I'd say it depends on how we use it, rather than on technology itself.",
+   "wzor_pl": "Pod pewnymi względami tak. Często widać grupę przyjaciół w restauracji, w której wszyscy patrzą w telefony. Technologia pomaga jednak także utrzymywać kontakt z ludźmi, którzy mieszkają daleko. Powiedziałbym więc, że zależy to od tego, jak jej używamy, a nie od samej technologii."
   },
   {
    "id": "Q4-06",
    "part": 4,
    "temat": "technologia",
    "pytanie": "Should children be allowed to have smartphones?",
-   "wzor": "I think it depends on their age. For teenagers a phone is quite useful, for example to contact their parents. But for young children I'd say it's better to wait, because they should play outside and talk to real people. Parents should also set clear limits on screen time."
+   "pytanie_pl": "Czy dzieci powinny mieć smartfony?",
+   "wzor": "I think it depends on their age. For teenagers a phone is quite useful, for example to contact their parents. But for young children I'd say it's better to wait, because they should play outside and talk to real people. Parents should also set clear limits on screen time.",
+   "wzor_pl": "Myślę, że to zależy od wieku. Dla nastolatków telefon jest dość przydatny, na przykład do kontaktu z rodzicami. Ale w przypadku małych dzieci lepiej poczekać, bo powinny bawić się na dworze i rozmawiać z prawdziwymi ludźmi. Rodzice powinni też wyznaczyć jasne limity czasu przed ekranem."
   },
   {
    "id": "Q4-07",
    "part": 4,
    "temat": "technologia",
    "pytanie": "Will artificial intelligence replace many jobs?",
-   "wzor": "It will probably change many jobs rather than completely replace them. For example, analysts will spend less time on routine reports and more time on interpreting the results. Nevertheless, some simple office jobs might disappear, so people will need to keep learning new skills throughout their careers."
+   "pytanie_pl": "Czy sztuczna inteligencja zastąpi wiele zawodów?",
+   "wzor": "It will probably change many jobs rather than completely replace them. For example, analysts will spend less time on routine reports and more time on interpreting the results. Nevertheless, some simple office jobs might disappear, so people will need to keep learning new skills throughout their careers.",
+   "wzor_pl": "Prawdopodobnie raczej zmieni wiele zawodów, niż całkowicie je zastąpi. Na przykład analitycy będą spędzać mniej czasu nad rutynowymi raportami, a więcej nad interpretacją wyników. Niemniej niektóre proste prace biurowe mogą zniknąć, więc ludzie będą musieli uczyć się nowych umiejętności przez całą karierę."
   },
   {
    "id": "Q4-08",
    "part": 4,
    "temat": "nauka",
    "pytanie": "Is it better to learn a language at school or abroad?",
-   "wzor": "Living abroad is definitely the fastest way, because you have to use the language every day. On the other hand, school gives you a good base, especially grammar, which is hard to pick up just by listening. Ideally, I think people should learn the basics at school and then spend some time abroad."
+   "pytanie_pl": "Czy lepiej uczyć się języka w szkole, czy za granicą?",
+   "wzor": "Living abroad is definitely the fastest way, because you have to use the language every day. On the other hand, school gives you a good base, especially grammar, which is hard to pick up just by listening. Ideally, I think people should learn the basics at school and then spend some time abroad.",
+   "wzor_pl": "Życie za granicą jest zdecydowanie najszybszym sposobem, bo musisz używać języka codziennie. Z drugiej strony szkoła daje dobrą bazę, zwłaszcza gramatykę, którą trudno przyswoić samym słuchaniem. Idealnie, moim zdaniem, ludzie powinni nauczyć się podstaw w szkole, a potem spędzić trochę czasu za granicą."
   },
   {
    "id": "Q4-09",
    "part": 4,
    "temat": "nauka",
    "pytanie": "Are exams a good way to measure what students know?",
-   "wzor": "Only partly. Exams show what you can do under pressure on one particular day, but they don't show creativity or teamwork. As a result, some talented students get poor marks. I think projects and presentations should count as well, because they are closer to real life."
+   "pytanie_pl": "Czy egzaminy to dobry sposób na zmierzenie tego, co wiedzą uczniowie?",
+   "wzor": "Only partly. Exams show what you can do under pressure on one particular day, but they don't show creativity or teamwork. As a result, some talented students get poor marks. I think projects and presentations should count as well, because they are closer to real life.",
+   "wzor_pl": "Tylko częściowo. Egzaminy pokazują, co potrafisz pod presją w jednym konkretnym dniu, ale nie pokazują kreatywności ani pracy zespołowej. W rezultacie niektórzy zdolni uczniowie dostają słabe oceny. Myślę, że projekty i prezentacje też powinny się liczyć, bo są bliższe prawdziwemu życiu."
   },
   {
    "id": "Q4-10",
    "part": 4,
    "temat": "nauka",
    "pytanie": "Why do some people find it hard to learn a new skill as adults?",
-   "wzor": "Mainly because of a lack of time. Adults have work, families and other responsibilities, so it's hard to practise regularly. Besides, many adults are afraid of making mistakes, whereas children just try things. In my experience, short daily practice helps a lot, for example fifteen minutes a day."
+   "pytanie_pl": "Dlaczego niektórym dorosłym trudno nauczyć się nowej umiejętności?",
+   "wzor": "Mainly because of a lack of time. Adults have work, families and other responsibilities, so it's hard to practise regularly. Besides, many adults are afraid of making mistakes, whereas children just try things. In my experience, short daily practice helps a lot, for example fifteen minutes a day.",
+   "wzor_pl": "Głównie z braku czasu. Dorośli mają pracę, rodziny i inne obowiązki, więc trudno im ćwiczyć regularnie. Poza tym wielu dorosłych boi się popełniać błędy, podczas gdy dzieci po prostu próbują. Z mojego doświadczenia krótka codzienna praktyka bardzo pomaga, na przykład piętnaście minut dziennie."
   },
   {
    "id": "Q4-11",
    "part": 4,
    "temat": "społeczeństwo",
    "pytanie": "Is it better to live in a city or in the countryside?",
-   "wzor": "For young people, I think the city is better, because there are more jobs and things to do. However, the countryside offers peace, cleaner air and more space, which is great for families. Personally, I'd like to live in a city now and maybe move somewhere quieter later in life."
+   "pytanie_pl": "Czy lepiej mieszkać w mieście, czy na wsi?",
+   "wzor": "For young people, I think the city is better, because there are more jobs and things to do. However, the countryside offers peace, cleaner air and more space, which is great for families. Personally, I'd like to live in a city now and maybe move somewhere quieter later in life.",
+   "wzor_pl": "Dla młodych ludzi myślę, że lepsze jest miasto, bo jest więcej pracy i rzeczy do zrobienia. Wieś oferuje jednak spokój, czystsze powietrze i więcej przestrzeni, co jest świetne dla rodzin. Osobiście chciałbym teraz mieszkać w mieście, a później może przeprowadzić się gdzieś spokojniejszego."
   },
   {
    "id": "Q4-12",
    "part": 4,
    "temat": "społeczeństwo",
    "pytanie": "Should public transport be free?",
-   "wzor": "It's an interesting idea. Free public transport would reduce traffic and pollution, because more people would leave their cars at home. On the other hand, someone has to pay for it, so taxes would probably go up. I think it could work in big cities, but maybe not everywhere."
+   "pytanie_pl": "Czy transport publiczny powinien być darmowy?",
+   "wzor": "It's an interesting idea. Free public transport would reduce traffic and pollution, because more people would leave their cars at home. On the other hand, someone has to pay for it, so taxes would probably go up. I think it could work in big cities, but maybe not everywhere.",
+   "wzor_pl": "To ciekawy pomysł. Darmowy transport publiczny zmniejszyłby ruch i zanieczyszczenie, bo więcej osób zostawiłoby samochody w domu. Z drugiej strony ktoś musi za niego zapłacić, więc podatki prawdopodobnie by wzrosły. Myślę, że mogłoby to działać w dużych miastach, ale niekoniecznie wszędzie."
   },
   {
    "id": "Q4-13",
    "part": 4,
    "temat": "społeczeństwo",
    "pytanie": "Do people spend too much money on things they don't need?",
-   "wzor": "Yes, I think many of us do. Online shopping makes it very easy to buy something with one click, and adverts follow us everywhere. As a result, we often buy things we use once. I've started waiting a few days before buying anything expensive, and usually I realise I don't need it."
+   "pytanie_pl": "Czy ludzie wydają zbyt dużo pieniędzy na rzeczy, których nie potrzebują?",
+   "wzor": "Yes, I think many of us do. Online shopping makes it very easy to buy something with one click, and adverts follow us everywhere. As a result, we often buy things we use once. I've started waiting a few days before buying anything expensive, and usually I realise I don't need it.",
+   "wzor_pl": "Tak, myślę, że wielu z nas tak robi. Zakupy online bardzo ułatwiają kupienie czegoś jednym kliknięciem, a reklamy podążają za nami wszędzie. W rezultacie często kupujemy rzeczy, których używamy raz. Zacząłem czekać kilka dni, zanim kupię coś drogiego, i zwykle okazuje się, że tego nie potrzebuję."
   },
   {
    "id": "Q4-14",
    "part": 4,
    "temat": "społeczeństwo",
    "pytanie": "Why is volunteering important?",
-   "wzor": "Volunteering helps people who need support, but it's also good for the volunteers themselves. You meet new people, learn new skills and feel useful. For example, a friend of mine started volunteering at an animal shelter and said it was the best thing she did that year."
+   "pytanie_pl": "Dlaczego wolontariat jest ważny?",
+   "wzor": "Volunteering helps people who need support, but it's also good for the volunteers themselves. You meet new people, learn new skills and feel useful. For example, a friend of mine started volunteering at an animal shelter and said it was the best thing she did that year.",
+   "wzor_pl": "Wolontariat pomaga ludziom, którzy potrzebują wsparcia, ale jest też dobry dla samych wolontariuszy. Poznajesz nowych ludzi, uczysz się nowych umiejętności i czujesz się potrzebny. Na przykład mój znajomy zaczął pracować jako wolontariusz w schronisku dla zwierząt i powiedział, że to najlepsza rzecz, jaką zrobił w tym roku."
   },
   {
    "id": "Q4-15",
    "part": 4,
    "temat": "środowisko",
    "pytanie": "What can ordinary people do to protect the environment?",
-   "wzor": "There are quite a lot of small things we can do. For instance, we can use public transport, avoid plastic bags and waste less food. Individually these things seem small, but if millions of people do them, the effect is significant. Still, I think governments and big companies have the biggest responsibility."
+   "pytanie_pl": "Co zwykli ludzie mogą zrobić, by chronić środowisko?",
+   "wzor": "There are quite a lot of small things we can do. For instance, we can use public transport, avoid plastic bags and waste less food. Individually these things seem small, but if millions of people do them, the effect is significant. Still, I think governments and big companies have the biggest responsibility.",
+   "wzor_pl": "Można zrobić całkiem dużo małych rzeczy. Na przykład korzystać z transportu publicznego, unikać plastikowych torebek i marnować mniej jedzenia. Pojedynczo te rzeczy wydają się niewielkie, ale jeśli robią je miliony ludzi, efekt jest znaczący. Mimo to uważam, że największą odpowiedzialność ponoszą rządy i duże firmy."
   },
   {
    "id": "Q4-16",
    "part": 4,
    "temat": "środowisko",
    "pytanie": "Should flying be more expensive to protect the environment?",
-   "wzor": "That's a difficult question. Higher prices might reduce the number of flights, which would be good for the climate. However, it would also mean that only rich people could travel, and that doesn't seem fair. Maybe a better solution is to invest in fast trains, so people have a real alternative."
+   "pytanie_pl": "Czy latanie powinno być droższe, by chronić środowisko?",
+   "wzor": "That's a difficult question. Higher prices might reduce the number of flights, which would be good for the climate. However, it would also mean that only rich people could travel, and that doesn't seem fair. Maybe a better solution is to invest in fast trains, so people have a real alternative.",
+   "wzor_pl": "To trudne pytanie. Wyższe ceny mogłyby zmniejszyć liczbę lotów, co byłoby dobre dla klimatu. Oznaczałoby to jednak również, że tylko bogaci mogliby podróżować, a to nie wydaje się sprawiedliwe. Może lepszym rozwiązaniem jest inwestowanie w szybkie pociągi, aby ludzie mieli prawdziwą alternatywę."
   }
  ],
  "praca": [
   {
    "id": "P-01",
    "polecenie": "Tell me about a project you are proud of.",
+   "polecenie_pl": "Opowiedz mi o projekcie, z którego jesteś dumny.",
    "wskazowki": "Metoda STAR: Situation (jaka była sytuacja), Task (co było twoim zadaniem), Action (co zrobiłeś, w pierwszej osobie: I, nie we), Result (wynik, najlepiej z liczbą) i na koniec czego się nauczyłeś. Wybierz projekt z liczbami (ile czasu zaoszczędzono, ile osób korzysta).",
-   "wzor": "One project I'm really proud of is a reporting tool I built last year. At the time, my team prepared the same weekly report manually, and it took about six hours every Monday. My task was to find a way to make it faster. First of all, I wrote SQL queries that collected all the data automatically. After that, I created a dashboard in Power BI, so managers could see the numbers themselves. Actually, the hardest part wasn't the technology, but convincing people to trust the new numbers, so I ran both versions in parallel for a month. As a result, the report now takes about fifteen minutes instead of six hours, and three other teams use the dashboard. I learnt that a good solution also needs good communication."
+   "wzor": "One project I'm really proud of is a reporting tool I built last year. At the time, my team prepared the same weekly report manually, and it took about six hours every Monday. My task was to find a way to make it faster. First of all, I wrote SQL queries that collected all the data automatically. After that, I created a dashboard in Power BI, so managers could see the numbers themselves. Actually, the hardest part wasn't the technology, but convincing people to trust the new numbers, so I ran both versions in parallel for a month. As a result, the report now takes about fifteen minutes instead of six hours, and three other teams use the dashboard. I learnt that a good solution also needs good communication.",
+   "wzor_pl": "Jednym z projektów, z których jestem naprawdę dumny, jest narzędzie raportowe, które zbudowałem w zeszłym roku. W tamtym czasie mój zespół przygotowywał ręcznie ten sam cotygodniowy raport, co zajmowało około sześciu godzin w każdy poniedziałek. Moim zadaniem było znaleźć sposób, by robić to szybciej. Przede wszystkim napisałem zapytania SQL, które zbierały wszystkie dane automatycznie. Potem stworzyłem dashboard w Power BI, żeby menedżerowie mogli sami oglądać liczby. Właściwie najtrudniejsza nie była technologia, ale przekonanie ludzi, by zaufali nowym liczbom, więc przez miesiąc prowadziłem obie wersje równolegle. W rezultacie raport zajmuje teraz około piętnastu minut zamiast sześciu godzin, a z dashboardu korzystają trzy inne zespoły. Nauczyłem się, że dobre rozwiązanie wymaga też dobrej komunikacji."
   },
   {
    "id": "P-02",
    "polecenie": "Tell me about a time you made a mistake at work.",
+   "polecenie_pl": "Opowiedz mi o sytuacji, w której popełniłeś błąd w pracy.",
    "wskazowki": "Metoda STAR: Situation (jaka była sytuacja), Task (co było twoim zadaniem), Action (co zrobiłeś, w pierwszej osobie: I, nie we), Result (wynik, najlepiej z liczbą) i na koniec czego się nauczyłeś. Wybierz prawdziwy, ale nie katastrofalny błąd. Najważniejsze: co zrobiłeś, żeby go naprawić, i co zmieniłeś potem.",
-   "wzor": "A few months ago I sent a report to management with a mistake in it. I had used the wrong date filter, so the sales for one week were counted twice. To be honest, I only noticed it the next morning, when a manager asked why the numbers looked so good. First, I told my team lead straight away and explained what had happened. Then I corrected the query and sent an updated report with a short explanation. In the end, nothing serious happened, because no decisions had been made yet. However, I learnt an important lesson. Since then, I always compare new results with the previous period before I send anything, and I've added automatic checks to my queries."
+   "wzor": "A few months ago I sent a report to management with a mistake in it. I had used the wrong date filter, so the sales for one week were counted twice. To be honest, I only noticed it the next morning, when a manager asked why the numbers looked so good. First, I told my team lead straight away and explained what had happened. Then I corrected the query and sent an updated report with a short explanation. In the end, nothing serious happened, because no decisions had been made yet. However, I learnt an important lesson. Since then, I always compare new results with the previous period before I send anything, and I've added automatic checks to my queries.",
+   "wzor_pl": "Kilka miesięcy temu wysłałem do zarządu raport z błędem. Użyłem złego filtra daty, przez co sprzedaż z jednego tygodnia została policzona dwa razy. Szczerze mówiąc, zauważyłem to dopiero następnego ranka, gdy menedżer zapytał, dlaczego liczby wyglądają tak dobrze. Najpierw od razu powiedziałem o tym liderowi zespołu i wyjaśniłem, co się stało. Potem poprawiłem zapytanie i wysłałem zaktualizowany raport z krótkim wyjaśnieniem. W końcu nie stało się nic poważnego, bo żadne decyzje nie zostały jeszcze podjęte. Wyciągnąłem jednak ważną lekcję. Od tamtej pory zawsze porównuję nowe wyniki z poprzednim okresem, zanim cokolwiek wyślę, i dodałem do swoich zapytań automatyczne kontrole."
   },
   {
    "id": "P-03",
    "polecenie": "Describe a situation when you had to explain something technical to a non-technical person.",
+   "polecenie_pl": "Opisz sytuację, w której musiałeś wyjaśnić coś technicznego osobie nietechnicznej.",
    "wskazowki": "Metoda STAR: Situation (jaka była sytuacja), Task (co było twoim zadaniem), Action (co zrobiłeś, w pierwszej osobie: I, nie we), Result (wynik, najlepiej z liczbą) i na koniec czego się nauczyłeś. Pokaż, że umiesz mówić prosto: porównanie z codziennym życiem, jeden wykres, bez żargonu.",
-   "wzor": "Last year our sales director asked me why the forecast for December was lower than the year before. She isn't technical, so explaining the model in detail wouldn't have helped. Instead, I prepared one simple chart that compared the two years week by week. Then I explained that the model looks at recent trends, a bit like a weather forecast looks at the last few days. Because of that, it had noticed that customers were ordering later than usual. I also showed her the range of possible results, not just one number. As a result, she understood the forecast and decided to plan a later campaign. I learnt that a good comparison is often more useful than a lot of technical details."
+   "wzor": "Last year our sales director asked me why the forecast for December was lower than the year before. She isn't technical, so explaining the model in detail wouldn't have helped. Instead, I prepared one simple chart that compared the two years week by week. Then I explained that the model looks at recent trends, a bit like a weather forecast looks at the last few days. Because of that, it had noticed that customers were ordering later than usual. I also showed her the range of possible results, not just one number. As a result, she understood the forecast and decided to plan a later campaign. I learnt that a good comparison is often more useful than a lot of technical details.",
+   "wzor_pl": "W zeszłym roku nasza dyrektor sprzedaży zapytała mnie, dlaczego prognoza na grudzień jest niższa niż rok wcześniej. Nie jest osobą techniczną, więc szczegółowe tłumaczenie modelu by nie pomogło. Zamiast tego przygotowałem jeden prosty wykres, który porównywał oba lata tydzień po tygodniu. Potem wyjaśniłem, że model patrzy na ostatnie trendy, trochę jak prognoza pogody patrzy na ostatnie dni. Dzięki temu zauważył, że klienci zamawiają później niż zwykle. Pokazałem jej też przedział możliwych wyników, a nie tylko jedną liczbę. W rezultacie zrozumiała prognozę i zdecydowała się zaplanować późniejszą kampanię. Nauczyłem się, że dobre porównanie jest często bardziej przydatne niż mnóstwo szczegółów technicznych."
   },
   {
    "id": "P-04",
    "polecenie": "Tell me about a time you disagreed with a colleague.",
+   "polecenie_pl": "Opowiedz mi o sytuacji, w której nie zgadzałeś się z współpracownikiem.",
    "wskazowki": "Metoda STAR: Situation (jaka była sytuacja), Task (co było twoim zadaniem), Action (co zrobiłeś, w pierwszej osobie: I, nie we), Result (wynik, najlepiej z liczbą) i na koniec czego się nauczyłeś. Pokaż, że rozmawiasz rzeczowo, słuchasz drugiej strony i szukasz danych zamiast udowadniać swoją rację.",
-   "wzor": "In one project, a colleague and I disagreed about how to measure customer activity. He wanted to count logins, whereas I thought we should count orders, because logins don't always mean that someone is really active. At first, we both tried to convince the other, which didn't work. So I suggested that we test both definitions on last year's data and see which one better predicted whether a customer would stay. Actually, the results showed that a combination of the two worked best. In the end, we presented the combined metric together, and the manager accepted it. I learnt that it's better to let the data decide than to argue about opinions."
+   "wzor": "In one project, a colleague and I disagreed about how to measure customer activity. He wanted to count logins, whereas I thought we should count orders, because logins don't always mean that someone is really active. At first, we both tried to convince the other, which didn't work. So I suggested that we test both definitions on last year's data and see which one better predicted whether a customer would stay. Actually, the results showed that a combination of the two worked best. In the end, we presented the combined metric together, and the manager accepted it. I learnt that it's better to let the data decide than to argue about opinions.",
+   "wzor_pl": "W jednym projekcie z kolegą nie zgadzaliśmy się co do sposobu mierzenia aktywności klientów. On chciał liczyć logowania, a ja uważałem, że powinniśmy liczyć zamówienia, bo logowania nie zawsze oznaczają, że ktoś jest naprawdę aktywny. Na początku obaj próbowaliśmy przekonać drugiego, co nie działało. Zaproponowałem więc, byśmy przetestowali obie definicje na danych z zeszłego roku i zobaczyli, która lepiej przewiduje, czy klient zostanie. Właściwie wyniki pokazały, że najlepiej sprawdza się połączenie obu. W końcu wspólnie przedstawiliśmy połączoną metrykę, a menedżer ją zaakceptował. Nauczyłem się, że lepiej pozwolić decydować danym, niż kłócić się o opinie."
   },
   {
    "id": "P-05",
    "polecenie": "Why do you want to work in data?",
+   "polecenie_pl": "Dlaczego chcesz pracować w danych?",
    "wskazowki": "Odpowiedź na pytanie o motywację: co cię ciekawi, co już robisz (projekty, kursy) i dlaczego ta firma. Mów konkretnie, z przykładem, i zakończ tym, co możesz dać firmie.",
-   "wzor": "I've always enjoyed finding answers in numbers. In my current job I prepare reports, and the part I like most is when the data shows something nobody expected. For example, I once noticed that most customer complaints came from one region, and it turned out to be a problem with one warehouse. That's when I realised I wanted to do this full-time. Since then, I've learnt Python and SQL, and I've built several projects, for instance a forecast of energy prices. In addition, I'm interested in logistics and e-commerce, because every decision there is based on data. As a result, I think I can bring both business experience and technical skills to your team."
+   "wzor": "I've always enjoyed finding answers in numbers. In my current job I prepare reports, and the part I like most is when the data shows something nobody expected. For example, I once noticed that most customer complaints came from one region, and it turned out to be a problem with one warehouse. That's when I realised I wanted to do this full-time. Since then, I've learnt Python and SQL, and I've built several projects, for instance a forecast of energy prices. In addition, I'm interested in logistics and e-commerce, because every decision there is based on data. As a result, I think I can bring both business experience and technical skills to your team.",
+   "wzor_pl": "Zawsze lubiłem znajdować odpowiedzi w liczbach. W obecnej pracy przygotowuję raporty, a najbardziej lubię moment, gdy dane pokazują coś, czego nikt się nie spodziewał. Na przykład kiedyś zauważyłem, że większość reklamacji klientów pochodziła z jednego regionu, a okazało się, że to problem z jednym magazynem. Wtedy zrozumiałem, że chcę to robić na pełny etat. Od tamtej pory nauczyłem się Pythona i SQL i zbudowałem kilka projektów, na przykład prognozę cen energii. Poza tym interesuję się logistyką i e-commerce, bo każda decyzja jest tam oparta na danych. W rezultacie myślę, że mogę wnieść do Państwa zespołu zarówno doświadczenie biznesowe, jak i umiejętności techniczne."
   },
   {
    "id": "P-06",
    "polecenie": "Describe how you deal with tight deadlines.",
+   "polecenie_pl": "Opisz, jak radzisz sobie z napiętymi terminami.",
    "wskazowki": "Opowiedz o konkretnej sytuacji, a nie ogólnie. Pokaż kolejność działań: priorytety, komunikacja, wynik.",
-   "wzor": "Last quarter, I had two days to prepare an analysis that usually takes a week, because the board meeting was moved forward. First of all, I talked to my manager to agree on what was really necessary for the meeting and what could wait. Then I focused on the three most important questions and reused queries from earlier reports. I also asked a colleague to check my numbers, because mistakes are more likely when you're in a hurry. As a result, the analysis was ready on time, and the less urgent parts were added the following week. In my experience, the key is to agree on priorities early instead of trying to do everything."
+   "wzor": "Last quarter, I had two days to prepare an analysis that usually takes a week, because the board meeting was moved forward. First of all, I talked to my manager to agree on what was really necessary for the meeting and what could wait. Then I focused on the three most important questions and reused queries from earlier reports. I also asked a colleague to check my numbers, because mistakes are more likely when you're in a hurry. As a result, the analysis was ready on time, and the less urgent parts were added the following week. In my experience, the key is to agree on priorities early instead of trying to do everything.",
+   "wzor_pl": "W zeszłym kwartale miałem dwa dni na przygotowanie analizy, która zwykle zajmuje tydzień, bo posiedzenie zarządu przesunięto na wcześniejszy termin. Przede wszystkim porozmawiałem z menedżerem, żeby ustalić, co jest naprawdę niezbędne na spotkanie, a co może poczekać. Potem skupiłem się na trzech najważniejszych pytaniach i wykorzystałem ponownie zapytania z wcześniejszych raportów. Poprosiłem też kolegę o sprawdzenie moich liczb, bo błędy są bardziej prawdopodobne, gdy się spieszysz. W rezultacie analiza była gotowa na czas, a mniej pilne części dodano w następnym tygodniu. Z mojego doświadczenia kluczem jest wczesne uzgodnienie priorytetów zamiast próbowania robienia wszystkiego."
   },
   {
    "id": "P-07",
    "polecenie": "Tell me about a time you learnt something new quickly.",
+   "polecenie_pl": "Opowiedz mi o sytuacji, w której szybko nauczyłeś się czegoś nowego.",
    "wskazowki": "Metoda STAR: Situation (jaka była sytuacja), Task (co było twoim zadaniem), Action (co zrobiłeś, w pierwszej osobie: I, nie we), Result (wynik, najlepiej z liczbą) i na koniec czego się nauczyłeś. Pokaż sposób uczenia się: od czego zacząłeś, z czego korzystałeś, jak sprawdziłeś, że umiesz.",
-   "wzor": "When my team decided to move our reports to a new cloud database, I had never worked with it before, and we had about a month. First of all, I completed a short online course to understand the basics. After that, I moved one simple report myself, because I learn best by doing. Whenever I got stuck, I read the documentation or asked a colleague from another team who had more experience. Actually, I also wrote short notes for the rest of my team, which helped me understand things better. As a result, we moved all twelve reports on time, and they now run about three times faster. I learnt that a small practical project is the fastest way to learn."
+   "wzor": "When my team decided to move our reports to a new cloud database, I had never worked with it before, and we had about a month. First of all, I completed a short online course to understand the basics. After that, I moved one simple report myself, because I learn best by doing. Whenever I got stuck, I read the documentation or asked a colleague from another team who had more experience. Actually, I also wrote short notes for the rest of my team, which helped me understand things better. As a result, we moved all twelve reports on time, and they now run about three times faster. I learnt that a small practical project is the fastest way to learn.",
+   "wzor_pl": "Kiedy mój zespół zdecydował się przenieść nasze raporty do nowej chmurowej bazy danych, nigdy wcześniej z nią nie pracowałem, a mieliśmy na to około miesiąca. Przede wszystkim ukończyłem krótki kurs online, żeby zrozumieć podstawy. Potem sam przeniosłem jeden prosty raport, bo najlepiej uczę się, robiąc. Za każdym razem, gdy utknąłem, czytałem dokumentację albo prosiłem o pomoc kolegę z innego zespołu, który miał więcej doświadczenia. Właściwie napisałem też krótkie notatki dla reszty zespołu, co pomogło mi lepiej wszystko zrozumieć. W rezultacie przenieśliśmy wszystkie dwanaście raportów na czas, a teraz działają około trzy razy szybciej. Nauczyłem się, że mały praktyczny projekt to najszybszy sposób nauki."
   },
   {
    "id": "P-08",
    "polecenie": "What would your colleagues say about you?",
+   "polecenie_pl": "Co powiedzieliby o tobie twoi współpracownicy?",
    "wskazowki": "Wybierz 2–3 cechy i do każdej daj krótki przykład. Na koniec możesz dodać jedną rzecz, nad którą pracujesz.",
-   "wzor": "I think they would say I'm reliable and patient. Reliable, because when I promise something by Friday, it's ready by Friday, and if there's a problem, I tell people early. For example, my manager often gives me reports that go directly to the board. They would also say I'm patient, because I'm usually the person colleagues ask when they don't understand a query or a chart. On the other hand, they might say I'm sometimes too much of a perfectionist. As a result, I've learnt to agree on what is good enough before I start a task, which helps me finish things on time."
+   "wzor": "I think they would say I'm reliable and patient. Reliable, because when I promise something by Friday, it's ready by Friday, and if there's a problem, I tell people early. For example, my manager often gives me reports that go directly to the board. They would also say I'm patient, because I'm usually the person colleagues ask when they don't understand a query or a chart. On the other hand, they might say I'm sometimes too much of a perfectionist. As a result, I've learnt to agree on what is good enough before I start a task, which helps me finish things on time.",
+   "wzor_pl": "Myślę, że powiedzieliby, że jestem rzetelny i cierpliwy. Rzetelny, bo kiedy obiecuję coś na piątek, jest gotowe w piątek, a jeśli pojawia się problem, mówię o tym ludziom wcześnie. Na przykład mój menedżer często daje mi raporty, które trafiają bezpośrednio do zarządu. Powiedzieliby też, że jestem cierpliwy, bo zwykle jestem osobą, którą współpracownicy pytają, gdy nie rozumieją zapytania albo wykresu. Z drugiej strony mogliby powiedzieć, że czasem jestem zbyt wielkim perfekcjonistą. W rezultacie nauczyłem się uzgadniać, co jest wystarczająco dobre, zanim zacznę zadanie, co pomaga mi kończyć rzeczy na czas."
   }
  ]
 }

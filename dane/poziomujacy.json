@@ -3,6 +3,7 @@
   "id": "T-A2-01",
   "poziom": "A2",
   "zdanie": "She ___ to work by bus every day.",
+  "zdanie_pl": "Ona jeździ do pracy autobusem codziennie.",
   "opcje": [
    "going",
    "goes",
@@ -16,6 +17,7 @@
   "id": "T-A2-02",
   "poziom": "A2",
   "zdanie": "There ___ any milk in the fridge.",
+  "zdanie_pl": "W lodówce nie ma mleka.",
   "opcje": [
    "isn't",
    "no",
@@ -29,6 +31,7 @@
   "id": "T-A2-03",
   "poziom": "A2",
   "zdanie": "How ___ apples do you need?",
+  "zdanie_pl": "Ile jabłek potrzebujesz?",
   "opcje": [
    "any",
    "much",
@@ -42,6 +45,7 @@
   "id": "T-A2-04",
   "poziom": "A2",
   "zdanie": "We ___ to Spain last summer.",
+  "zdanie_pl": "W zeszłe lato pojechaliśmy do Hiszpanii.",
   "opcje": [
    "have gone",
    "went",
@@ -55,6 +59,7 @@
   "id": "T-A2-05",
   "poziom": "A2",
   "zdanie": "My brother is ___ than me.",
+  "zdanie_pl": "Mój brat jest wyższy ode mnie.",
   "opcje": [
    "tallest",
    "the taller",
@@ -68,6 +73,7 @@
   "id": "T-A2-06",
   "poziom": "A2",
   "zdanie": "___ you like a cup of coffee?",
+  "zdanie_pl": "Czy chciałbyś filiżankę kawy?",
   "opcje": [
    "Do",
    "Will",
@@ -81,6 +87,7 @@
   "id": "T-A2-07",
   "poziom": "A2",
   "zdanie": "I'm not very good ___ maths.",
+  "zdanie_pl": "Nie jestem zbyt dobry z matematyki.",
   "opcje": [
    "on",
    "in",
@@ -94,6 +101,7 @@
   "id": "T-A2-08",
   "poziom": "A2",
   "zdanie": "The meeting starts ___ 9 o'clock.",
+  "zdanie_pl": "Spotkanie zaczyna się o dziewiątej.",
   "opcje": [
    "on",
    "at",
@@ -107,6 +115,7 @@
   "id": "T-A2-09",
   "poziom": "A2",
   "zdanie": "She has two ___.",
+  "zdanie_pl": "Ona ma dwoje dzieci.",
   "opcje": [
    "childrens",
    "children",
@@ -120,6 +129,7 @@
   "id": "T-A2-10",
   "poziom": "A2",
   "zdanie": "Did you ___ the email I sent you?",
+  "zdanie_pl": "Dostałeś maila, którego ci wysłałem?",
   "opcje": [
    "got",
    "gets",
@@ -133,6 +143,7 @@
   "id": "T-B1-01",
   "poziom": "B1",
   "zdanie": "I ___ in Warsaw since 2020.",
+  "zdanie_pl": "Mieszkam w Warszawie od 2020 roku.",
   "opcje": [
    "have lived",
    "am living",
@@ -146,6 +157,7 @@
   "id": "T-B1-02",
   "poziom": "B1",
   "zdanie": "If it rains tomorrow, we ___ at home.",
+  "zdanie_pl": "Jeśli jutro będzie padać, zostaniemy w domu.",
   "opcje": [
    "would stay",
    "stay",
@@ -159,6 +171,7 @@
   "id": "T-B1-03",
   "poziom": "B1",
   "zdanie": "The report ___ by the finance team every month.",
+  "zdanie_pl": "Raport jest przygotowywany przez dział finansów co miesiąc.",
   "opcje": [
    "is preparing",
    "is prepared",
@@ -172,6 +185,7 @@
   "id": "T-B1-04",
   "poziom": "B1",
   "zdanie": "I'm looking forward ___ you.",
+  "zdanie_pl": "Nie mogę się doczekać spotkania z tobą.",
   "opcje": [
    "for meeting",
    "meeting",
@@ -185,6 +199,7 @@
   "id": "T-B1-05",
   "poziom": "B1",
   "zdanie": "She asked me where ___.",
+  "zdanie_pl": "Zapytała mnie, gdzie pracuję.",
   "opcje": [
    "worked I",
    "did I work",
@@ -198,6 +213,7 @@
   "id": "T-B1-06",
   "poziom": "B1",
   "zdanie": "You ___ wear a suit; the dress code is casual.",
+  "zdanie_pl": "Nie musisz nosić garnituru; obowiązuje swobodny strój.",
   "opcje": [
    "don't have to",
    "mustn't",
@@ -211,6 +227,7 @@
   "id": "T-B1-07",
   "poziom": "B1",
   "zdanie": "This is the colleague ___ helped me with the project.",
+  "zdanie_pl": "To jest współpracownik, który pomógł mi przy projekcie.",
   "opcje": [
    "who",
    "whom",
@@ -224,6 +241,7 @@
   "id": "T-B1-08",
   "poziom": "B1",
   "zdanie": "I used to ___ in a bank.",
+  "zdanie_pl": "Kiedyś pracowałem w banku.",
   "opcje": [
    "worked",
    "work",
@@ -237,6 +255,7 @@
   "id": "T-B1-09",
   "poziom": "B1",
   "zdanie": "He has been working here ___ three years.",
+  "zdanie_pl": "Pracuje tu od trzech lat.",
   "opcje": [
    "for",
    "since",
@@ -250,6 +269,7 @@
   "id": "T-B1-10",
   "poziom": "B1",
   "zdanie": "We need to ___ a decision by Friday.",
+  "zdanie_pl": "Musimy podjąć decyzję do piątku.",
   "opcje": [
    "make",
    "get",
@@ -263,6 +283,7 @@
   "id": "T-B2-01",
   "poziom": "B2",
   "zdanie": "If I ___ about the problem earlier, I would have fixed it.",
+  "zdanie_pl": "Gdybym wcześniej wiedział o problemie, naprawiłbym go.",
   "opcje": [
    "would know",
    "had known",
@@ -276,6 +297,7 @@
   "id": "T-B2-02",
   "poziom": "B2",
   "zdanie": "By the time we arrived, the meeting ___.",
+  "zdanie_pl": "Zanim dotarliśmy, spotkanie już się rozpoczęło.",
   "opcje": [
    "had already started",
    "was already starting",
@@ -289,6 +311,7 @@
   "id": "T-B2-03",
   "poziom": "B2",
   "zdanie": "I wish I ___ more time to learn English.",
+  "zdanie_pl": "Żałuję, że nie mam więcej czasu na naukę angielskiego.",
   "opcje": [
    "am having",
    "would have",
@@ -302,6 +325,7 @@
   "id": "T-B2-04",
   "poziom": "B2",
   "zdanie": "The project, ___ was finished on time, was a big success.",
+  "zdanie_pl": "Projekt, który został ukończony w terminie, okazał się wielkim sukcesem.",
   "opcje": [
    "that",
    "which",
@@ -315,6 +339,7 @@
   "id": "T-B2-05",
   "poziom": "B2",
   "zdanie": "She suggested ___ the deadline by a week.",
+  "zdanie_pl": "Zaproponowała przedłużenie terminu o tydzień.",
   "opcje": [
    "extend",
    "to extend",
@@ -328,6 +353,7 @@
   "id": "T-B2-06",
   "poziom": "B2",
   "zdanie": "It's high time we ___ the system.",
+  "zdanie_pl": "Najwyższy czas, żebyśmy zaktualizowali system.",
   "opcje": [
    "have updated",
    "updated",
@@ -341,6 +367,7 @@
   "id": "T-B2-07",
   "poziom": "B2",
   "zdanie": "Despite ___ tired, he finished the report.",
+  "zdanie_pl": "Mimo zmęczenia skończył raport.",
   "opcje": [
    "of being",
    "to be",
@@ -354,6 +381,7 @@
   "id": "T-B2-08",
   "poziom": "B2",
   "zdanie": "We need to ___ into account the cost of delivery.",
+  "zdanie_pl": "Musimy uwzględnić koszt dostawy.",
   "opcje": [
    "put",
    "take",
@@ -367,6 +395,7 @@
   "id": "T-B2-09",
   "poziom": "B2",
   "zdanie": "He denied ___ the files.",
+  "zdanie_pl": "Zaprzeczył, że usunął te pliki.",
   "opcje": [
    "that delete",
    "delete",
@@ -380,6 +409,7 @@
   "id": "T-B2-10",
   "poziom": "B2",
   "zdanie": "You ___ have locked the door; I'm sure I saw you do it.",
+  "zdanie_pl": "Na pewno zamknąłeś drzwi; jestem pewien, że widziałem, jak to robisz.",
   "opcje": [
    "must",
    "should",
@@ -393,6 +423,7 @@
   "id": "T-C1-01",
   "poziom": "C1",
   "zdanie": "Not only ___ late, but he also forgot the documents.",
+  "zdanie_pl": "Nie tylko się spóźnił, ale też zapomniał dokumentów.",
   "opcje": [
    "he is",
    "he was",
@@ -406,6 +437,7 @@
   "id": "T-C1-02",
   "poziom": "C1",
   "zdanie": "Had I known about the delay, I ___ a later train.",
+  "zdanie_pl": "Gdybym wiedział o opóźnieniu, pojechałbym późniejszym pociągiem.",
   "opcje": [
    "would take",
    "had taken",
@@ -419,6 +451,7 @@
   "id": "T-C1-03",
   "poziom": "C1",
   "zdanie": "The results were ___ disappointing.",
+  "zdanie_pl": "Wyniki były głęboko rozczarowujące.",
   "opcje": [
    "strongly",
    "highly",
@@ -432,6 +465,7 @@
   "id": "T-C1-04",
   "poziom": "C1",
   "zdanie": "___ the circumstances, we did the best we could.",
+  "zdanie_pl": "Biorąc pod uwagę okoliczności, zrobiliśmy, co mogliśmy.",
   "opcje": [
    "Giving",
    "Given",
@@ -445,6 +479,7 @@
   "id": "T-C1-05",
   "poziom": "C1",
   "zdanie": "She is said ___ the company in 2015.",
+  "zdanie_pl": "Mówi się, że założyła tę firmę w 2015 roku.",
   "opcje": [
    "having founded",
    "that she founded",
@@ -458,6 +493,7 @@
   "id": "T-C1-06",
   "poziom": "C1",
   "zdanie": "Hardly ___ the presentation when the power went off.",
+  "zdanie_pl": "Ledwo zaczęła prezentację, gdy wyłączono prąd.",
   "opcje": [
    "did she start",
    "she had started",
@@ -471,6 +507,7 @@
   "id": "T-C1-07",
   "poziom": "C1",
   "zdanie": "It is essential that the data ___ checked before publication.",
+  "zdanie_pl": "Istotne jest, aby dane zostały sprawdzone przed publikacją.",
   "opcje": [
    "being",
    "been",
@@ -484,6 +521,7 @@
   "id": "T-C1-08",
   "poziom": "C1",
   "zdanie": "The proposal was turned down, ___ came as no surprise.",
+  "zdanie_pl": "Propozycję odrzucono, co nie było żadnym zaskoczeniem.",
   "opcje": [
    "that",
    "it",
@@ -497,6 +535,7 @@
   "id": "T-C1-09",
   "poziom": "C1",
   "zdanie": "He took the criticism ___ his stride.",
+  "zdanie_pl": "Przyjął krytykę ze spokojem.",
   "opcje": [
    "on",
    "at",
@@ -510,6 +549,7 @@
   "id": "T-C1-10",
   "poziom": "C1",
   "zdanie": "There is little ___ of the situation improving soon.",
+  "zdanie_pl": "Niewiele jest szans, że sytuacja szybko się poprawi.",
   "opcje": [
    "outlook",
    "chance of",

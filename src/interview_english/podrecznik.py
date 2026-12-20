@@ -13,7 +13,7 @@ from dataclasses import dataclass
 
 import pandas as pd
 
-from interview_english.dzis import XP_ZA_DOBRA, XP_ZA_LEKCJE, Zadanie
+from interview_english.dzis import XP_ZA_DOBRA, XP_ZA_LEKCJE, Zadanie, _tekst, przyklad_z_tlumaczeniem
 from interview_english.egzamin import ZALICZENIE
 from interview_english.materialy import POZIOMY, wczytaj
 from interview_english.phrasal import grupa
@@ -71,17 +71,20 @@ def pula(lekcja: dict, m: Materialy, lekcje: pd.DataFrame | None = None) -> list
     if rodzaj == "gramatyka":  # temat gramatyki ma zdania z kilku poziomów: lekcja bierze cały temat
         df = m.gramatyka[m.gramatyka["temat"] == zakres]
         return [Zadanie("gramatyka", w.zdanie, w.odpowiedz, w.podpowiedz if isinstance(w.podpowiedz, str) else "",
-                        temat=zakres) for w in df.itertuples()]
+                        temat=zakres, tlumaczenie=_tekst(getattr(w, "zdanie_pl", ""))) for w in df.itertuples()]
     if rodzaj == "slownictwo":
         df = _swoj_poziom(m.slowka[m.slowka["rozdzial"] == zakres], poziom)
-        return [Zadanie("slowko", w.tlumaczenie, w.slowo, przyklad=w.przyklad, temat=w.slowo) for w in df.itertuples()]
+        return [Zadanie("slowko", w.tlumaczenie, w.slowo, przyklad=w.przyklad, temat=w.slowo,
+                        tlumaczenie=przyklad_z_tlumaczeniem(w.przyklad, getattr(w, "przyklad_pl", "")))
+                for w in df.itertuples()]
     if rodzaj == "slowotworstwo":
         df = _swoj_poziom(m.rodziny[m.rodziny["czesc"].isin(czesci(zakres))], poziom)
-        return [Zadanie("slowotworstwo", w.zdanie, w.odpowiedz, w.haslo, temat=w.haslo) for w in df.itertuples()]
+        return [Zadanie("slowotworstwo", w.zdanie, w.odpowiedz, w.haslo, temat=w.haslo,
+                        tlumaczenie=_tekst(getattr(w, "zdanie_pl", ""))) for w in df.itertuples()]
     if rodzaj == "phrasal":
         df = _swoj_poziom(m.phrasal[m.phrasal["czasownik"].map(grupa).isin(czesci(zakres))], poziom)
-        return [Zadanie("phrasal", w.zdanie, w.odpowiedz, w.znaczenie, przyklad=w.wzor, temat=w.czasownik)
-                for w in df.itertuples()]
+        return [Zadanie("phrasal", w.zdanie, w.odpowiedz, w.znaczenie, przyklad=w.wzor, temat=w.czasownik,
+                        tlumaczenie=_tekst(getattr(w, "zdanie_pl", ""))) for w in df.itertuples()]
     if rodzaj == "powtorka":  # wszystko z lekcji tego poziomu
         if lekcje is None:
             raise ValueError("Powtórka potrzebuje listy lekcji")
@@ -111,9 +114,16 @@ def sprawdz(z: Zadanie, odpowiedz: str) -> bool:
     return _sprawdz(odpowiedz, z.odpowiedz, literowki=z.rodzaj == "slowko")
 
 
-def zaliczone(najlepsze: dict[str, float]) -> set[str]:
-    """Lekcje z co najmniej jednym testem na 80% (najlepsze wyniki z tabeli wyniki, rodzaj „podrecznik”)."""
-    return {lekcja for lekcja, wynik in najlepsze.items() if wynik >= ZALICZENIE}
+def zaliczone(najlepsze: dict[str, float], lekcje: pd.DataFrame | None = None,
+              rozdzialy: dict[str, float] | None = None) -> set[str]:
+    """Lekcje z co najmniej jednym testem na 80% (najlepsze wyniki z tabeli wyniki, rodzaj „podrecznik”).
+
+    Lekcja słownictwa jest też zaliczona, gdy zdałem test tego samego rozdziału w Kursie (to te same słówka)."""
+    wynik = {lekcja for lekcja, w in najlepsze.items() if w >= ZALICZENIE}
+    if lekcje is not None and rozdzialy:
+        slow = lekcje[lekcje["rodzaj"] == "slownictwo"]
+        wynik |= {w.lekcja for w in slow.itertuples() if rozdzialy.get(w.zakres, 0) >= ZALICZENIE}
+    return wynik
 
 
 def dostepne(lekcje: pd.DataFrame, ukonczone: set[str]) -> set[str]:
