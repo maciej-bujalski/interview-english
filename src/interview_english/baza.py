@@ -164,6 +164,7 @@ def kursor(con: duckdb.DuckDBPyConnection, baza: str | None = None,
     k.execute(f'USE "{baza}"')
     if schemat:
         k.execute(SCHEMAT)
+        przenies_dobre_do_nauczonych(k)
     return k
 
 

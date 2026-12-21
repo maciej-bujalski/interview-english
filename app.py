@@ -447,6 +447,7 @@ def wiersz_z_ptaszkiem(klucz: str, pamietam: bool, w: str, karta_html: str) -> N
     def zmien() -> None:
         oznacz_stan(con, [klucz], pamietam=st.session_state[f"pt_{w}_{klucz}"])
         st.session_state["odswiez_calosc"] = True
+        st.session_state.pop("karty", None)  # stan kart wczytamy od nowa, żeby liczniki się zgadzały
 
     with st.container(key=f"wiersz_{w}_{abs(hash(klucz))}", horizontal=True, vertical_alignment="center"):
         st.markdown(karta_html, unsafe_allow_html=True, width="stretch")
