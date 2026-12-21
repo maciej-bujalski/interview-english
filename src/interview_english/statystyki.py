@@ -4,6 +4,8 @@ import json
 from datetime import date, datetime, timedelta
 
 import duckdb
+
+from interview_english.fiszki import NAUCZONE_DNI
 import pandas as pd
 
 
@@ -115,6 +117,10 @@ def oznacz(con: duckdb.DuckDBPyConnection, klucze: list[str], pamietam: bool, cz
     czas = czas or datetime.now()
     for k in klucze:
         con.execute("INSERT INTO odpowiedzi VALUES (?, ?, 'oznaczenie', ?, NULL)", [czas, k, pamietam])
+        # karta też zmienia stan, żeby liczniki „opanowane” i powtórki zgadzały się z ptaszkiem
+        dni = NAUCZONE_DNI if pamietam else 0
+        con.execute("""INSERT OR REPLACE INTO karty VALUES (?, ?, ?, coalesce((SELECT latwosc FROM karty WHERE slowo = ?), 2.5), ?)""",
+                    [k, 1 if pamietam else 0, dni if pamietam else 1, k, czas.date() + timedelta(days=dni)])
 
 
 def zapisz_przebieg(con: duckdb.DuckDBPyConnection, rodzaj: str, nazwa: str, zadania: list[dict],

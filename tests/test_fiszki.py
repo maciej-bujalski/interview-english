@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, timedelta
 
 import pytest
 
@@ -12,19 +12,15 @@ def test_nowa_karta_jest_do_powtorki_od_razu():
     assert do_powtorki([Karta("query")], DZIS) == [Karta("query")]
 
 
-def test_pierwsza_dobra_odpowiedz_daje_jeden_dzien():
+def test_dobra_odpowiedz_od_razu_oznacza_nauczone_i_nie_wraca_na_powtorke():
     k = ocen(Karta("query"), 4, DZIS)
-    assert (k.powtorzenia, k.interwal, k.termin) == (1, 1, date(2026, 12, 19))
+    assert (k.powtorzenia, k.interwal, k.termin) == (1, 21, date(2026, 12, 18) + timedelta(days=21))
+    assert do_powtorki([k], DZIS + timedelta(days=7)) == []
 
 
-def test_druga_dobra_odpowiedz_daje_szesc_dni():
-    k = ocen(ocen(Karta("query"), 4, DZIS), 4, DZIS)
-    assert (k.powtorzenia, k.interwal) == (2, 6)
-
-
-def test_trzecia_mnozy_interwal_przez_latwosc():
-    k = Karta("query", powtorzenia=2, interwal=6, latwosc=2.5)
-    assert ocen(k, 4, DZIS).interwal == 15  # 6 * 2,5
+def test_kolejna_dobra_mnozy_interwal_przez_latwosc():
+    k = Karta("query", powtorzenia=2, interwal=21, latwosc=2.5)
+    assert ocen(k, 4, DZIS).interwal == 52  # 21 * 2,5
 
 
 def test_zla_odpowiedz_zeruje_powtorki_ale_nie_latwosc_ponizej_minimum():

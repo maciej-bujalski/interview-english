@@ -12,7 +12,7 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 
-from interview_english.fiszki import Karta
+from interview_english.fiszki import NAUCZONE_DNI, Karta
 
 PLIK = Path(__file__).resolve().parents[2] / "dane" / "nauka.duckdb"
 BAZA_W_CHMURZE = "interview_english"
@@ -94,7 +94,17 @@ def polacz(sciezka: str | Path | None = None) -> duckdb.DuckDBPyConnection:
     else:
         con = duckdb.connect(str(sciezka or PLIK))
     con.execute(SCHEMAT)
+    przenies_dobre_do_nauczonych(con)
     return con
+
+
+def przenies_dobre_do_nauczonych(con: duckdb.DuckDBPyConnection) -> None:
+    """Karty, których ostatnia odpowiedź była dobra, a mają krótki termin (stara zasada powtórek), idą do nauczonych."""
+    con.execute(f"""
+        UPDATE karty SET interwal = {NAUCZONE_DNI}, powtorzenia = greatest(powtorzenia, 1),
+               termin = CAST(o.czas AS DATE) + {NAUCZONE_DNI}
+        FROM (SELECT slowo, max(czas) AS czas, arg_max(dobra, czas) AS dobra FROM odpowiedzi GROUP BY slowo) o
+        WHERE karty.slowo = o.slowo AND o.dobra AND karty.interwal < {NAUCZONE_DNI}""")
 
 
 def zapisz_karte(con: duckdb.DuckDBPyConnection, karta: Karta) -> None:

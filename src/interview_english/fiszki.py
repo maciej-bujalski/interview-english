@@ -8,6 +8,7 @@ import pandas as pd
 
 SLOWKA = Path(__file__).resolve().parents[2] / "dane" / "slowka.csv"
 MIN_LATWOSC = 1.3
+NAUCZONE_DNI = 21  # dobra odpowiedź = nauczone, wraca dopiero po tylu dniach
 
 
 @dataclass(frozen=True)
@@ -30,13 +31,9 @@ def ocen(karta: Karta, ocena: int, dzis: date) -> Karta:
     if ocena < 3:
         powtorzenia, interwal = 0, 1
     else:
+        # dobra odpowiedź od razu przenosi kartę do nauczonych: na powtórki wracają tylko błędy
         powtorzenia = karta.powtorzenia + 1
-        if powtorzenia == 1:
-            interwal = 1
-        elif powtorzenia == 2:
-            interwal = 6
-        else:
-            interwal = round(karta.interwal * karta.latwosc)
+        interwal = max(NAUCZONE_DNI, round(karta.interwal * karta.latwosc))
 
     return replace(karta, powtorzenia=powtorzenia, interwal=interwal, latwosc=latwosc,
                    termin=dzis + timedelta(days=interwal))

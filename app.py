@@ -446,10 +446,14 @@ def wiersz_z_ptaszkiem(klucz: str, pamietam: bool, w: str, karta_html: str) -> N
     """Karta z ptaszkiem „Pamiętam”: zaznaczenie przenosi do nauczonych, odznaczenie z powrotem do poprawy."""
     def zmien() -> None:
         oznacz_stan(con, [klucz], pamietam=st.session_state[f"pt_{w}_{klucz}"])
+        st.session_state["odswiez_calosc"] = True
 
     with st.container(key=f"wiersz_{w}_{abs(hash(klucz))}", horizontal=True, vertical_alignment="center"):
         st.markdown(karta_html, unsafe_allow_html=True, width="stretch")
         st.checkbox("Pamiętam", value=pamietam, key=f"pt_{w}_{klucz}", on_change=zmien, width="content")
+    # ptaszek bywa we fragmencie: przeładowujemy całą stronę, żeby liczniki i listy od razu się zgadzały
+    if st.session_state.pop("odswiez_calosc", False):
+        st.rerun(scope="app")
 
 
 @st.fragment
@@ -476,7 +480,7 @@ def talia(nazwa: str, df, klucz: str, przod: str, tyl: str, opis: str | None, pr
 
     opanowane = sum(k.interwal >= 21 for k in stan.values())
     st.markdown(f'<div class="kafle"><div><b>{len(zalegle)}</b>do powtórki dziś</div>'
-                f'<div><b>{len(nowe)}</b>nowe na dziś</div><div><b>{opanowane} / {len(df)}</b>opanowane (21+ dni)</div></div>',
+                f'<div><b>{len(nowe)}</b>nowe na dziś</div><div><b>{opanowane} / {len(df)}</b>nauczone</div></div>',
                 unsafe_allow_html=True)
     if not kolejka:
         st.markdown("Na dziś wszystko zrobione. Możesz uczyć się dalej albo wrócić jutro na powtórki.")

@@ -3,7 +3,7 @@ from datetime import date, datetime
 import pytest
 
 from interview_english.baza import polacz, zapisz_odpowiedz
-from interview_english.statystyki import dzienne, nowe_dzisiaj, podsumowanie, seria, slabe
+from interview_english.statystyki import dzienne, nowe_dzisiaj, oznacz, podsumowanie, seria, slabe
 
 DZIS = date(2026, 12, 18)
 
@@ -142,3 +142,29 @@ def test_przebiegi_zapis_i_odczyt():
     p = przebiegi(c)
     assert [x["rodzaj"] for x in p] == ["Test rozdziału", "Lekcja dnia"]
     assert p[1]["zadania"] == hist and p[1]["dobre"] == 1 and p[1]["wszystkie"] == 1
+
+
+def test_oznacz_pamietam_ustawia_karte_jako_nauczona(tmp_path):
+    from interview_english.baza import polacz, wczytaj_karty, zapisz_karte
+    from interview_english.fiszki import Karta
+    con = polacz(tmp_path / "t.duckdb")
+    zapisz_karte(con, Karta("relative", 0, 1, 2.5, date(2026, 12, 19)))
+    oznacz(con, ["relative", "engaged"], pamietam=True, czas=datetime(2026, 12, 20, 10))
+    karty = wczytaj_karty(con)
+    assert karty["relative"].interwal >= 21 and karty["engaged"].interwal >= 21
+    oznacz(con, ["relative"], pamietam=False, czas=datetime(2026, 12, 20, 11))
+    assert wczytaj_karty(con)["relative"].termin <= date(2026, 12, 20)
+
+
+def test_polacz_przenosi_dobrze_zrobione_karty_do_nauczonych(tmp_path):
+    from interview_english.baza import polacz, wczytaj_karty, zapisz_karte, zapisz_odpowiedz
+    from interview_english.fiszki import Karta
+    sciezka = tmp_path / "t.duckdb"
+    con = polacz(sciezka)
+    zapisz_karte(con, Karta("far", 1, 1, 2.5, date(2026, 12, 19)))
+    zapisz_karte(con, Karta("near", 0, 1, 2.5, date(2026, 12, 19)))
+    zapisz_odpowiedz(con, "far", "fiszki", True, 4)
+    zapisz_odpowiedz(con, "near", "fiszki", False, 1)
+    con.close()
+    karty = wczytaj_karty(polacz(sciezka))
+    assert karty["far"].interwal >= 21 and karty["near"].interwal == 1
