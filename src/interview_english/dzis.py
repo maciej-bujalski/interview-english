@@ -198,6 +198,12 @@ def kolejka_poprawek(poprawki: list[int], nr: int, dobra: bool) -> list[int]:
     return reszta if dobra else reszta + [nr]
 
 
+def do_poznania(zadania: list[Zadanie], nr: int, nowe: set[str], pokazane: set[str], ile: int = 5) -> list[Zadanie]:
+    """Nowe słówka do obejrzenia, zanim lekcja o nie zapyta: to z zadania nr i najbliższe następne. Pusto, gdy nie trzeba."""
+    czekaja = [z for z in zadania[nr:] if z.rodzaj in ("slowko", "slowko_en") and z.temat in nowe - pokazane]
+    return czekaja[:ile] if czekaja and czekaja[0] is zadania[nr] else []
+
+
 def opis_lekcji(zadania: list[Zadanie]) -> str:
     """Opis lekcji z tym, co naprawdę w niej jest (np. słowotwórstwo jest dopiero od poziomu B2)."""
     ile: dict[str, int] = {}

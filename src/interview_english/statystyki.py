@@ -141,7 +141,7 @@ def przebiegi(con: duckdb.DuckDBPyConnection, ile: int = 50) -> list[dict]:
 
 # co zapisuje każda sekcja, gdy coś w niej skończę: źródło XP, rodzaj wyniku albo tryb odpowiedzi
 _SLADY = {"lekcja": "Dziś", "podrecznik": "Podręcznik", "mowienie": "Mówienie", "pisanie": "Pisanie",
-          "b2first": "B2 First", "poziomujacy": "Test poziomujący", "czytanie": "Czytanie", "rozmowa": "Rozmowa"}
+          "b2first": "B2 First", "trening": "Trening", "poziomujacy": "Test poziomujący", "czytanie": "Czytanie", "rozmowa": "Rozmowa"}
 
 
 def zrobione_dzis(con: duckdb.DuckDBPyConnection, dzis: date) -> set[str]:
@@ -156,7 +156,7 @@ def zrobione_dzis(con: duckdb.DuckDBPyConnection, dzis: date) -> set[str]:
 _DZIALY = {"fiszki": "Słówka", "slowka": "Słówka", "kurs_slowka": "Słówka", "en_pl": "Słówka", "pl_en": "Słówka", "sprawdzian": "Słówka", "luki": "Słówka",
            "test_rozdzialu": "Słówka", "gramatyka": "Gramatyka", "zdania": "Zdania", "lekcja_zdania": "Zdania",
            "slowotworstwo": "Słowotwórstwo", "phrasal": "Phrasal verbs", "phrasal_zamiana": "Phrasal verbs",
-           "pisownia": "Pisownia", "pisownia_reg": "Pisownia", "pisanie": "Pisownia", "podrecznik": "Podręcznik",
+           "pisownia": "Pisownia", "pisownia_reg": "Pisownia", "pisanie": "Pisownia", "podrecznik": "Podręcznik", "trening": "Trening",
            "dyktando": "Słuchanie i wymowa", "wymowa": "Słuchanie i wymowa"}
 MIN_PROB = 5  # przy mniejszej liczbie odpowiedzi procent nic nie mówi
 

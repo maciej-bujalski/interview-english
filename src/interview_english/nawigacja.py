@@ -12,6 +12,7 @@ SEKCJE = {
     "Słówka": "slowka",
     "Moje słówka": "notatnik",
     "Zdania": "zdania",
+    "Trening": "trening",
     "Gramatyka": "gramatyka",
     "Słowotwórstwo": "slowotworstwo",
     "Phrasal verbs": "phrasal",
@@ -33,7 +34,7 @@ DOMYSLNA = "Dziś"
 # Wcześniej 18 przycisków naraz zajmowało pół ekranu telefonu.
 GRUPY = {
     "Start": ["Dziś", "Moje błędy", "Postępy"],
-    "Nauka": ["Podręcznik", "Kurs", "Gramatyka", "Słowotwórstwo", "Phrasal verbs"],
+    "Nauka": ["Podręcznik", "Kurs", "Trening", "Gramatyka", "Słowotwórstwo", "Phrasal verbs"],
     "Słowa": ["Słówka", "Moje słówka", "Zdania", "Pisownia", "Quiz"],
     "Mówię i piszę": ["Rozmowa", "Mówienie", "Pisanie", "Czytanie", "Słuchanie i wymowa"],
     "Testy": ["Test poziomujący", "B2 First", "Egzamin"],
@@ -57,6 +58,7 @@ OPISY = {
     "Postępy": "Wykresy: ile się uczysz, poziom z testów, najsłabsze słówka i tematy.",
     "Podręcznik": "Lekcje po kolei jak w książce: teoria po polsku, ćwiczenia i test na koniec.",
     "Kurs": "Słownictwo w 22 rozdziałach (ogólne i techniczne) z testem po każdym rozdziale.",
+    "Trening": "Zestawy po 8 zadań: jaki czas, znajdź błąd, ułóż zdanie, make czy do, fałszywi przyjaciele.",
     "Gramatyka": "Czasy i konstrukcje: krótka zasada i zdania z luką z jednego tematu.",
     "Słowotwórstwo": "Rodziny słów (decide → decision → decisive) i zadania jak w B2 First.",
     "Phrasal verbs": "Czasowniki z partykułą (get up, call off) w zdaniach, z tłumaczeniem.",
@@ -76,7 +78,7 @@ OPISY = {
 }
 
 # Umiejętność dnia: codziennie inna, rozmowa kwalifikacyjna najczęściej
-_UMIEJETNOSC_DNIA = ["Rozmowa", "Mówienie", "Pisanie", "Rozmowa", "Czytanie", "Mówienie", "B2 First"]
+_UMIEJETNOSC_DNIA = ["Rozmowa", "Mówienie", "Pisanie", "Rozmowa", "Czytanie", "Trening", "B2 First"]
 
 
 def plan_dnia(dzien, test_na_czas: bool) -> list[tuple[str, str]]:

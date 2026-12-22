@@ -1,0 +1,84 @@
+rodzaj,poziom,zdanie,opcje,odpowiedz,zdanie_pl,wyjasnienie
+czas,A2,She ____ to work by bus every day.,goes;is going;went,goes,Codziennie jeździ do pracy autobusem.,"Every day to nawyk, więc Present Simple."
+czas,A2,"Be quiet, the baby ____.",is sleeping;sleeps;slept,is sleeping,"Bądź cicho, dziecko śpi.","Dzieje się teraz, w tej chwili: Present Continuous."
+czas,A2,We ____ this film last week.,saw;have seen;see,saw,Widzieliśmy ten film w zeszłym tygodniu.,Last week to skończony moment w przeszłości: Past Simple.
+czas,A2,Look at those clouds! It ____.,is going to rain;will rain;rains,is going to rain,Spójrz na te chmury! Będzie padać.,"Widać oznaki, że coś się stanie: be going to."
+czas,A2,I'm thirsty. I ____ some water.,'ll get;am getting;get,'ll get,Chce mi się pić. Wezmę sobie wody.,Decyzja podjęta w tej chwili: will.
+czas,A2,What ____ at the weekend? I'm free on Sunday.,are you doing;do you do;did you do,are you doing,Co robisz w weekend? W niedzielę mam wolne.,Umówione plany na przyszłość: Present Continuous.
+czas,A2,He ____ like coffee.,doesn't;isn't;don't,doesn't,On nie lubi kawy.,Przeczenie w Present Simple z he: doesn't.
+czas,A2,When ____ your new job?,did you start;have you started;do you started,did you start,Kiedy zacząłeś nową pracę?,Pytanie when o przeszłość zawsze z Past Simple.
+czas,A2,"My parents ____ in a small town now, but they grew up in Warsaw.",live;lived;are lived,live,"Moi rodzice mieszkają teraz w małym mieście, ale dorastali w Warszawie.",Stały stan w teraźniejszości: Present Simple.
+czas,A2,"I usually ____ tea, but today I'm drinking coffee.",drink;am drinking;drank,drink,"Zwykle piję herbatę, ale dziś piję kawę.",Usually oznacza nawyk: Present Simple.
+czas,A2,____ you ever been to London?,Have;Did;Were,Have,Czy byłeś kiedyś w Londynie?,Ever i doświadczenie życiowe: Present Perfect.
+czas,A2,She ____ dinner when I called.,was cooking;cooked;is cooking,was cooking,"Gotowała kolację, kiedy zadzwoniłem.","Czynność w tle, którą coś przerwało: Past Continuous."
+czas,B1,I ____ here since 2021.,have worked;work;worked,have worked,Pracuję tu od 2021 roku.,"Since i stan, który trwa do teraz: Present Perfect. Po polsku jest czas teraźniejszy, stąd częsty błąd."
+czas,B1,"I ____ in a bank for two years, but then I left.",worked;have worked;work,worked,"Pracowałem w banku dwa lata, ale potem odszedłem.","Okres już się skończył: Past Simple, mimo for."
+czas,B1,We ____ the report yet.,haven't finished;didn't finish;don't finish,haven't finished,Jeszcze nie skończyliśmy raportu.,Yet łączy się z Present Perfect.
+czas,B1,She ____ the data yesterday morning.,cleaned;has cleaned;was cleaned,cleaned,Wyczyściła dane wczoraj rano.,Yesterday morning to konkretny moment: nigdy Present Perfect.
+czas,B1,I'll call you when I ____ home.,get;will get;got,get,"Zadzwonię, kiedy dotrę do domu.","Po when, if, as soon as o przyszłości używamy Present Simple, bez will."
+czas,B1,"If it ____ tomorrow, we'll stay at home.",rains;will rain;rained,rains,"Jeśli jutro będzie padać, zostaniemy w domu.","Pierwszy tryb warunkowy: if + Present Simple, potem will."
+czas,B1,"If I ____ more time, I would learn Spanish.",had;have;would have,had,"Gdybym miał więcej czasu, uczyłbym się hiszpańskiego.","Drugi tryb warunkowy: if + Past Simple, potem would."
+czas,B1,The report ____ every Monday.,is sent;sends;is sending,is sent,Raport jest wysyłany w każdy poniedziałek.,Raport sam nic nie wysyła: strona bierna is + III forma.
+czas,B1,This dashboard ____ by our team last year.,was built;built;has built,was built,Ten dashboard został zbudowany przez nasz zespół w zeszłym roku.,Strona bierna w przeszłości: was + III forma.
+czas,B1,"I ____ smoke, but I stopped five years ago.",used to;use to;am used to,used to,"Kiedyś paliłem, ale przestałem pięć lat temu.","Dawny nawyk, którego już nie ma: used to + czasownik."
+czas,B1,How long ____ English?,have you been learning;do you learn;are you learning,have you been learning,Jak długo uczysz się angielskiego?,How long o czynności trwającej do teraz: Present Perfect Continuous.
+czas,B1,"While we ____ the data, we found a bug.",were loading;loaded;are loading,were loading,"Kiedy ładowaliśmy dane, znaleźliśmy błąd.",While i czynność w toku: Past Continuous.
+czas,B1,The meeting ____ at 10 tomorrow. It's in the calendar.,starts;is going to start;started,starts,Spotkanie zaczyna się jutro o 10. Jest w kalendarzu.,Rozkłady i harmonogramy: Present Simple także o przyszłości.
+czas,B1,I'm tired because I ____ all day.,have been working;work;worked,have been working,"Jestem zmęczony, bo pracowałem cały dzień.",Czynność trwała do teraz i widać skutek: Present Perfect Continuous.
+czas,B1,She said she ____ late.,would be;will be;is,would be,"Powiedziała, że się spóźni.",Mowa zależna: will zmienia się w would.
+czas,B1,He ____ three jobs so far.,has had;had;is having,has had,Do tej pory miał trzy prace.,"So far, czyli do teraz: Present Perfect."
+czas,B2,"By the time we arrived, the meeting ____.",had started;started;has started,had started,"Zanim dotarliśmy, spotkanie już się zaczęło.",Wcześniejsze z dwóch zdarzeń w przeszłości: Past Perfect.
+czas,B2,"If I had tested the code, the job ____.",wouldn't have failed;wouldn't fail;didn't fail,wouldn't have failed,"Gdybym przetestował kod, zadanie by się nie wysypało.","Trzeci tryb warunkowy: if + had + III forma, potem would have + III forma."
+czas,B2,I wish I ____ more about statistics.,knew;know;would know,knew,"Żałuję, że nie wiem więcej o statystyce.",Wish o teraźniejszości: czasownik w Past Simple.
+czas,B2,I wish I ____ that email yesterday.,hadn't sent;didn't send;wouldn't send,hadn't sent,"Żałuję, że wysłałem wczoraj tego maila.",Wish o przeszłości: Past Perfect.
+czas,B2,This time next week I ____ on the beach.,will be lying;will lie;lie,will be lying,Za tydzień o tej porze będę leżał na plaży.,Czynność w toku w przyszłości: Future Continuous.
+czas,B2,We ____ the migration by the end of June.,will have finished;will finish;finish,will have finished,Do końca czerwca skończymy migrację.,By + termin w przyszłości: Future Perfect.
+czas,B2,"The data ____ right now, so please wait.",is being processed;is processing;processes,is being processed,"Dane są właśnie przetwarzane, więc proszę poczekaj.",Strona bierna w toku: is being + III forma.
+czas,B2,It's time we ____ this process.,automated;automate;will automate,automated,"Najwyższy czas, żebyśmy zautomatyzowali ten proces.","Po it's time + osoba używamy Past Simple, choć mowa o teraz."
+czas,B2,I'd rather you ____ me first.,asked;ask;will ask,asked,"Wolałbym, żebyś najpierw mnie zapytał.",Would rather + inna osoba: Past Simple.
+czas,B2,He ____ for two hours before he found the bug.,had been searching;has been searching;searches,had been searching,"Szukał przez dwie godziny, zanim znalazł błąd.",Czynność trwająca do momentu w przeszłości: Past Perfect Continuous.
+kolokacja,A2,I need to ____ my homework.,do;make;have,do,Muszę odrobić pracę domową.,"Do homework, do exercises, do a course: zadania i obowiązki."
+kolokacja,A2,I ____ a mistake in the report.,made;did;had,made,Zrobiłem błąd w raporcie.,"Make a mistake, nigdy do a mistake."
+kolokacja,A2,Let's ____ a break.,take;make;do,take,Zróbmy przerwę.,Take a break albo have a break.
+kolokacja,A2,I usually ____ a shower in the morning.,have;make;do,have,Zwykle biorę prysznic rano.,Have a shower albo take a shower.
+kolokacja,A2,Can I ____ a photo of you?,take;make;do,take,Czy mogę ci zrobić zdjęcie?,"Take a photo, choć po polsku robimy zdjęcie."
+kolokacja,A2,She's going to ____ a party on Saturday.,have;do;take,have,Ona robi w sobotę imprezę.,Have a party albo throw a party.
+kolokacja,A2,I'm good ____ maths.,at;in;with,at,Jestem dobry z matematyki.,Good at + rzecz albo czasownik z -ing.
+kolokacja,A2,It depends ____ the weather.,on;from;of,on,To zależy od pogody.,"Depend on, choć po polsku zależy od."
+kolokacja,A2,I'm waiting ____ the bus.,for;on;at,for,Czekam na autobus.,Wait for + osoba albo rzecz.
+kolokacja,A2,She's listening ____ a podcast.,to;for;at,to,Ona słucha podcastu.,Listen zawsze z to.
+kolokacja,B1,We need to ____ a decision today.,make;do;take on,make,Musimy dziś podjąć decyzję.,Make a decision.
+kolokacja,B1,Could you ____ me a favour?,do;make;give,do,Czy możesz mi zrobić przysługę?,Do someone a favour.
+kolokacja,B1,The team ____ a lot of progress this month.,made;did;took,made,Zespół zrobił w tym miesiącu duże postępy.,"Make progress, bez a, bo progress jest niepoliczalne."
+kolokacja,B1,We ____ some research before the launch.,did;made;had,did,Przed startem zrobiliśmy badania.,"Do research, bez a i bez liczby mnogiej."
+kolokacja,B1,Please ____ attention to the data types.,pay;give to;make,pay,Proszę zwróć uwagę na typy danych.,Pay attention to.
+kolokacja,B1,I'm responsible ____ the monthly reports.,for;of;about,for,Odpowiadam za raporty miesięczne.,Responsible for + rzecz albo -ing.
+kolokacja,B1,I'm interested ____ working with big data.,in;on;for,in,Interesuje mnie praca z dużymi danymi.,Interested in + -ing.
+kolokacja,B1,I have experience ____ SQL and Python.,with;in the;of,with,Mam doświadczenie z SQL-em i Pythonem.,"Experience with + narzędzie, experience in + dziedzina."
+kolokacja,B1,The project was finished ____ time.,on;at;in the,on,Projekt skończono o czasie.,On time to punktualnie; in time to zdążyć przed czymś.
+kolokacja,B1,There was an increase ____ sales.,in;of the;on,in,Był wzrost sprzedaży.,Increase in + co wzrosło; increase of + o ile.
+kolokacja,B1,Sales went up ____ 10%.,by;about of;for,by,Sprzedaż wzrosła o 10%.,O ile coś się zmieniło: by.
+kolokacja,B1,What's the reason ____ the delay?,for;of;to,for,Jaki jest powód opóźnienia?,Reason for + rzecz.
+kolokacja,B1,I'd like to ____ a question.,ask;make;give,ask,Chciałbym zadać pytanie.,Ask a question.
+kolokacja,B1,We should ____ advantage of this opportunity.,take;make;have,take,Powinniśmy wykorzystać tę okazję.,Take advantage of.
+kolokacja,B2,The new process will ____ us a lot of time.,save;spare off;win,save,Nowy proces zaoszczędzi nam dużo czasu.,"Save time, save money."
+kolokacja,B2,We need to ____ into account the seasonality.,take;put;have,take,Musimy wziąć pod uwagę sezonowość.,Take into account.
+kolokacja,B2,"The team ____ the deadline, so the client was happy.",met;kept up;made up,met,"Zespół dotrzymał terminu, więc klient był zadowolony.",Meet a deadline; przeciwieństwo: miss a deadline.
+kolokacja,B2,The results ____ a question about data quality.,raise;rise;arise,raise,Wyniki rodzą pytanie o jakość danych.,"Raise coś podnosi, rise samo rośnie, arise samo się pojawia."
+kolokacja,B2,We came ____ the same problem last year.,across;over to;through,across,W zeszłym roku natknęliśmy się na ten sam problem.,Come across: natknąć się na coś.
+kolokacja,B2,The dashboard gives a clear ____ of the situation.,picture;look;sight,picture,Dashboard daje jasny obraz sytuacji.,A clear picture of.
+falszywy,A2,I'm studying English ____.,at the moment;actually;eventually,at the moment,Aktualnie uczę się angielskiego.,"Actually znaczy właściwie, tak naprawdę. Aktualnie to currently albo at the moment."
+falszywy,A2,Is there a good ____ here? I want to buy a dictionary.,bookshop;library;lecture,bookshop,Czy jest tu dobra księgarnia? Chcę kupić słownik.,"Library to biblioteka, bookshop to księgarnia."
+falszywy,A2,He's a very ____ person and always understands others.,sensitive;sensible;sympathetic to,sensitive,On jest bardzo wrażliwy i zawsze rozumie innych.,"Sensible znaczy rozsądny, sensitive znaczy wrażliwy."
+falszywy,B1,She's really ____. Everyone enjoys talking to her.,nice;sympathetic;ordinary,nice,Ona jest naprawdę sympatyczna. Wszyscy lubią z nią rozmawiać.,"Sympathetic znaczy współczujący, a sympatyczny to nice albo friendly."
+falszywy,B1,The inspector ____ our tickets on the train.,checked;controlled;steered,checked,Konduktor skontrolował nasze bilety w pociągu.,"Control znaczy sterować, mieć władzę. Sprawdzać to check."
+falszywy,B1,The ____ version has a new filter.,current;actual;eventual,current,Aktualna wersja ma nowy filtr.,"Actual znaczy rzeczywisty, a aktualny to current."
+falszywy,B1,We can change the date ____ needed.,if;eventually;in case of,if,Ewentualnie możemy zmienić datę.,"Eventually znaczy w końcu. Ewentualnie to if needed, possibly albo alternatively."
+falszywy,B1,She works in a clothes ____ in Łódź.,factory;fabric;facility of,factory,Ona pracuje w fabryce ubrań w Łodzi.,"Fabric to tkanina, fabryka to factory."
+falszywy,B1,"I got a ____ in the shop, so I can return the jacket.",receipt;recipe;prescription,receipt,"Dostałem w sklepie paragon, więc mogę zwrócić kurtkę.","Receipt to paragon, recipe to przepis, prescription to recepta."
+falszywy,B1,He's a university ____.,lecturer;lecture;lector,lecturer,On jest wykładowcą na uniwersytecie.,"Lecture to wykład, lecturer to wykładowca."
+falszywy,B1,I'm looking for a ____ job in IT.,well-paid;good-payed;rentable,well-paid,Szukam dobrze płatnej pracy w IT.,"Rentable to do wynajęcia. Opłacalny to profitable, a dobrze płatny to well-paid."
+falszywy,B1,What's your ____ on this topic?,opinion;meaning;sense,opinion,Jakie jest twoje zdanie na ten temat?,"Meaning to znaczenie. Zdanie, czyli pogląd, to opinion."
+falszywy,B2,The ____ of the project took six months.,implementation;realisation;execution of,implementation,Realizacja projektu trwała sześć miesięcy.,Realisation to głównie uświadomienie sobie. O projekcie: implementation albo delivery.
+falszywy,B2,We offer a ____ range of products.,wide;large-scale;width,wide,Oferujemy szeroką gamę produktów.,A wide range of to stałe połączenie.
+falszywy,B2,Our ____ is that costs will fall next year.,assumption;establishment;assignation,assumption,"Naszym założeniem jest, że w przyszłym roku koszty spadną.",Establishment to instytucja albo założenie firmy; założenie w analizie to assumption.

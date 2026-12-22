@@ -3,6 +3,7 @@ from datetime import date
 
 import pandas as pd
 
+from interview_english.dzis import Zadanie  # noqa: F401
 from interview_english.dzis import (ODZNAKI, XP_ZA_DOBRA, XP_ZA_LEKCJE, odznaki, poziom_gracza, temat_dnia,
                                     uloz_lekcje, xp_za_lekcje)
 from interview_english.fiszki import Karta
@@ -162,3 +163,16 @@ def test_opis_lekcji_ma_poprawna_odmiane():
     assert "2 zadania ze słowotwórstwa i 2 phrasal verbs" in opis_lekcji(z)
     z = [Zadanie("gramatyka", "a", "b")] * 6 + [Zadanie("zdanie", "a", "b")]
     assert opis_lekcji(z).startswith("6 zdań z gramatyki z jednego tematu i 1 zdanie do powiedzenia na głos")
+
+
+def test_nowe_slowka_sa_pokazane_przed_pytaniem_po_piec():
+    from interview_english.dzis import do_poznania
+
+    zadania = [Zadanie("slowko", f"pl{i}", f"en{i}", temat=f"en{i}") for i in range(8)] + [Zadanie("gramatyka", "x", "y", temat="Passive")]
+    nowe = {f"en{i}" for i in range(1, 8)}
+    assert do_poznania(zadania, 0, nowe, set()) == []  # powtórka: od razu pytanie
+    pierwsze = do_poznania(zadania, 1, nowe, set())
+    assert [z.temat for z in pierwsze] == ["en1", "en2", "en3", "en4", "en5"]
+    assert do_poznania(zadania, 2, nowe, {z.temat for z in pierwsze}) == []
+    assert [z.temat for z in do_poznania(zadania, 6, nowe, {z.temat for z in pierwsze})] == ["en6", "en7"]
+    assert do_poznania(zadania, 8, nowe, nowe) == [] and do_poznania(zadania, 9, nowe, nowe) == []

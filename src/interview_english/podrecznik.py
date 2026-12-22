@@ -13,6 +13,7 @@ from dataclasses import dataclass
 
 import pandas as pd
 
+from interview_english.literowki import ocen_tekst
 from interview_english.dzis import XP_ZA_DOBRA, XP_ZA_LEKCJE, Zadanie, _tekst, przyklad_z_tlumaczeniem
 from interview_english.egzamin import ZALICZENIE
 from interview_english.materialy import POZIOMY, wczytaj
@@ -111,7 +112,9 @@ def uloz(pula: list[Zadanie], ile_cwiczen: int, ile_testu: int, los: random.Rand
 
 def sprawdz(z: Zadanie, odpowiedz: str) -> bool:
     """W słówkach jedna literówka jest wybaczona; w gramatyce, słowotwórstwie i phrasal verbs forma musi być dokładna."""
-    return _sprawdz(odpowiedz, z.odpowiedz, literowki=z.rodzaj == "slowko")
+    if z.rodzaj == "slowko":
+        return ocen_tekst(odpowiedz, z.odpowiedz) != "zle"
+    return _sprawdz(odpowiedz, z.odpowiedz, literowki=False)
 
 
 def zrobione(najlepsze: dict[str, float], lekcje: pd.DataFrame, rozdzialy: dict[str, float] | None = None) -> set[str]:

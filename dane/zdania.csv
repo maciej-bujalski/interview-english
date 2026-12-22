@@ -201,3 +201,70 @@ To zależy od pogody.,It depends on the weather.,codzienne,A2
 "Szczerze mówiąc, wolę zostać w domu.","To be honest, I'd rather stay at home.",codzienne,B1
 "Kiedy byłem młodszy, grałem w koszykówkę.","When I was younger, I played basketball.",codzienne,A2
 Ta książka została napisana dwadzieścia lat temu.,This book was written twenty years ago.,codzienne,B1
+O której zaczynasz pracę?,What time do you start work?,codzienne,A2
+Nie mam dziś czasu.,I don't have time today.,codzienne,A2
+Czy możesz mówić wolniej?,Can you speak more slowly?,codzienne,A2
+Lubię gotować dla rodziny.,I like cooking for my family.,codzienne,A2
+Gdzie mogę kupić bilet?,Where can I buy a ticket?,codzienne,A2
+Wczoraj byłem bardzo zmęczony.,I was very tired yesterday.,codzienne,A2
+Jutro idę do lekarza.,I'm going to the doctor tomorrow.,codzienne,A2
+Ile masz lat?,How old are you?,codzienne,A2
+Moja siostra jest starsza ode mnie.,My sister is older than me.,codzienne,A2
+W kuchni jest duży stół.,There is a big table in the kitchen.,codzienne,A2
+Nigdy nie piję kawy wieczorem.,I never drink coffee in the evening.,codzienne,A2
+Co robisz w wolnym czasie?,What do you do in your free time?,codzienne,A2
+Zgubiłem klucze.,I have lost my keys.,codzienne,A2
+Zadzwonię do ciebie później.,I will call you later.,codzienne,A2
+Czy to miejsce jest wolne?,Is this seat free?,codzienne,A2
+"Nie pamiętam, gdzie zostawiłem telefon.",I can't remember where I left my phone.,codzienne,B1
+"Czy mógłbyś mi powiedzieć, gdzie jest dworzec?",Could you tell me where the station is?,codzienne,B1
+Uczę się angielskiego od dwóch lat.,I have been learning English for two years.,codzienne,B1
+"Im więcej ćwiczę, tym lepiej mówię.","The more I practise, the better I speak.",codzienne,B1
+"Nie spodziewałem się, że to będzie takie trudne.",I didn't expect it to be so difficult.,codzienne,B1
+"Zapomniałem, że mieliśmy się spotkać.",I forgot that we were supposed to meet.,codzienne,B1
+"Zanim wyjdziesz, zamknij okno.",Close the window before you leave.,codzienne,B1
+"To najlepsza książka, jaką czytałem.",It's the best book I have ever read.,codzienne,B1
+Warto spróbować jeszcze raz.,It's worth trying again.,codzienne,B1
+"Szkoda, że nie powiedziałeś mi wcześniej.",I wish you had told me earlier.,codzienne,B2
+Mimo deszczu poszliśmy na spacer.,We went for a walk despite the rain.,codzienne,B2
+Musiał zapomnieć o spotkaniu.,He must have forgotten about the meeting.,codzienne,B2
+Nie powinienem był tego mówić.,I shouldn't have said that.,codzienne,B2
+"Wolałbym, żebyś tu nie palił.",I'd rather you didn't smoke here.,codzienne,B2
+Mam dziś trzy spotkania.,I have three meetings today.,praca,A2
+Czy możesz mi wysłać ten plik?,Can you send me this file?,praca,A2
+Jestem teraz na spotkaniu.,I'm in a meeting right now.,praca,A2
+"Daj mi znać, jeśli potrzebujesz pomocy.",Let me know if you need any help.,praca,B1
+"Potrzebuję jeszcze jednego dnia, żeby to skończyć.",I need one more day to finish it.,praca,B1
+Czy ktoś ma jakieś pytania?,Does anyone have any questions?,praca,B1
+"Na razie jestem zablokowany, bo czekam na dostęp.",I'm blocked for now because I'm waiting for access.,praca,B1
+"Wczoraj skończyłem raport, a dziś poprawiam błędy.",I finished the report yesterday and today I'm fixing bugs.,praca,B1
+Dziękuję za szybką odpowiedź.,Thank you for your quick reply.,praca,B1
+"Zanim podejmiemy decyzję, powinniśmy sprawdzić dane.",We should check the data before we make a decision.,praca,B2
+"Obawiam się, że nie zdążymy na czas.",I'm afraid we won't make it on time.,praca,B2
+Czy mógłbyś rozwinąć tę myśl?,Could you elaborate on that?,praca,B2
+"Rozumiem twój punkt widzenia, ale widzę jedno ryzyko.","I see your point, but I can see one risk.",praca,B2
+"Podsumowując, zostaje nam jedna otwarta kwestia.","To sum up, we have one open issue left.",praca,B2
+Mam dwa lata doświadczenia z SQL-em.,I have two years of experience with SQL.,rozmowa,A2
+Lubię pracować z ludźmi.,I like working with people.,rozmowa,A2
+Dlaczego chcesz zmienić pracę?,Why do you want to change your job?,rozmowa,A2
+Automatyzacja raportów zaoszczędziła zespołowi dużo czasu.,Automating the reports saved the team a lot of time.,rozmowa,B1
+"Najpierw porozmawiałem z użytkownikami, a potem zbudowałem raport.",First I talked to the users and then I built the report.,rozmowa,B1
+Szybko uczę się nowych narzędzi.,I learn new tools quickly.,rozmowa,B1
+Nauczyłem się przyznawać do błędów od razu.,I have learnt to admit my mistakes straight away.,rozmowa,B1
+Moje oczekiwania finansowe zależą od zakresu obowiązków.,My salary expectations depend on the responsibilities.,rozmowa,B1
+"Gdybym miał zrobić to jeszcze raz, zacząłbym od testów.","If I had to do it again, I would start with tests.",rozmowa,B2
+"Zależy mi na firmie, w której decyzje opierają się na danych.",I care about working for a company where decisions are based on data.,rozmowa,B2
+Potrafię wyjaśnić trudne rzeczy prostym językiem.,I can explain complex things in simple terms.,rozmowa,B2
+Ta tabela ma dziesięć kolumn.,This table has ten columns.,techniczne,A2
+Nie mogę otworzyć tego pliku.,I can't open this file.,techniczne,A2
+Połączyłem dwie tabele po identyfikatorze klienta.,I joined two tables on the customer ID.,techniczne,B1
+Usunęliśmy zduplikowane wiersze przed analizą.,We removed the duplicate rows before the analysis.,techniczne,B1
+Wykres pokazuje sprzedaż w podziale na regiony.,The chart shows sales by region.,techniczne,B1
+Sprzedaż wzrosła o dziesięć procent w porównaniu z zeszłym rokiem.,Sales went up by ten percent compared to last year.,techniczne,B1
+Zadanie uruchamia się co noc o drugiej.,The job runs every night at two.,techniczne,B1
+"Dodałem test, żeby ten błąd nie wrócił.",I added a test so that this bug doesn't come back.,techniczne,B1
+"Zapytanie jest wolne, bo brakuje indeksu.",The query is slow because an index is missing.,techniczne,B2
+Różnica nie jest istotna statystycznie.,The difference is not statistically significant.,techniczne,B2
+"Ładujemy tylko zmienione wiersze, a nie całą tabelę.","We load only the changed rows, not the whole table.",techniczne,B2
+"Model działał dobrze w testach, ale gorzej na nowych danych.",The model did well in tests but worse on new data.,techniczne,B2
+"Uzgodniliśmy definicje metryk, zanim zbudowaliśmy dashboard.",We agreed on the metric definitions before we built the dashboard.,techniczne,B2
