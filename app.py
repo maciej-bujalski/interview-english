@@ -1291,7 +1291,7 @@ def ekran_dzis() -> None:
                                rodziny=rodziny, phrasal=phrasale, mnoznik=DLUGOSCI[dlugosc], poziom=poziom)
         q.l_plan_poziom = (poziom, lekcje, dlugosc)
     st.markdown(f'<p class="lekcja-plan">{html.escape(opis_lekcji(q.l_plan))}</p>', unsafe_allow_html=True)
-    if st.button("Zacznij lekcję", key="l_start", type="primary", width="stretch") or q.pop("l_auto_start", False):
+    if st.button("Zacznij lekcję dnia", key="l_start", type="primary", width="stretch") or q.pop("l_auto_start", False):
         q.l_zadania = q.pop("l_plan")
         q.pop("l_plan_poziom", None)
         q.l_nr, q.l_dobre, q.l_ostatnia, q.l_odkryte, q.l_xp, q.l_hist = 0, 0, None, False, None, []
@@ -1406,6 +1406,27 @@ def menu_glowne() -> None:
                     st.markdown(f'<p class="sekcja-opis">{html.escape(OPISY[s_m])}</p>', unsafe_allow_html=True)
 
 
+def otworz_podrecznik(lekcja: str) -> None:
+    q = st.session_state
+    q.pd_wybor = lekcja
+    q.pop("pd_stan", None)
+    idz_do("Podręcznik")
+
+
+def nastepna_na_sciezce() -> tuple[str, str, str]:
+    """(id, napis na przycisk, co trzeba zrobić) dla pierwszej niezaliczonej lekcji ścieżki."""
+    lekcje = pd_.wczytaj_lekcje()
+    ukonczone = pd_.zaliczone(najlepsze(con, "podrecznik"), lekcje, najlepsze(con, "rozdzial"))
+    lekcja = pd_.nastepna(lekcje, ukonczone)
+    nr = list(lekcje["lekcja"]).index(lekcja) + 1
+    tytul = lekcje.set_index("lekcja").loc[lekcja, "tytul"]
+    if nr == len(lekcje):
+        warunek = f"Ostatnia lekcja: zdaj test lekcji {nr} na co najmniej 80 %."
+    else:
+        warunek = f"Żeby odblokować lekcję {nr + 1}, zdaj test lekcji {nr} na co najmniej 80 %."
+    return lekcja, f"Lekcja {nr} ze ścieżki: {tytul}", warunek
+
+
 def sciezka_podrecznika() -> None:
     """Mapa postępu jak w Duolingo: kliknij kółko, żeby zobaczyć lekcję, ostatnie podejście i powtórzyć albo iść dalej."""
     q = st.session_state
@@ -1424,10 +1445,9 @@ def sciezka_podrecznika() -> None:
     def wybierz(lekcja: str) -> None:
         q.sc_wybor = None if q.get("sc_wybor") == lekcja else lekcja
 
-    def otworz(lekcja: str) -> None:
-        q.pd_wybor = lekcja
-        q.pop("pd_stan", None)
-        idz_do("Podręcznik")
+    lekcja_n, napis, warunek = nastepna_na_sciezce()
+    st.markdown(f"{warunek} Lekcja dnia to osobny, mieszany trening i nie przesuwa ścieżki.")
+    st.button(napis, key="l_mapa", width="stretch", type="primary", on_click=otworz_podrecznik, args=(lekcja_n,))
 
     with st.container(key="sciezka_klik"):
         for p in okno:
@@ -1440,12 +1460,9 @@ def sciezka_podrecznika() -> None:
                               on_click=wybierz, args=(p["lekcja"],))
                 st.markdown(f'<span class="podpis-{p["stan"]}">{html.escape(p["tytul"])}</span>', unsafe_allow_html=True)
             if q.get("sc_wybor") == p["lekcja"]:
-                panel_lekcji(p, info, ids, otworz)
+                panel_lekcji(p, info, ids, otworz_podrecznik)
 
-    st.button(f"Następna lekcja: {info.loc[nastepna, 'tytul']}", key="l_mapa", width="stretch",
-              on_click=otworz, args=(nastepna,))
-    st.caption("Lekcja na ścieżce jest zaliczona po teście w Podręczniku na co najmniej 80 % "
-               "(przy słownictwie wystarczy też test rozdziału w Kursie).")
+    st.caption("Przy lekcjach słownictwa zamiast testu w Podręczniku wystarczy test rozdziału w Kursie, też na 80 %.")
 
 
 def panel_lekcji(p: dict, info, ids: list[str], otworz) -> None:
@@ -1579,8 +1596,17 @@ def koniec_lekcji() -> None:
         st.markdown("Nowe odznaki: " + "".join(f'<span class="odznaka ma">{html.escape(o.nazwa)}</span> ' for o in nowe),
                     unsafe_allow_html=True)
     przeglad_lekcji(q.get("l_hist", []))
+    lekcja_n, napis, warunek = nastepna_na_sciezce()
+
+    def na_sciezke() -> None:
+        for k in ("l_zadania", "l_ostatnia", "l_hist"):
+            q.pop(k, None)
+        otworz_podrecznik(lekcja_n)
+
+    st.markdown(f"To był codzienny trening, więc ścieżka się nie przesunęła. {warunek}")
+    st.button(napis, key="l_na_sciezke", type="primary", width="stretch", on_click=na_sciezke)
     a, b = st.columns(2)
-    if a.button("Następna lekcja", key="l_nastepna", type="primary", width="stretch"):
+    if a.button("Jeszcze jedna lekcja dnia", key="l_nastepna", width="stretch"):
         for k in ("l_zadania", "l_ostatnia", "l_hist"):
             q.pop(k, None)
         q.l_auto_start = True
