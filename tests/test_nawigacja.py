@@ -22,7 +22,7 @@ def test_kazda_sekcja_w_dokladnie_jednej_grupie_menu():
     from interview_english.nawigacja import GRUPY
 
     w_grupach = [s for sekcje in GRUPY.values() for s in sekcje]
-    assert sorted(w_grupach) == sorted(s for s in SEKCJE if s != DOMYSLNA)  # menu główne nad grupami
+    assert sorted(w_grupach) == sorted(s for s in SEKCJE if s != "Menu")  # ekran ze wszystkimi działami jest nad grupami
     assert len(GRUPY) <= 5  # pierwszy rząd menu mieści się na telefonie
     assert all(len(s) <= 6 for s in GRUPY.values())
 
@@ -34,7 +34,7 @@ def test_grupa_sekcji():
         for s in sekcje:
             assert grupa_sekcji(s) == grupa
     assert grupa_sekcji("nie ma takiej") is None
-    assert grupa_sekcji(DOMYSLNA) is None
+    assert grupa_sekcji("Menu") is None
 
 
 def test_kazda_sekcja_ma_opis_do_czego_sluzy():
@@ -59,8 +59,8 @@ def test_plan_dnia_zaczyna_od_testu_gdy_go_nie_bylo():
     assert {"Rozmowa", "Mówienie", "Pisanie"} <= dni
 
 
-def test_menu_glowne_jest_domyslne_a_stary_adres_mapy_nadal_dziala():
-    assert DOMYSLNA == "Menu"
+def test_start_jest_domyslny_a_stary_adres_mapy_nadal_dziala():
+    assert DOMYSLNA == "Dziś"
     assert z_adresu("mapa") == "Menu"
 
 
@@ -68,3 +68,10 @@ def test_kazda_grupa_ma_opis():
     from interview_english.nawigacja import GRUPY, OPISY_GRUP
 
     assert set(OPISY_GRUP) == set(GRUPY)
+
+
+def test_stale_menu_prowadzi_do_kazdego_dzialu():
+    from interview_english.nawigacja import GRUPY, NAWIGACJA
+
+    assert set(NAWIGACJA) == set(GRUPY) | {None}
+    assert all(len(napis) <= 8 for napis, _ in NAWIGACJA.values())  # sześć przycisków obok siebie na telefonie

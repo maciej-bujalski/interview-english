@@ -173,9 +173,26 @@ def odznaki(seria: int, opanowane: int, xp: int, lekcje: int) -> list[Odznaka]:
     return [Odznaka(n, o, bool(w(seria, opanowane, xp, lekcje))) for n, o, w in ODZNAKI]
 
 
-OPISY = {"slowko": "{n} słówek (najpierw powtórki)", "gramatyka": "{n} zdania z gramatyki z jednego tematu",
-         "zdanie": "{n} zdania do powiedzenia na głos", "slowotworstwo": "{n} zadanie ze słowotwórstwa",
-         "phrasal": "{n} phrasal verb", "slowko_en": "{n} słówek z angielskiego na polski"}
+# forma dla 1, dla 2–4 i dla 5+
+OPISY = {"slowko": ("słówko", "słówka", "słówek", " (najpierw powtórki)"),
+         "slowko_en": ("słówko", "słówka", "słówek", " z angielskiego na polski"),
+         "gramatyka": ("zdanie", "zdania", "zdań", " z gramatyki z jednego tematu"),
+         "zdanie": ("zdanie", "zdania", "zdań", " do powiedzenia na głos"),
+         "slowotworstwo": ("zadanie", "zadania", "zadań", " ze słowotwórstwa"),
+         "phrasal": ("phrasal verb", "phrasal verbs", "phrasal verbs", "")}
+
+
+def odmien(n: int, jeden: str, kilka: str, wiele: str) -> str:
+    """Polska odmiana po liczbie: 1 zadanie, 2 zadania, 5 zadań, 12 zadań, 22 zadania."""
+    if n == 1:
+        return jeden
+    return kilka if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else wiele
+
+
+def kolejka_poprawek(poprawki: list[int], nr: int, dobra: bool) -> list[int]:
+    """Numery zadań do powtórzenia na końcu lekcji: dobre wypada z kolejki, złe trafia na jej koniec."""
+    reszta = [p for p in poprawki if p != nr]
+    return reszta if dobra else reszta + [nr]
 
 
 def opis_lekcji(zadania: list[Zadanie]) -> str:
@@ -183,6 +200,6 @@ def opis_lekcji(zadania: list[Zadanie]) -> str:
     ile: dict[str, int] = {}
     for z in zadania:
         ile[z.rodzaj] = ile.get(z.rodzaj, 0) + 1
-    czesci = [OPISY[r].format(n=n) for r, n in ile.items()]
+    czesci = [f"{n} {odmien(n, *OPISY[r][:3])}{OPISY[r][3]}" for r, n in ile.items()]
     lista = ", ".join(czesci[:-1]) + " i " + czesci[-1] if len(czesci) > 1 else "".join(czesci)
     return f"{lista[0].upper()}{lista[1:]}. Za każdą dobrą odpowiedź {XP_ZA_DOBRA} XP, za ukończenie premia, a bez błędu podwójna."

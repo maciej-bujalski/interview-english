@@ -26,7 +26,7 @@ SEKCJE = {
     "Test poziomujący": "poziom",
     "Postępy": "postepy",
 }
-DOMYSLNA = "Menu"
+DOMYSLNA = "Dziś"
 
 # Menu w dwóch rzędach: najpierw grupa (5 przycisków mieści się w jednym rzędzie na telefonie), potem jej sekcje.
 # Wcześniej 18 przycisków naraz zajmowało pół ekranu telefonu.
@@ -38,10 +38,20 @@ GRUPY = {
     "Testy": ["Test poziomujący", "B2 First", "Egzamin"],
 }
 
+# Stałe menu: dział → (krótki napis, ikona). None = ekran ze wszystkimi działami.
+NAWIGACJA = {
+    "Start": ("Dziś", "home"),
+    "Nauka": ("Nauka", "menu_book"),
+    "Słowa": ("Słowa", "style"),
+    "Mówię i piszę": ("Mówię", "mic"),
+    "Testy": ("Testy", "checklist"),
+    None: ("Wszystko", "apps"),
+}
+
 # Jedno zdanie „do czego to służy”, widoczne pod menu i na Mapie
 OPISY = {
-    "Dziś": "Start dnia: plan na dziś, lekcja dnia (15–45 zadań) i Twoja ścieżka.",
-    "Menu": "Menu główne: plan na dziś i wszystkie działy aplikacji z opisem, co w nich jest.",
+    "Dziś": "Start: następny krok, plan na dziś, lekcja dnia (15–45 zadań) i Twoja ścieżka.",
+    "Menu": "Wszystkie działy aplikacji z opisem, co w nich jest.",
     "Moje błędy": "Wszystko, w czym się pomyliłeś w ostatnich tygodniach, z poprawną odpowiedzią i tłumaczeniem.",
     "Postępy": "Wykresy: ile się uczysz, poziom z testów, najsłabsze słówka i tematy.",
     "Podręcznik": "Lekcje po kolei jak w książce: teoria po polsku, ćwiczenia i test na koniec.",

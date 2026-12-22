@@ -137,3 +137,17 @@ def przebiegi(con: duckdb.DuckDBPyConnection, ile: int = 50) -> list[dict]:
                           "ORDER BY czas DESC LIMIT ?", [ile]).fetchall()
     return [{"czas": c, "rodzaj": r, "nazwa": n, "dobre": d, "wszystkie": w, "zadania": json.loads(z)}
             for c, r, n, d, w, z in wiersze]
+
+
+# co zapisuje każda sekcja, gdy coś w niej skończę: źródło XP, rodzaj wyniku albo tryb odpowiedzi
+_SLADY = {"lekcja": "Dziś", "podrecznik": "Podręcznik", "mowienie": "Mówienie", "pisanie": "Pisanie",
+          "b2first": "B2 First", "poziomujacy": "Test poziomujący", "czytanie": "Czytanie", "rozmowa": "Rozmowa"}
+
+
+def zrobione_dzis(con: duckdb.DuckDBPyConnection, dzis: date) -> set[str]:
+    """Sekcje, w których dziś coś ukończyłem (ptaszki w planie dnia)."""
+    wiersze = con.execute("""
+        SELECT zrodlo FROM xp WHERE CAST(czas AS DATE) = ?
+        UNION SELECT rodzaj FROM wyniki WHERE CAST(czas AS DATE) = ? AND rodzaj = 'czytanie'
+        UNION SELECT tryb FROM odpowiedzi WHERE CAST(czas AS DATE) = ? AND tryb = 'rozmowa'""", [dzis] * 3).fetchall()
+    return {_SLADY[w[0]] for w in wiersze if w[0] in _SLADY}

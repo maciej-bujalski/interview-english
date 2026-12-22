@@ -2,12 +2,12 @@
 
 Aplikacja do nauki angielskiego pod rozmowy rekrutacyjne na stanowiska analityka danych, inżyniera danych i data scientista.
 Trzy poziomy (A2, B1, B2), a w nich:
-- **Dziś** (ekran startowy): plan na dziś z przyciskami (test poziomujący, lekcja, Podręcznik, umiejętność dnia) i lekcja dnia
-  w trzech długościach (15, 30 albo 45 zadań), z przeglądem błędów na końcu i przyciskiem do następnej lekcji: powtórki słówek (SM-2)
-  w obie strony, jeden temat gramatyki,
-  zdania do powiedzenia na głos, słowotwórstwo jak w B2 First i phrasal verb w zdaniu z luką; punkty XP, poziom gracza, seria dni i odznaki,
-- **Menu główne** (ekran startowy): plan na dziś i pięć działów (Start, Nauka, Słowa, Mówię i piszę, Testy), w każdym sekcje
-  z opisem, co w nich jest. W każdej sekcji pasek z powrotem do menu i przejściem do innych sekcji działu.
+- **Dziś** (ekran startowy): następny krok z jednym przyciskiem, plan dnia z ptaszkami (test poziomujący, lekcja dnia,
+  lekcja ze ścieżki, umiejętność dnia), cel dzienny i ścieżka Podręcznika. Lekcja dnia ma 15, 30 albo 45 zadań: słówka w obie
+  strony, jeden temat gramatyki, zdania na głos, słowotwórstwo i phrasal verbs. W trakcie widać tylko zadanie; po błędzie moja
+  wersja, poprawna i krótkie „dlaczego”, a błędne zadania wracają na końcu lekcji, aż odpowiem dobrze. Na laptopie całość
+  działa z klawiatury (Enter, spacja, 1–4). Do tego punkty XP, poziom gracza, seria dni i odznaki,
+- **Stałe menu**: na laptopie kolumna z lewej, na tablecie i telefonie pasek na dole; ekran „Wszystko” pokazuje wszystkie działy z opisem.
 - **Własne limity i Przerobione w każdym dziale**: Słówka, Zdania, każdy rozdział Kursu, Słowotwórstwo, Phrasal verbs i Pisownia
   mają swój dzienny limit nowych kart i przycisk „+10 nowych”; widok Przerobione pokazuje, co już umiem (zielone) i co do poprawy (czerwone).
 - **Moje błędy**: wszystko, w czym się pomyliłem (słówka, phrasal verbs, słowotwórstwo, gramatyka, zdania), z poprawną odpowiedzią,
@@ -75,14 +75,13 @@ Trzy poziomy (A2, B1, B2), a w nich:
 
 Słówka i zdania powtarzane są metodą SM-2 (spaced repetition).
 
-**Wygląd na telefonie i tablecie**: menu w dwóch rzędach, najpierw 5 grup (Dziś, Nauka, Słowa, Umiejętności, Testy),
-pod nimi sekcje wybranej grupy; aplikacja pamięta ostatnią sekcję w każdej grupie. Na ekranie Dziś mapa ścieżki
-Podręcznika jak w Duolingo (wijąca się ścieżka lekcji: zaliczone zakreślone, następna w obwódce, przycisk prosto do niej).
-Jasny motyw ma własne kolory list wyboru, paska postępu i ramki nagrywania.
+**Wygląd**: ciemny motyw „wieczorny granat” i jasny „zeszyt”, jeden wyraźny przycisk na ekran, zadanie zawsze nad ustawieniami,
+poziom i motyw schowane w ustawieniach.
 
 **Szybkość na telefonie i tablecie**: menu sekcji renderuje tylko wybraną część (zamiast 11 zakładek naraz),
 wybrana sekcja zapisuje się w adresie (`?sekcja=slowka`), pliki z materiałami czytane są z dysku raz,
-przyciski „Posłuchaj” to zwykły HTML bez osobnych ramek iframe, a fiszki odświeżają tylko siebie (`st.fragment`).
+przyciski „Posłuchaj” to zwykły HTML bez osobnych ramek iframe, a fiszki i lekcje odświeżają tylko siebie (`st.fragment`). Wyniki zapytań zostają w pamięci serwera,
+dopóki ktoś nie zapisze do którejś z ich tabel, więc przejście między ekranami zwykle nie pyta bazy w chmurze.
 
 ![Fiszki](docs/fiszki.jpg)
 
@@ -153,6 +152,7 @@ Darmowe aplikacje na Streamlit Cloud usypiają po kilku dniach bez użycia; wted
 - `src/interview_english/baza.py`: DuckDB z tabelami `karty` (stan SM-2 każdego słowa), `odpowiedzi`
   (każda odpowiedź z fiszek i quizu), `xp` (punkty za lekcje), `prace` (teksty z sekcji Pisanie), `wypowiedzi` (sekcja Mówienie), `poziom_testy` (testy poziomujące) i innymi. Lokalnie plik `dane/nauka.duckdb`, w chmurze ta sama baza w MotherDuck
   (wystarczy zmienna `MOTHERDUCK_TOKEN`), więc telefon, tablet i komputer mają wspólne postępy.
+- `src/interview_english/pamiec.py`: pamięć podręczna zapytań wspólna dla sesji, unieważniana zapisem do tabeli
 - `src/interview_english/eksport.py`: zapytania SQL w DuckDB → `powerbi/dane/*.csv` (odpowiedzi, podsumowanie dzienne
   po kategoriach, status każdego słowa: nowe / w nauce / opanowane)
 - `src/interview_english/quiz.py`: quiz PL → EN i luki w zdaniach; sprawdzanie wybacza wielkość liter, „to” na początku

@@ -136,3 +136,29 @@ def test_nowe_slowka_najpierw_z_mojego_poziomu():
     nowe = [z.temat for z in zadania if z.rodzaj == "slowko"]
     poziomy = slowka.set_index("slowo").loc[nowe, "poziom"]
     assert (poziomy == "B2").all()
+
+
+def test_zle_zadanie_wraca_na_koncu_az_do_dobrej_odpowiedzi():
+    from interview_english.dzis import kolejka_poprawek
+
+    poprawki = kolejka_poprawek([], 3, dobra=False)
+    poprawki = kolejka_poprawek(poprawki, 7, dobra=False)
+    assert poprawki == [3, 7]
+    poprawki = kolejka_poprawek(poprawki, 3, dobra=False)  # znowu źle: idzie na koniec kolejki
+    assert poprawki == [7, 3]
+    assert kolejka_poprawek(poprawki, 7, dobra=True) == [3]
+
+
+def test_dobra_odpowiedz_nie_dodaje_poprawki():
+    from interview_english.dzis import kolejka_poprawek
+
+    assert kolejka_poprawek([], 3, dobra=True) == []
+
+
+def test_opis_lekcji_ma_poprawna_odmiane():
+    from interview_english.dzis import Zadanie, opis_lekcji
+
+    z = [Zadanie("slowotworstwo", "a", "b")] * 2 + [Zadanie("phrasal", "a", "b")] * 2
+    assert "2 zadania ze słowotwórstwa i 2 phrasal verbs" in opis_lekcji(z)
+    z = [Zadanie("gramatyka", "a", "b")] * 6 + [Zadanie("zdanie", "a", "b")]
+    assert opis_lekcji(z).startswith("6 zdań z gramatyki z jednego tematu i 1 zdanie do powiedzenia na głos")

@@ -33,16 +33,17 @@ from interview_english import pisanie as pis
 from interview_english import mowienie as mw
 from interview_english import poziomujacy as tp
 from interview_english.b2first import SKRYPT_ZEGARA
-from interview_english.dzis import Zadanie, odznaki, opis_lekcji, poziom_gracza, uloz_lekcje, xp_za_lekcje, przyklad_z_tlumaczeniem
+from interview_english.pamiec import Pamiec, Polaczenie
+from interview_english.dzis import Zadanie, kolejka_poprawek, odznaki, poziom_gracza, uloz_lekcje, xp_za_lekcje, przyklad_z_tlumaczeniem
 from interview_english.baza import prace, zapisz_prace, wypowiedzi, zapisz_wypowiedz
 from interview_english.baza import testy_poziomujace, zapisz_test_poziomujacy
 from interview_english.baza import kursor, moje_odpowiedzi, najlepsze, polacz, wyniki, zapisz_wynik, wczytaj_karty, zapisz_karte, zapisz_moja, zapisz_odpowiedz
 from interview_english.korekta import popraw
 from interview_english.wymowa import SKRYPT_ODSLUCHU, przycisk_bez_ramki
-from interview_english.nawigacja import GRUPY, OPISY, OPISY_GRUP, SEKCJE, do_adresu, grupa_sekcji, plan_dnia, z_adresu
+from interview_english.nawigacja import GRUPY, NAWIGACJA, OPISY, OPISY_GRUP, do_adresu, grupa_sekcji, plan_dnia, z_adresu
 from interview_english import rekruter
 from interview_english.rozmowa import ocen_odpowiedz, ulozona_rozmowa
-from interview_english.statystyki import oznacz as oznacz_stan, przebiegi, zapisz_przebieg
+from interview_english.statystyki import oznacz as oznacz_stan, przebiegi, zapisz_przebieg, zrobione_dzis
 from interview_english.statystyki import dzienne, moje_bledy, nowe_dzisiaj, nowe_dzisiaj_z, stan_kluczy, podsumowanie, slabe, wyniki_gramatyki
 from interview_english.czytanie import oceniaj, podswietl, teksty_dla_poziomu, wczytaj_teksty
 from interview_english.dyktando import porownaj
@@ -54,17 +55,15 @@ from interview_english.quiz import losuj_pytania, pytania_nieregularne, sprawdz
 
 st.set_page_config(page_title="Interview English", layout="centered")
 
-# Motyw "zeszyt i zakreślacz": granatowy atrament (ciemny) albo chłodny papier (jasny),
-# żółty zakreślacz tylko do zaznaczania słów i głównych przycisków, niebieski = główna seria na wykresach.
+# Wieczorny granat (ciemny) i jasny zeszyt (jasny). Akcent tylko na głównym przycisku i tym, co właśnie wybrane;
+# niebieski = główna seria na wykresach.
 MOTYWY = {
-    "ciemny": {"tlo": "#141a2c", "panel": "#1b2340", "linia": "#2b3556", "tekst": "#ece8dc",
-               "przygaszony": "#98a2bd", "zakreslacz": "#f2d44b", "na_zakreslaczu": "#1b1f2a",
-               "seria": "#6ea8fe", "ok": "#6cc49a", "zle": "#f28b82", "margines": "#c4545a",
-               "linie_kartki": "rgba(236,232,220,.05)"},
-    "jasny": {"tlo": "#eef1f6", "panel": "#ffffff", "linia": "#d6dce8", "tekst": "#1a2238",
-              "przygaszony": "#5c6680", "zakreslacz": "#ffe14d", "na_zakreslaczu": "#1a2238",
-              "seria": "#2a63d4", "ok": "#1f8a5a", "zle": "#c8423a", "margines": "#d9686e",
-              "linie_kartki": "rgba(26,34,56,.06)"},
+    "ciemny": {"tlo": "#171a3b", "panel": "#242957", "linia": "#434a85", "tekst": "#f2f1fb",
+               "przygaszony": "#b6bbe0", "akcent": "#ff9f7d", "na_akcencie": "#35140a",
+               "seria": "#8fb4ff", "ok": "#86dfc0", "zle": "#ff8fb3"},
+    "jasny": {"tlo": "#eaf0fa", "panel": "#ffffff", "linia": "#c5d1e8", "tekst": "#17233f",
+              "przygaszony": "#53617f", "akcent": "#2549c7", "na_akcencie": "#ffffff",
+              "seria": "#2549c7", "ok": "#146c45", "zle": "#b0342d"},
 }
 OCENY = [("Nie pamiętam", 1), ("Trudne", 3), ("Dobrze", 4), ("Łatwe", 5)]
 
@@ -75,10 +74,12 @@ if "_poziom_nowy" in st.session_state:  # ustawiony po teście poziomującym (pr
     st.session_state.poziom = st.session_state.pop("_poziom_nowy")
 if "poziom" not in st.session_state:
     st.session_state.poziom = st.query_params.get("poziom", "B1")
-lewa, srodek, prawa = st.columns([2, 2, 1.3], vertical_alignment="center")
-lewa.markdown('<p class="marka">Interview English</p>', unsafe_allow_html=True)
-poziom = srodek.segmented_control("Poziom", POZIOMY, key="poziom", label_visibility="collapsed") or "B1"
-ciemny = prawa.toggle("Tryb ciemny", key="ciemny")
+with st.container(key="naglowek", horizontal=True, vertical_alignment="center"):
+    st.markdown('<p class="marka">Interview English</p>', unsafe_allow_html=True, width="stretch")
+    # ustawienia używane raz na jakiś czas nie zajmują miejsca nad zadaniem
+    with st.popover(f"Poziom {st.session_state.poziom or 'B1'}", icon=":material/tune:", key="ustawienia"):
+        poziom = st.segmented_control("Poziom materiałów", POZIOMY, key="poziom") or "B1"
+        ciemny = st.toggle("Tryb ciemny", key="ciemny")
 st.query_params["motyw"] = "ciemny" if ciemny else "jasny"
 st.query_params["poziom"] = poziom
 for klucz, domyslna in (("limit_nowych", 10), ("cel_dzienny", 50)):
@@ -87,7 +88,6 @@ for klucz, domyslna in (("limit_nowych", 10), ("cel_dzienny", 50)):
 m = MOTYWY["ciemny" if ciemny else "jasny"]
 
 st.markdown(f"""<style>
-  @import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap');
   .stApp {{ background: {m["tlo"]}; }}
   .stApp, .stApp p, .stApp label, .stApp span, .stApp li, .stApp td, .stApp th, .stApp input, .stApp textarea, .stApp button {{
     font-family: Figtree, system-ui, sans-serif; }}
@@ -107,24 +107,18 @@ st.markdown(f"""<style>
   .kafle b {{ display: block; font-family: Literata, Georgia, serif; font-size: 1.7rem; font-weight: 600;
               color: {m["tekst"]}; font-variant-numeric: tabular-nums; line-height: 1.15; }}
 
-  /* fiszka jak karta z zeszytu: czerwony margines i linie, odpowiedź zakreślona */
-  .karta {{ position: relative; background-color: {m["panel"]};
-            background-image: repeating-linear-gradient(to bottom, transparent 0 31px, {m["linie_kartki"]} 31px 32px);
-            border-radius: 3px; padding: 1.3rem 1.6rem 1.4rem 2.6rem; margin: .4rem 0 1rem;
-            box-shadow: 0 1px 0 {m["linia"]}; }}
-  .karta::before {{ content: ""; position: absolute; left: 1.6rem; top: 0; bottom: 0; width: 1px; background: {m["margines"]}; opacity: .7; }}
+  .karta {{ background: {m["panel"]}; border-radius: 16px; padding: 1.5rem 1.6rem; margin: .4rem 0 1rem; }}
   .karta .kat {{ font-size: .85rem; color: {m["przygaszony"]}; }}
   .karta .pl {{ font-family: Literata, Georgia, serif; font-size: 1.75rem; font-weight: 600; color: {m["tekst"]};
                 margin: .35rem 0 0; line-height: 1.25; }}
   .karta .en {{ display: inline; font-family: Literata, Georgia, serif; font-size: 1.5rem; font-weight: 600;
-                color: {m["na_zakreslaczu"]}; padding: 0 .2em; box-decoration-break: clone; -webkit-box-decoration-break: clone;
-                background: linear-gradient(100deg, transparent 2%, {m["zakreslacz"]} 4%, {m["zakreslacz"]} 96%, transparent 98%); }}
+                color: {m["tekst"]}; border-bottom: 3px solid {m["akcent"]}; }}
   .karta p.en {{ display: table; margin: 1rem 0 .5rem; }}
   .karta .zasada {{ color: {m["tekst"]}; margin: .4rem 0 .6rem; line-height: 1.6; }}
   .karta .ex {{ color: {m["przygaszony"]}; font-style: italic; margin: .3rem 0 0; font-family: Literata, Georgia, serif; }}
   .karta .zdanie {{ font-family: Literata, Georgia, serif; font-size: 1.35rem; line-height: 1.5; color: {m["tekst"]}; margin: .6rem 0 .3rem; }}
   .karta .zdanie .zbedna {{ color: {m["zle"]}; text-decoration: line-through; }}
-  .karta .zdanie .brak {{ color: {m["na_zakreslaczu"]}; background: {m["zakreslacz"]}; border-radius: 2px; padding: 0 1px; }}
+  .karta .zdanie .brak {{ color: {m["na_akcencie"]}; background: {m["akcent"]}; border-radius: 2px; padding: 0 1px; }}
   .karta .zdanie .zle {{ color: {m["zle"]}; text-decoration: underline wavy; }}
   .karta ul.bledy {{ padding-left: 1.1rem; margin: .5rem 0; color: {m["tekst"]}; }}
   .karta ul.bledy li {{ margin-bottom: .45rem; }}
@@ -133,7 +127,7 @@ st.markdown(f"""<style>
   article.tekst {{ font-family: Literata, Georgia, serif; font-size: 1.12rem; line-height: 1.75; max-width: 62ch; margin: .6rem 0 .6rem; }}
   article.tekst p {{ font-family: Literata, Georgia, serif; margin: 0 0 1em; }}
   article.tekst h3 {{ font-size: 1.6rem; margin: 0 0 .6rem; }}
-  article.tekst mark {{ color: {m["na_zakreslaczu"]}; background: {m["zakreslacz"]}; padding: 0 .12em; border-radius: 2px; cursor: help; }}
+  article.tekst mark {{ color: {m["na_akcencie"]}; background: {m["akcent"]}; padding: 0 .12em; border-radius: 2px; cursor: help; }}
 
   .zwrot {{ display: inline-block; border-bottom: 2px solid {m["linia"]}; padding: 0 .2rem; margin: .15rem .35rem .15rem 0;
             font-size: .95rem; color: {m["tekst"]}; }}
@@ -150,26 +144,13 @@ st.markdown(f"""<style>
   .stApp .ty-dobrze {{ color: {m["ok"]}; font-weight: 700; }}
   .stApp tr.blad td {{ background: color-mix(in srgb, {m["zle"]} 12%, transparent); }}
   .stApp tr.blad td:first-child {{ border-left: 4px solid {m["zle"]}; }}
-  /* menu główne: działy jak zakładki w segregatorze, każdy w swoim kolorze zakreślacza */
-  [class*="st-key-dzial_"] {{ background: {m["panel"]}; border-radius: 4px; padding: .9rem 1rem .6rem 1.1rem;
-                             margin-bottom: .9rem; gap: .2rem; }}
-  .st-key-dzial_dzis {{ border-left: 6px solid #f2d44b; }}
-  .dz-dzis {{ background: #f2d44b; }}
-  .st-key-dzial_podrecznik {{ border-left: 6px solid #6ea8fe; }}
-  .dz-podrecznik {{ background: #6ea8fe; }}
-  .st-key-dzial_slowka {{ border-left: 6px solid #7cc9a0; }}
-  .dz-slowka {{ background: #7cc9a0; }}
-  .st-key-dzial_rozmowa {{ border-left: 6px solid #f29b7b; }}
-  .dz-rozmowa {{ background: #f29b7b; }}
-  .st-key-dzial_poziom {{ border-left: 6px solid #b89cf2; }}
-  .dz-poziom {{ background: #b89cf2; }}
+  /* wszystkie działy: panel na dział, w nim sekcje z opisem */
+  [class*="st-key-dzial_"] {{ background: {m["panel"]}; border-radius: 16px; padding: 1.1rem 1.2rem .6rem; margin-bottom: .9rem; gap: .2rem; }}
   .stApp .dzial-tytul {{ font-family: Literata, Georgia, serif; font-size: 1.3rem; font-weight: 600; margin: 0; }}
-  .stApp .dzial-opis {{ color: {m["przygaszony"]}; font-size: .9rem; margin: 0 0 .5rem; }}
+  .stApp .dzial-opis {{ color: {m["przygaszony"]}; font-size: .9rem; margin: 0 0 1rem; }}
   .stApp .sekcja-opis {{ color: {m["przygaszony"]}; font-size: .82rem; margin: .1rem .2rem .8rem; line-height: 1.35; }}
   [class*="st-key-menu_do_"] button {{ justify-content: space-between; min-height: 2.8rem; }}
   [class*="st-key-menu_do_"] button p {{ font-weight: 600; font-size: 1rem; }}
-  .stApp .okruszki {{ margin: 0; font-size: .95rem; }}
-  .stApp .dzial-znacznik {{ color: #141a2c !important; padding: .1rem .45rem; border-radius: 3px; font-weight: 600; }}
   .stApp .opis-sekcji {{ font-size: .9rem; opacity: .75; margin: -.3rem 0 .6rem; }}
   .stApp p.krok {{ margin: .2rem 0; line-height: 1.3; }}
   .stApp .tlumaczenie {{ opacity: .8; font-style: italic; margin-top: -.4rem; }}
@@ -183,55 +164,55 @@ st.markdown(f"""<style>
 
   /* kontrolki */
   .stButton button, [data-testid="stFormSubmitButton"] button {{ background: transparent; color: {m["tekst"]};
-      border: 1px solid {m["linia"]}; border-radius: 3px; width: 100%; font-weight: 500; }}
+      border: 1px solid {m["linia"]}; border-radius: 10px; width: 100%; font-weight: 500; }}
   .stButton button:hover, [data-testid="stFormSubmitButton"] button:hover {{ border-color: {m["tekst"]}; color: {m["tekst"]}; }}
-  [data-testid="stFormSubmitButton"] button {{ background: {m["zakreslacz"]}; color: {m["na_zakreslaczu"]}; border-color: {m["zakreslacz"]}; }}
-  [data-testid="stFormSubmitButton"] button p {{ color: {m["na_zakreslaczu"]} !important; }}
-  [data-testid="stFormSubmitButton"] button:hover {{ filter: brightness(1.05); color: {m["na_zakreslaczu"]}; border-color: {m["zakreslacz"]}; }}
-  [data-testid="stButtonGroup"] button {{ background: transparent; color: {m["tekst"]}; border-color: {m["linia"]}; border-radius: 3px; }}
-  [data-testid="stButtonGroup"] button[kind$="Active"] {{ background: {m["zakreslacz"]}; border-color: {m["zakreslacz"]}; }}
-  [data-testid="stButtonGroup"] button[kind$="Active"] p {{ color: {m["na_zakreslaczu"]} !important; }}
-  .stTextInput input, .stTextArea textarea {{ font-size: 1.1rem; background: {m["panel"]}; color: {m["tekst"]}; border-radius: 3px; }}
+  [data-testid="stFormSubmitButton"] button {{ background: {m["akcent"]}; color: {m["na_akcencie"]}; border-color: {m["akcent"]}; }}
+  [data-testid="stFormSubmitButton"] button p {{ color: {m["na_akcencie"]} !important; }}
+  [data-testid="stFormSubmitButton"] button:hover {{ filter: brightness(1.05); color: {m["na_akcencie"]}; border-color: {m["akcent"]}; }}
+  [data-testid="stButtonGroup"] button {{ background: transparent; color: {m["tekst"]}; border-color: {m["linia"]}; border-radius: 10px; }}
+  [data-testid="stButtonGroup"] button[data-selected="true"] {{ background: {m["akcent"]}; border-color: {m["akcent"]}; }}
+  [data-testid="stButtonGroup"] button[data-selected="true"] p {{ color: {m["na_akcencie"]} !important; }}
+  .stTextInput input, .stTextArea textarea {{ font-size: 1.1rem; background: {m["panel"]}; color: {m["tekst"]}; border-radius: 10px; }}
   .stTabs [data-baseweb="tab"] p {{ font-size: 1rem; }}
   .stTabs [aria-selected="true"] p {{ font-weight: 600; }}
-  .stTabs [data-baseweb="tab-highlight"] {{ background: {m["zakreslacz"]}; height: 3px; }}
+  .stTabs [data-baseweb="tab-highlight"] {{ background: {m["akcent"]}; height: 3px; }}
   /* puste kontenery ze stylami i skryptem nie zostawiają odstępu */
   [data-testid="stElementContainer"]:has(> [data-testid="stHtml"] > script:only-child),
   [data-testid="stElementContainer"]:has(> [data-testid="stMarkdown"] style) {{ display: none; }}
   /* słowotwórstwo: luka podkreślona zakreślaczem, słowo-klucz jak naklejka nad zdaniem */
-  .luka {{ border-bottom: 2px solid {m["zakreslacz"]}; padding: 0 .2rem; }}
+  .luka {{ border-bottom: 2px solid {m["akcent"]}; padding: 0 .2rem; }}
   .stApp .luka b.nr {{ font: 600 .78rem Figtree, system-ui, sans-serif; color: {m["przygaszony"]}; }}
   article.tekst.b2 .luka {{ white-space: nowrap; }}
-  .stApp .klucz {{ display: inline-block; margin: .1rem 0 .3rem; padding: .15rem .55rem; border: 1px dashed {m["linia"]}; border-radius: 3px;
+  .stApp .klucz {{ display: inline-block; margin: .1rem 0 .3rem; padding: .15rem .55rem; border: 1px dashed {m["linia"]}; border-radius: 10px;
       font: 600 .9rem Figtree, system-ui, sans-serif; letter-spacing: .05em; color: {m["tekst"]}; }}
   /* ekran Dziś: odznaki jak naklejki w zeszycie, zdobyte zakreślone */
   .odznaki {{ display: flex; flex-wrap: wrap; gap: .45rem; margin: .4rem 0 1rem; }}
-  .odznaka {{ border: 1px dashed {m["linia"]}; border-radius: 3px; padding: .3rem .65rem; font-size: .88rem; color: {m["przygaszony"]}; }}
-  .stApp .odznaka.ma {{ background: {m["zakreslacz"]}; border: 1px solid {m["zakreslacz"]}; color: {m["na_zakreslaczu"]}; font-weight: 600; }}
+  .odznaka {{ border: 1px dashed {m["linia"]}; border-radius: 10px; padding: .3rem .65rem; font-size: .88rem; color: {m["przygaszony"]}; }}
+  .stApp .odznaka.ma {{ background: {m["akcent"]}; border: 1px solid {m["akcent"]}; color: {m["na_akcencie"]}; font-weight: 600; }}
   .stApp .lekcja-plan {{ color: {m["przygaszony"]}; margin: .2rem 0 .8rem; line-height: 1.6; }}
-  .st-key-l_start button {{ background: {m["zakreslacz"]}; border-color: {m["zakreslacz"]}; min-height: 3.2rem; }}
-  .st-key-l_start button p {{ color: {m["na_zakreslaczu"]} !important; font-weight: 600; font-size: 1.05rem; }}
+  .st-key-l_start button {{ background: {m["akcent"]}; border-color: {m["akcent"]}; min-height: 3.2rem; }}
+  .st-key-l_start button p {{ color: {m["na_akcencie"]} !important; font-weight: 600; font-size: 1.05rem; }}
   /* podręcznik: spis treści jak w książce, zamknięte lekcje przygaszone, wynik zaliczonych zakreślony */
   .stApp .kat-spis {{ font-family: Literata, Georgia, serif; font-weight: 600; margin: .8rem 0 .2rem; }}
   table.spis tr.zamknieta td {{ color: {m["przygaszony"]}; opacity: .55; }}
-  table.spis .zal {{ background: {m["zakreslacz"]}; color: {m["na_zakreslaczu"]}; padding: 0 .3rem; border-radius: 2px; font-weight: 600; }}
-  .karta.pulapka::before {{ background: {m["zle"]}; }}
-  .st-key-pd_dalej button, .st-key-pd_start button, .st-key-b2_dalej button, .st-key-b2_start button, .st-key-tp_start button {{ background: {m["zakreslacz"]}; border-color: {m["zakreslacz"]}; min-height: 3rem; }}
-  .st-key-pd_dalej button p, .st-key-pd_start button p, .st-key-b2_dalej button p, .st-key-b2_start button p, .st-key-tp_start button p {{ color: {m["na_zakreslaczu"]} !important; font-weight: 600; }}
+  table.spis .zal {{ background: {m["akcent"]}; color: {m["na_akcencie"]}; padding: 0 .3rem; border-radius: 2px; font-weight: 600; }}
+  .karta.pulapka {{ border: 1px solid {m["zle"]}; }}
+  .st-key-pd_dalej button, .st-key-pd_start button, .st-key-b2_dalej button, .st-key-b2_start button, .st-key-tp_start button {{ background: {m["akcent"]}; border-color: {m["akcent"]}; min-height: 3rem; }}
+  .st-key-pd_dalej button p, .st-key-pd_start button p, .st-key-b2_dalej button p, .st-key-b2_start button p, .st-key-tp_start button p {{ color: {m["na_akcencie"]} !important; font-weight: 600; }}
   /* pisanie: polecenie jak kartka z egzaminu, licznik słów pod polem, wzór z łącznikami zakreślonymi markerem */
   .stApp .polecenie {{ white-space: pre-line; font-family: Literata, Georgia, serif; line-height: 1.6; color: {m["tekst"]}; margin: .5rem 0; }}
   .stApp .licznik {{ font-size: .9rem; color: {m["przygaszony"]}; margin: -.4rem 0 .6rem; }}
   .stApp .licznik b {{ font-variant-numeric: tabular-nums; color: {m["tekst"]}; }}
   .stApp .licznik[data-stan="ok"] b {{ color: {m["ok"]}; }}
   .stApp .licznik[data-stan="duzo"] b {{ color: {m["zle"]}; }}
-  .stApp .wzor mark {{ color: {m["na_zakreslaczu"]}; background: {m["zakreslacz"]}; padding: 0 .12em; border-radius: 2px; }}
+  .stApp .wzor mark {{ color: {m["na_akcencie"]}; background: {m["akcent"]}; padding: 0 .12em; border-radius: 2px; }}
   .stApp .zwrot {{ font-family: Literata, Georgia, serif; font-weight: 600; }}
-  .st-key-pis_sprawdz button {{ background: {m["zakreslacz"]}; border-color: {m["zakreslacz"]}; min-height: 3rem; }}
-  .st-key-pis_sprawdz button p {{ color: {m["na_zakreslaczu"]} !important; font-weight: 600; }}
+  .st-key-pis_sprawdz button {{ background: {m["akcent"]}; border-color: {m["akcent"]}; min-height: 3rem; }}
+  .st-key-pis_sprawdz button p {{ color: {m["na_akcencie"]} !important; font-weight: 600; }}
   /* mówienie: stoper jak przycisk odsłuchu, w trakcie zakreślony, po czasie czerwony */
-  button.stoper {{ background: none; border: 1px dashed {m["linia"]}; color: {m["tekst"]}; border-radius: 3px; min-width: 7.5rem;
+  button.stoper {{ background: none; border: 1px dashed {m["linia"]}; color: {m["tekst"]}; border-radius: 10px; min-width: 7.5rem;
       padding: .45rem 1rem; font: 600 1rem Figtree, system-ui, sans-serif; font-variant-numeric: tabular-nums; cursor: pointer; min-height: 2.6rem; }}
-  button.stoper[data-stan="trwa"] {{ background: {m["zakreslacz"]}; color: {m["na_zakreslaczu"]}; border: 1px solid {m["zakreslacz"]}; }}
+  button.stoper[data-stan="trwa"] {{ background: {m["akcent"]}; color: {m["na_akcencie"]}; border: 1px solid {m["akcent"]}; }}
   button.stoper[data-stan="koniec"] {{ border-color: {m["zle"]}; color: {m["zle"]}; }}
   .stApp .sytuacja {{ font-family: Literata, Georgia, serif; line-height: 1.55; color: {m["tekst"]}; margin: .35rem 0; }}
   .stApp .sytuacja b {{ font-family: Figtree, system-ui, sans-serif; color: {m["przygaszony"]}; font-weight: 600; margin-right: .3rem; }}
@@ -241,9 +222,9 @@ st.markdown(f"""<style>
   .sciezka .kolko {{ flex: 0 0 auto; width: 2.9rem; height: 2.9rem; border-radius: 50%; display: grid; place-items: center;
       font: 600 1rem Figtree, system-ui, sans-serif; border: 2px dashed {m["linia"]}; color: {m["przygaszony"]}; background: {m["panel"]}; }}
   .sciezka .podpis {{ flex: 1 1 auto; min-width: 0; font-size: .92rem; color: {m["przygaszony"]}; max-width: 16rem; line-height: 1.3; }}
-  .sciezka .zaliczona .kolko {{ background: {m["zakreslacz"]}; border: 2px solid {m["zakreslacz"]}; color: {m["na_zakreslaczu"]}; }}
+  .sciezka .zaliczona .kolko {{ background: {m["akcent"]}; border: 2px solid {m["akcent"]}; color: {m["na_akcencie"]}; }}
   .sciezka .zaliczona .podpis {{ color: {m["tekst"]}; }}
-  .sciezka .nastepna .kolko {{ width: 3.4rem; height: 3.4rem; border: 3px solid {m["zakreslacz"]}; color: {m["tekst"]};
+  .sciezka .nastepna .kolko {{ width: 3.4rem; height: 3.4rem; border: 3px solid {m["akcent"]}; color: {m["tekst"]};
       box-shadow: 0 0 0 5px {m["panel"]}, 0 0 0 6px {m["linia"]}; }}
   .sciezka .nastepna .podpis {{ color: {m["tekst"]}; font-weight: 600; font-family: Literata, Georgia, serif; font-size: 1rem; }}
   .sciezka .otwarta .kolko {{ border-style: solid; color: {m["tekst"]}; }}
@@ -253,17 +234,17 @@ st.markdown(f"""<style>
   [class*="st-key-pkt_"] {{ gap: .75rem; margin: .2rem 0; }}
   [class*="st-key-stan_"] button {{ width: 2.9rem; height: 2.9rem; min-height: 0; padding: 0; border-radius: 50% !important;
       font: 600 1rem Figtree, system-ui, sans-serif; border: 2px dashed {m["przygaszony"]} !important; color: {m["przygaszony"]}; background: {m["panel"]}; }}
-  [class*="st-key-stan_zaliczona_"] button {{ background: {m["zakreslacz"]}; border: 2px solid {m["zakreslacz"]} !important; color: {m["na_zakreslaczu"]}; }}
-  [class*="st-key-stan_nastepna_"] button {{ width: 3.4rem; height: 3.4rem; border: 3px solid {m["zakreslacz"]} !important; color: {m["tekst"]};
+  [class*="st-key-stan_zaliczona_"] button {{ background: {m["akcent"]}; border: 2px solid {m["akcent"]} !important; color: {m["na_akcencie"]}; }}
+  [class*="st-key-stan_nastepna_"] button {{ width: 3.4rem; height: 3.4rem; border: 3px solid {m["akcent"]} !important; color: {m["tekst"]};
       box-shadow: 0 0 0 5px {m["panel"]}, 0 0 0 6px {m["linia"]}; }}
   [class*="st-key-stan_otwarta_"] button {{ border-style: solid !important; color: {m["tekst"]}; }}
   [class*="st-key-stan_zamknieta_"] {{ opacity: .6; }}
   .stApp .podpis-zamknieta, .stApp .podpis-otwarta {{ color: {m["przygaszony"]}; font-size: .92rem; }}
   .stApp .podpis-zaliczona {{ font-size: .92rem; }}
   .stApp .podpis-nastepna {{ font-weight: 600; font-family: Literata, Georgia, serif; }}
-  .st-key-l_mapa button {{ border-color: {m["zakreslacz"]}; }}
+  .st-key-l_mapa button {{ border-color: {m["akcent"]}; }}
   /* jasny motyw: listy wyboru, rozwijane panele i ramki komponentów dostają kolory motywu zamiast ciemnych domyślnych */
-  [data-testid="stSelectbox"] [role="group"] {{ background: {m["panel"]}; border: 1px solid {m["linia"]}; border-radius: 3px; }}
+  [data-testid="stSelectbox"] [role="group"] {{ background: {m["panel"]}; border: 1px solid {m["linia"]}; border-radius: 10px; }}
   [data-testid="stSelectbox"] input[role="combobox"] {{ color: {m["tekst"]}; -webkit-text-fill-color: {m["tekst"]}; }}
   [data-testid="stSelectbox"] svg {{ color: {m["przygaszony"]}; fill: {m["przygaszony"]}; }}
   [role="listbox"] {{ background: {m["panel"]} !important; border: 1px solid {m["linia"]}; }}
@@ -273,9 +254,9 @@ st.markdown(f"""<style>
   [data-testid="stExpander"] summary {{ color: {m["tekst"]}; }}
   .stTextArea textarea::placeholder, .stTextInput input::placeholder {{ color: {m["przygaszony"]}; opacity: .8; }}
   [data-testid="stProgressBarTrack"] {{ background: {m["linia"]}; }}
-  [data-testid="stProgressBarTrack"] > div {{ background: {m["zakreslacz"]}; }}
-  {"" if ciemny else ".stCustomComponentV1 { filter: invert(.94) hue-rotate(180deg); border-radius: 3px; }"}
-  button.sluchaj {{ background: none; border: 1px solid {m["linia"]}; color: {m["tekst"]}; border-radius: 3px;
+  [data-testid="stProgressBarTrack"] > div {{ background: {m["akcent"]}; }}
+  {"" if ciemny else ".stCustomComponentV1 { filter: invert(.94) hue-rotate(180deg); border-radius: 10px; }"}
+  button.sluchaj {{ background: none; border: 1px solid {m["linia"]}; color: {m["tekst"]}; border-radius: 10px;
       padding: .4rem 1rem; font: 500 .95rem Figtree, system-ui, sans-serif; cursor: pointer; min-height: 2.5rem; margin: .2rem 0; }}
   button.sluchaj:hover {{ border-color: {m["tekst"]}; }}
   /* menu sekcji: przyciski zawijają się w kilka rzędów, wygodne pod kciuk */
@@ -284,18 +265,75 @@ st.markdown(f"""<style>
   /* grupa menu jak zakładka zeszytu: wybrana zakreślona; sekcje pod nią mniejsze, wybrana podkreślona markerem */
   .st-key-menu_grupa {{ margin-bottom: -.4rem; }}
   .st-key-menu_grupa [data-testid="stButtonGroup"] button p {{ font-weight: 600; }}
-  [class*="st-key-menu_"]:not(.st-key-menu_grupa) [data-testid="stButtonGroup"] button {{ border-style: dashed; }}
-  [class*="st-key-menu_"]:not(.st-key-menu_grupa) [data-testid="stButtonGroup"] button[kind$="Active"] {{ border-style: solid; }}
-  :focus-visible {{ outline: 2px solid {m["zakreslacz"]} !important; outline-offset: 2px; }}
+  [class*="st-key-menu_"]:not(.st-key-menu_grupa) [data-testid="stButtonGroup"] button {{ border-color: transparent; }}
+  [class*="st-key-menu_"]:not(.st-key-menu_grupa) [data-testid="stButtonGroup"] button[data-selected="true"] {{ border-color: transparent; background: {m["panel"]}; }}
+  :focus-visible {{ outline: 2px solid {m["akcent"]} !important; outline-offset: 2px; }}
   @media (prefers-reduced-motion: reduce) {{ * {{ transition: none !important; animation: none !important; }} }}
+
+  /* główne przyciski: jeden wyraźny na ekran */
+  .stApp button[kind="primary"] {{ background: {m["akcent"]}; border-color: {m["akcent"]}; min-height: 3.1rem; }}
+  .stApp button[kind="primary"] * {{ color: {m["na_akcencie"]} !important; font-weight: 600; }}
+  .stApp button[kind="primary"]:hover {{ background: {m["akcent"]}; border-color: {m["tekst"]}; }}
+  [data-testid="stFormSubmitButton"] button[kind="tertiaryFormSubmit"] {{ background: transparent; border-color: transparent; }}
+  [data-testid="stFormSubmitButton"] button[kind="tertiaryFormSubmit"] p {{ color: {m["przygaszony"]} !important; }}
+  .stApp button kbd, .stApp button [data-testid*="hortcut"] {{ opacity: .65; }}
+  [data-testid="stPopoverBody"] {{ background: {m["panel"]}; border: 1px solid {m["linia"]}; border-radius: 14px; }}
+  [data-testid="stPopoverBody"] p, [data-testid="stPopoverBody"] label {{ color: {m["tekst"]}; }}
+  [data-testid="stPopover"] button {{ background: transparent; border: 1px solid {m["linia"]}; border-radius: 10px; color: {m["tekst"]}; }}
+
+  /* menu: na laptopie kolumna z lewej, na tablecie i telefonie pasek na dole pod kciukiem */
+  .st-key-nawigacja {{ position: fixed; z-index: 90; background: {m["panel"]}; }}
+  .st-key-nawigacja button {{ border: 0; border-radius: 10px; background: transparent; }}
+  .st-key-nawigacja button * {{ color: {m["przygaszony"]}; }}
+  .st-key-nawigacja button:hover * {{ color: {m["tekst"]}; }}
+  .stApp .st-key-nawigacja button[kind="primary"] {{ background: {m["tlo"]}; min-height: 0; }}
+  .stApp .st-key-nawigacja button[kind="primary"] * {{ color: {m["akcent"]} !important; }}
+  @media (min-width: 1100px) {{
+    .st-key-nawigacja {{ left: 0; top: 0; bottom: 0; width: 176px; padding: 1.6rem .7rem; gap: .35rem; }}
+    .st-key-nawigacja button, .stApp .st-key-nawigacja button[kind="primary"] {{ justify-content: flex-start; min-height: 2.9rem; padding: 0 .8rem; }}
+    .stApp:has(.st-key-nawigacja) .block-container {{ margin-left: max(200px, calc(50vw - 360px)); margin-right: auto; }}
+  }}
+  @media (max-width: 1099px) {{
+    .st-key-nawigacja {{ left: 0; right: 0; bottom: 0; width: 100%; border-top: 1px solid {m["linia"]};
+        flex-direction: row !important; flex-wrap: nowrap; justify-content: center; gap: .2rem;
+        padding: .35rem .4rem calc(.35rem + env(safe-area-inset-bottom)); }}
+    .st-key-nawigacja > div {{ flex: 1 1 0; min-width: 0; max-width: 8.5rem; width: auto !important; }}
+    .st-key-nawigacja button, .stApp .st-key-nawigacja button[kind="primary"] {{ min-height: 3.4rem; padding: .2rem 0; }}
+    .st-key-nawigacja button > div, .st-key-nawigacja button > div > span {{ flex-direction: column; gap: .1rem; }}
+    .st-key-nawigacja button p {{ font-size: .78rem; }}
+    .stApp .block-container {{ padding-bottom: 6.5rem; }}
+  }}
+  .st-key-nawigacja button > div, [class*="st-key-krok_"] button > div {{ width: 100%; }}
+  @media (min-width: 1100px) {{ .st-key-nawigacja button > div {{ justify-content: flex-start; }} }}
+  [class*="st-key-krok_"] button > div, [class*="st-key-krok_"] button > div > span {{ justify-content: flex-start; text-align: left; }}
+  .st-key-l_start {{ margin-top: .8rem; }}
+  [data-testid="InputInstructions"] {{ display: none; }}
+  @media (pointer: coarse) {{ .stApp button kbd {{ display: none; }} }}
+  [data-testid="stCheckbox"] label[data-selected="true"] > span + *, [data-testid="stCheckbox"] label[data-selected="true"] > div:first-of-type {{ background-color: {m["akcent"]}; }}
+  /* start: następny krok i plan z ptaszkami */
+  .st-key-nastepny {{ background: {m["panel"]}; border-radius: 16px; padding: 1.4rem 1.5rem 1.5rem; }}
+  .stApp .nast-maly {{ color: {m["przygaszony"]}; margin: 0; }}
+  .stApp .nast-tytul {{ font-family: Literata, Georgia, serif; font-size: 1.7rem; font-weight: 600; line-height: 1.25; margin: .1rem 0 .3rem; }}
+  [class*="st-key-krok_"] button {{ border: 0; justify-content: flex-start; min-height: 2.8rem; padding: 0 .3rem; }}
+  [class*="st-key-krok_"] button [data-testid="stIconMaterial"] {{ color: {m["przygaszony"]}; }}
+  [class*="st-key-krok_zrobiony_"] button [data-testid="stIconMaterial"] {{ color: {m["ok"]}; }}
+  [class*="st-key-krok_zrobiony_"] button p {{ color: {m["przygaszony"]}; }}
+  /* odpowiedź: dobra krótko nad następnym zadaniem, zła jako karta z obiema wersjami */
+  .odp-ok {{ border-left: 4px solid {m["ok"]}; padding: .1rem 0 .1rem .8rem; margin: .2rem 0 .6rem; }}
+  .odp-ok p {{ margin: 0; }}
+  .odp-zle {{ border: 1px solid {m["zle"]}; border-radius: 16px; padding: 1.1rem 1.3rem; margin: .4rem 0 1rem; background: {m["panel"]}; }}
+  .odp-zle p {{ margin: 0 0 .45rem; }}
+  .odp-zle .tytul {{ color: {m["zle"]} !important; font-weight: 600; }}
+  .odp-zle .moja {{ color: {m["zle"]} !important; text-decoration: line-through; }}
+  .odp-zle .dobra {{ color: {m["ok"]} !important; font-weight: 600; font-family: Literata, Georgia, serif; font-size: 1.2rem; }}
+  .odp-zle .czemu {{ color: {m["przygaszony"]}; margin: .7rem 0 0; line-height: 1.55; }}
 
   /* telefon */
   @media (max-width: 640px) {{
     .block-container {{ padding: 1rem 1rem 3rem; }}
     .kafle {{ gap: 1.4rem; }}
     .kafle b {{ font-size: 1.35rem; }}
-    .karta {{ padding: 1rem 1.1rem 1.1rem 2rem; }}
-    .karta::before {{ left: 1.1rem; }}
+    .karta {{ padding: 1.1rem 1.2rem; }}
     .karta .pl {{ font-size: 1.45rem; }}
     .karta .en {{ font-size: 1.25rem; }}
     article.tekst {{ font-size: 1.05rem; }}
@@ -323,6 +361,21 @@ if (!window.wyborBezPisania) {
 }
 </script>""", unsafe_allow_javascript=True)
 
+# laptop: kursor od razu w polu odpowiedzi; na tablecie nie, żeby klawiatura nie wyskakiwała sama
+st.html("""<script>
+if (!window.kursorWPolu) {
+  window.kursorWPolu = true;
+  let ostatnie = null;
+  const ustaw = () => {
+    const pole = document.querySelector('.st-key-zadanie input[type="text"]');
+    if (pole && pole !== ostatnie && matchMedia("(pointer: fine)").matches) pole.focus({preventScroll: true});
+    ostatnie = pole;
+  };
+  new MutationObserver(ustaw).observe(document.body, {childList: true, subtree: true});
+  ustaw();
+}
+</script>""", unsafe_allow_javascript=True)
+
 # --- dane ---
 @st.cache_resource
 def baza():
@@ -334,16 +387,26 @@ def baza():
     except FileNotFoundError:
         pass
     glowne = polacz()
-    return glowne, glowne.execute("SELECT current_database()").fetchone()[0], threading.Lock()
+    return glowne, glowne.execute("SELECT current_database()").fetchone()[0], threading.Lock(), Pamiec()
 
 
 # Jedno połączenie z bazą na cały serwer, ale każde uruchomienie skryptu dostaje własny, świeży kursor:
 # DuckDB nie pozwala dwóm wątkom naraz używać tego samego kursora (ResourceInUseException), a szybkie
 # kliknięcia potrafią uruchomić nowy przebieg, zanim stary skończy zapytanie.
-_glowne, _nazwa_bazy, _blokada = baza()
-with _blokada:
-    con = kursor(_glowne, _nazwa_bazy, schemat="schemat_ok" not in st.session_state)
-st.session_state.schemat_ok = True
+# Kursor otwiera się dopiero, gdy odpowiedzi nie ma w pamięci (każde pytanie do chmury to czekanie).
+_glowne, _nazwa_bazy, _blokada, _pamiec = baza()
+
+
+def nowy_kursor(schemat: bool = False):
+    with _blokada:
+        return kursor(_glowne, _nazwa_bazy, schemat=schemat)
+
+
+if "schemat_ok" not in st.session_state:
+    nowy_kursor(schemat=True)
+    _pamiec.uniewaznij({"karty"})  # start sesji mógł przeliczyć karty
+    st.session_state.schemat_ok = True
+con = Polaczenie(nowy_kursor, _pamiec)
 
 # bez poziomu w adresie (pierwsze wejście) poziom materiałów bierzemy z ostatniego testu poziomującego
 if "poziom_z_testu" not in st.session_state:
@@ -383,8 +446,11 @@ afiksy = wczytaj("afiksy")
 tematy = wczytaj("tematy").set_index("temat")
 pytania = do_poziomu(wczytaj("pytania"), poziom)
 
-if "karty" not in st.session_state:
+# karty w sesji; wczytujemy je od nowa, gdy zmieniło je inne urządzenie (np. tablet) albo ptaszek „Pamiętam”
+_wersja_kart = _pamiec.wersja({"karty"})
+if "karty" not in st.session_state or st.session_state.get("karty_wersja") != _wersja_kart:
     st.session_state.karty = wczytaj_karty(con)
+    st.session_state.karty_wersja = _wersja_kart
 karty: dict[str, Karta] = st.session_state.karty
 
 
@@ -462,11 +528,14 @@ def talia(nazwa: str, df, klucz: str, przod: str, tyl: str, opis: str | None, pr
     """Fiszki z powtórkami SM-2 dla dowolnej talii (słówka albo całe zdania)."""
     # prefiks rozróżnia widżety, gdy ta sama talia jest w dwóch miejscach (zakładka Słówka i Kurs)
     w = prefiks + nazwa
-    df = (df if prefiks else filtr_kategorii(df, f"kat_{w}")).set_index(klucz)
+    # najpierw karta, a filtr i limit pod nią: na telefonie zadanie ma być widać bez przewijania
+    gora, dol = st.container(), st.container()
+    with dol:
+        df = (df if prefiks else filtr_kategorii(df, f"kat_{w}")).set_index(klucz)
     # w bazie zdania mają przedrostek "zdania:", słówka zostają bez niego (zgodność z etapem 3)
     id_karty = (lambda k: k) if nazwa == "slowka" else (lambda k: f"{nazwa}:{k}")
-    if st.segmented_control("Widok", ["Nauka", "Przerobione"], default="Nauka", key=f"widok_{w}",
-                            label_visibility="collapsed") == "Przerobione":
+    if gora.segmented_control("Widok", ["Nauka", "Przerobione"], default="Nauka", key=f"widok_{w}",
+                              label_visibility="collapsed") == "Przerobione":
         przerobione({id_karty(k): (df.loc[k, przod], df.loc[k, tyl] if tyl != klucz else k) for k in df.index}, w)
         return
     stan = {k: replace(karty.get(id_karty(k), Karta(k)), slowo=k) for k in df.index}
@@ -474,29 +543,34 @@ def talia(nazwa: str, df, klucz: str, przod: str, tyl: str, opis: str | None, pr
     zalegle = [k for k in do_nauki if k.termin is not None]
     # SM-2 działa najlepiej z kilkoma nowymi kartami dziennie: reszta nowych czeka na kolejne dni.
     # Limit liczymy osobno dla tej talii (np. jednego rozdziału), żeby inny rozdział nie zjadał limitu.
-    limit = limit_dzialu(w, "w tym rozdziale" if prefiks else "w tej talii")
+    with dol:
+        limit = limit_dzialu(w, "w tym rozdziale" if prefiks else "w tej talii")
     wolne = max(0, limit - nowe_dzisiaj_z(con, [id_karty(k) for k in df.index], dzis, tryb=w))
     nowe = [k for k in do_nauki if k.termin is None][:wolne]
     kolejka = zalegle + nowe
 
     opanowane = sum(k.interwal >= 21 for k in stan.values())
-    st.markdown(f'<div class="kafle"><div><b>{len(zalegle)}</b>do powtórki dziś</div>'
-                f'<div><b>{len(nowe)}</b>nowe na dziś</div><div><b>{opanowane} / {len(df)}</b>nauczone</div></div>',
-                unsafe_allow_html=True)
-    if not kolejka:
-        st.markdown("Na dziś wszystko zrobione. Możesz uczyć się dalej albo wrócić jutro na powtórki.")
-        wiecej_na_dzis(w)
-        return
+    with gora:
+        st.markdown(f'<p class="pasek">Do powtórki <b>{len(zalegle)}</b>, nowe <b>{len(nowe)}</b>, '
+                    f'nauczone <b>{opanowane}</b> z {len(df)}</p>', unsafe_allow_html=True)
+        if not kolejka:
+            st.markdown("Na dziś wszystko zrobione. Możesz uczyć się dalej albo wrócić jutro na powtórki.")
+            wiecej_na_dzis(w)
+            return
+        # najpierw zaległe powtórki, potem nowe
+        kolejka.sort(key=lambda k: (k.termin is None, k.termin or dzis))
+        fiszka(kolejka[0], df.loc[kolejka[0].slowo], nazwa, w, id_karty(kolejka[0].slowo),
+               przod, None if tyl == klucz else tyl, opis)
 
-    # najpierw zaległe powtórki, potem nowe
-    kolejka.sort(key=lambda k: (k.termin is None, k.termin or dzis))
-    karta = kolejka[0]
-    wiersz = df.loc[karta.slowo]
-    odkryta = st.session_state.get(f"odkryta_{w}", False)
 
+def fiszka(karta: Karta, wiersz, nazwa: str, w: str, klucz_bazy: str, przod: str, tyl: str | None, opis: str | None) -> None:
+    """Jedna karta z talii. Przyciski działają w callbackach, więc jedno kliknięcie to jedno odświeżenie."""
+    q = st.session_state
+    tekst = karta.slowo if tyl is None else wiersz[tyl]
+    odkryta = q.get(f"odkryta_{w}") == karta.slowo
     odpowiedz = ""
     if odkryta:
-        odpowiedz = f'<p class="en">{wiersz[tyl] if tyl != klucz else karta.slowo}</p>'
+        odpowiedz = f'<p class="en">{tekst}</p>'
         if opis:
             odpowiedz += f'<p class="ex">{wiersz[opis]}</p>'
             if isinstance(wiersz.get(f"{opis}_pl"), str):
@@ -504,24 +578,24 @@ def talia(nazwa: str, df, klucz: str, przod: str, tyl: str, opis: str | None, pr
     st.markdown(f'<div class="karta"><span class="kat">{wiersz["kategoria"]}, poziom {wiersz["poziom"]}</span>'
                 f'<p class="pl">{wiersz[przod]}</p>{odpowiedz}</div>', unsafe_allow_html=True)
 
+    def odkryj() -> None:
+        q[f"odkryta_{w}"] = karta.slowo
+
+    def ocen_karte(ocena: int) -> None:
+        karty[klucz_bazy] = replace(ocen(karta, ocena, dzis), slowo=klucz_bazy)
+        zapisz_karte(con, karty[klucz_bazy])
+        # tryb = zakładka (slowka, kurs_slowka, zdania), żeby każda liczyła swój limit nowych
+        zapisz_odpowiedz(con, klucz_bazy, w, ocena >= 3, ocena)
+        q[f"odkryta_{w}"] = None
+
     if not odkryta:
         if nazwa == "zdania":
             st.caption("Powiedz zdanie na głos albo zapisz je w myślach, potem sprawdź.")
-        if st.button("Pokaż odpowiedź", key=f"pokaz_{w}"):
-            st.session_state[f"odkryta_{w}"] = True
-            st.rerun(scope="fragment")
-    else:
-        posluchaj(wiersz[tyl] if tyl != klucz else karta.slowo)
-        for kolumna, (etykieta, ocena) in zip(st.columns(len(OCENY)), OCENY):
-            if kolumna.button(etykieta, width="stretch", key=f"{w}_{ocena}"):
-                nowa = ocen(karta, ocena, dzis)
-                klucz_bazy = id_karty(karta.slowo)
-                karty[klucz_bazy] = replace(nowa, slowo=klucz_bazy)
-                zapisz_karte(con, karty[klucz_bazy])
-                # tryb = zakładka (slowka, kurs_slowka, zdania), żeby każda liczyła swój limit nowych
-                zapisz_odpowiedz(con, klucz_bazy, w, ocena >= 3, ocena)
-                st.session_state[f"odkryta_{w}"] = False
-                st.rerun(scope="fragment")
+        st.button("Pokaż odpowiedź", key=f"pokaz_{w}", type="primary", width="stretch", shortcut="Space", on_click=odkryj)
+        return
+    posluchaj(tekst)
+    for nr, (kolumna, (etykieta, ocena)) in enumerate(zip(st.columns(len(OCENY)), OCENY), 1):
+        kolumna.button(etykieta, width="stretch", key=f"{w}_{ocena}", shortcut=str(nr), on_click=ocen_karte, args=(ocena,))
 
 
 def lekcja_gramatyki() -> None:
@@ -1258,69 +1332,101 @@ def postepy(p: dict) -> None:
 
 
 _p = podsumowanie(con, dzis)
-st.markdown(f'<p class="pasek">Seria: <b>{_p["seria"]}</b> dni · dziś <b>{_p["dzis"]}</b> / {st.session_state.cel_dzienny} odpowiedzi</p>',
-            unsafe_allow_html=True)
 
 
 ETYKIETY_ZADAN = {"slowko": "Słówko: napisz po angielsku", "gramatyka": "Gramatyka", "zdanie": "Powiedz po angielsku na głos",
                   "slowotworstwo": "Słowotwórstwo: utwórz słowo od podanego (jak w B2 First)", "phrasal": "Phrasal verb: wpisz w odpowiedniej formie",
                   "slowko_en": "Słówko: napisz po polsku"}
-DLUGOSCI = {"Krótka, 15 zadań": 1, "Średnia, 30 zadań": 2, "Długa, 45 zadań": 3}
+DLUGOSCI = {"15 zadań": 1, "30 zadań": 2, "45 zadań": 3}
+DOMYSLNA_DLUGOSC = "30 zadań"
+
+
+def zacznij_lekcje() -> None:
+    """Układa i otwiera lekcję dnia (callback: także z planu i z ekranu końcowego)."""
+    q = st.session_state
+    lekcje, xp = liczba_lekcji(con), suma_xp(con)
+    q.l_zadania = uloz_lekcje(slowka, gramatyka, zdania, karty, dzis, wyniki_gramatyki(con), random.Random(),
+                              rodziny=rodziny, phrasal=phrasale, poziom=poziom,
+                              mnoznik=DLUGOSCI[q.get("l_dlugosc_wybrana", DOMYSLNA_DLUGOSC)])
+    czysta_lekcja()
+    opanowane = sum(1 for k, v in karty.items() if ":" not in k and v.interwal >= 21)
+    q.l_odznaki_przed = {o.nazwa for o in odznaki(_p["seria"], opanowane, xp, lekcje) if o.zdobyta}
+    idz_do("Dziś")
+
+
+def czysta_lekcja() -> None:
+    st.session_state.update(l_nr=0, l_krok=0, l_dobre=0, l_ostatnia=None, l_czeka=False, l_odkryte=False,
+                            l_xp=None, l_hist=[], l_poprawki=[])
+
+
+def zamknij_lekcje() -> None:
+    for k in ("l_zadania", "l_ostatnia", "l_hist", "l_poprawki"):
+        st.session_state.pop(k, None)
 
 
 def ekran_dzis() -> None:
-    """Start dnia: poziom gracza, XP, odznaki i lekcja dnia jednym przyciskiem."""
+    """Start: jeden następny krok, plan dnia z ptaszkami, cel, ścieżka; punkty i odznaki na dole."""
     q = st.session_state
     if "l_zadania" in q:
         lekcja_dnia()
         return
-    xp = suma_xp(con)
-    lvl, w_poziomie, potrzeba = poziom_gracza(xp)
-    lekcje = liczba_lekcji(con)
-    opanowane = sum(1 for k, v in karty.items() if ":" not in k and v.interwal >= 21)
-    st.markdown(f'<div class="kafle"><div><b>{lvl}</b>poziom gracza</div><div><b>{xp_dnia(con, dzis)}</b>XP dziś</div>'
-                f'<div><b>{_p["seria"]}</b>dni z rzędu</div><div><b>{lekcje}</b>lekcji</div></div>', unsafe_allow_html=True)
-    st.progress(w_poziomie / potrzeba, text=f"Do poziomu {lvl + 1}: {w_poziomie} / {potrzeba} XP")
+    kroki = kroki_na_dzis()
+    zostalo = [k for k in kroki if not k["zrobiony"]]
+    with st.container(key="nastepny"):
+        if zostalo:
+            k = zostalo[0]
+            st.markdown(f'<p class="nast-maly">Następny krok, {len(kroki) - len(zostalo) + 1} z {len(kroki)}</p>'
+                        f'<p class="nast-tytul">{html.escape(k["tytul"])}</p><p class="nast-maly">{html.escape(k["opis"])}</p>',
+                        unsafe_allow_html=True)
+            st.button("Zacznij", key="l_start", type="primary", width="stretch", on_click=k["akcja"], args=k["args"])
+        else:
+            st.markdown('<p class="nast-maly">Plan na dziś</p><p class="nast-tytul">Wszystko zrobione</p>'
+                        '<p class="nast-maly">Jeśli masz jeszcze siłę, zrób dodatkową lekcję.</p>', unsafe_allow_html=True)
+            st.button("Jeszcze jedna lekcja dnia", key="l_start", type="primary", width="stretch", on_click=zacznij_lekcje)
 
-    st.markdown("#### Lekcja dnia")
-    # lekcję układamy już tutaj, żeby opis mówił, co w niej naprawdę jest (słowotwórstwo dopiero od B2)
-    dlugosc = st.segmented_control("Długość lekcji", list(DLUGOSCI), default=list(DLUGOSCI)[1], key="l_dlugosc",
-                                   label_visibility="collapsed") or list(DLUGOSCI)[1]
-    if q.get("l_plan_poziom") != (poziom, lekcje, dlugosc):
-        q.l_plan = uloz_lekcje(slowka, gramatyka, zdania, karty, dzis, wyniki_gramatyki(con), random.Random(),
-                               rodziny=rodziny, phrasal=phrasale, mnoznik=DLUGOSCI[dlugosc], poziom=poziom)
-        q.l_plan_poziom = (poziom, lekcje, dlugosc)
-    st.markdown(f'<p class="lekcja-plan">{html.escape(opis_lekcji(q.l_plan))}</p>', unsafe_allow_html=True)
-    if st.button("Zacznij lekcję dnia", key="l_start", type="primary", width="stretch") or q.pop("l_auto_start", False):
-        q.l_zadania = q.pop("l_plan")
-        q.pop("l_plan_poziom", None)
-        q.l_nr, q.l_dobre, q.l_ostatnia, q.l_odkryte, q.l_xp, q.l_hist = 0, 0, None, False, None, []
-        q.l_odznaki_przed = {o.nazwa for o in odznaki(_p["seria"], opanowane, xp, lekcje) if o.zdobyta}
-        st.rerun()
+    st.markdown("#### Na dziś")
+    for n, k in enumerate(kroki):
+        with st.container(key=f"krok_{'zrobiony' if k['zrobiony'] else 'czeka'}_{n}"):
+            st.button(k["tytul"], key=f"plan_{n}", width="stretch", on_click=k["akcja"], args=k["args"],
+                      icon=":material/check_circle:" if k["zrobiony"] else ":material/radio_button_unchecked:")
 
-    zrobione_lekcje()
+    def zapamietaj_dlugosc() -> None:
+        q.l_dlugosc_wybrana = q.l_dlugosc or DOMYSLNA_DLUGOSC
+
+    st.segmented_control("Długość lekcji dnia", list(DLUGOSCI), default=q.get("l_dlugosc_wybrana", DOMYSLNA_DLUGOSC),
+                         key="l_dlugosc", on_change=zapamietaj_dlugosc)
+    cel = q.cel_dzienny
+    st.progress(min(1.0, _p["dzis"] / cel), text=f'Cel na dziś: {_p["dzis"]} z {cel} odpowiedzi, seria {_p["seria"]} dni')
+
     sciezka_podrecznika()
+    zrobione_lekcje()
 
-    st.markdown("#### Odznaki")
+    xp, lekcje = suma_xp(con), liczba_lekcji(con)
+    lvl, w_poziomie, potrzeba = poziom_gracza(xp)
+    opanowane = sum(1 for k, v in karty.items() if ":" not in k and v.interwal >= 21)
     lista = odznaki(_p["seria"], opanowane, xp, lekcje)
-    st.markdown('<div class="odznaki">' + "".join(
-        f'<span class="odznaka{" ma" if o.zdobyta else ""}" title="{html.escape(o.opis)}">{html.escape(o.nazwa)}</span>'
-        for o in lista) + "</div>", unsafe_allow_html=True)
-    st.caption(f"Zdobyte: {sum(o.zdobyta for o in lista)} z {len(lista)}. Na komputerze najedź na odznakę, żeby zobaczyć warunek.")
+    with st.expander(f"Punkty i odznaki: poziom {lvl}, {sum(o.zdobyta for o in lista)} z {len(lista)} odznak"):
+        st.progress(w_poziomie / potrzeba, text=f"Do poziomu {lvl + 1}: {w_poziomie} / {potrzeba} XP, dziś +{xp_dnia(con, dzis)}")
+        st.markdown('<div class="odznaki">' + "".join(
+            f'<span class="odznaka{" ma" if o.zdobyta else ""}" title="{html.escape(o.opis)}">{html.escape(o.nazwa)}</span>'
+            for o in lista) + "</div>", unsafe_allow_html=True)
 
 
-def plan_na_dzis() -> None:
-    """Co robić po kolei: od tego zaczynasz, nie trzeba szukać w menu."""
+def kroki_na_dzis() -> list[dict]:
+    """Plan dnia: co zrobić, czy już zrobione i co otwiera kliknięcie."""
     h = testy_poziomujace(con)
     ostatni = h["czas"].iloc[-1].date() if len(h) else None
-    kroki = plan_dnia(dzis, test_na_czas=not tp.czy_pora(ostatni, dzis))
-    st.markdown(f"#### Plan na dziś · poziom materiałów {poziom}")
-    for n, (sekcja_k, opis) in enumerate(kroki, 1):
-        a, b = st.columns([4, 1.3], vertical_alignment="center")
-        a.markdown(f'<p class="krok"><b>{n}. {html.escape(sekcja_k if sekcja_k != "Dziś" else "Lekcja dnia")}</b><br>'
-                   f'<small>{html.escape(opis)}</small></p>', unsafe_allow_html=True)
-        b.button("Otwórz", key=f"plan_{n}", width="stretch", on_click=idz_do, args=(sekcja_k,),
-                 type="primary" if n == 1 else "secondary")
+    zrobione = zrobione_dzis(con, dzis)
+    lekcja_n, napis = nastepna_na_sciezce()
+    kroki = []
+    for sekcja_k, opis in plan_dnia(dzis, test_na_czas=not tp.czy_pora(ostatni, dzis) or "Test poziomujący" in zrobione):
+        tytul, akcja, args = sekcja_k, idz_do, (sekcja_k,)
+        if sekcja_k == "Dziś":
+            tytul, akcja, args = "Lekcja dnia", zacznij_lekcje, ()
+        elif sekcja_k == "Podręcznik":
+            tytul, akcja, args = napis, otworz_podrecznik, (lekcja_n,)
+        kroki.append({"tytul": tytul, "opis": opis, "zrobiony": sekcja_k in zrobione, "akcja": akcja, "args": args})
+    return kroki
 
 
 def opis_bledu(klucz: str) -> tuple[str, str, str, str]:
@@ -1391,8 +1497,7 @@ def moje_bledy_ekran() -> None:
 
 
 def menu_glowne() -> None:
-    """Menu główne: plan na dziś, a pod nim działy jak zakładki w segregatorze; w każdym jego sekcje z opisem."""
-    plan_na_dzis()
+    """Wszystkie działy na jednym ekranie; w każdym jego sekcje z opisem."""
     st.markdown("#### Wszystkie działy")
     for grupa_m, sekcje_m in GRUPY.items():
         with st.container(key=f"dzial_{do_adresu(sekcje_m[0])}"):
@@ -1445,7 +1550,7 @@ def sciezka_podrecznika() -> None:
         q.sc_wybor = None if q.get("sc_wybor") == lekcja else lekcja
 
     lekcja_n, napis = nastepna_na_sciezce()
-    st.button(napis, key="l_mapa", width="stretch", type="primary", on_click=otworz_podrecznik, args=(lekcja_n,))
+    st.button(napis, key="l_mapa", width="stretch", on_click=otworz_podrecznik, args=(lekcja_n,))
 
     with st.container(key="sciezka_klik"):
         for p in okno:
@@ -1489,89 +1594,154 @@ def panel_lekcji(p: dict, info, ids: list[str], otworz) -> None:
                          on_click=otworz, args=(ids[i + 1],))
 
 
-def lekcja_dnia() -> None:
-    q = st.session_state
-    zadania = q.l_zadania
-    if q.l_ostatnia:
-        dobra, tekst, *reszta = q.l_ostatnia
-        tl = reszta[0] if reszta else ""
-        st.markdown(f'<p class="{"wynik-ok" if dobra else "wynik-zle"}">{"Dobrze" if dobra else "Źle. Poprawnie"}: '
-                    f'{html.escape(tekst)}</p>' + (f'<p class="tlumaczenie">{html.escape(tl)}</p>' if tl else ""),
-                    unsafe_allow_html=True)
+def dlaczego(z) -> str:
+    """Krótka zasada po błędzie: reguła z gramatyki, afiksu albo znaczenie phrasal verba."""
+    if z.rodzaj == "gramatyka" and z.temat in tematy.index:
+        return str(tematy.loc[z.temat, "zasada"])
+    if z.rodzaj == "slowotworstwo":
+        w = wszystkie_rodziny[(wszystkie_rodziny["haslo"] == z.podpowiedz) & (wszystkie_rodziny["odpowiedz"] == z.odpowiedz)]
+        regula = sl.zasada(z.odpowiedz, w.iloc[0]["czesc"], afiksy) if len(w) else None
+        return f'{regula["afiks"]}: {regula["zasada"]}' if regula else ""
+    if z.rodzaj == "phrasal" and z.przyklad:
+        return f"{z.przyklad}: {z.podpowiedz}"
+    return ""
 
-    if q.l_nr >= len(zadania):
+
+def pokaz_odpowiedz(o: dict, dopisek: str = "") -> None:
+    """Dobra odpowiedź: jedna linijka. Zła: moja wersja, poprawna, tłumaczenie i dlaczego."""
+    tl = f'<p class="tlumaczenie">{html.escape(o["tl"])}</p>' if o["tl"] else ""
+    if o["dobra"]:
+        st.markdown(f'<div class="odp-ok"><p class="wynik-ok">Dobrze: {html.escape(o["tekst"])}</p>{tl}</div>', unsafe_allow_html=True)
+        return
+    moja = f'<p>Ty: <span class="moja">{html.escape(o["wpisane"])}</span></p>' if o["wpisane"] else ""
+    czemu = " ".join(t for t in (o["dlaczego"], dopisek) if t)
+    st.markdown(f'<div class="odp-zle"><p class="tytul">Jeszcze nie</p>{moja}<p class="dobra">{html.escape(o["tekst"])}</p>{tl}'
+                + (f'<p class="czemu">{html.escape(czemu)}</p>' if czemu else "") + "</div>", unsafe_allow_html=True)
+
+
+def sprawdz_z_lekcji(z: Zadanie, odp: str, zapis: bool) -> tuple[bool, str]:
+    """(czy dobrze, pełna poprawna odpowiedź). zapis=False przy poprawkach na końcu: karta zostaje do powtórki jutro."""
+    luka = z.tresc.replace("____", z.odpowiedz.split("/")[0].strip())
+    if z.rodzaj == "slowko_en":  # wystarczy jedno z polskich znaczeń (oddzielone przecinkiem lub ukośnikiem)
+        dobra = any(sprawdz(odp, v.strip(), literowki=True) for v in re.split(r"[,/;]", z.odpowiedz) if v.strip())
+        if zapis:
+            zapisz_odpowiedz(con, z.temat, "en_pl", dobra)
+        return dobra, f"{z.tresc} → {z.odpowiedz}"
+    if z.rodzaj == "slowko":  # słówka z lekcji to te same karty SM-2 co w fiszkach
+        dobra = sprawdz(odp, z.odpowiedz, literowki=True)
+        if zapis:
+            karty[z.odpowiedz] = ocen(karty.get(z.odpowiedz, Karta(z.odpowiedz)), 4 if dobra else 1, dzis)
+            zapisz_karte(con, karty[z.odpowiedz])
+            zapisz_odpowiedz(con, z.odpowiedz, "fiszki", dobra, 4 if dobra else 1)
+        return dobra, f"{z.tresc} → {z.odpowiedz}"
+    if z.rodzaj == "slowotworstwo":  # ta sama karta SM-2 co w sekcji Słowotwórstwo
+        dobra = sl.sprawdz(odp, z.odpowiedz)
+        if zapis:
+            ocen_slowotworstwo(z.podpowiedz, dobra)
+        return dobra, luka
+    if z.rodzaj == "phrasal":  # ta sama karta SM-2 co w sekcji Phrasal verbs
+        dobra = pv.sprawdz(odp, z.odpowiedz)
+        if zapis:
+            ocen_karte_modulu(pv.PREFIKS + z.temat, "phrasal", dobra)
+        return dobra, luka
+    dobra = sprawdz(odp, z.odpowiedz, literowki=False)
+    if zapis:
+        zapisz_odpowiedz(con, f"gramatyka:{z.temat}", "gramatyka", dobra)
+    return dobra, luka
+
+
+@st.fragment
+def lekcja_dnia() -> None:
+    """Jedno zadanie na ekranie. Fragment i callbacki: po odpowiedzi odświeża się tylko zadanie, i tylko raz."""
+    q = st.session_state
+    if q.pop("l_wyjscie", False):
+        st.rerun(scope="app")
+    zadania, poprawki = q.l_zadania, q.l_poprawki
+    glowna = q.l_nr < len(zadania)  # potem poprawki: błędne zadania aż do dobrej odpowiedzi
+
+    def wyjdz() -> None:
+        zamknij_lekcje()
+        q.l_wyjscie = True
+
+    def dalej() -> None:
+        q.l_czeka, q.l_ostatnia = False, None
+
+    if not glowna and not poprawki and not q.l_czeka:
+        if q.l_ostatnia:
+            pokaz_odpowiedz(q.l_ostatnia)
         koniec_lekcji()
         return
 
-    z = zadania[q.l_nr]
-    st.progress(q.l_nr / len(zadania), text=f"Zadanie {q.l_nr + 1} z {len(zadania)}")
-    etykieta = ETYKIETY_ZADAN[z.rodzaj] + (f" · {z.temat}" if z.rodzaj == "gramatyka" else "")
+    with st.container(key="lekcja_gora", horizontal=True, vertical_alignment="center"):
+        zrobione = q.l_nr
+        st.progress(min(1.0, zrobione / len(zadania)),
+                    text=f"Zadanie {min(zrobione + (not q.l_czeka), len(zadania))} z {len(zadania)}" if glowna or not poprawki
+                    else f"Poprawki: zostało {len(poprawki)}", width="stretch")
+        st.button("Zakończ", key="l_wyjdz", on_click=wyjdz, width="content")
+
+    if q.l_ostatnia:
+        pokaz_odpowiedz(q.l_ostatnia, "To zadanie wróci na końcu lekcji.")
+    if q.l_czeka:
+        st.button("Dalej", key="l_dalej", type="primary", width="stretch", shortcut="Enter", on_click=dalej)
+        return
+
+    nr = q.l_nr if glowna else poprawki[0]
+    z = zadania[nr]
+    etykieta = ETYKIETY_ZADAN[z.rodzaj] + (f": {z.temat}" if z.rodzaj == "gramatyka" else "")
     podpowiedz = f'<p class="ex">{html.escape(z.podpowiedz)}</p>' if z.podpowiedz and z.rodzaj == "gramatyka" else ""
     if z.rodzaj == "phrasal":
         tresc = zdanie_phrasal(z.tresc, z.podpowiedz)
     elif z.rodzaj == "slowotworstwo":
-        tresc = f'<p class="zdanie">{html.escape(z.tresc)}</p><p class="en">{html.escape(z.podpowiedz)}</p>'
+        tresc = zdanie_z_luka(z.tresc, z.podpowiedz)
     elif z.rodzaj == "gramatyka":
         tresc = f'<p class="zdanie">{html.escape(z.tresc)}</p>'
-    elif z.rodzaj == "slowko_en":
-        tresc = f'<p class="en">{html.escape(z.tresc)}</p>'
     else:
         tresc = f'<p class="pl">{html.escape(z.tresc)}</p>'
-    st.markdown(f'<div class="karta"><span class="kat">{etykieta}</span>{tresc}{podpowiedz}</div>', unsafe_allow_html=True)
 
-    def dalej(dobra: bool, tekst: str, wpisane: str = "") -> None:
-        q.l_dobre += dobra
-        q.l_ostatnia, q.l_odkryte = (dobra, tekst, z.tlumaczenie), False
-        q.setdefault("l_hist", []).append({"rodzaj": ETYKIETY_ZADAN[z.rodzaj].split(":")[0], "zadanie": z.tresc,
-                                           "wpisane": wpisane, "poprawnie": tekst, "dobra": dobra,
-                                           "tlumaczenie": z.tlumaczenie, "z": asdict(z)})
-        q.l_nr += 1
-        st.rerun()
+    def odpowiedziano(dobra: bool, tekst: str, wpisane: str) -> None:
+        q.l_ostatnia = {"dobra": dobra, "tekst": tekst, "wpisane": wpisane, "tl": z.tlumaczenie,
+                        "dlaczego": "" if dobra else dlaczego(z)}
+        q.l_czeka, q.l_odkryte = not dobra, False
+        q.l_poprawki = kolejka_poprawek(poprawki, nr, dobra)
+        q.l_krok += 1
+        if glowna:  # do wyniku i historii liczy się tylko pierwsza próba
+            q.l_dobre += dobra
+            q.l_nr += 1
+            q.l_hist.append({"rodzaj": ETYKIETY_ZADAN[z.rodzaj].split(":")[0], "zadanie": z.tresc, "wpisane": wpisane,
+                             "poprawnie": tekst, "dobra": dobra, "tlumaczenie": z.tlumaczenie, "z": asdict(z)})
 
-    if z.rodzaj == "zdanie":  # mówienie: najpierw na głos, potem wzór i uczciwa samoocena
-        if not q.l_odkryte:
-            st.caption("Powiedz zdanie na głos, dopiero potem sprawdź wzór.")
-            if st.button("Pokaż wzór", key=f"l_pokaz{q.l_nr}", width="stretch"):
-                q.l_odkryte = True
-                st.rerun()
+    def wpisano(nie_wiem: bool = False) -> None:
+        odp = "" if nie_wiem else q.get(f"l_odp{q.l_krok}", "").strip()
+        if not odp and not nie_wiem:
+            return  # przypadkowy Enter w pustym polu to nie błąd
+        dobra, tekst = sprawdz_z_lekcji(z, odp, zapis=glowna)
+        odpowiedziano(dobra, tekst, odp)
+
+    def ocenil_sie(ok: bool) -> None:
+        if glowna:
+            zapisz_odpowiedz(con, f"zdania:{z.odpowiedz}", "lekcja_zdania", ok)
+        odpowiedziano(ok, z.odpowiedz, "")
+
+    def odkryj() -> None:
+        q.l_odkryte = True
+
+    with st.container(key="zadanie"):
+        st.markdown(f'<div class="karta"><span class="kat">{html.escape(etykieta)}</span>{tresc}{podpowiedz}</div>', unsafe_allow_html=True)
+        if z.rodzaj == "zdanie":  # mówienie: najpierw na głos, potem wzór i uczciwa samoocena
+            if not q.l_odkryte:
+                st.caption("Powiedz zdanie na głos, dopiero potem sprawdź wzór.")
+                st.button("Pokaż wzór", key="l_pokaz", type="primary", width="stretch", shortcut="Space", on_click=odkryj)
+                return
+            st.markdown(f'<div class="karta"><p class="en">{html.escape(z.odpowiedz)}</p></div>', unsafe_allow_html=True)
+            posluchaj(z.odpowiedz)
+            a, b = st.columns(2)
+            a.button("Powiedziałem dobrze", key="l_ocena_dobrze", width="stretch", shortcut="1", on_click=ocenil_sie, args=(True,))
+            b.button("Jeszcze nie", key="l_ocena_zle", width="stretch", shortcut="2", on_click=ocenil_sie, args=(False,))
             return
-        st.markdown(f'<div class="karta"><p class="en">{html.escape(z.odpowiedz)}</p></div>', unsafe_allow_html=True)
-        posluchaj(z.odpowiedz)
-        a, b = st.columns(2)
-        for kolumna, (napis, ok) in ((a, ("Powiedziałem dobrze", True)), (b, ("Jeszcze nie", False))):
-            if kolumna.button(napis, key=f"l_ocena{q.l_nr}{ok}", width="stretch"):
-                zapisz_odpowiedz(con, f"zdania:{z.odpowiedz}", "lekcja_zdania", ok)
-                dalej(ok, z.odpowiedz, "(na głos)")
-        return
-
-    with st.form(f"l{q.l_nr}", clear_on_submit=True, border=False):
-        odp = st.text_input("Twoja odpowiedź", autocomplete="off")
-        if st.form_submit_button("Sprawdź", width="stretch"):
-            literowki = z.rodzaj == "slowko"
-            dobra = sprawdz(odp, z.odpowiedz, literowki=literowki)
-            if z.rodzaj == "slowko_en":  # wystarczy jedno z polskich znaczeń (oddzielone przecinkiem lub ukośnikiem)
-                warianty = [v.strip() for v in re.split(r"[,/;]", z.odpowiedz) if v.strip()]
-                dobra = any(sprawdz(odp, v, literowki=True) for v in warianty)
-                zapisz_odpowiedz(con, z.temat, "en_pl", dobra)
-                tekst = f"{z.tresc} → {z.odpowiedz}"
-            elif z.rodzaj == "slowko":  # słówka z lekcji to te same karty SM-2 co w fiszkach
-                nowa = ocen(karty.get(z.odpowiedz, Karta(z.odpowiedz)), 4 if dobra else 1, dzis)
-                karty[z.odpowiedz] = nowa
-                zapisz_karte(con, nowa)
-                zapisz_odpowiedz(con, z.odpowiedz, "fiszki", dobra, 4 if dobra else 1)
-                tekst = f"{z.tresc} → {z.odpowiedz}"
-            elif z.rodzaj == "slowotworstwo":  # ta sama karta SM-2 co w sekcji Słowotwórstwo
-                dobra = sl.sprawdz(odp, z.odpowiedz)
-                ocen_slowotworstwo(z.podpowiedz, dobra)
-                tekst = f"{z.podpowiedz} → " + z.tresc.replace("____", z.odpowiedz.split("/")[0])
-            elif z.rodzaj == "phrasal":  # ta sama karta SM-2 co w sekcji Phrasal verbs
-                dobra = pv.sprawdz(odp, z.odpowiedz)
-                ocen_karte_modulu(pv.PREFIKS + z.temat, "phrasal", dobra)
-                tekst = z.tresc.replace("____", z.odpowiedz.split("/")[0]) + f" ({z.przyklad}: {z.podpowiedz})"
-            else:
-                zapisz_odpowiedz(con, f"gramatyka:{z.temat}", "gramatyka", dobra)
-                tekst = z.tresc.replace("____", z.odpowiedz.split("/")[0].strip())
-            dalej(dobra, tekst, odp)
+        with st.form(f"l{q.l_krok}", border=False):
+            st.text_input("Twoja odpowiedź", autocomplete="off", key=f"l_odp{q.l_krok}")
+            st.form_submit_button("Sprawdź", width="stretch", on_click=wpisano)
+            st.form_submit_button("Nie wiem", width="stretch", type="tertiary", on_click=wpisano, args=(True,))
 
 
 def koniec_lekcji() -> None:
@@ -1579,39 +1749,39 @@ def koniec_lekcji() -> None:
     if q.l_xp is None:  # XP zapisujemy raz, także gdy strona się odświeży
         q.l_xp = xp_za_lekcje(q.l_dobre, len(q.l_zadania))
         zapisz_xp(con, "lekcja", q.l_xp)
-        zapisz_przebieg(con, "Lekcja dnia", f"{len(q.l_zadania)} zadań", q.get("l_hist", []))
-    xp = suma_xp(con)
+        zapisz_przebieg(con, "Lekcja dnia", f"{len(q.l_zadania)} zadań", q.l_hist)
     opanowane = sum(1 for k, v in karty.items() if ":" not in k and v.interwal >= 21)
-    nowe = [o for o in odznaki(_p["seria"], opanowane, xp, liczba_lekcji(con))
+    nowe = [o for o in odznaki(podsumowanie(con, dzis)["seria"], opanowane, suma_xp(con), liczba_lekcji(con))
             if o.zdobyta and o.nazwa not in q.l_odznaki_przed]
     bez_bledu = q.l_dobre == len(q.l_zadania)
     st.markdown(f'<div class="karta"><span class="kat">Lekcja ukończona</span><p class="pl">+{q.l_xp} XP</p>'
-                f'<p class="ex">{q.l_dobre} z {len(q.l_zadania)} dobrze'
+                f'<p class="ex">{q.l_dobre} z {len(q.l_zadania)} dobrze za pierwszym razem'
                 f'{". Bez błędu, podwójna premia!" if bez_bledu else ". Błędne słówka wrócą jutro w powtórkach."}</p></div>',
                 unsafe_allow_html=True)
     if nowe:
         st.markdown("Nowe odznaki: " + "".join(f'<span class="odznaka ma">{html.escape(o.nazwa)}</span> ' for o in nowe),
                     unsafe_allow_html=True)
-    przeglad_lekcji(q.get("l_hist", []))
     lekcja_n, napis = nastepna_na_sciezce()
 
+    # callbacki działają we fragmencie, więc prosimy o odświeżenie całej strony (l_wyjscie)
     def na_sciezke() -> None:
-        for k in ("l_zadania", "l_ostatnia", "l_hist"):
-            q.pop(k, None)
+        zamknij_lekcje()
         otworz_podrecznik(lekcja_n)
+        q.l_wyjscie = True
 
-    st.markdown("Na ścieżce otworzyła się kolejna lekcja. Możesz iść dalej albo powtórzyć tę.")
+    def jeszcze_jedna() -> None:
+        zacznij_lekcje()
+        q.l_wyjscie = True
+
+    def wroc() -> None:
+        zamknij_lekcje()
+        q.l_wyjscie = True
+
     st.button(napis, key="l_na_sciezke", type="primary", width="stretch", on_click=na_sciezke)
     a, b = st.columns(2)
-    if a.button("Jeszcze jedna lekcja dnia", key="l_nastepna", width="stretch"):
-        for k in ("l_zadania", "l_ostatnia", "l_hist"):
-            q.pop(k, None)
-        q.l_auto_start = True
-        st.rerun()
-    if b.button("Wróć do ekranu Dziś", key="l_koniec", width="stretch"):
-        for k in ("l_zadania", "l_ostatnia", "l_hist"):
-            q.pop(k, None)
-        st.rerun()
+    a.button("Jeszcze jedna lekcja dnia", key="l_nastepna", width="stretch", on_click=jeszcze_jedna)
+    b.button("Wróć do ekranu Dziś", key="l_koniec", width="stretch", on_click=wroc)
+    przeglad_lekcji(q.l_hist)
 
 
 def zrobione_lekcje() -> None:
@@ -1629,7 +1799,7 @@ def zrobione_lekcje() -> None:
             def powtorz() -> None:
                 q = st.session_state
                 q.l_zadania = [Zadanie(**h["z"]) for h in wybrana]
-                q.l_nr, q.l_dobre, q.l_ostatnia, q.l_odkryte, q.l_xp, q.l_hist = 0, 0, None, False, None, []
+                czysta_lekcja()
                 q.l_odznaki_przed = {o.nazwa for o in odznaki(0, 0, 0, 0)}  # bez nowych odznak za powtórkę
             st.button("Powtórz tę lekcję (te same zadania)", key="zrobione_powtorz", type="primary", width="stretch",
                       on_click=powtorz)
@@ -2052,29 +2222,48 @@ def podrecznik() -> None:
             st.rerun()
         return
 
-    with st.expander("Teoria tej lekcji"):
-        teoria_lekcji(w, lekcje, ids.index(lekcja) + 1, krotko=True)
-    if stan["ostatnia"]:
-        dobra, tekst, *reszta = stan["ostatnia"]
-        tl = reszta[0] if reszta else ""
-        st.markdown(f'<p class="{"wynik-ok" if dobra else "wynik-zle"}">{"Dobrze" if dobra else "Źle. Poprawnie"}: '
-                    f'{html.escape(tekst)}</p>' + (f'<p class="tlumaczenie">{html.escape(tl)}</p>' if tl else ""),
-                    unsafe_allow_html=True)
+    zadania_lekcji(w, stan, lekcje, ids.index(lekcja) + 1)
+
+
+@st.fragment
+def zadania_lekcji(w: dict, stan: dict, lekcje, nr_lekcji: int) -> None:
+    """Ćwiczenia, test i wynik: po odpowiedzi odświeża się tylko ta część strony."""
+    q = st.session_state
+    if q.pop("pd_wyjscie", False):
+        st.rerun(scope="app")
+
+    def przerwij() -> None:
+        q.pop("pd_stan", None)
+        q.pd_wyjscie = True
+
+    def dalej() -> None:
+        stan.update(czeka=False, ostatnia=None)
 
     zadania = stan["cw"] if stan["etap"] == "cwiczenia" else stan["test"]
-    if stan["nr"] < len(zadania):
+    if stan["nr"] < len(zadania) or stan.get("czeka"):
         nazwa = "Ćwiczenie" if stan["etap"] == "cwiczenia" else "Test"
-        st.progress(stan["nr"] / len(zadania), text=f"{nazwa}: {stan['nr'] + 1} z {len(zadania)}")
+        with st.container(key="pd_gora", horizontal=True, vertical_alignment="center"):
+            st.progress(stan["nr"] / len(zadania), width="stretch",
+                        text=f"{nazwa}: {min(stan['nr'] + (not stan.get('czeka')), len(zadania))} z {len(zadania)}")
+            st.button("Zakończ", key="pd_wyjdz", on_click=przerwij, width="content")
+    if stan["ostatnia"]:
+        pokaz_odpowiedz(stan["ostatnia"])
+    if stan.get("czeka"):
+        st.button("Dalej", key="pd_po_bledzie", type="primary", width="stretch", shortcut="Enter", on_click=dalej)
+        return
+    if stan["nr"] < len(zadania):
         zadanie_podrecznika(zadania[stan["nr"]], stan)
+        if stan["etap"] == "cwiczenia":
+            with st.expander("Teoria tej lekcji"):
+                teoria_lekcji(w, lekcje, nr_lekcji, krotko=True)
         return
 
     if stan["etap"] == "cwiczenia":
         st.markdown(f'<div class="karta"><span class="kat">Ćwiczenia skończone</span><p class="pl">{stan["dobre"]} / {len(zadania)}</p>'
                     f'<p class="ex">Teraz test: {len(stan["test"])} nowych pytań.</p></div>',
                     unsafe_allow_html=True)
-        if st.button("Przejdź do testu", key="pd_test", width="stretch"):
-            stan.update(etap="test", nr=0, dobre=0, ostatnia=None)
-            st.rerun()
+        st.button("Przejdź do testu", key="pd_test", type="primary", width="stretch",
+                  on_click=lambda: stan.update(etap="test", nr=0, dobre=0, ostatnia=None))
         return
     koniec_testu(w, stan, lekcje)
 
@@ -2138,18 +2327,28 @@ def zadanie_podrecznika(z, stan: dict) -> None:
     else:
         tresc, opis = f'<p class="pl">{html.escape(z.tresc)}</p>', "Po angielsku"
     st.markdown(f'<div class="karta"><span class="kat">{html.escape(opis)}</span>{tresc}</div>', unsafe_allow_html=True)
-    with st.form(f"pd_{stan['lekcja']}_{stan['etap']}_{stan['nr']}", clear_on_submit=True, border=False):
-        odp = st.text_input("Twoja odpowiedź", autocomplete="off")
-        if st.form_submit_button("Sprawdź", width="stretch"):
-            dobra = pd_.sprawdz(z, odp)
-            zapisz_odpowiedz(con, f"podrecznik:{stan['lekcja']}", "podrecznik", dobra)
-            stan["dobre"] += dobra
-            stan["ostatnia"] = (dobra, pd_.rozwiazanie(z), z.tlumaczenie)
-            stan.setdefault("hist", []).append({"rodzaj": "Ćwiczenie" if stan["etap"] == "cwiczenia" else "Test",
-                                                "zadanie": z.tresc, "wpisane": odp, "dobra": dobra,
-                                                "poprawnie": pd_.rozwiazanie(z), "tlumaczenie": z.tlumaczenie})
-            stan["nr"] += 1
-            st.rerun()
+    klucz = f"pd_odp_{stan['lekcja']}_{stan['etap']}_{stan['nr']}"
+
+    def wpisano(nie_wiem: bool = False) -> None:
+        odp = "" if nie_wiem else st.session_state.get(klucz, "").strip()
+        if not odp and not nie_wiem:
+            return
+        dobra = pd_.sprawdz(z, odp)
+        zapisz_odpowiedz(con, f"podrecznik:{stan['lekcja']}", "podrecznik", dobra)
+        stan["dobre"] += dobra
+        stan["ostatnia"] = {"dobra": dobra, "tekst": pd_.rozwiazanie(z), "wpisane": odp, "tl": z.tlumaczenie,
+                            "dlaczego": "" if dobra else dlaczego(z)}
+        stan["czeka"] = not dobra
+        stan.setdefault("hist", []).append({"rodzaj": "Ćwiczenie" if stan["etap"] == "cwiczenia" else "Test",
+                                            "zadanie": z.tresc, "wpisane": odp, "dobra": dobra,
+                                            "poprawnie": pd_.rozwiazanie(z), "tlumaczenie": z.tlumaczenie})
+        stan["nr"] += 1
+
+    with st.container(key="zadanie"):
+        with st.form(f"f_{klucz}", border=False):
+            st.text_input("Twoja odpowiedź", autocomplete="off", key=klucz)
+            st.form_submit_button("Sprawdź", width="stretch", on_click=wpisano)
+            st.form_submit_button("Nie wiem", width="stretch", type="tertiary", on_click=wpisano, args=(True,))
 
 
 def koniec_testu(w: dict, stan: dict, lekcje) -> None:
@@ -2178,15 +2377,21 @@ def koniec_testu(w: dict, stan: dict, lekcje) -> None:
     def przejdz(lekcja: str) -> None:  # callback: zmiana wyboru lekcji zanim selectbox się narysuje
         q.pd_wybor = lekcja
         q.pop("pd_stan", None)
+        q.pd_wyjscie = True
+
+    def do_teorii() -> None:
+        q.pop("pd_stan", None)
+        q.pd_wyjscie = True
+
+    def jeszcze_raz() -> None:
+        stan.update(etap="test", nr=0, dobre=0, ostatnia=None, zapisany=False, hist=[],
+                    test=pd_.uloz(pd_.pula(w, pd_.materialy(), lekcje), 0, len(stan["test"]), random.Random())[1])
 
     if dalej in otwarte:
         st.button("Następna lekcja", key="pd_dalej", width="stretch", type="primary", on_click=przejdz, args=(dalej,))
     a, b = st.columns(2)
-    if a.button("Powtórz test", key="pd_znowu", width="stretch"):
-        stan.update(etap="test", nr=0, dobre=0, ostatnia=None, zapisany=False,
-                    test=pd_.uloz(pd_.pula(w, pd_.materialy(), lekcje), 0, len(stan["test"]), random.Random())[1])
-        st.rerun()
-    b.button("Wróć do teorii", key="pd_teoria", width="stretch", on_click=lambda: q.pop("pd_stan", None))
+    a.button("Powtórz test", key="pd_znowu", width="stretch", on_click=jeszcze_raz)
+    b.button("Wróć do teorii", key="pd_teoria", width="stretch", on_click=do_teorii)
 
 
 def b2_zadania(z: dict, klucz: str) -> list:
@@ -2761,12 +2966,6 @@ def test_poziomujacy() -> None:
     st.button("Wróć", key="tp_koniec", width="stretch", on_click=wroc)
 
 
-def wybierz_grupe() -> None:
-    q = st.session_state
-    if q.menu_grupa is not None:  # kliknięcie wybranej już grupy odznacza ją; wtedy nic się nie zmienia
-        q.wybrana = q.ostatnie_w_grupie.get(q.menu_grupa, GRUPY[q.menu_grupa][0])
-
-
 def wybierz_sekcje(klucz: str) -> None:
     if st.session_state[klucz] is not None:
         st.session_state.wybrana = st.session_state[klucz]
@@ -2780,22 +2979,29 @@ def idz_do(nazwa: str) -> None:
 q_ = st.session_state
 if "wybrana" not in q_:
     q_.wybrana = z_adresu(st.query_params.get("sekcja"))
-    q_.ostatnie_w_grupie = {}
-# Renderuje się tylko wybrana sekcja. Na górze pasek: powrót do menu głównego, dział i jego sekcje.
+# Renderuje się tylko wybrana sekcja. Menu stałe (z boku albo na dole), nad treścią zakładki sekcji z tego działu.
 sekcja = q_.wybrana
 grupa = grupa_sekcji(sekcja)
+q_.setdefault("ostatnie_w_grupie", {})[grupa] = sekcja
 st.query_params["sekcja"] = do_adresu(sekcja)
-if grupa is not None:
-    a, b = st.columns([1.2, 3], vertical_alignment="center")
-    a.button("Menu główne", key="do_menu", icon=":material/apps:", width="stretch", on_click=idz_do, args=("Menu",))
-    b.markdown(f'<p class="okruszki"><span class="dzial-znacznik dz-{do_adresu(GRUPY[grupa][0])}">{html.escape(grupa)}</span>'
-               f' › <b>{html.escape(sekcja)}</b></p>', unsafe_allow_html=True)
-    if len(GRUPY[grupa]) > 1:
+stan_pd = q_.get("pd_stan") or {}
+skupienie = (sekcja == "Dziś" and "l_zadania" in q_) or (sekcja == "Podręcznik" and stan_pd.get("etap") in ("cwiczenia", "test"))
+if skupienie:  # w trakcie zadań tylko zadanie; nagłówek ukryty stylem, bo jego kontrolki muszą trzymać stan
+    st.markdown("<style>.st-key-naglowek { display: none; }</style>", unsafe_allow_html=True)
+else:
+    with st.container(key="nawigacja"):
+        for grupa_n, (napis_n, ikona_n) in NAWIGACJA.items():
+            cel_n = "Menu" if grupa_n is None else GRUPY[grupa_n][0] if grupa_n == "Start" else \
+                q_.ostatnie_w_grupie.get(grupa_n, GRUPY[grupa_n][0])
+            st.button(napis_n, icon=f":material/{ikona_n}:", key=f"naw_{ikona_n}", width="stretch", on_click=idz_do,
+                      args=(cel_n,), type="primary" if grupa_n == grupa else "secondary")
+    if grupa is not None:
         klucz_menu = f"menu_{do_adresu(GRUPY[grupa][0])}"
         q_[klucz_menu] = sekcja
         st.segmented_control("Sekcja", GRUPY[grupa], key=klucz_menu, on_change=wybierz_sekcje, args=(klucz_menu,),
                              label_visibility="collapsed")
-    st.markdown(f'<p class="opis-sekcji">{html.escape(OPISY[sekcja])}</p>', unsafe_allow_html=True)
+        if sekcja != "Dziś":
+            st.markdown(f'<p class="opis-sekcji">{html.escape(OPISY[sekcja])}</p>', unsafe_allow_html=True)
 
 if sekcja == "Menu":
     menu_glowne()

@@ -168,3 +168,17 @@ def test_polacz_przenosi_dobrze_zrobione_karty_do_nauczonych(tmp_path):
     con.close()
     karty = wczytaj_karty(polacz(sciezka))
     assert karty["far"].interwal >= 21 and karty["near"].interwal == 1
+
+
+def test_zrobione_dzis_wedlug_sekcji():
+    from interview_english.baza import zapisz_wynik, zapisz_xp
+    from interview_english.statystyki import zrobione_dzis
+
+    c = polacz(":memory:")
+    dzien, wczoraj = date(2026, 12, 22), datetime(2026, 12, 21, 12)
+    assert zrobione_dzis(c, dzien) == set()
+    zapisz_xp(c, "lekcja", 100, czas=datetime(2026, 12, 22, 9))
+    zapisz_xp(c, "podrecznik", 50, czas=wczoraj)
+    zapisz_odpowiedz(c, "rozmowa:Tell me", "rozmowa", True, czas=datetime(2026, 12, 22, 10))
+    zapisz_wynik(c, "czytanie", "t1", 3, 4, czas=datetime(2026, 12, 22, 11))
+    assert zrobione_dzis(c, dzien) == {"Dziś", "Rozmowa", "Czytanie"}
