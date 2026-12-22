@@ -2988,5 +2988,377 @@
     "poprawna": 1
    }
   ]
+ },
+ {
+  "id": "a2-silownia",
+  "tytul": "The first day at the gym",
+  "poziom": "A2",
+  "temat": "codzienne",
+  "tekst": "Kate wants to be healthier, so last Monday she went to the gym for the first time. She was a little nervous because everybody looked very strong. A friendly trainer called Ben showed her how to use the machines.\n\nShe ran for ten minutes and then lifted some light weights. After half an hour she was very tired, but she felt great. Ben told her to drink a lot of water and to rest for one day.\n\nOn Tuesday her legs hurt and she walked down the stairs very slowly. She laughed about it with her sister on the phone. Now she goes to the gym every Monday and Thursday, and next month she is going to try swimming.",
+  "tekst_pl": "Kate chce być zdrowsza, więc w zeszły poniedziałek pierwszy raz poszła na siłownię. Trochę się denerwowała, bo wszyscy wyglądali na bardzo silnych. Życzliwy trener o imieniu Ben pokazał jej, jak używać maszyn.\n\nBiegała przez dziesięć minut, a potem podnosiła lekkie ciężary. Po pół godzinie była bardzo zmęczona, ale czuła się świetnie. Ben powiedział jej, żeby piła dużo wody i odpoczęła jeden dzień.\n\nWe wtorek bolały ją nogi i bardzo powoli schodziła po schodach. Śmiała się z tego z siostrą przez telefon. Teraz chodzi na siłownię w każdy poniedziałek i czwartek, a w przyszłym miesiącu spróbuje pływania.",
+  "slowniczek": [
+   [
+    "nervous",
+    "zdenerwowany"
+   ],
+   [
+    "trainer",
+    "trener"
+   ],
+   [
+    "weights",
+    "ciężary"
+   ],
+   [
+    "to rest",
+    "odpoczywać"
+   ],
+   [
+    "stairs",
+    "schody"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "Why was Kate nervous?",
+    "odpowiedzi": [
+     "She was late",
+     "Everybody looked strong",
+     "She didn't know the way",
+     "The trainer was angry"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What did Ben tell her to do after the training?",
+    "odpowiedzi": [
+     "Run every day",
+     "Eat more",
+     "Rest for one day",
+     "Buy new shoes"
+    ],
+    "poprawna": 2
+   },
+   {
+    "pytanie": "What is Kate going to try next month?",
+    "odpowiedzi": [
+     "Swimming",
+     "Cycling",
+     "Running",
+     "Yoga"
+    ],
+    "poprawna": 0
+   }
+  ]
+ },
+ {
+  "id": "a2-pociag",
+  "tytul": "The wrong train",
+  "poziom": "A2",
+  "temat": "codzienne",
+  "tekst": "Yesterday Mark had a meeting in Gdynia at eleven o'clock. He got up early, made some sandwiches and went to the station. There were two trains at the platform and he didn't check the number.\n\nAfter twenty minutes a woman looked at his ticket and said, \"I'm sorry, but this train is going to Poznań.\" Mark couldn't believe it! He got off at the next station and called his boss.\n\nHis boss wasn't angry. She laughed and moved the meeting to the afternoon. Mark waited an hour for the right train, ate his sandwiches and read a book. Now he always checks the number of the train twice.",
+  "tekst_pl": "Wczoraj Mark miał spotkanie w Gdyni o jedenastej. Wstał wcześnie, zrobił kanapki i poszedł na dworzec. Przy peronie stały dwa pociągi, a on nie sprawdził numeru.\n\nPo dwudziestu minutach pewna kobieta spojrzała na jego bilet i powiedziała: „Przykro mi, ale ten pociąg jedzie do Poznania”. Mark nie mógł w to uwierzyć! Wysiadł na następnej stacji i zadzwonił do szefowej.\n\nSzefowa nie była zła. Roześmiała się i przełożyła spotkanie na popołudnie. Mark czekał godzinę na właściwy pociąg, zjadł kanapki i czytał książkę. Teraz zawsze dwa razy sprawdza numer pociągu.",
+  "slowniczek": [
+   [
+    "platform",
+    "peron"
+   ],
+   [
+    "ticket",
+    "bilet"
+   ],
+   [
+    "got off",
+    "wysiadł"
+   ],
+   [
+    "to believe",
+    "wierzyć"
+   ],
+   [
+    "twice",
+    "dwa razy"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "What was Mark's mistake?",
+    "odpowiedzi": [
+     "He got up late",
+     "He lost his ticket",
+     "He didn't check the train number",
+     "He forgot his sandwiches"
+    ],
+    "poprawna": 2
+   },
+   {
+    "pytanie": "What did his boss do?",
+    "odpowiedzi": [
+     "She cancelled the meeting",
+     "She moved the meeting",
+     "She got angry",
+     "She drove to the station"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "How long did Mark wait for the right train?",
+    "odpowiedzi": [
+     "Twenty minutes",
+     "Half an hour",
+     "An hour",
+     "Two hours"
+    ],
+    "poprawna": 2
+   }
+  ]
+ },
+ {
+  "id": "b1-bledny-raport",
+  "tytul": "The report that was too good",
+  "poziom": "B1",
+  "temat": "dane",
+  "tekst": "Ola had been working as a junior analyst for three months when she prepared her first big sales report. The result was fantastic: revenue had grown by forty percent in one week. Her manager was delighted and wanted to share the news with the whole company.\n\nHowever, Ola had a strange feeling. The number of customers hadn't changed, so where did the extra money come from? She decided to check the data again before the meeting. It turned out that some orders had two payments, and her query counted them twice.\n\nShe told her manager straight away. He wasn't disappointed; in fact, he thanked her for being careful. Since then, Ola has always compared her results with a second source. She says that the most suspicious number is the one that everybody wants to see.",
+  "tekst_pl": "Ola pracowała jako młodsza analityczka od trzech miesięcy, gdy przygotowała swój pierwszy duży raport sprzedaży. Wynik był fantastyczny: przychód wzrósł o czterdzieści procent w tydzień. Przełożony był zachwycony i chciał podzielić się tą wiadomością z całą firmą.\n\nOla miała jednak dziwne przeczucie. Liczba klientów się nie zmieniła, więc skąd wzięły się dodatkowe pieniądze? Postanowiła jeszcze raz sprawdzić dane przed spotkaniem. Okazało się, że niektóre zamówienia miały dwie płatności, a jej zapytanie liczyło je podwójnie.\n\nOd razu powiedziała o tym przełożonemu. Nie był rozczarowany, wręcz podziękował jej za ostrożność. Od tamtej pory Ola zawsze porównuje wyniki z drugim źródłem. Mówi, że najbardziej podejrzana jest ta liczba, którą wszyscy chcą zobaczyć.",
+  "slowniczek": [
+   [
+    "delighted",
+    "zachwycony"
+   ],
+   [
+    "it turned out",
+    "okazało się"
+   ],
+   [
+    "straight away",
+    "od razu"
+   ],
+   [
+    "careful",
+    "ostrożny"
+   ],
+   [
+    "suspicious",
+    "podejrzany"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "Why did Ola check the data again?",
+    "odpowiedzi": [
+     "Her manager asked her to",
+     "The number of customers hadn't changed",
+     "The query was slow",
+     "The report was late"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What was wrong with the query?",
+    "odpowiedzi": [
+     "It counted some orders twice",
+     "It missed some customers",
+     "It used old data",
+     "It didn't include payments"
+    ],
+    "poprawna": 0
+   },
+   {
+    "pytanie": "How did the manager react?",
+    "odpowiedzi": [
+     "He was angry",
+     "He was disappointed",
+     "He thanked her",
+     "He cancelled the report"
+    ],
+    "poprawna": 2
+   }
+  ]
+ },
+ {
+  "id": "b1-jezyk",
+  "tytul": "How Pedro learnt to speak",
+  "poziom": "B1",
+  "temat": "codzienne",
+  "tekst": "Pedro had studied English at school for eight years, but he was still afraid of speaking. He understood films and could write simple emails. When somebody asked him a question, though, his mind went blank.\n\nOne day a friend gave him some unusual advice: talk to yourself. Pedro started describing what he was doing while he cooked dinner. At first he felt silly and often stopped to look for a word. Instead of using a dictionary, he tried to explain the word in a different way.\n\nAfter two months he noticed that he paused less often. He still made mistakes, but they no longer stopped him. When he had a job interview in English, he realised that he had already answered most of the questions in his own kitchen.",
+  "tekst_pl": "Pedro uczył się angielskiego w szkole przez osiem lat, ale wciąż bał się mówić. Rozumiał filmy i umiał pisać proste maile. Kiedy jednak ktoś zadał mu pytanie, miał pustkę w głowie.\n\nPewnego dnia przyjaciel dał mu nietypową radę: mów do siebie. Pedro zaczął opisywać, co robi, podczas gotowania obiadu. Na początku czuł się głupio i często przerywał, szukając słowa. Zamiast używać słownika, próbował wyjaśnić to słowo inaczej.\n\nPo dwóch miesiącach zauważył, że rzadziej robi przerwy. Wciąż popełniał błędy, ale już go nie zatrzymywały. Kiedy miał rozmowę o pracę po angielsku, zdał sobie sprawę, że na większość pytań odpowiedział już we własnej kuchni.",
+  "slowniczek": [
+   [
+    "his mind went blank",
+    "miał pustkę w głowie"
+   ],
+   [
+    "advice",
+    "rada"
+   ],
+   [
+    "silly",
+    "głupio, niemądry"
+   ],
+   [
+    "to pause",
+    "robić przerwę"
+   ],
+   [
+    "to realise",
+    "zdać sobie sprawę"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "What was Pedro's main problem?",
+    "odpowiedzi": [
+     "Writing emails",
+     "Understanding films",
+     "Speaking",
+     "Reading"
+    ],
+    "poprawna": 2
+   },
+   {
+    "pytanie": "What did he do when he didn't know a word?",
+    "odpowiedzi": [
+     "He used a dictionary",
+     "He explained it differently",
+     "He asked a friend",
+     "He said it in his own language"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What changed after two months?",
+    "odpowiedzi": [
+     "He stopped making mistakes",
+     "He got a job as a cook",
+     "He paused less often",
+     "He moved abroad"
+    ],
+    "poprawna": 2
+   }
+  ]
+ },
+ {
+  "id": "b2-srednia",
+  "tytul": "When the average lies",
+  "poziom": "B2",
+  "temat": "dane",
+  "tekst": "A courier company once announced that its average delivery time had fallen to twenty-six hours. Customers, however, were complaining more than ever. Both sides were telling the truth, and the explanation lay in the way the figure had been calculated.\n\nMost parcels were indeed arriving faster than before, thanks to a new sorting centre. At the same time, a small group of deliveries in rural areas had become much slower, with some taking over five days. Because these parcels accounted for only four percent of the total, they barely affected the average. For the people waiting for them, though, the average was meaningless.\n\nThe company eventually started reporting the share of parcels delivered on time in each region. The new measure looked less impressive in presentations, but it showed exactly where the problem was. Had they relied on the average alone, they would probably have gone on losing customers without knowing why.",
+  "tekst_pl": "Pewna firma kurierska ogłosiła, że jej średni czas dostawy spadł do dwudziestu sześciu godzin. Klienci skarżyli się jednak bardziej niż kiedykolwiek. Obie strony mówiły prawdę, a wyjaśnienie tkwiło w sposobie obliczenia tej liczby.\n\nWiększość paczek rzeczywiście docierała szybciej niż wcześniej dzięki nowej sortowni. Jednocześnie niewielka grupa dostaw na terenach wiejskich stała się dużo wolniejsza, a niektóre trwały ponad pięć dni. Ponieważ te paczki stanowiły tylko cztery procent całości, prawie nie wpływały na średnią. Dla czekających na nie ludzi średnia nie miała jednak żadnego znaczenia.\n\nFirma w końcu zaczęła raportować odsetek paczek dostarczonych na czas w każdym regionie. Nowa miara wyglądała na prezentacjach mniej imponująco, ale pokazywała dokładnie, gdzie leży problem. Gdyby polegali tylko na średniej, prawdopodobnie dalej traciliby klientów, nie wiedząc dlaczego.",
+  "slowniczek": [
+   [
+    "rural areas",
+    "tereny wiejskie"
+   ],
+   [
+    "accounted for",
+    "stanowiły"
+   ],
+   [
+    "barely",
+    "ledwie, prawie nie"
+   ],
+   [
+    "eventually",
+    "w końcu"
+   ],
+   [
+    "to rely on",
+    "polegać na"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "Why were customers complaining although the average had improved?",
+    "odpowiedzi": [
+     "The company had lied",
+     "Some deliveries had become much slower",
+     "Prices had gone up",
+     "The sorting centre was closed"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "Why did the slow parcels hardly change the average?",
+    "odpowiedzi": [
+     "They were a small part of the total",
+     "They were not counted",
+     "They were delivered at night",
+     "They were very light"
+    ],
+    "poprawna": 0
+   },
+   {
+    "pytanie": "What was the advantage of the new measure?",
+    "odpowiedzi": [
+     "It looked better in presentations",
+     "It was easier to calculate",
+     "It showed where the problem was",
+     "It was the same in every region"
+    ],
+    "poprawna": 2
+   }
+  ]
+ },
+ {
+  "id": "b2-spotkania",
+  "tytul": "The meeting nobody needed",
+  "poziom": "B2",
+  "temat": "praca",
+  "tekst": "When a software company in Dublin analysed its calendar data, it discovered that an average employee spent eleven hours a week in meetings. What surprised the managers was not the number itself, but the fact that nobody could remember what half of those meetings had been for.\n\nRather than banning meetings altogether, the company introduced a simple rule: anyone inviting others had to write down the decision that needed to be made. If there was no decision, an email had to be sent instead. Some employees were sceptical at first and feared that they would be left out of important discussions.\n\nWithin three months the time spent in meetings had dropped by a third. Interestingly, people reported feeling better informed, not worse, since the written summaries were easier to find than something said in passing. The hardest part, according to the head of the team, was not writing the emails but getting used to an empty calendar without feeling guilty.",
+  "tekst_pl": "Gdy pewna firma informatyczna z Dublina przeanalizowała dane z kalendarzy, odkryła, że przeciętny pracownik spędza na spotkaniach jedenaście godzin tygodniowo. Menedżerów zaskoczyła nie sama liczba, lecz to, że nikt nie pamiętał, po co była połowa tych spotkań.\n\nZamiast całkiem zakazać spotkań, firma wprowadziła prostą zasadę: każdy, kto zapraszał innych, musiał zapisać, jaką decyzję trzeba podjąć. Jeśli nie było decyzji, należało zamiast tego wysłać maila. Niektórzy pracownicy byli początkowo sceptyczni i obawiali się, że ominą ich ważne dyskusje.\n\nW ciągu trzech miesięcy czas spędzany na spotkaniach spadł o jedną trzecią. Co ciekawe, ludzie mówili, że czują się lepiej poinformowani, a nie gorzej, bo pisemne podsumowania łatwiej było znaleźć niż coś powiedzianego mimochodem. Najtrudniejsze, według szefa zespołu, nie było pisanie maili, lecz przyzwyczajenie się do pustego kalendarza bez poczucia winy.",
+  "slowniczek": [
+   [
+    "rather than",
+    "zamiast"
+   ],
+   [
+    "sceptical",
+    "sceptyczny"
+   ],
+   [
+    "to be left out",
+    "zostać pominiętym"
+   ],
+   [
+    "in passing",
+    "mimochodem"
+   ],
+   [
+    "guilty",
+    "winny"
+   ]
+  ],
+  "pytania": [
+   {
+    "pytanie": "What surprised the managers most?",
+    "odpowiedzi": [
+     "The cost of meetings",
+     "That nobody remembered the purpose of many meetings",
+     "That employees liked meetings",
+     "The number of managers"
+    ],
+    "poprawna": 1
+   },
+   {
+    "pytanie": "What did the new rule require?",
+    "odpowiedzi": [
+     "A written decision to be made",
+     "A limit of ten people",
+     "Shorter meetings",
+     "A manager in every meeting"
+    ],
+    "poprawna": 0
+   },
+   {
+    "pytanie": "Why did people feel better informed?",
+    "odpowiedzi": [
+     "They had more meetings",
+     "They talked more in passing",
+     "Written summaries were easier to find",
+     "They read the calendar"
+    ],
+    "poprawna": 2
+   }
+  ]
  }
 ]

@@ -21,6 +21,10 @@ from interview_english.odswiez import przeladuj_zmienione
 # po wdrożeniu nowej wersji serwer w chmurze trzyma stare moduły w pamięci: przeładuj te, których plik się zmienił
 przeladuj_zmienione(dict(sys.modules), "interview_english.")
 
+from interview_english.czas import ustaw_polski_czas
+
+ustaw_polski_czas()  # przed pierwszym date.today()
+
 from interview_english.fiszki import Karta, do_powtorki, ocen
 from interview_english.materialy import POZIOMY, TEMATY, cwiczenia, do_poziomu, postep_rozdzialow, wczytaj
 from interview_english import notatnik as nt

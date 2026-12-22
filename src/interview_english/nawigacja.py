@@ -72,7 +72,7 @@ OPISY = {
     "Dialogi": "Scenki z życia i pracy: wybierz najlepszą odpowiedź i dowiedz się, dlaczego inne brzmią gorzej.",
     "Mówienie": "Swoboda mówienia: monologi na czas, pytania, historie z pracy (STAR), shadowing.",
     "Pisanie": "Maile, eseje, raporty i podsumowania analiz z listą kontrolną i bankiem zwrotów.",
-    "Czytanie": "45 tekstów A2–C1 z pytaniami; słówka z tekstu możesz dodać do nauki.",
+    "Czytanie": "51 tekstów A2–C1 z pytaniami; słówka z tekstu możesz dodać do nauki.",
     "Słuchanie i wymowa": "Dyktando, rozumienie całych tekstów ze słuchu i czytanie na głos z oceną wymowy.",
     "Test poziomujący": "40 pytań A2–C1: Twój poziom CEFR; od wyniku zależy poziom materiałów.",
     "B2 First": "Przygotowanie do certyfikatu: części Use of English i próbny test na czas.",

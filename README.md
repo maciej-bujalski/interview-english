@@ -44,7 +44,7 @@ Trzy poziomy (A2, B1, B2), a w nich:
 - **Test poziomujący** (raz w miesiącu): 40 pytań od A2 do C1 (po 10 na poziom, gramatyka i kolokacje), wynik w skali
   CEFR liczony schodkowo (poziom zaliczony od 60 %, tylko gdy niższe też; plus, gdy następny jest w połowie), rada,
   co ćwiczyć dalej, błędy z wyjaśnieniem po polsku i wykres poziomu w czasie w Postępach,
-- **Czytanie**: 45 tekstów z życia i z pracy (A2–B2, a na poziomie B2 także 5 dłuższych tekstów C1 dla chętnych)
+- **Czytanie**: 51 tekstów z życia i z pracy (A2–B2, a na poziomie B2 także 5 dłuższych tekstów C1 dla chętnych)
   z pytaniami do zrozumienia, słowniczkiem i odsłuchem,
 - **Pisownia**: 70 słów, w których najczęściej robi się błędy (necessary, receive, Wednesday...) ze słuchu i z powtórkami SM-2,
   33 ćwiczenia z reguł (stop → stopped, study → studied, make → making) i pisanie całych zdań; błędne litery podświetlone,
@@ -168,6 +168,7 @@ Darmowe aplikacje na Streamlit Cloud usypiają po kilku dniach bez użycia; wted
 - `src/interview_english/baza.py`: DuckDB z tabelami `karty` (stan SM-2 każdego słowa), `odpowiedzi`
   (każda odpowiedź z fiszek i quizu), `xp` (punkty za lekcje), `prace` (teksty z sekcji Pisanie), `wypowiedzi` (sekcja Mówienie), `poziom_testy` (testy poziomujące) i innymi. Lokalnie plik `dane/nauka.duckdb`, w chmurze ta sama baza w MotherDuck
   (wystarczy zmienna `MOTHERDUCK_TOKEN`), więc telefon, tablet i komputer mają wspólne postępy.
+- `src/interview_english/czas.py`: polski czas na serwerze (nowy dzień o północy, nie o 1:00)
 - `src/interview_english/literowki.py`: odróżnianie literówki od błędu
 - `src/interview_english/trening.py`: zestawy treningowe (dane: `trening.csv`, `bledy.csv`)
 - `src/interview_english/dialogi.py`: scenki z wyborem odpowiedzi (dane: `dialogi.json`)
