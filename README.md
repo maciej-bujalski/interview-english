@@ -67,6 +67,9 @@ Trzy poziomy (A2, B1, B2), a w nich:
   opcjonalnie korekta przez model Claude (błędy z wyjaśnieniem po polsku, wersja naturalniejsza, szacowany poziom),
 - **Rozmowa z AI-rekruterem**: swobodny czat (data analyst / engineer / scientist, InPost / Allegro), pytania dopasowane
   do odpowiedzi, na końcu ocena po polsku; zapisywanie własnych przygotowanych odpowiedzi do nauki na pamięć,
+- **Moje słówka**: notatnik na słowa z filmów i pracy (jedna linia: słowo - tłumaczenie); trafiają do tych samych fiszek
+  i lekcji co reszta, a obok jest lista słówek z dzisiaj do przepisania albo pobrania,
+- **Sprawdzian z nauczonych**: raz w tygodniu 5 słówek, których najdawniej nie widziałem; zapomniane wracają do powtórek,
 - **Plan pod umówioną rozmowę**: podaję termin i firmę, a ekran Dziś prowadzi codziennie przez jeden temat (o sobie, projekt STAR,
   pytania techniczne...), dzień przed jest próbna rozmowa, a w dniu rozmowy krótka rozgrzewka,
 - **Postępy**: podsumowanie ostatnich 7 dni na tle poprzednich 7 (skuteczność działów i najsłabszy do poćwiczenia), seria dni, cel dzienny, wykres aktywności z 30 dni, najtrudniejsze słowa, dzienny limit nowych kart,
@@ -154,6 +157,7 @@ Darmowe aplikacje na Streamlit Cloud usypiają po kilku dniach bez użycia; wted
 - `src/interview_english/baza.py`: DuckDB z tabelami `karty` (stan SM-2 każdego słowa), `odpowiedzi`
   (każda odpowiedź z fiszek i quizu), `xp` (punkty za lekcje), `prace` (teksty z sekcji Pisanie), `wypowiedzi` (sekcja Mówienie), `poziom_testy` (testy poziomujące) i innymi. Lokalnie plik `dane/nauka.duckdb`, w chmurze ta sama baza w MotherDuck
   (wystarczy zmienna `MOTHERDUCK_TOKEN`), więc telefon, tablet i komputer mają wspólne postępy.
+- `src/interview_english/notatnik.py`: moje słówka i dołączanie ich do materiałów z aplikacji
 - `src/interview_english/przygotowanie.py`: plan przygotowań do rozmowy, temat na każdy dzień
 - `src/interview_english/pamiec.py`: pamięć podręczna zapytań wspólna dla sesji, unieważniana zapisem do tabeli
 - `src/interview_english/eksport.py`: zapytania SQL w DuckDB → `powerbi/dane/*.csv` (odpowiedzi, podsumowanie dzienne

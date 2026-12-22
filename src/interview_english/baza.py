@@ -78,6 +78,13 @@ CREATE TABLE IF NOT EXISTS rozmowy (
     termin DATE,       -- umówiona rozmowa; NULL = odwołana albo już po niej
     firma VARCHAR
 );
+CREATE TABLE IF NOT EXISTS notatnik (
+    czas TIMESTAMP,
+    slowo VARCHAR,     -- moje słówko; liczy się ostatni wpis
+    tlumaczenie VARCHAR,
+    przyklad VARCHAR,
+    usuniete BOOLEAN
+);
 CREATE TABLE IF NOT EXISTS poziom_testy (
     czas TIMESTAMP,
     poziom VARCHAR,    -- wynik w skali CEFR, np. B1+

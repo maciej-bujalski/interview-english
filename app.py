@@ -24,6 +24,7 @@ przeladuj_zmienione(dict(sys.modules), "interview_english.")
 
 from interview_english.fiszki import Karta, do_powtorki, ocen
 from interview_english.materialy import POZIOMY, TEMATY, cwiczenia, do_poziomu, postep_rozdzialow, wczytaj
+from interview_english import notatnik as nt
 from interview_english.przygotowanie import krok_do_rozmowy
 from interview_english.baza import umowiona_rozmowa, zapisz_rozmowe
 from interview_english.baza import liczba_lekcji, suma_xp, xp_dnia, zapisz_xp
@@ -45,6 +46,7 @@ from interview_english.wymowa import SKRYPT_ODSLUCHU, przycisk_bez_ramki
 from interview_english.nawigacja import GRUPY, NAWIGACJA, OPISY, OPISY_GRUP, do_adresu, grupa_sekcji, plan_dnia, z_adresu
 from interview_english import rekruter
 from interview_english.rozmowa import ocen_odpowiedz, ulozona_rozmowa
+from interview_english.statystyki import do_sprawdzenia, ostatni_sprawdzian, slowka_dnia
 from interview_english.statystyki import oznacz as oznacz_stan, przebiegi, zapisz_przebieg, tydzien, zrobione_dzis
 from interview_english.statystyki import dzienne, moje_bledy, nowe_dzisiaj, nowe_dzisiaj_z, stan_kluczy, podsumowanie, slabe, wyniki_gramatyki
 from interview_english.czytanie import oceniaj, podswietl, teksty_dla_poziomu, wczytaj_teksty
@@ -402,10 +404,10 @@ def nowy_kursor(schemat: bool = False):
         return kursor(_glowne, _nazwa_bazy, schemat=schemat)
 
 
-if "schemat_27" not in st.session_state:
+if "schemat_28" not in st.session_state:
     nowy_kursor(schemat=True)
     _pamiec.uniewaznij({"karty"})  # start sesji mógł przeliczyć karty
-    st.session_state.schemat_27 = True
+    st.session_state.schemat_28 = True
 con = Polaczenie(nowy_kursor, _pamiec)
 
 # bez poziomu w adresie (pierwsze wejście) poziom materiałów bierzemy z ostatniego testu poziomującego
@@ -437,7 +439,11 @@ def posluchaj(tekst: str, tempo: float = 0.9, etykieta: str = "Posłuchaj") -> N
 dzis = date.today()
 # pełne pliki (wszystkie poziomy) do opisu błędów; do nauki filtrujemy według poziomu
 wszystkie_slowka, wszystkie_rodziny, wszystkie_phrasal = wczytaj("slowka"), wczytaj("rodziny"), wczytaj("phrasal")
-slowka = do_poziomu(wczytaj("slowka"), poziom)
+bank_slowek = do_poziomu(wszystkie_slowka, poziom)
+# słówka z mojego notatnika uczę się razem z resztą: fiszki, quiz, lekcja dnia, moje błędy
+_moje_slowka = nt.moje_slowka(con)
+slowka = nt.dolacz(bank_slowek, wszystkie_slowka, _moje_slowka, poziom)
+wszystkie_slowka = nt.dolacz(wszystkie_slowka, wszystkie_slowka, _moje_slowka, poziom)
 zdania = do_poziomu(wczytaj("zdania"), poziom)
 gramatyka = do_poziomu(wczytaj("gramatyka"), poziom)
 rodziny = do_poziomu(wczytaj("rodziny"), poziom)
@@ -571,7 +577,7 @@ def fiszka(karta: Karta, wiersz, nazwa: str, w: str, klucz_bazy: str, przod: str
     odpowiedz = ""
     if odkryta:
         odpowiedz = f'<p class="en">{tekst}</p>'
-        if opis:
+        if opis and wiersz[opis]:
             odpowiedz += f'<p class="ex">{wiersz[opis]}</p>'
             if isinstance(wiersz.get(f"{opis}_pl"), str):
                 odpowiedz += f'<p class="tlumaczenie">{html.escape(wiersz[f"{opis}_pl"])}</p>'
@@ -596,6 +602,64 @@ def fiszka(karta: Karta, wiersz, nazwa: str, w: str, klucz_bazy: str, przod: str
     posluchaj(tekst)
     for nr, (kolumna, (etykieta, ocena)) in enumerate(zip(st.columns(len(OCENY)), OCENY), 1):
         kolumna.button(etykieta, width="stretch", key=f"{w}_{ocena}", shortcut=str(nr), on_click=ocen_karte, args=(ocena,))
+
+
+def zapisz_do_notatnika() -> None:
+    """Dodaje linie z pola. Bez tłumaczenia przechodzi tylko słowo, które aplikacja już zna; reszta zostaje w polu."""
+    q = st.session_state
+    znane = {s.lower(): s for s in wczytaj("slowka")["slowo"]}
+    dodane, brak = [], []
+    for slowo, tlumaczenie, przyklad in nt.rozbij(q.nt_tekst):
+        slowo = znane.get(slowo.lower(), slowo)
+        if tlumaczenie or slowo.lower() in znane:
+            nt.dodaj(con, slowo, tlumaczenie, przyklad)
+            dodane.append(slowo)
+        else:
+            brak.append(slowo)
+    q.nt_wynik = (dodane, brak)
+    q.nt_tekst = "\n".join(f"{s} - " for s in brak)
+
+
+def moj_notatnik() -> None:
+    """Własne słówka oraz lista z dzisiaj do przepisania do zeszytu."""
+    q = st.session_state
+    widok = st.segmented_control("Widok", ["Moje słówka", "Słówka z dzisiaj"], default="Moje słówka", key="nt_widok",
+                                 label_visibility="collapsed")
+    if widok == "Słówka z dzisiaj":
+        lista = slowka_dnia(con, dzis, list(wszystkie_slowka["slowo"]))
+        if not lista:
+            st.markdown("Dziś jeszcze nie było słówek. Po lekcji albo fiszkach znajdziesz tu listę do przepisania.")
+            return
+        st.markdown(f"Dziś przerobione: **{len(lista)}**, z błędem: **{sum(not b for _, b in lista)}** (są na górze). "
+                    "Możesz je przepisać na tablecie.")
+        w = wszystkie_slowka.set_index("slowo")
+        wiersze = "".join(f'<tr><td><b>{html.escape(s)}</b><br><small>{html.escape(w.loc[s, "przyklad"])}</small></td>'
+                          f'<td>{html.escape(w.loc[s, "tlumaczenie"])}</td><td class="prawo">{"" if ok else "z błędem"}</td></tr>'
+                          for s, ok in lista)
+        st.markdown(f'<table class="lista">{wiersze}</table>', unsafe_allow_html=True)
+        st.download_button("Pobierz listę (plik tekstowy)", "\n".join(f'{s} - {w.loc[s, "tlumaczenie"]}' for s, _ in lista),
+                           file_name=f"slowka_{dzis}.txt", key="nt_plik", width="stretch")
+        return
+
+    st.text_area("Nowe słówka, każde w osobnej linii: słowo - tłumaczenie", key="nt_tekst", height=130,
+                 placeholder="bottleneck - wąskie gardło\nto churn - odchodzić ; Customers churn every month.")
+    st.caption("Po średniku możesz dopisać przykład. Jeśli aplikacja zna słowo, wystarczy samo słowo po angielsku.")
+    st.button("Dodaj do nauki", key="nt_dodaj", type="primary", width="stretch", on_click=zapisz_do_notatnika)
+    if wynik := q.pop("nt_wynik", None):
+        dodane, brak = wynik
+        if dodane:
+            st.markdown(f'<p class="wynik-ok">Dodane: {html.escape(", ".join(dodane))}. Będą pierwsze wśród nowych słówek w fiszkach i w lekcji dnia.</p>',
+                        unsafe_allow_html=True)
+        if brak:
+            st.markdown(f'<p class="wynik-zle">Dopisz tłumaczenie: {html.escape(", ".join(brak))}.</p>', unsafe_allow_html=True)
+    moje = slowka[slowka["rozdzial"] == nt.MOJE]
+    if not len(moje):
+        return
+    st.markdown(f"#### W notatniku: {len(moje)}")
+    for x in moje.itertuples():
+        with st.container(key=f"nt_w_{x.Index}", horizontal=True, vertical_alignment="center"):
+            st.markdown(f'<b>{html.escape(x.slowo)}</b>: {html.escape(x.tlumaczenie)}', unsafe_allow_html=True, width="stretch")
+            st.button("Usuń", key=f"nt_u_{x.slowo}", on_click=nt.usun, args=(con, x.slowo), width="content")
 
 
 def lekcja_gramatyki() -> None:
@@ -651,7 +715,16 @@ def lekcja_gramatyki() -> None:
 
 
 TRYBY = {"Po angielsku (PL → EN)": "pl_en", "Uzupełnij lukę": "luki", "Moje słabe słowa (PL → EN)": "slabe",
-         "Czasowniki nieregularne": "nieregularne"}
+         "Czy jeszcze pamiętam? (nauczone)": "sprawdzian", "Czasowniki nieregularne": "nieregularne"}
+
+
+def zacznij_sprawdzian() -> None:
+    """Kilka dawno nauczonych słówek; zapomniane wracają do powtórek."""
+    q = st.session_state
+    slowa = do_sprawdzenia(con, list(slowka["slowo"]), dzis)
+    q.tryb, q.nr, q.dobre, q.ostatnia = "sprawdzian", 0, 0, None
+    q.pytania = losuj_pytania(slowka[slowka["slowo"].isin(slowa)], "pl_en", len(slowa), random.Random())
+    idz_do("Quiz")
 
 
 def quiz() -> None:
@@ -662,6 +735,8 @@ def quiz() -> None:
         ile = st.select_slider("Liczba pytań", [5, 10, 20], value=10)
         if st.button("Zacznij quiz"):
             q.tryb = TRYBY[tryb]
+            if q.tryb == "sprawdzian":
+                wybrane = slowka[slowka["slowo"].isin(do_sprawdzenia(con, list(wybrane["slowo"]), dzis, ile))]
             if q.tryb == "nieregularne":
                 czasowniki = do_poziomu(wczytaj("nieregularne"), poziom)
                 q.pytania = pytania_nieregularne(czasowniki, ile, random.Random())
@@ -671,10 +746,11 @@ def quiz() -> None:
                 # słowa, w których było najwięcej błędów (z fiszek i quizu)
                 q.tryb = "pl_en"
                 wybrane = slowka[slowka["slowo"].isin(slabe(con, ile)["slowo"])]
-            q.pytania = losuj_pytania(wybrane, q.tryb, ile, random.Random())
+            q.pytania = losuj_pytania(wybrane, "pl_en" if q.tryb == "sprawdzian" else q.tryb, ile, random.Random())
             if not q.pytania:
                 del q.pytania
-                st.markdown("Nie ma jeszcze słów z błędami. Poćwicz fiszki albo quiz.")
+                st.markdown("Nie ma jeszcze słówek nauczonych co najmniej 5 dni temu. Wróć tu za kilka dni." if q.tryb == "sprawdzian"
+                            else "Nie ma jeszcze słów z błędami. Poćwicz fiszki albo quiz.")
                 return
             q.nr, q.dobre, q.ostatnia = 0, 0, None
             st.rerun()
@@ -690,6 +766,9 @@ def quiz() -> None:
     if q.nr >= len(q.pytania):
         st.markdown(f'<div class="karta"><span class="kat">Wynik</span>'
                     f'<p class="pl">{q.dobre} / {len(q.pytania)}</p></div>', unsafe_allow_html=True)
+        if q.tryb == "sprawdzian":
+            st.markdown("Wszystko zostało w głowie." if q.dobre == len(q.pytania)
+                        else "Zapomniane słówka wracają jutro do powtórek i są w Moich błędach.")
         if st.button("Nowy quiz"):
             del q.pytania
             st.rerun()
@@ -705,7 +784,10 @@ def quiz() -> None:
         if st.form_submit_button("Sprawdź", width="stretch"):
             dobra = sprawdz(odp, p.odpowiedz, literowki=q.tryb != "nieregularne")
             q.dobre += dobra
-            zapisz_odpowiedz(con, p.odpowiedz, q.tryb, dobra)
+            if q.tryb == "sprawdzian":  # zapomniane słówko wraca do powtórek, zapamiętane odchodzi na dłużej
+                ocen_karte_modulu(p.odpowiedz, "sprawdzian", dobra)
+            else:
+                zapisz_odpowiedz(con, p.odpowiedz, q.tryb, dobra)
             q.ostatnia = (dobra, f"{p.podpowiedz if q.tryb == 'luki' else p.tresc} → {p.odpowiedz}")
             q.nr += 1
             st.rerun()
@@ -1152,7 +1234,7 @@ def czytaj_na_glos() -> None:
     """Wymowa: czytasz zdanie na głos, rozpoznawanie mowy zapisuje, co usłyszało. Słowa, których nie zrozumiało, ćwicz."""
     q = st.session_state
     if "w_zdanie" not in q:
-        pula = [(w.en, w.pl) for w in zdania.itertuples()] + [(w.przyklad, w.tlumaczenie) for w in slowka.itertuples()]
+        pula = [(w.en, w.pl) for w in zdania.itertuples()] + [(w.przyklad, w.tlumaczenie) for w in slowka.itertuples() if w.przyklad]
         q.w_zdanie, q.w_wynik = random.choice(pula), None
         q.w_nr = q.get("w_nr", 0) + 1
     tekst, pl = q.w_zdanie
@@ -1185,7 +1267,7 @@ def czytaj_na_glos() -> None:
 def dyktando() -> None:
     """Słuchanie: zdanie czytane przez syntezator, zapisujesz co słyszysz, porównanie słowo po słowie."""
     q = st.session_state
-    pula = [(w.en, w.pl) for w in zdania.itertuples()] + [(w.przyklad, f"Słówko: {w.slowo} = {w.tlumaczenie}") for w in slowka.itertuples()]
+    pula = [(w.en, w.pl) for w in zdania.itertuples()] + [(w.przyklad, f"Słówko: {w.slowo} = {w.tlumaczenie}") for w in slowka.itertuples() if w.przyklad]
     if "d_zdanie" not in q or q.get("d_poziom") != poziom:
         q.d_zdanie, q.d_wynik, q.d_poziom = random.choice(pula), None, poziom
         q.d_nr = q.get("d_nr", 0) + 1
@@ -1265,7 +1347,7 @@ def egzamin() -> None:
         st.markdown(f"20 zadań ze wszystkiego na poziomie **{poziom}**: słówka, gramatyka i słowa w zdaniu. "
                     f"Zaliczenie od {ZALICZENIE:.0%}. Rób go po przejściu kilku rozdziałów, np. raz w miesiącu.")
         if st.button(f"Zacznij egzamin {poziom}", key="e_start", width="stretch"):
-            q.e_zadania = uloz_egzamin(slowka, gramatyka, random.Random())
+            q.e_zadania = uloz_egzamin(bank_slowek, gramatyka, random.Random())
             q.e_nr, q.e_dobre, q.e_bledy, q.e_poziom = 0, 0, [], poziom
             st.rerun()
     elif q.e_nr >= len(q.e_zadania):
@@ -1335,7 +1417,7 @@ def postepy(p: dict) -> None:
                 f'<div><b>{p["dzis"]} / {cel}</b>odpowiedzi dziś</div>'
                 f'<div><b>{skut}</b>dobrych (7 dni)</div></div>', unsafe_allow_html=True)
     st.progress(min(1.0, p["dzis"] / cel), text="Cel na dziś osiągnięty!" if p["dzis"] >= cel else "Cel dzienny")
-    st.markdown(f"Opanowane słówka: **{opanowane}** z {len(wczytaj('slowka'))}")
+    st.markdown(f"Opanowane słówka: **{opanowane}** z {len(wszystkie_slowka)}")
 
     podsumowanie_tygodnia()
 
@@ -1359,7 +1441,7 @@ def postepy(p: dict) -> None:
     s = slabe(con, 15)
     if len(s):
         st.markdown("**Słowa, które sprawiają najwięcej problemów**")
-        s = s.merge(wczytaj("slowka")[["slowo", "tlumaczenie"]], on="slowo", how="left")
+        s = s.merge(wszystkie_slowka[["slowo", "tlumaczenie"]], on="slowo", how="left")
         wiersze = "".join(f"<tr><td>{w.slowo}</td><td>{w.tlumaczenie}</td><td class='prawo'>{w.bledy} / {w.proby}</td></tr>"
                           for w in s.itertuples())
         st.markdown(f'<table class="lista"><tr><th>słowo</th><th>znaczenie</th><th class="prawo">błędy</th></tr>'
@@ -1429,6 +1511,12 @@ def ekran_dzis() -> None:
         with st.container(key=f"krok_{'zrobiony' if k['zrobiony'] else 'czeka'}_{n}"):
             st.button(k["tytul"], key=f"plan_{n}", width="stretch", on_click=k["akcja"], args=k["args"],
                       icon=":material/check_circle:" if k["zrobiony"] else ":material/radio_button_unchecked:")
+
+    # raz w tygodniu, dla chętnych: poza planem, bo na co dzień powtarzam tylko to, co było źle
+    ostatni = ostatni_sprawdzian(con)
+    if (ostatni is None or (dzis - ostatni).days >= 7) and len(do_sprawdzenia(con, list(slowka["slowo"]), dzis)) == 5:
+        st.button("Sprawdź 5 dawno nauczonych słówek (minuta, raz w tygodniu)", key="spr_start", width="stretch",
+                  on_click=zacznij_sprawdzian)
 
     def zapamietaj_dlugosc() -> None:
         q.l_dlugosc_wybrana = q.l_dlugosc or DOMYSLNA_DLUGOSC
@@ -3065,6 +3153,8 @@ elif sekcja == "Pisownia":
     pisownia()
 elif sekcja == "Słówka":
     talia("slowka", slowka, "slowo", "tlumaczenie", "slowo", "przyklad")
+elif sekcja == "Moje słówka":
+    moj_notatnik()
 elif sekcja == "Zdania":
     talia("zdania", zdania, "en", "pl", "en", None)
 elif sekcja == "Gramatyka":

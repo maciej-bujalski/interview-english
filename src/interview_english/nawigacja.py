@@ -10,6 +10,7 @@ SEKCJE = {
     "Podręcznik": "podrecznik",
     "Kurs": "kurs",
     "Słówka": "slowka",
+    "Moje słówka": "notatnik",
     "Zdania": "zdania",
     "Gramatyka": "gramatyka",
     "Słowotwórstwo": "slowotworstwo",
@@ -33,7 +34,7 @@ DOMYSLNA = "Dziś"
 GRUPY = {
     "Start": ["Dziś", "Moje błędy", "Postępy"],
     "Nauka": ["Podręcznik", "Kurs", "Gramatyka", "Słowotwórstwo", "Phrasal verbs"],
-    "Słowa": ["Słówka", "Zdania", "Pisownia", "Quiz"],
+    "Słowa": ["Słówka", "Moje słówka", "Zdania", "Pisownia", "Quiz"],
     "Mówię i piszę": ["Rozmowa", "Mówienie", "Pisanie", "Czytanie", "Słuchanie i wymowa"],
     "Testy": ["Test poziomujący", "B2 First", "Egzamin"],
 }
@@ -60,6 +61,7 @@ OPISY = {
     "Słowotwórstwo": "Rodziny słów (decide → decision → decisive) i zadania jak w B2 First.",
     "Phrasal verbs": "Czasowniki z partykułą (get up, call off) w zdaniach, z tłumaczeniem.",
     "Słówka": "Fiszki z powtórkami: polskie słowo → angielskie; wracają wtedy, gdy zaczynasz zapominać.",
+    "Moje słówka": "Notatnik: dopisz własne słówka, a trafią do fiszek i lekcji; obok lista słówek z dzisiaj.",
     "Zdania": "Gotowe zwroty do pracy i rozmowy kwalifikacyjnej na fiszkach.",
     "Pisownia": "Pisanie słów i zdań bez błędów: litera po literze, z zasadami.",
     "Quiz": "Szybkie sprawdzenie: słówka w obie strony, luki, czasowniki nieregularne.",

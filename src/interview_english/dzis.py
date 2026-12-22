@@ -10,6 +10,7 @@ from datetime import date
 
 import pandas as pd
 
+from interview_english.notatnik import MOJE
 from interview_english.fiszki import Karta, do_powtorki
 
 XP_ZA_DOBRA = 10
@@ -118,6 +119,8 @@ def uloz_lekcje(slowka: pd.DataFrame, gramatyka: pd.DataFrame, zdania: pd.DataFr
     los.shuffle(nowe)
     if poziom is not None and "poziom" in pula.columns:
         nowe.sort(key=lambda k: pula.loc[k.slowo, "poziom"] != poziom)  # sortowanie stabilne: reszta losowo
+    if "rozdzial" in pula.columns:  # słówka z mojego notatnika przed resztą nowych
+        nowe.sort(key=lambda k: pula.loc[k.slowo, "rozdzial"] != MOJE)
     kolejka = zalegle + nowe
     for k in kolejka[:ile["slowko"]]:
         w = pula.loc[k.slowo]

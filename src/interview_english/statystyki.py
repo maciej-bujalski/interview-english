@@ -153,7 +153,7 @@ def zrobione_dzis(con: duckdb.DuckDBPyConnection, dzis: date) -> set[str]:
     return {_SLADY[w[0]] for w in wiersze if w[0] in _SLADY}
 
 
-_DZIALY = {"fiszki": "Słówka", "slowka": "Słówka", "kurs_slowka": "Słówka", "en_pl": "Słówka", "pl_en": "Słówka", "luki": "Słówka",
+_DZIALY = {"fiszki": "Słówka", "slowka": "Słówka", "kurs_slowka": "Słówka", "en_pl": "Słówka", "pl_en": "Słówka", "sprawdzian": "Słówka", "luki": "Słówka",
            "test_rozdzialu": "Słówka", "gramatyka": "Gramatyka", "zdania": "Zdania", "lekcja_zdania": "Zdania",
            "slowotworstwo": "Słowotwórstwo", "phrasal": "Phrasal verbs", "phrasal_zamiana": "Phrasal verbs",
            "pisownia": "Pisownia", "pisownia_reg": "Pisownia", "pisanie": "Pisownia", "podrecznik": "Podręcznik",
@@ -183,3 +183,26 @@ def tydzien(con: duckdb.DuckDBPyConnection, dzis: date) -> dict:
     dzialy = {d: (odsetek(d, True), odsetek(d, False)) for d in dict.fromkeys(_DZIALY.values()) if odsetek(d, True) is not None}
     return {"odpowiedzi": suma[True], "poprzednio": suma[False], "dzialy": dzialy,
             "najslabszy": min(dzialy, key=lambda d: dzialy[d][0]) if dzialy else None}
+
+
+def do_sprawdzenia(con: duckdb.DuckDBPyConnection, slowa: list[str], dzis: date, ile: int = 5, przerwa: int = 5) -> list[str]:
+    """Nauczone słówka (ostatnia odpowiedź dobra), których najdawniej nie widziałem: czy naprawdę zostały w głowie."""
+    wiersze = con.execute("""
+        SELECT slowo FROM odpowiedzi GROUP BY slowo
+        HAVING arg_max(dobra, czas) AND CAST(max(czas) AS DATE) <= ?
+        ORDER BY max(czas), slowo""", [dzis - timedelta(days=przerwa)]).fetchall()
+    znane = set(slowa)
+    return [w[0] for w in wiersze if w[0] in znane][:ile]
+
+
+def ostatni_sprawdzian(con: duckdb.DuckDBPyConnection) -> date | None:
+    return con.execute("SELECT CAST(max(czas) AS DATE) FROM odpowiedzi WHERE tryb = 'sprawdzian'").fetchone()[0]
+
+
+def slowka_dnia(con: duckdb.DuckDBPyConnection, dzien: date, slowa: list[str]) -> list[tuple[str, bool]]:
+    """Słówka przerobione danego dnia: (słowo, czy ani razu źle), najpierw te z błędem."""
+    wiersze = con.execute("""
+        SELECT slowo, bool_and(dobra) AS bez_bledu FROM odpowiedzi
+        WHERE CAST(czas AS DATE) = ? AND tryb <> 'oznaczenie' GROUP BY slowo ORDER BY bez_bledu, slowo""", [dzien]).fetchall()
+    znane = set(slowa)
+    return [(s, bool(b)) for s, b in wiersze if s in znane]
