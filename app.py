@@ -170,8 +170,6 @@ st.markdown(f"""<style>
   [data-testid="stFormSubmitButton"] button p {{ color: {m["na_akcencie"]} !important; }}
   [data-testid="stFormSubmitButton"] button:hover {{ filter: brightness(1.05); color: {m["na_akcencie"]}; border-color: {m["akcent"]}; }}
   [data-testid="stButtonGroup"] button {{ background: transparent; color: {m["tekst"]}; border-color: {m["linia"]}; border-radius: 10px; }}
-  [data-testid="stButtonGroup"] button[data-selected="true"] {{ background: {m["akcent"]}; border-color: {m["akcent"]}; }}
-  [data-testid="stButtonGroup"] button[data-selected="true"] p {{ color: {m["na_akcencie"]} !important; }}
   .stTextInput input, .stTextArea textarea {{ font-size: 1.1rem; background: {m["panel"]}; color: {m["tekst"]}; border-radius: 10px; }}
   .stTabs [data-baseweb="tab"] p {{ font-size: 1rem; }}
   .stTabs [aria-selected="true"] p {{ font-weight: 600; }}
@@ -260,13 +258,9 @@ st.markdown(f"""<style>
       padding: .4rem 1rem; font: 500 .95rem Figtree, system-ui, sans-serif; cursor: pointer; min-height: 2.5rem; margin: .2rem 0; }}
   button.sluchaj:hover {{ border-color: {m["tekst"]}; }}
   /* menu sekcji: przyciski zawijają się w kilka rzędów, wygodne pod kciuk */
-  .st-key-menu_grupa [data-testid="stButtonGroup"] > div, [class*="st-key-menu_"] [data-testid="stButtonGroup"] > div {{ flex-wrap: wrap; gap: .35rem; }}
   [class*="st-key-menu_"] [data-testid="stButtonGroup"] button {{ min-height: 2.75rem; padding: 0 .9rem; }}
   /* grupa menu jak zakładka zeszytu: wybrana zakreślona; sekcje pod nią mniejsze, wybrana podkreślona markerem */
-  .st-key-menu_grupa {{ margin-bottom: -.4rem; }}
-  .st-key-menu_grupa [data-testid="stButtonGroup"] button p {{ font-weight: 600; }}
   [class*="st-key-menu_"]:not(.st-key-menu_grupa) [data-testid="stButtonGroup"] button {{ border-color: transparent; }}
-  [class*="st-key-menu_"]:not(.st-key-menu_grupa) [data-testid="stButtonGroup"] button[data-selected="true"] {{ border-color: transparent; background: {m["panel"]}; }}
   :focus-visible {{ outline: 2px solid {m["akcent"]} !important; outline-offset: 2px; }}
   @media (prefers-reduced-motion: reduce) {{ * {{ transition: none !important; animation: none !important; }} }}
 
@@ -308,7 +302,13 @@ st.markdown(f"""<style>
   [class*="st-key-krok_"] button > div, [class*="st-key-krok_"] button > div > span {{ justify-content: flex-start; text-align: left; }}
   .st-key-l_start {{ margin-top: .8rem; }}
   [data-testid="InputInstructions"] {{ display: none; }}
+  /* wybrana opcja w kolorze akcentu; w zakładkach sekcji spokojniej: panel i napis w akcencie */
+  .stApp [data-testid="stButtonGroup"] button[data-selected="true"] {{ background: {m["akcent"]} !important; border-color: {m["akcent"]} !important; }}
+  .stApp [data-testid="stButtonGroup"] button[data-selected="true"] p {{ color: {m["na_akcencie"]} !important; font-weight: 600; }}
+  .stApp [class*="st-key-menu_"] [data-testid="stButtonGroup"] button[data-selected="true"] {{ background: {m["panel"]} !important; border-color: transparent !important; }}
+  .stApp [class*="st-key-menu_"] [data-testid="stButtonGroup"] button[data-selected="true"] p {{ color: {m["akcent"]} !important; }}
   @media (pointer: coarse) {{ .stApp button kbd {{ display: none; }} }}
+  [data-testid="stCheckbox"] label:not([data-selected="true"]) > span + *, [data-testid="stCheckbox"] label:not([data-selected="true"]) > div:first-of-type {{ background-color: {m["linia"]}; border-color: {m["przygaszony"]}; }}
   [data-testid="stCheckbox"] label[data-selected="true"] > span + *, [data-testid="stCheckbox"] label[data-selected="true"] > div:first-of-type {{ background-color: {m["akcent"]}; }}
   /* start: następny krok i plan z ptaszkami */
   .st-key-nastepny {{ background: {m["panel"]}; border-radius: 16px; padding: 1.4rem 1.5rem 1.5rem; }}
@@ -340,10 +340,7 @@ st.markdown(f"""<style>
     [data-testid="stHorizontalBlock"]:has(.stButton) {{ flex-wrap: wrap; gap: .5rem; }}
     [data-testid="stHorizontalBlock"]:has(.stButton) > div {{ flex: 1 1 calc(50% - .5rem) !important; min-width: calc(50% - .5rem) !important; }}
     .stButton button, [data-testid="stFormSubmitButton"] button {{ min-height: 3rem; }}
-    .st-key-menu_grupa [data-testid="stButtonGroup"] > div {{ gap: .25rem; }}
-    .st-key-menu_grupa [data-testid="stButtonGroup"] button {{ padding: 0 .5rem; }}
-    .st-key-menu_grupa [data-testid="stButtonGroup"] button p {{ font-size: .86rem; }}
-    .sciezka .punkt {{ padding-left: calc((var(--x) + 2) * 1.25rem); }}
+          .sciezka .punkt {{ padding-left: calc((var(--x) + 2) * 1.25rem); }}
   }}
 </style>""", unsafe_allow_html=True)
 
