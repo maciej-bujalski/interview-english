@@ -157,7 +157,7 @@ _DZIALY = {"fiszki": "Słówka", "slowka": "Słówka", "kurs_slowka": "Słówka"
            "test_rozdzialu": "Słówka", "gramatyka": "Gramatyka", "zdania": "Zdania", "lekcja_zdania": "Zdania",
            "slowotworstwo": "Słowotwórstwo", "phrasal": "Phrasal verbs", "phrasal_zamiana": "Phrasal verbs",
            "pisownia": "Pisownia", "pisownia_reg": "Pisownia", "pisanie": "Pisownia", "podrecznik": "Podręcznik", "trening": "Trening",
-           "dyktando": "Słuchanie i wymowa", "wymowa": "Słuchanie i wymowa"}
+           "dialog": "Dialogi", "dyktando": "Słuchanie i wymowa", "wymowa": "Słuchanie i wymowa"}
 MIN_PROB = 5  # przy mniejszej liczbie odpowiedzi procent nic nie mówi
 
 

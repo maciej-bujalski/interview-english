@@ -72,6 +72,9 @@ Trzy poziomy (A2, B1, B2), a w nich:
 - **Nowe słówka przed pytaniem**: lekcja najpierw pokazuje po pięć nowych słów z przykładem i odsłuchem, potem o nie pyta,
 - **Trening**: zestawy po 8 zadań z wyjaśnieniem: jaki czas, znajdź błąd (53 typowe błędy Polaków), ułóż zdanie, make czy do,
   fałszywi przyjaciele; błędne zadania są pierwsze w następnym zestawie,
+- **Dialogi** (12 scenek, A2–B2): kawiarnia, hotel, lekarz, stand-up, rekrutacja, negocjacje. Wybieram najlepszą odpowiedź,
+  a przy słabszych jest wyjaśnienie, dlaczego brzmią niegrzecznie, niejasno albo mają błąd,
+- **Zrozum ze słuchu**: teksty z Czytania w wersji do słuchania, z pytaniami; tekst widać dopiero po sprawdzeniu odpowiedzi,
 - **Moje słówka**: notatnik na słowa z filmów i pracy (jedna linia: słowo - tłumaczenie); trafiają do tych samych fiszek
   i lekcji co reszta, a obok jest lista słówek z dzisiaj do przepisania albo pobrania,
 - **Sprawdzian z nauczonych**: raz w tygodniu 5 słówek, których najdawniej nie widziałem; zapomniane wracają do powtórek,
@@ -81,7 +84,7 @@ Trzy poziomy (A2, B1, B2), a w nich:
 - **Wymowa i nagrania**: przycisk „Posłuchaj” przy słówkach, zdaniach, pytaniach i wzorach (synteza mowy przeglądarki,
   bez kosztów) oraz nagrywanie własnej odpowiedzi do odsłuchania.
 
-- **Zdania** i **gramatyka**: 269 zdań (praca, technika, rozmowa, codzienne) i 257 ćwiczeń, min. 15 na temat.
+- **Zdania** i **gramatyka**: 269 zdań (praca, technika, rozmowa, codzienne) i 315 ćwiczeń, min. 15 na temat.
 
 Słówka i zdania powtarzane są metodą SM-2 (spaced repetition).
 
@@ -164,6 +167,7 @@ Darmowe aplikacje na Streamlit Cloud usypiają po kilku dniach bez użycia; wted
   (wystarczy zmienna `MOTHERDUCK_TOKEN`), więc telefon, tablet i komputer mają wspólne postępy.
 - `src/interview_english/literowki.py`: odróżnianie literówki od błędu
 - `src/interview_english/trening.py`: zestawy treningowe (dane: `trening.csv`, `bledy.csv`)
+- `src/interview_english/dialogi.py`: scenki z wyborem odpowiedzi (dane: `dialogi.json`)
 - `src/interview_english/notatnik.py`: moje słówka i dołączanie ich do materiałów z aplikacji
 - `src/interview_english/przygotowanie.py`: plan przygotowań do rozmowy, temat na każdy dzień
 - `src/interview_english/pamiec.py`: pamięć podręczna zapytań wspólna dla sesji, unieważniana zapisem do tabeli

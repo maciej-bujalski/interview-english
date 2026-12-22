@@ -29,6 +29,7 @@ from interview_english.baza import umowiona_rozmowa, zapisz_rozmowe
 from interview_english.baza import liczba_lekcji, suma_xp, xp_dnia, zapisz_xp
 from interview_english import slowotworstwo as sl
 from interview_english import trening as tr
+from interview_english import dialogi as dl
 from interview_english import phrasal as pv
 from interview_english import podrecznik as pd_
 from interview_english import b2first as b2
@@ -338,6 +339,10 @@ st.markdown(f"""<style>
   .st-key-l_poznane {{ margin-top: .8rem; }}
   .stApp .st-key-tr_cofnij button {{ padding: 0 .9rem; }}
   .przeglad.nowe {{ border-left-color: {m["akcent"]}; }}
+  .dymek {{ background: {m["panel"]}; border-radius: 16px 16px 16px 4px; padding: .7rem 1rem; margin: 0 15% .1rem 0; }}
+  .dymek.moj {{ background: color-mix(in srgb, {m["akcent"]} 16%, {m["tlo"]}); border-radius: 16px 16px 4px 16px; margin: 0 0 .1rem 15%; }}
+  .dymek .kat {{ font-size: .8rem; color: {m["przygaszony"]}; }}
+  .dymek .kwestia {{ margin: .1rem 0 0; line-height: 1.5; }}
   .ukladanka {{ min-height: 2.2rem; font-family: Literata, Georgia, serif; font-size: 1.25rem; border-bottom: 2px solid {m["linia"]}; padding-bottom: .4rem; }}
   .odp-zle .tytul {{ color: {m["zle"]} !important; font-weight: 600; }}
   .odp-zle .moja {{ color: {m["zle"]} !important; text-decoration: line-through; }}
@@ -1460,6 +1465,102 @@ def czytanie() -> None:
                 st.markdown(f'{p["pytanie"]}  \nPoprawnie: **{p["odpowiedzi"][p["poprawna"]]}**')
 
 
+def zrozum_ze_sluchu() -> None:
+    """Ten sam tekst co w Czytaniu, ale zakryty: słuchasz, odpowiadasz, a tekst widać dopiero po sprawdzeniu."""
+    q = st.session_state
+    teksty = teksty_dla_poziomu(wczytaj_teksty(), poziom)
+    wyniki_sl = najlepsze(con, "sluchanie")
+    i = st.selectbox("Nagranie", range(len(teksty)), key="zs_tekst", filter_mode=None,
+                     format_func=lambda i: f'{teksty[i]["tytul"]} ({teksty[i]["poziom"]})'
+                     + (f'   najlepiej {wyniki_sl[teksty[i]["id"]]:.0%}' if teksty[i]["id"] in wyniki_sl else ""))
+    t = teksty[i]
+    klucz = f"zs_{t['id']}"
+    st.caption("Najpierw przeczytaj pytania, potem posłuchaj całości. Trudny fragment możesz puścić osobno i wolniej.")
+    with st.container(key="zs_odsluch", horizontal=True):
+        posluchaj(t["tekst"].replace("\n\n", " "), etykieta="Całość")
+        for n, akapit in enumerate(t["tekst"].split("\n\n"), 1):
+            posluchaj(akapit, 0.75, f"Część {n}, wolniej")
+    wybrane = [st.radio(p["pytanie"], range(len(p["odpowiedzi"])), index=None, key=f"{klucz}_{n}",
+                        format_func=lambda k, p=p: p["odpowiedzi"][k]) for n, p in enumerate(t["pytania"])]
+    if st.button("Sprawdź i pokaż tekst", key=f"{klucz}_sprawdz", type="primary", width="stretch", disabled=None in wybrane):
+        q[f"{klucz}_wynik"] = oceniaj(wybrane, t["pytania"])
+        zapisz_wynik(con, "sluchanie", t["id"], q[f"{klucz}_wynik"], len(t["pytania"]))
+    if f"{klucz}_wynik" not in q:
+        return
+    dobre = q[f"{klucz}_wynik"]
+    st.markdown(f'<p class="{"wynik-ok" if dobre == len(t["pytania"]) else "wynik-zle"}">{dobre} z {len(t["pytania"])} dobrze</p>',
+                unsafe_allow_html=True)
+    for p, w in zip(t["pytania"], wybrane):
+        if w != p["poprawna"]:
+            st.markdown(f'{p["pytanie"]}  \nPoprawnie: **{p["odpowiedzi"][p["poprawna"]]}**')
+    st.markdown(f'<article class="tekst"><h3>{t["tytul"]}</h3>{podswietl(t["tekst"], t["slowniczek"])}</article>', unsafe_allow_html=True)
+    st.caption("Posłuchaj jeszcze raz, patrząc na tekst: wyłapiesz słowa, które wcześniej się zlały.")
+
+
+def nowy_dialog(d: dict) -> None:
+    st.session_state.dl = {"d": d, "nr": 0, "dobre": 0, "wybrana": None, "xp": None, "ziarno": random.randrange(10**6)}
+
+
+@st.fragment
+def dialogi() -> None:
+    q = st.session_state
+    if "dl" not in q:
+        wyniki_dl = najlepsze(con, "dialog")
+        for d in dl.dla_poziomu(poziom):
+            wynik = f', najlepiej {wyniki_dl[d["id"]]:.0%}' if d["id"] in wyniki_dl else ""
+            with st.container(key=f'dl_karta_{d["id"]}', horizontal=True, vertical_alignment="center"):
+                st.markdown(f'**{d["tytul"]}**  \n{d["poziom"]}, rozmówca: {d["rozmowca"].lower()}{wynik}', width="stretch")
+                st.button("Zacznij", key=f'dl_start_{d["id"]}', on_click=nowy_dialog, args=(d,), width="content")
+        return
+    s = q.dl
+    d, ile = s["d"], len(s["d"]["kwestie"])
+    with st.container(key="dl_gora", horizontal=True, vertical_alignment="center"):
+        st.progress(s["nr"] / ile, text=d["tytul"], width="stretch")
+        st.button("Zakończ", key="dl_koniec", on_click=q.pop, args=("dl", None), width="content")
+
+    def dymek(kto: str, en: str, pl: str = "", moj: bool = False) -> None:
+        tl = f'<p class="tlumaczenie">{html.escape(pl)}</p>' if pl else ""
+        st.markdown(f'<div class="dymek{" moj" if moj else ""}"><span class="kat">{html.escape(kto)}</span>'
+                    f'<p class="kwestia">{html.escape(en)}</p>{tl}</div>', unsafe_allow_html=True)
+
+    for k in d["kwestie"][: s["nr"]]:  # dotychczasowa rozmowa, z najlepszymi odpowiedziami
+        dymek(d["rozmowca"], k["en"])
+        dymek("Ty", k["dobra"], moj=True)
+    if s["nr"] >= ile:
+        if s["xp"] is None:  # raz, także gdy ekran się odświeży
+            s["xp"] = s["dobre"] * dl.XP_ZA_DOBRA + dl.XP_ZA_DIALOG
+            zapisz_xp(con, "dialog", s["xp"])
+            zapisz_wynik(con, "dialog", d["id"], s["dobre"], ile)
+        st.markdown(f'<div class="karta"><span class="kat">Koniec rozmowy</span><p class="pl">{s["dobre"]} / {ile}</p>'
+                    f'<p class="ex">+{s["xp"]} XP. Teraz przeczytaj cały dialog na głos, najlepiej dwa razy.</p></div>', unsafe_allow_html=True)
+        st.button("Wróć do listy", key="dl_lista", type="primary", width="stretch", on_click=q.pop, args=("dl", None))
+        return
+
+    k = d["kwestie"][s["nr"]]
+    dymek(d["rozmowca"], k["en"], k["pl"] if s["wybrana"] else "")
+    posluchaj(k["en"])
+    if s["wybrana"]:
+        dobra = s["wybrana"] == k["dobra"]
+        czemu = next((z["czemu"] for z in k["zle"] if z["en"] == s["wybrana"]), "")
+        pokaz_odpowiedz({"dobra": dobra, "tekst": k["dobra"], "wpisane": s["wybrana"], "tl": k["dobra_pl"], "dlaczego": czemu})
+        posluchaj(k["dobra"])
+        with st.expander("Dlaczego nie pozostałe?"):
+            for z in k["zle"]:
+                st.markdown(f'*{z["en"]}*  \n{z["czemu"]}')
+        st.button("Dalej", key="dl_dalej", type="primary", width="stretch", shortcut="Enter",
+                  on_click=lambda: s.update(nr=s["nr"] + 1, wybrana=None))
+        return
+
+    def wybierz(o: str) -> None:
+        s["wybrana"] = o
+        s["dobre"] += o == k["dobra"]
+        zapisz_odpowiedz(con, f'dialog:{k["en"]} → {k["dobra"]}', "dialog", o == k["dobra"])
+
+    st.caption("Co odpowiesz? Wybierz zdanie, które brzmi najlepiej.")
+    for i, o in enumerate(dl.odpowiedzi(k, random.Random(s["ziarno"] + s["nr"])), 1):
+        st.button(o, key=f'dl_o_{s["nr"]}_{i}', width="stretch", shortcut=str(i), on_click=wybierz, args=(o,))
+
+
 def egzamin() -> None:
     """Egzamin poziomu: 20 zadań z całego poziomu, zaliczenie od 80%, historia wyników."""
     q = st.session_state
@@ -1711,7 +1812,7 @@ def opis_bledu(klucz: str) -> tuple[str, str, str, str]:
     if rodzaj == "trening":
         return ("Trening", reszta, *tr.znajdz(reszta, wczytaj("zdania")))
     nazwy = {"zdania": "Zdanie", "rozmowa": "Rozmowa", "pisownia_reg": "Pisownia", "pisanie": "Pisanie zdań",
-             "wymowa": "Wymowa", "dyktando": "Dyktando"}
+             "wymowa": "Wymowa", "dyktando": "Dyktando", "dialog": "Dialog"}
     return (nazwy.get(rodzaj, rodzaj.capitalize() or "Inne"), reszta, "", "")
 
 
@@ -3313,6 +3414,8 @@ elif sekcja == "Moje słówka":
     moj_notatnik()
 elif sekcja == "Zdania":
     talia("zdania", zdania, "en", "pl", "en", None)
+elif sekcja == "Dialogi":
+    dialogi()
 elif sekcja == "Trening":
     trening()
 elif sekcja == "Gramatyka":
@@ -3322,9 +3425,12 @@ elif sekcja == "Słowotwórstwo":
 elif sekcja == "Phrasal verbs":
     phrasal_verbs()
 elif sekcja == "Słuchanie i wymowa":
-    if st.segmented_control("Ćwiczenie", ["Dyktando", "Czytaj na głos (wymowa)"], default="Dyktando",
-                            key="sl_tryb", label_visibility="collapsed") == "Czytaj na głos (wymowa)":
+    cwiczenie = st.segmented_control("Ćwiczenie", ["Dyktando", "Zrozum ze słuchu", "Czytaj na głos (wymowa)"], default="Dyktando",
+                                     key="sl_tryb", label_visibility="collapsed")
+    if cwiczenie == "Czytaj na głos (wymowa)":
         czytaj_na_glos()
+    elif cwiczenie == "Zrozum ze słuchu":
+        zrozum_ze_sluchu()
     else:
         dyktando()
 elif sekcja == "Quiz":

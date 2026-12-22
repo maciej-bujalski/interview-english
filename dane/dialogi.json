@@ -1,0 +1,706 @@
+[
+ {
+  "id": "kawiarnia",
+  "poziom": "A2",
+  "tytul": "W kawiarni",
+  "rozmowca": "Barista",
+  "kwestie": [
+   {
+    "en": "Hi there! What can I get you?",
+    "pl": "Dzień dobry! Co podać?",
+    "dobra": "Can I have a large coffee with milk, please?",
+    "dobra_pl": "Poproszę dużą kawę z mlekiem.",
+    "zle": [
+     {
+      "en": "Give me a large coffee.",
+      "czemu": "Brzmi jak rozkaz. W kawiarni zacznij od Can I have albo Could I have."
+     },
+     {
+      "en": "I want to have coffee with milk.",
+      "czemu": "I want jest zrozumiałe, ale niegrzeczne przy zamawianiu."
+     }
+    ]
+   },
+   {
+    "en": "Sure. Is that for here or to go?",
+    "pl": "Jasne. Na miejscu czy na wynos?",
+    "dobra": "To go, please.",
+    "dobra_pl": "Na wynos, proszę.",
+    "zle": [
+     {
+      "en": "I go now.",
+      "czemu": "To znaczy, że teraz wychodzisz. Na wynos to to go albo takeaway."
+     },
+     {
+      "en": "Yes, please.",
+      "czemu": "Pytanie jest z „czy”, ale trzeba wybrać jedno z dwóch."
+     }
+    ]
+   },
+   {
+    "en": "That's four pounds twenty. Anything else?",
+    "pl": "Cztery funty dwadzieścia. Coś jeszcze?",
+    "dobra": "No, that's all, thanks. Can I pay by card?",
+    "dobra_pl": "Nie, to wszystko, dziękuję. Czy mogę zapłacić kartą?",
+    "zle": [
+     {
+      "en": "No, nothing. Can I pay with card?",
+      "czemu": "Płacimy by card, a samo nothing brzmi szorstko."
+     },
+     {
+      "en": "It's enough. I pay card.",
+      "czemu": "It's enough brzmi, jakbyś miał dość. Mówimy that's all."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hotel",
+  "poziom": "A2",
+  "tytul": "Zameldowanie w hotelu",
+  "rozmowca": "Recepcjonistka",
+  "kwestie": [
+   {
+    "en": "Good evening. How can I help you?",
+    "pl": "Dobry wieczór. W czym mogę pomóc?",
+    "dobra": "Good evening. I have a reservation under the name Nowak.",
+    "dobra_pl": "Dobry wieczór. Mam rezerwację na nazwisko Nowak.",
+    "zle": [
+     {
+      "en": "Good night. I have a reservation.",
+      "czemu": "Good night to pożegnanie przed snem. Na powitanie: good evening."
+     },
+     {
+      "en": "I reserved here a room on Nowak.",
+      "czemu": "Szyk i przyimek z polskiego. Rezerwacja jest under the name."
+     }
+    ]
+   },
+   {
+    "en": "Could I see your passport or ID card, please?",
+    "pl": "Czy mogę prosić o paszport albo dowód?",
+    "dobra": "Here you are.",
+    "dobra_pl": "Proszę bardzo.",
+    "zle": [
+     {
+      "en": "Please.",
+      "czemu": "Podając coś, mówimy here you are. Please to prośba."
+     },
+     {
+      "en": "There is it.",
+      "czemu": "Zły szyk. Można powiedzieć here it is."
+     }
+    ]
+   },
+   {
+    "en": "Your room is on the third floor. Breakfast is from seven to ten.",
+    "pl": "Pokój jest na trzecim piętrze. Śniadanie od siódmej do dziesiątej.",
+    "dobra": "Great. What time do I have to check out?",
+    "dobra_pl": "Świetnie. O której muszę się wymeldować?",
+    "zle": [
+     {
+      "en": "Great. When I must go out?",
+      "czemu": "Brakuje do I, a wymeldowanie to check out."
+     },
+     {
+      "en": "Great. What hour is the check-out?",
+      "czemu": "O godzinę pytamy what time, nie what hour."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lekarz",
+  "poziom": "A2",
+  "tytul": "Wizyta u lekarza",
+  "rozmowca": "Lekarka",
+  "kwestie": [
+   {
+    "en": "Hello. What seems to be the problem?",
+    "pl": "Dzień dobry. Co panu dolega?",
+    "dobra": "I've had a sore throat for three days.",
+    "dobra_pl": "Od trzech dni boli mnie gardło.",
+    "zle": [
+     {
+      "en": "I have a sore throat since three days.",
+      "czemu": "Trwa do teraz, więc Present Perfect, a okres to for three days."
+     },
+     {
+      "en": "My throat is painful from three days.",
+      "czemu": "„Od trzech dni” to for three days, nie from."
+     }
+    ]
+   },
+   {
+    "en": "Do you have a temperature?",
+    "pl": "Czy ma pan gorączkę?",
+    "dobra": "Yes, it was 38 this morning.",
+    "dobra_pl": "Tak, rano było 38.",
+    "zle": [
+     {
+      "en": "Yes, I had hot this morning.",
+      "czemu": "Gorączka to a temperature albo a fever. Hot z have nie działa."
+     },
+     {
+      "en": "Yes, the weather is warm.",
+      "czemu": "Have a temperature znaczy mieć gorączkę, nie chodzi o pogodę."
+     }
+    ]
+   },
+   {
+    "en": "Are you allergic to any medicine?",
+    "pl": "Czy jest pan uczulony na jakieś leki?",
+    "dobra": "Not that I know of.",
+    "dobra_pl": "Nic mi o tym nie wiadomo.",
+    "zle": [
+     {
+      "en": "I don't have any medicine.",
+      "czemu": "Pytanie dotyczyło alergii, a nie leków, które masz przy sobie."
+     },
+     {
+      "en": "No, I am not allergic for anything.",
+      "czemu": "Allergic to, nie for."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "small-talk",
+  "poziom": "B1",
+  "tytul": "Poniedziałek przy ekspresie do kawy",
+  "rozmowca": "Kolega z pracy",
+  "kwestie": [
+   {
+    "en": "Morning! How was your weekend?",
+    "pl": "Cześć! Jak minął weekend?",
+    "dobra": "Pretty good, thanks. We went hiking. How about yours?",
+    "dobra_pl": "Całkiem dobrze, dzięki. Byliśmy w górach. A twój?",
+    "zle": [
+     {
+      "en": "It was good.",
+      "czemu": "Poprawne, ale kończy rozmowę. Dodaj szczegół i odbij pytanie."
+     },
+     {
+      "en": "We were hiking on mountains. And you?",
+      "czemu": "W górach to in the mountains. And you pasuje do how are you, a tu lepiej how about yours."
+     }
+    ]
+   },
+   {
+    "en": "Not bad. I finally finished painting the kitchen.",
+    "pl": "Nieźle. Wreszcie skończyłem malować kuchnię.",
+    "dobra": "Nice! How did it turn out?",
+    "dobra_pl": "Super! Jak wyszło?",
+    "zle": [
+     {
+      "en": "Congratulations for you!",
+      "czemu": "Gratulujemy on something, a tu to za mocne słowo."
+     },
+     {
+      "en": "Why did you do it so long?",
+      "czemu": "Brzmi jak zarzut. How long did it take? byłoby neutralne."
+     }
+    ]
+   },
+   {
+    "en": "Really well, actually. Anyway, are you joining the stand-up?",
+    "pl": "Naprawdę dobrze. A tak w ogóle, idziesz na stand-up?",
+    "dobra": "Yes, I'll be there in a minute. Let me just grab my coffee.",
+    "dobra_pl": "Tak, zaraz będę. Wezmę tylko kawę.",
+    "zle": [
+     {
+      "en": "Yes, I am coming there after minute.",
+      "czemu": "Za minutę to in a minute."
+     },
+     {
+      "en": "Actually I am joining.",
+      "czemu": "Actually znaczy właściwie, a nie aktualnie."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stand-up",
+  "poziom": "B1",
+  "tytul": "Codzienny stand-up",
+  "rozmowca": "Scrum Masterka",
+  "kwestie": [
+   {
+    "en": "Good morning, everyone. Would you like to start?",
+    "pl": "Dzień dobry. Zaczniesz?",
+    "dobra": "Sure. Yesterday I finished the sales report, and today I'm working on the data tests.",
+    "dobra_pl": "Jasne. Wczoraj skończyłem raport sprzedaży, a dziś pracuję nad testami danych.",
+    "zle": [
+     {
+      "en": "Sure. Yesterday I have finished the sales report, and today I work on tests.",
+      "czemu": "Yesterday wymaga Past Simple, a dzisiejsza praca w toku Present Continuous."
+     },
+     {
+      "en": "Sure. I did many things and I will do more.",
+      "czemu": "Za ogólnie. Podaj, co konkretnie zrobiłeś i co robisz dziś."
+     }
+    ]
+   },
+   {
+    "en": "Do you have any blockers?",
+    "pl": "Czy coś cię blokuje?",
+    "dobra": "Yes, I'm still waiting for access to the production database.",
+    "dobra_pl": "Tak, wciąż czekam na dostęp do bazy produkcyjnej.",
+    "zle": [
+     {
+      "en": "Yes, I still wait on the access for the production database.",
+      "czemu": "Wait for, access to. Trwa teraz, więc I'm waiting."
+     },
+     {
+      "en": "Yes, nobody gives me the access.",
+      "czemu": "Brzmi jak skarga na zespół. Opisz fakt, nie winnych."
+     }
+    ]
+   },
+   {
+    "en": "OK, I'll chase it up. When do you think the tests will be ready?",
+    "pl": "Dobrze, przypilnuję tego. Kiedy testy będą gotowe?",
+    "dobra": "By Thursday, if I get access today.",
+    "dobra_pl": "Do czwartku, jeśli dziś dostanę dostęp.",
+    "zle": [
+     {
+      "en": "Until Thursday, if I will get access today.",
+      "czemu": "Termin „do” to by, a po if nie ma will."
+     },
+     {
+      "en": "I don't know, maybe soon.",
+      "czemu": "Podaj choć przybliżony termin i warunek."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "przelozenie",
+  "poziom": "B1",
+  "tytul": "Przełożenie spotkania",
+  "rozmowca": "Klient",
+  "kwestie": [
+   {
+    "en": "Hi, are we still on for tomorrow at ten?",
+    "pl": "Cześć, jutro o dziesiątej aktualne?",
+    "dobra": "I'm really sorry, but something has come up. Could we move it to Thursday?",
+    "dobra_pl": "Bardzo przepraszam, ale coś mi wypadło. Czy możemy przełożyć na czwartek?",
+    "zle": [
+     {
+      "en": "No, I can't. Let's make it on Thursday.",
+      "czemu": "Zbyt bezpośrednio. Przeproś, podaj powód i zapytaj."
+     },
+     {
+      "en": "Sorry, but I fell out something.",
+      "czemu": "Dosłowne tłumaczenie „wypadło mi coś”. Mówimy something has come up."
+     }
+    ]
+   },
+   {
+    "en": "Thursday is a bit tricky. I'm only free after three.",
+    "pl": "W czwartek trudno. Mam czas dopiero po trzeciej.",
+    "dobra": "Half past three works for me.",
+    "dobra_pl": "Wpół do czwartej mi pasuje.",
+    "zle": [
+     {
+      "en": "Half to four suits me.",
+      "czemu": "Half to nie istnieje. 15:30 to half past three."
+     },
+     {
+      "en": "I can on half past three.",
+      "czemu": "Brakuje czasownika. O godzinie mówimy at."
+     }
+    ]
+   },
+   {
+    "en": "Perfect. Could you send me a new invite?",
+    "pl": "Idealnie. Wyślesz nowe zaproszenie?",
+    "dobra": "Of course, I'll do it right away. Thanks for being flexible.",
+    "dobra_pl": "Oczywiście, już to robię. Dzięki za elastyczność.",
+    "zle": [
+     {
+      "en": "Of course, I do it now. Thanks for your flexible.",
+      "czemu": "Decyzja podjęta teraz: I'll do it. Po for czasownik z -ing."
+     },
+     {
+      "en": "Yes, I will send you it back.",
+      "czemu": "Send back to odesłać z powrotem."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "rekrutacja",
+  "poziom": "B1",
+  "tytul": "Początek rozmowy rekrutacyjnej",
+  "rozmowca": "Rekruterka",
+  "kwestie": [
+   {
+    "en": "Thanks for joining us today. Could you tell me a bit about yourself?",
+    "pl": "Dziękuję za spotkanie. Opowie mi pan trochę o sobie?",
+    "dobra": "Sure. I'm a data analyst with five years of experience, and I mostly work with SQL and Power BI.",
+    "dobra_pl": "Jasne. Jestem analitykiem danych z pięcioletnim doświadczeniem, pracuję głównie z SQL-em i Power BI.",
+    "zle": [
+     {
+      "en": "Sure. I was born in 1992 and I have two brothers.",
+      "czemu": "Pytanie dotyczy ścieżki zawodowej, a nie życiorysu od urodzenia."
+     },
+     {
+      "en": "Sure. I am data analyst since five years.",
+      "czemu": "Zawód z przedimkiem a, a od pięciu lat to for five years z Present Perfect."
+     }
+    ]
+   },
+   {
+    "en": "Why are you looking for a new role?",
+    "pl": "Dlaczego szuka pan nowej pracy?",
+    "dobra": "I've learnt a lot in my current job, and now I'd like to work closer to data engineering.",
+    "dobra_pl": "W obecnej pracy dużo się nauczyłem, a teraz chciałbym być bliżej inżynierii danych.",
+    "zle": [
+     {
+      "en": "Because my boss is terrible.",
+      "czemu": "Nie krytykuj obecnej firmy. Mów o tym, do czego dążysz."
+     },
+     {
+      "en": "Because in my actual job I am boring.",
+      "czemu": "Obecna to current, a I am boring znaczy jestem nudny (powinno być bored)."
+     }
+    ]
+   },
+   {
+    "en": "What do you know about our company?",
+    "pl": "Co pan wie o naszej firmie?",
+    "dobra": "I know you run a large network of parcel lockers, and I use them every week myself.",
+    "dobra_pl": "Wiem, że macie dużą sieć paczkomatów, sam korzystam z nich co tydzień.",
+    "zle": [
+     {
+      "en": "Not much, but I can learn.",
+      "czemu": "Szczere, ale pokazuje brak przygotowania. Podaj choć jeden fakt."
+     },
+     {
+      "en": "I know that you are the best company in the world.",
+      "czemu": "Pusty komplement. Lepszy jest konkret i twój związek z firmą."
+     }
+    ]
+   },
+   {
+    "en": "Do you have any questions for me?",
+    "pl": "Czy ma pan do mnie pytania?",
+    "dobra": "Yes, what would you expect from me in the first three months?",
+    "dobra_pl": "Tak, czego oczekiwałaby pani ode mnie w pierwszych trzech miesiącach?",
+    "zle": [
+     {
+      "en": "No, everything is clear.",
+      "czemu": "Brak pytań wygląda na brak zainteresowania. Przygotuj dwa."
+     },
+     {
+      "en": "Yes, how many days off will I have?",
+      "czemu": "O urlop zapytaj na końcu procesu, nie w pierwszym pytaniu."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "reklamacja",
+  "poziom": "B1",
+  "tytul": "Reklamacja w sklepie",
+  "rozmowca": "Sprzedawca",
+  "kwestie": [
+   {
+    "en": "Hello, how can I help?",
+    "pl": "Dzień dobry, w czym mogę pomóc?",
+    "dobra": "Hi, I bought these headphones last week, but the left side doesn't work.",
+    "dobra_pl": "Dzień dobry, kupiłem te słuchawki w zeszłym tygodniu, ale lewa strona nie działa.",
+    "zle": [
+     {
+      "en": "Hi, I have bought these headphones last week and they are not working left.",
+      "czemu": "Last week wymaga Past Simple. Strona: the left side."
+     },
+     {
+      "en": "These headphones are broken. Give me my money.",
+      "czemu": "Najpierw opisz problem, a o zwrot zapytaj grzecznie."
+     }
+    ]
+   },
+   {
+    "en": "I'm sorry to hear that. Do you have the receipt?",
+    "pl": "Przykro mi. Ma pan paragon?",
+    "dobra": "Yes, here it is. Could I get a refund?",
+    "dobra_pl": "Tak, proszę. Czy mogę dostać zwrot pieniędzy?",
+    "zle": [
+     {
+      "en": "Yes, I have the recipe.",
+      "czemu": "Recipe to przepis kulinarny. Paragon to receipt."
+     },
+     {
+      "en": "Yes. Can you return me the money?",
+      "czemu": "Zwrot pieniędzy to refund: could I get a refund."
+     }
+    ]
+   },
+   {
+    "en": "We can give you a refund or exchange them. Which would you prefer?",
+    "pl": "Możemy zwrócić pieniądze albo wymienić. Co pan woli?",
+    "dobra": "I'd rather exchange them, if you have the same model.",
+    "dobra_pl": "Wolałbym wymianę, jeśli macie ten sam model.",
+    "zle": [
+     {
+      "en": "I'd rather to exchange them.",
+      "czemu": "Po I'd rather czasownik bez to."
+     },
+     {
+      "en": "I prefer to change.",
+      "czemu": "To change bez dopełnienia znaczy przebrać się albo zmienić się."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "niezgoda",
+  "poziom": "B2",
+  "tytul": "Niezgoda na spotkaniu",
+  "rozmowca": "Menedżer produktu",
+  "kwestie": [
+   {
+    "en": "I think we should launch the new dashboard on Friday.",
+    "pl": "Myślę, że powinniśmy wypuścić nowy dashboard w piątek.",
+    "dobra": "I see where you're coming from, but I'm a bit concerned about the data quality.",
+    "dobra_pl": "Rozumiem twoje podejście, ale trochę martwi mnie jakość danych.",
+    "zle": [
+     {
+      "en": "No, it's a bad idea.",
+      "czemu": "Za ostro. Najpierw uznaj argument, potem podaj obawę."
+     },
+     {
+      "en": "I am not agree with you.",
+      "czemu": "Agree to czasownik: I don't agree. I tak lepiej zacząć łagodniej."
+     }
+    ]
+   },
+   {
+    "en": "What exactly worries you?",
+    "pl": "Co dokładnie cię martwi?",
+    "dobra": "About three percent of the orders are missing, so the revenue would be understated.",
+    "dobra_pl": "Brakuje około trzech procent zamówień, więc przychód byłby zaniżony.",
+    "zle": [
+     {
+      "en": "Something is wrong with the numbers, I think.",
+      "czemu": "Za ogólnie. Podaj liczbę i skutek."
+     },
+     {
+      "en": "There misses three percent of orders.",
+      "czemu": "Brakuje to are missing: three percent of the orders are missing."
+     }
+    ]
+   },
+   {
+    "en": "Hmm. The client is expecting it this week, though.",
+    "pl": "Hm, ale klient czeka na to w tym tygodniu.",
+    "dobra": "What if we shared a preview on Friday and released the final version on Tuesday?",
+    "dobra_pl": "A gdybyśmy w piątek pokazali wersję podglądową, a ostateczną wydali we wtorek?",
+    "zle": [
+     {
+      "en": "It's not my problem.",
+      "czemu": "Zamyka rozmowę. Zaproponuj kompromis."
+     },
+     {
+      "en": "We could to show preview on Friday.",
+      "czemu": "Po could czasownik bez to, a preview z przedimkiem a."
+     }
+    ]
+   },
+   {
+    "en": "That could work. Can you write it up?",
+    "pl": "To może się udać. Opiszesz to?",
+    "dobra": "Sure, I'll send a short summary by the end of the day.",
+    "dobra_pl": "Jasne, do końca dnia wyślę krótkie podsumowanie.",
+    "zle": [
+     {
+      "en": "Sure, I will write it up until the end of the day.",
+      "czemu": "Termin „do” to by. Until znaczy, że będziesz pisał cały ten czas."
+     },
+     {
+      "en": "Sure, I'm writing you a resume.",
+      "czemu": "Résumé to CV. Podsumowanie to summary."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wyniki",
+  "poziom": "B2",
+  "tytul": "Prezentacja wyników zarządowi",
+  "rozmowca": "Dyrektorka",
+  "kwestie": [
+   {
+    "en": "So, what's the main takeaway?",
+    "pl": "To jaki jest główny wniosek?",
+    "dobra": "In short, returns went down by eight percent after we changed the size guide.",
+    "dobra_pl": "Krótko mówiąc, zwroty spadły o osiem procent po zmianie tabeli rozmiarów.",
+    "zle": [
+     {
+      "en": "First I will tell you how I cleaned the data.",
+      "czemu": "Dyrekcja pyta o wniosek. Zacznij od niego, metodę zostaw na później."
+     },
+     {
+      "en": "The returns felt with eight percent.",
+      "czemu": "Fall, fell, fallen, a o ile to by: fell by eight percent."
+     }
+    ]
+   },
+   {
+    "en": "Are you sure it was the size guide and not the season?",
+    "pl": "Na pewno chodzi o tabelę rozmiarów, a nie o sezon?",
+    "dobra": "We compared it with the same period last year, and the pattern was different.",
+    "dobra_pl": "Porównaliśmy z tym samym okresem zeszłego roku i wzorzec był inny.",
+    "zle": [
+     {
+      "en": "Yes, I'm sure.",
+      "czemu": "Bez dowodu nie przekona. Powiedz, jak to sprawdziłeś."
+     },
+     {
+      "en": "We compared to the season and it's not him.",
+      "czemu": "O rzeczach it, nie him, a compare potrzebuje dopełnienia."
+     }
+    ]
+   },
+   {
+    "en": "What would you recommend?",
+    "pl": "Co by pan zarekomendował?",
+    "dobra": "I'd suggest rolling it out to all categories and checking the results in a month.",
+    "dobra_pl": "Proponuję wdrożyć to we wszystkich kategoriach i sprawdzić wyniki za miesiąc.",
+    "zle": [
+     {
+      "en": "I suggest to roll it out everywhere.",
+      "czemu": "Suggest + czasownik z -ing: I suggest rolling it out."
+     },
+     {
+      "en": "You must do it everywhere.",
+      "czemu": "Must do przełożonej brzmi jak polecenie. Użyj I'd suggest albo I'd recommend."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wynagrodzenie",
+  "poziom": "B2",
+  "tytul": "Rozmowa o wynagrodzeniu",
+  "rozmowca": "Rekruter",
+  "kwestie": [
+   {
+    "en": "What are your salary expectations?",
+    "pl": "Jakie są pana oczekiwania finansowe?",
+    "dobra": "Based on my research, I'm looking for something between fifteen and seventeen thousand gross.",
+    "dobra_pl": "Na podstawie rozeznania rynku szukam czegoś między piętnaście a siedemnaście tysięcy brutto.",
+    "zle": [
+     {
+      "en": "I want seventeen thousand.",
+      "czemu": "Bez uzasadnienia i bardzo stanowczo. Podaj widełki i podstawę."
+     },
+     {
+      "en": "How much can you give?",
+      "czemu": "Zbyt potocznie. Możesz zapytać: could you share the salary range for this role?"
+     }
+    ]
+   },
+   {
+    "en": "That's slightly above our budget.",
+    "pl": "To trochę powyżej naszego budżetu.",
+    "dobra": "I understand. Is there any flexibility, for example in bonuses or training?",
+    "dobra_pl": "Rozumiem. Czy jest jakaś elastyczność, na przykład w premiach albo szkoleniach?",
+    "zle": [
+     {
+      "en": "OK, so I take less.",
+      "czemu": "Zbyt szybkie ustępstwo. Najpierw zapytaj o inne możliwości."
+     },
+     {
+      "en": "It is not good.",
+      "czemu": "Zamyka negocjacje. Lepiej zadać pytanie."
+     }
+    ]
+   },
+   {
+    "en": "We could offer a training budget and a review after six months.",
+    "pl": "Możemy zaproponować budżet szkoleniowy i podwyżkę do rozważenia po sześciu miesiącach.",
+    "dobra": "That sounds reasonable. Could I have a day or two to think it over?",
+    "dobra_pl": "Brzmi rozsądnie. Czy mogę mieć dzień lub dwa do namysłu?",
+    "zle": [
+     {
+      "en": "I must think.",
+      "czemu": "Zrozumiałe, ale szorstkie. Poproś o czas i podaj ile."
+     },
+     {
+      "en": "It sounds reasonably. I'll think.",
+      "czemu": "Po sound przymiotnik: sounds reasonable."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lotnisko",
+  "poziom": "B1",
+  "tytul": "Opóźniony lot",
+  "rozmowca": "Pracownica linii",
+  "kwestie": [
+   {
+    "en": "I'm afraid your flight has been delayed by three hours.",
+    "pl": "Niestety pana lot jest opóźniony o trzy godziny.",
+    "dobra": "Oh no, I have a connecting flight in Frankfurt. What are my options?",
+    "dobra_pl": "O nie, mam lot łączony we Frankfurcie. Jakie mam możliwości?",
+    "zle": [
+     {
+      "en": "It's a scandal! What will you do?",
+      "czemu": "Złość nie pomoże. Podaj problem i zapytaj o rozwiązanie."
+     },
+     {
+      "en": "I have a next plane in Frankfurt. What I can do?",
+      "czemu": "Przesiadka to connecting flight, a w pytaniu szyk: what can I do."
+     }
+    ]
+   },
+   {
+    "en": "We can rebook you on a later flight at no extra cost.",
+    "pl": "Możemy przebukować pana na późniejszy lot bez dopłaty.",
+    "dobra": "That would be great. Will my luggage be transferred automatically?",
+    "dobra_pl": "Byłoby świetnie. Czy mój bagaż zostanie przeniesiony automatycznie?",
+    "zle": [
+     {
+      "en": "Good. What about my luggages?",
+      "czemu": "Luggage jest niepoliczalne: my luggage."
+     },
+     {
+      "en": "OK, that will be great. My baggage goes too?",
+      "czemu": "Pytanie potrzebuje szyku: will my baggage go too?"
+     }
+    ]
+   },
+   {
+    "en": "Yes, it will. Here is a voucher for a meal.",
+    "pl": "Tak. Proszę, to talon na posiłek.",
+    "dobra": "Thank you for your help. I really appreciate it.",
+    "dobra_pl": "Dziękuję za pomoc. Naprawdę to doceniam.",
+    "zle": [
+     {
+      "en": "Thank you for help me.",
+      "czemu": "Thank you for helping me albo thank you for your help."
+     },
+     {
+      "en": "Thanks from the mountain.",
+      "czemu": "Dosłowne „dziękuję z góry”. Po angielsku: thanks in advance, a tu pomoc już była."
+     }
+    ]
+   }
+  ]
+ }
+]
