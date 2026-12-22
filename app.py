@@ -277,7 +277,7 @@ st.markdown(f"""<style>
   [data-testid="stPopoverBody"] p, [data-testid="stPopoverBody"] label {{ color: {m["tekst"]}; }}
   [data-testid="stPopover"] button {{ background: transparent; border: 1px solid {m["linia"]}; border-radius: 10px; color: {m["tekst"]}; }}
 
-  /* menu: na laptopie kolumna z lewej, na tablecie i telefonie pasek na dole pod kciukiem */
+  /* menu: na laptopie kolumna z lewej, na tablecie i telefonie pasek na górze (dół zasłania przycisk Streamlit Cloud) */
   .st-key-nawigacja {{ position: fixed; z-index: 90; background: {m["panel"]}; }}
   .st-key-nawigacja button {{ border: 0; border-radius: 10px; background: transparent; }}
   .st-key-nawigacja button * {{ color: {m["przygaszony"]}; }}
@@ -290,14 +290,15 @@ st.markdown(f"""<style>
     .stApp:has(.st-key-nawigacja) .block-container {{ margin-left: max(200px, calc(50vw - 360px)); margin-right: auto; }}
   }}
   @media (max-width: 1099px) {{
-    .st-key-nawigacja {{ left: 0; right: 0; bottom: 0; width: 100%; border-top: 1px solid {m["linia"]};
+    .st-key-nawigacja {{ left: 0; right: 0; top: 0; width: 100%; border-bottom: 1px solid {m["linia"]};
         flex-direction: row !important; flex-wrap: nowrap; justify-content: center; gap: .2rem;
-        padding: .35rem .4rem calc(.35rem + env(safe-area-inset-bottom)); }}
+        padding: calc(.35rem + env(safe-area-inset-top)) .4rem .35rem; }}
     .st-key-nawigacja > div {{ flex: 1 1 0; min-width: 0; max-width: 8.5rem; width: auto !important; }}
     .st-key-nawigacja button, .stApp .st-key-nawigacja button[kind="primary"] {{ min-height: 3.4rem; padding: .2rem 0; }}
     .st-key-nawigacja button > div, .st-key-nawigacja button > div > span {{ flex-direction: column; gap: .1rem; }}
     .st-key-nawigacja button p {{ font-size: .78rem; }}
-    .stApp .block-container {{ padding-bottom: 6.5rem; }}
+    .stApp:has(.st-key-nawigacja) .block-container {{ padding-top: 5.4rem; }}
+    .stApp .block-container {{ padding-bottom: 4rem; }}
   }}
   .st-key-nawigacja button > div, [class*="st-key-krok_"] button > div {{ width: 100%; }}
   @media (min-width: 1100px) {{ .st-key-nawigacja button > div {{ justify-content: flex-start; }} }}
@@ -3025,7 +3026,7 @@ def idz_do(nazwa: str) -> None:
 q_ = st.session_state
 if "wybrana" not in q_:
     q_.wybrana = z_adresu(st.query_params.get("sekcja"))
-# Renderuje się tylko wybrana sekcja. Menu stałe (z boku albo na dole), nad treścią zakładki sekcji z tego działu.
+# Renderuje się tylko wybrana sekcja. Menu stałe (z boku albo na górze), nad treścią zakładki sekcji z tego działu.
 sekcja = q_.wybrana
 grupa = grupa_sekcji(sekcja)
 q_.setdefault("ostatnie_w_grupie", {})[grupa] = sekcja

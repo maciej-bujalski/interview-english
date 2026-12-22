@@ -7,7 +7,7 @@ Trzy poziomy (A2, B1, B2), a w nich:
   strony, jeden temat gramatyki, zdania na głos, słowotwórstwo i phrasal verbs. W trakcie widać tylko zadanie; po błędzie moja
   wersja, poprawna i krótkie „dlaczego”, a błędne zadania wracają na końcu lekcji, aż odpowiem dobrze. Na laptopie całość
   działa z klawiatury (Enter, spacja, 1–4). Do tego punkty XP, poziom gracza, seria dni i odznaki,
-- **Stałe menu**: na laptopie kolumna z lewej, na tablecie i telefonie pasek na dole; ekran „Wszystko” pokazuje wszystkie działy z opisem.
+- **Stałe menu**: na laptopie kolumna z lewej, na tablecie i telefonie pasek na górze; ekran „Wszystko” pokazuje wszystkie działy z opisem.
 - **Własne limity i Przerobione w każdym dziale**: Słówka, Zdania, każdy rozdział Kursu, Słowotwórstwo, Phrasal verbs i Pisownia
   mają swój dzienny limit nowych kart i przycisk „+10 nowych”; widok Przerobione pokazuje, co już umiem (zielone) i co do poprawy (czerwone).
 - **Moje błędy**: wszystko, w czym się pomyliłem (słówka, phrasal verbs, słowotwórstwo, gramatyka, zdania), z poprawną odpowiedzią,
