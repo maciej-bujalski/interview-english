@@ -59,7 +59,7 @@ OPISY = {
     "Postępy": "Wykresy: ile się uczysz, poziom z testów, najsłabsze słówka i tematy.",
     "Podręcznik": "Lekcje po kolei jak w książce: teoria po polsku, ćwiczenia i test na koniec.",
     "Kurs": "Słownictwo w 22 rozdziałach (ogólne i techniczne) z testem po każdym rozdziale.",
-    "Trening": "Zestawy po 8 zadań: jaki czas, znajdź błąd, ułóż zdanie, make czy do, fałszywi przyjaciele.",
+    "Trening": "Zestawy po 8 zadań: jaki czas, znajdź błąd, ułóż zdanie, make czy do, liczby i wykresy, maile, fałszywi przyjaciele.",
     "Gramatyka": "Czasy i konstrukcje: krótka zasada i zdania z luką z jednego tematu.",
     "Słowotwórstwo": "Rodziny słów (decide → decision → decisive) i zadania jak w B2 First.",
     "Phrasal verbs": "Czasowniki z partykułą (get up, call off) w zdaniach, z tłumaczeniem.",
@@ -81,6 +81,7 @@ OPISY = {
 
 # Umiejętność dnia: codziennie inna, rozmowa kwalifikacyjna najczęściej
 _UMIEJETNOSC_DNIA = ["Rozmowa", "Mówienie", "Pisanie", "Rozmowa", "Czytanie", "Trening", "B2 First"]
+_UMIEJETNOSC_CO_DRUGI_TYDZIEN = ["Rozmowa", "Dialogi", "Pisanie", "Rozmowa", "Słuchanie i wymowa", "Trening", "Mówienie"]
 
 
 def plan_dnia(dzien, test_na_czas: bool) -> list[tuple[str, str]]:
@@ -90,7 +91,8 @@ def plan_dnia(dzien, test_na_czas: bool) -> list[tuple[str, str]]:
         kroki.append(("Test poziomujący", "Zrób test, żeby materiały były na Twoim poziomie (15 minut, raz w miesiącu)."))
     kroki += [("Dziś", "Lekcja dnia: powtórki słówek, gramatyka, zdania na głos, słowotwórstwo, phrasal verbs."),
               ("Podręcznik", "Jedna lekcja z Podręcznika: nowy temat krok po kroku.")]
-    u = _UMIEJETNOSC_DNIA[dzien.weekday()]
+    tydzien = (dzien.toordinal() - 1) // 7  # pełne tygodnie od poniedziałku, bez skoku na przełomie roku
+    u = (_UMIEJETNOSC_CO_DRUGI_TYDZIEN if tydzien % 2 else _UMIEJETNOSC_DNIA)[dzien.weekday()]
     kroki.append((u, f"Umiejętność dnia: {OPISY[u][0].lower()}{OPISY[u][1:]}"))
     return kroki
 OPISY_GRUP = {

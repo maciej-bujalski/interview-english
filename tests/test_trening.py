@@ -12,7 +12,7 @@ from interview_english.trening import KOLEJNOSC, PREFIKS, czy_ulozone, kafelki, 
 
 def test_pytania_wyboru_sa_poprawne():
     df = wczytaj("trening")
-    assert set(df["rodzaj"]) == {"czas", "kolokacja", "falszywy"} and set(df["poziom"]) <= set(POZIOMY)
+    assert set(df["rodzaj"]) == {"czas", "kolokacja", "falszywy", "dane", "mail"} and set(df["poziom"]) <= set(POZIOMY)
     assert df.notna().all().all() and df["zdanie"].is_unique
     for w in df.itertuples():
         o = w.opcje.split(";")
@@ -69,3 +69,40 @@ def test_znajdz_opis_do_moich_bledow():
     assert pl == "Zgadzam się z tobą." and czemu
     assert znajdz("She goes to work by bus every day.", zdania)[0].startswith("Codziennie")
     assert znajdz("nie ma", zdania) == ("", "")
+
+
+def test_zadania_z_moich_bledow_kazdy_rodzaj_klucza():
+    from interview_english.dialogi import wczytaj_dialogi
+    from interview_english.trening import zadanie_z_bledu
+
+    m = {n: wczytaj(n) for n in ("slowka", "phrasal", "rodziny", "gramatyka", "zdania")}
+    k = wczytaj_dialogi()[0]["kwestie"][0]
+    t = wczytaj("trening").iloc[0]
+    b = wczytaj("bledy").iloc[0]
+    zdanie = next(z for z in m["zdania"]["en"] if 4 <= len(z.split()) <= 8)
+    oczekiwane = {
+        "data warehouse": ("wpis", "data warehouse"),
+        "phrasal:give up": ("wpis", "gave up"),
+        "slowotw:HAPPY": ("wpis", "happiness"),
+        "gramatyka:Passive": ("wpis", None),
+        f"zdania:{zdanie}": ("uklad", zdanie),
+        f"dyktando:{zdanie}": ("uklad", zdanie),
+        f'dialog:{k["en"]} → {k["dobra"]}': ("dialog", k["dobra"]),
+        PREFIKS + pelne(t.zdanie, t.odpowiedz): (t.rodzaj, t.odpowiedz),
+        PREFIKS + b.dobrze.split("/")[0]: ("bledy", b.dobrze),
+    }
+    for klucz, (rodzaj, wzor) in oczekiwane.items():
+        z = zadanie_z_bledu(klucz, m, random.Random(1))
+        assert z["zapis"] == klucz and z["rodzaj"] == rodzaj and wzor in (None, z["dobrze"]), klucz
+        assert z["tresc"] and "____" not in z["klucz"]
+    for nieznany in ("podrecznik:3", "rozmowa_ai", "slowko ktorego nie ma", "phrasal:nie ma"):
+        assert zadanie_z_bledu(nieznany, m, random.Random(1)) is None
+
+
+def test_do_poprawy_liczy_tylko_to_co_da_sie_przecwiczyc():
+    from interview_english.trening import z_bledow
+
+    m = {n: wczytaj(n) for n in ("slowka", "phrasal", "rodziny", "gramatyka", "zdania")}
+    klucze = ["podrecznik:3", "data warehouse", "phrasal:give up"]
+    assert [z["zapis"] for z in z_bledow(klucze, m, random.Random(1))] == klucze[1:]
+    assert len(z_bledow(list(m["slowka"]["slowo"][:30]), m, random.Random(1))) == 10

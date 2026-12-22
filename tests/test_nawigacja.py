@@ -75,3 +75,13 @@ def test_stale_menu_prowadzi_do_kazdego_dzialu():
 
     assert set(NAWIGACJA) == set(GRUPY) | {None}
     assert all(len(napis) <= 8 for napis, _ in NAWIGACJA.values())  # sześć przycisków obok siebie na telefonie
+
+
+def test_umiejetnosc_dnia_zmienia_sie_co_dwa_tygodnie():
+    from datetime import date, timedelta
+
+    from interview_english.nawigacja import plan_dnia
+
+    dni = [plan_dnia(date(2026, 12, 21) + timedelta(days=i), True)[-1][0] for i in range(14)]
+    assert {"Dialogi", "Słuchanie i wymowa", "Trening", "B2 First"} <= set(dni) and dni[:7] != dni[7:]
+    assert all("Rozmowa" in t for t in (dni[:7], dni[7:]))

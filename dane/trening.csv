@@ -82,3 +82,64 @@ falszywy,B1,What's your ____ on this topic?,opinion;meaning;sense,opinion,Jakie 
 falszywy,B2,The ____ of the project took six months.,implementation;realisation;execution of,implementation,Realizacja projektu trwała sześć miesięcy.,Realisation to głównie uświadomienie sobie. O projekcie: implementation albo delivery.
 falszywy,B2,We offer a ____ range of products.,wide;large-scale;width,wide,Oferujemy szeroką gamę produktów.,A wide range of to stałe połączenie.
 falszywy,B2,Our ____ is that costs will fall next year.,assumption;establishment;assignation,assumption,"Naszym założeniem jest, że w przyszłym roku koszty spadną.",Establishment to instytucja albo założenie firmy; założenie w analizie to assumption.
+dane,A2,"3.5% is read as ""three ____ five percent"".",point;comma;dot,point,"3,5% czytamy „three point five percent”.","W liczbach po angielsku jest kropka i czytamy ją point. Comma to przecinek, a dot mówimy w adresach stron."
+dane,A2,We have two ____ customers in Poland.,thousand;thousands;thousand of,thousand,Mamy dwa tysiące klientów w Polsce.,"Po konkretnej liczbie thousand, million i hundred są bez -s i bez of."
+dane,A2,____ of people use this app every day.,Thousands;Thousand;A thousands,Thousands,Tysiące ludzi używają tej aplikacji codziennie.,"Bez konkretnej liczby: thousands of, millions of."
+dane,A2,One third means about 33 ____.,percent;percents;percentage,percent,Jedna trzecia to około 33 procent.,"Po liczbie zawsze percent, bez -s. Percentage to odsetek, bez liczby przed nim."
+dane,A2,The meeting is on the ____ of May.,third;three;thirth,third,Spotkanie jest trzeciego maja.,"W datach liczebnik porządkowy: the first, the second, the third."
+dane,A2,Half of the orders ____ late.,were;was;is,were,Połowa zamówień była spóźniona.,Po half of czasownik zgadza się z rzeczownikiem: orders were.
+dane,A2,"1,500 in English means one thousand five ____.",hundred;hundreds;hundredth,hundred,"1,500 po angielsku znaczy tysiąc pięćset.",Przecinek oddziela tysiące. Po liczbie hundred bez -s.
+dane,B1,Sales rose ____ five percent in May.,by;of;with,by,W maju sprzedaż wzrosła o pięć procent.,"O ile się zmieniło: rise by, fall by."
+dane,B1,There was an increase ____ five percent.,of;by;at,of,Nastąpił wzrost o pięć procent.,"Po rzeczowniku increase wielkość podajemy z of, a po czasowniku z by."
+dane,B1,There was a sharp fall ____ the number of returns.,in;of;by,in,Nastąpił gwałtowny spadek liczby zwrotów.,"Spadek czego: a fall in, an increase in."
+dane,B1,Revenue went ____ from 10 to 12 million.,up;high;over,up,Przychód wzrósł z 10 do 12 milionów.,"Go up to wzrosnąć, go down to spaść."
+dane,B1,Prices ____ stable last year.,remained;kept on;rested,remained,W zeszłym roku ceny pozostały stabilne.,Remain stable to pozostać na tym samym poziomie. Rest to odpoczywać.
+dane,B1,Orders ____ a peak in December.,reached;arrived;came,reached,Zamówienia osiągnęły szczyt w grudniu.,Stałe połączenie: reach a peak.
+dane,B1,The number of users ____ doubled since January.,has;have;is,has,Liczba użytkowników podwoiła się od stycznia.,"The number of jest w liczbie pojedynczej, a since wymaga Present Perfect."
+dane,B1,A number of orders ____ missing.,are;is;was,are,Brakuje pewnej liczby zamówień.,"A number of znaczy kilka, więc liczba mnoga. The number of byłoby pojedyncze."
+dane,B1,"On average, we ____ 200 parcels a day.",deliver;are delivering;have delivered,deliver,Średnio dostarczamy 200 paczek dziennie.,Stały fakt: Present Simple. On average to średnio.
+dane,B1,The chart ____ sales by region.,shows;is showing;tells,shows,Wykres pokazuje sprzedaż według regionów.,"O tym, co jest na wykresie, mówimy w Present Simple: the chart shows."
+dane,B1,"Costs fell ____ in the first quarter, by about one percent.",slightly;sharply;hardly,slightly,"Koszty w pierwszym kwartale lekko spadły, o około jeden procent.","Slightly to lekko, sharply gwałtownie, a hardly prawie wcale."
+dane,B1,Four ____ five customers pay by card.,out of;from;on,out of,Czterech na pięciu klientów płaci kartą.,Proporcja: four out of five.
+dane,B1,This year we have ____ returns than last year.,fewer;less;little,fewer,W tym roku mamy mniej zwrotów niż w zeszłym.,"Fewer z policzalnymi (returns), less z niepoliczalnymi (time, money)."
+dane,B2,"The conversion rate rose from 2% to 3%, an increase of one percentage ____.",point;percent;unit,point,"Konwersja wzrosła z 2% do 3%, czyli o jeden punkt procentowy.",Różnica między procentami to percentage points. W procentach byłby to wzrost o 50%.
+dane,B2,Sales are three ____ higher than in 2020.,times;time;fold,times,Sprzedaż jest trzy razy wyższa niż w 2020 roku.,Razy to times.
+dane,B2,Demand has ____ off after a strong start.,levelled;flattened;stopped,levelled,Popyt ustabilizował się po mocnym początku.,Level off to przestać rosnąć i utrzymywać się na stałym poziomie.
+dane,B2,The figures are broadly in line ____ our forecast.,with;to;for,with,Dane są w dużej mierze zgodne z naszą prognozą.,Stałe połączenie: in line with.
+dane,B2,Returns account ____ eight percent of all orders.,for;of;to,for,Zwroty stanowią osiem procent wszystkich zamówień.,Account for to stanowić jakąś część.
+dane,B2,"Year ____ year, revenue grew by twelve percent.",on;to;after,on,Rok do roku przychód wzrósł o dwanaście procent.,Rok do roku to year on year (YoY) albo year over year.
+dane,B2,There is a strong correlation ____ price and demand.,between;of;among,between,Istnieje silna korelacja między ceną a popytem.,Między dwiema rzeczami: between.
+dane,B2,The average is skewed ____ a few very large orders.,by;from;with,by,Średnią zawyża kilka bardzo dużych zamówień.,Strona bierna: skewed by. Dlatego warto podać też medianę.
+mail,A2,"You write to a recruiter you don't know. How do you start?  ""____ Ms Lewis,""",Dear;Hey;Hello my,Dear,Piszesz do nieznanej rekruterki. Jak zaczynasz?,Dear z nazwiskiem to bezpieczny oficjalny początek. Hey jest dla znajomych.
+mail,A2,"Formal ending: ""Kind ____, Maciej""",regards;greetings;wishes you,regards,"Oficjalne zakończenie: „Z poważaniem, Maciej”.",Kind regards albo best regards. Greetings nie pisze się na końcu maila.
+mail,A2,Please find the report ____.,attached;joined;added in,attached,W załączniku przesyłam raport.,"Załącznik to attachment, a gotowy zwrot: please find attached."
+mail,A2,Thank you ____ your quick reply.,for;about;of,for,Dziękuję za szybką odpowiedź.,Thank you for + rzeczownik albo czasownik z -ing.
+mail,A2,"____ you send me the file, please?",Could;Must;Do,Could,Czy mógłbyś przesłać mi plik?,"Could you to uprzejma prośba. Must brzmi jak rozkaz, a do pyta o zwyczaj."
+mail,B1,I look forward to ____ from you.,hearing;hear;be hearing,hearing,Czekam na odpowiedź.,"To jest tu przyimkiem, więc czasownik z -ing."
+mail,B1,I am writing ____ the data analyst position.,regarding;about to;for ask,regarding,Piszę w sprawie stanowiska analityka danych.,W sprawie: regarding albo about.
+mail,B1,I'm ____ I won't be able to attend.,afraid;scared;sad,afraid,Niestety nie będę mógł uczestniczyć.,I'm afraid łagodzi złą wiadomość i nie ma nic wspólnego ze strachem.
+mail,B1,____ the delay in my reply.,Apologies for;Sorry of;Excuse,Apologies for,Przepraszam za opóźnienie w odpowiedzi.,Apologies for albo sorry for. Excuse me służy do zwrócenia uwagi.
+mail,B1,Please let me ____ if you have any questions.,know;to know;knowing,know,"Proszę dać znać, jeśli będą pytania.",Po let me czasownik bez to.
+mail,B1,Would it be possible ____ the meeting?,to reschedule;reschedule;rescheduling,to reschedule,Czy byłoby możliwe przełożenie spotkania?,Would it be possible to: uprzejma prośba o większą rzecz.
+mail,B1,I'd ____ it if you could check the numbers.,appreciate;thank;enjoy,appreciate,Byłbym wdzięczny za sprawdzenie liczb.,"I'd appreciate it if you could: gotowy zwrot, it jest konieczne."
+mail,B1,Just a quick ____ about tomorrow's deadline.,reminder;remember;memory,reminder,Krótkie przypomnienie o jutrzejszym terminie.,"Reminder to przypomnienie, remember to czasownik pamiętać."
+mail,B1,I'll get back to you ____ Friday.,by;until;to,by,Odezwę się do piątku.,Najpóźniej w tym terminie: by. Until opisuje czynność trwającą cały czas.
+mail,B2,"As ____ in our call, I'm sending the summary.",discussed;we discuss;discussing,discussed,Zgodnie z rozmową przesyłam podsumowanie.,"As discussed, as agreed, as mentioned: krótkie zwroty na początek zdania."
+mail,B2,Could you please ____ whether the data is final?,clarify;explain me;tell to me,clarify,"Czy możesz wyjaśnić, czy dane są ostateczne?","Clarify whether to uprzejme dopytanie. Explain me jest błędem, powinno być explain to me."
+mail,B2,Please don't ____ to contact me.,hesitate;wait;doubt,hesitate,Proszę śmiało się ze mną kontaktować.,Gotowy zwrot: don't hesitate to contact me.
+mail,B2,I'm following ____ on my email from Monday.,up;on;after,up,Wracam do mojego maila z poniedziałku.,Follow up on: przypomnieć się w tej samej sprawie.
+mail,B2,Please keep me in the ____.,loop;circle;line,loop,Proszę informować mnie na bieżąco.,Keep someone in the loop to informować na bieżąco.
+mail,B2,"I ____ your point, but I see two risks.",take;catch up;have,take,"Rozumiem twój argument, ale widzę dwa ryzyka.","I take your point: uprzejmie przyznaję rację, zanim się nie zgodzę."
+czas,B1,"By the time we arrived, the film ____.",had started;started;has started,had started,"Zanim dotarliśmy, film już się zaczął.",Wcześniejsza z dwóch przeszłych czynności: Past Perfect.
+czas,B1,The train ____ at 6:15 tomorrow.,leaves;will be left;has left,leaves,Pociąg odjeżdża jutro o 6:15.,Rozkład jazdy: Present Simple także o przyszłości.
+czas,B1,"I ____ my keys, so I can't open the door now.",have lost;was losing;lose,have lost,"Zgubiłem klucze, więc nie mogę teraz otworzyć drzwi.",Skutek widać teraz: Present Perfect.
+czas,B1,"When I ____ home, I'll call you.",get;will get;got,get,"Kiedy dotrę do domu, zadzwonię.",Po when o przyszłości nie ma will.
+czas,B2,By 2030 they ____ all the old lockers.,will have replaced;will replace;are replacing,will have replaced,Do 2030 roku wymienią wszystkie stare automaty.,Skończone przed momentem w przyszłości: Future Perfect.
+czas,B2,She was tired because she ____ all day.,had been working;has been working;works,had been working,"Była zmęczona, bo pracowała cały dzień.",Dłuższa czynność przed momentem w przeszłości: Past Perfect Continuous.
+kolokacja,A2,Can you ____ me a favour?,do;make;give,do,Możesz mi wyświadczyć przysługę?,Do a favour.
+kolokacja,A2,I need to ____ a phone call.,make;do;have,make,Muszę zadzwonić.,Make a phone call.
+kolokacja,B1,We need to ____ a deadline on Friday.,meet;make up;catch,meet,Musimy dotrzymać terminu w piątek.,"Meet a deadline to zdążyć na termin, miss a deadline to go przekroczyć."
+kolokacja,B1,Please ____ attention to the date format.,pay;give up;put,pay,Zwróć uwagę na format daty.,Pay attention to.
+kolokacja,B1,She ____ a good point in the meeting.,made;did;said,made,Podniosła na spotkaniu trafną kwestię.,Make a point.
+kolokacja,B2,We should ____ this into account.,take;make;have,take,Powinniśmy wziąć to pod uwagę.,Take into account.
+kolokacja,B2,The team ____ the conclusion that the data was wrong.,came to;went to;made to,came to,"Zespół doszedł do wniosku, że dane są błędne.",Come to a conclusion albo reach a conclusion.

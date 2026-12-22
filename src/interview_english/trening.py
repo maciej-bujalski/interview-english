@@ -6,10 +6,12 @@ import re
 import duckdb
 import pandas as pd
 
+from interview_english.dialogi import wczytaj_dialogi
 from interview_english.materialy import do_poziomu, wczytaj
 
 PREFIKS = "trening:"  # klucz w odpowiedziach: trening:poprawne zdanie
-ILE = 8
+ILE, ILE_BLEDOW = 8, 10
+MOJE_BLEDY = "Moje błędy"  # zestaw ułożony z błędów ze wszystkich działów
 XP_ZA_DOBRE, XP_ZA_ZESTAW = 2, 5
 # nazwa na ekranie → (rodzaj, do czego służy)
 KOLEJNOSC = {
@@ -17,6 +19,8 @@ KOLEJNOSC = {
     "Znajdź błąd": ("bledy", "W każdym zdaniu jest jeden typowy błąd Polaków. Popraw zdanie."),
     "Ułóż zdanie": ("uklad", "Klikaj słowa we właściwej kolejności."),
     "Make czy do?": ("kolokacja", "Słowa, które chodzą parami: make a decision, depend on."),
+    "Liczby i wykresy": ("dane", "Liczby, procenty i trendy: rise by, account for, year on year."),
+    "Uprzejmy mail": ("mail", "Zwroty do maili: początek, prośba, przeprosiny, zakończenie."),
     "Fałszywi przyjaciele": ("falszywy", "Słowa podobne do polskich, które znaczą co innego."),
 }
 
@@ -26,7 +30,7 @@ def pelne(zdanie: str, odpowiedz: str) -> str:
 
 
 def opcje(zadanie: dict, los: random.Random) -> list[str]:
-    o = zadanie["opcje"].split(";")
+    o = zadanie["opcje"].split(";;" if ";;" in zadanie["opcje"] else ";")
     return los.sample(o, len(o))
 
 
@@ -85,3 +89,72 @@ def znajdz(klucz: str, zdania: pd.DataFrame) -> tuple[str, str]:
             return w.zdanie_pl, w.wyjasnienie
     pl = zdania.loc[zdania["en"] == klucz, "pl"]
     return (pl.iloc[0], "") if len(pl) else ("", "")
+
+
+def _wpis(tresc: str, dobrze: str, pokaz: str, pl: str, czemu: str, jak: str, zapis: str, napis: str) -> dict:
+    return {"rodzaj": "wpis", "tresc": tresc, "dobrze": dobrze, "klucz": pokaz, "pl": pl, "czemu": czemu, "jak": jak,
+            "zapis": zapis, "napis": napis}
+
+
+def _z_luki(w, jak_pokazac: str, czemu: str, zapis: str, napis: str) -> dict:
+    return _wpis(w.zdanie, w.odpowiedz, pelne(w.zdanie, w.odpowiedz.split("/")[0].strip()), w.zdanie_pl, czemu, "forma", zapis,
+                 f"{napis}: {jak_pokazac}")
+
+
+def _wiersz(df: pd.DataFrame, kolumna: str, wartosc: str):
+    return next(df[df[kolumna] == wartosc].itertuples(), None)
+
+
+def zadanie_z_bledu(klucz: str, m: dict[str, pd.DataFrame], los: random.Random) -> dict | None:
+    """Zadanie, które sprawdza dokładnie to, co było źle. None, gdy z klucza nie da się ułożyć zadania (np. cała rozmowa).
+
+    zapis = klucz z tabeli odpowiedzi, więc dobra odpowiedź zdejmuje błąd z listy „do poprawy”."""
+    rodzaj, _, reszta = klucz.partition(":") if ":" in klucz else ("", "", klucz)
+    if rodzaj == "":
+        if (w := _wiersz(m["slowka"], "slowo", reszta)) is not None:
+            return _wpis(w.tlumaczenie, w.slowo, w.slowo, w.tlumaczenie, w.przyklad or "", "slowko", klucz, "Napisz po angielsku")
+    elif rodzaj == "phrasal":
+        if (w := _wiersz(m["phrasal"], "czasownik", reszta)) is not None:
+            return _z_luki(w, w.znaczenie, f"{w.wzor}: {w.znaczenie}", klucz, "Phrasal verb")
+    elif rodzaj == "slowotw":
+        if (w := _wiersz(m["rodziny"], "haslo", reszta)) is not None:
+            return _z_luki(w, reszta, f"{reszta} → {w.odpowiedz}", klucz, "Utwórz słowo")
+    elif rodzaj == "gramatyka":
+        z_tematu = m["gramatyka"][m["gramatyka"]["temat"] == reszta]
+        if len(z_tematu):
+            w = next(z_tematu.iloc[[los.randrange(len(z_tematu))]].itertuples())
+            return _z_luki(w, w.podpowiedz, f"Temat: {reszta}.", klucz, reszta)
+    elif rodzaj in ("zdania", "pisanie", "dyktando", "wymowa"):
+        w = _wiersz(m["zdania"], "en", reszta)
+        if w is not None and 4 <= len(_slowa(w.en)) <= 12:
+            return {"rodzaj": "uklad", "tresc": w.pl, "dobrze": w.en, "klucz": w.en, "pl": w.pl, "czemu": "", "zapis": klucz}
+    elif rodzaj == "dialog":
+        for d in wczytaj_dialogi():
+            for k in d["kwestie"]:
+                if f'{k["en"]} → {k["dobra"]}' == reszta:
+                    return {"rodzaj": "dialog", "tresc": k["en"], "dobrze": k["dobra"], "klucz": k["dobra"], "pl": k["dobra_pl"],
+                            "czemu": "", "opcje": ";;".join([k["dobra"], *(z["en"] for z in k["zle"])]), "zapis": klucz,
+                            "napis": f'{d["rozmowca"]} mówi. Co odpowiesz?', "czemu_zle": {z["en"]: z["czemu"] for z in k["zle"]}}
+    elif rodzaj == "trening":
+        for w in wczytaj("bledy").itertuples():
+            if w.dobrze.split("/")[0] == reszta:
+                return {"rodzaj": "bledy", "tresc": w.zle, "dobrze": w.dobrze, "klucz": reszta, "pl": w.zdanie_pl,
+                        "czemu": w.wyjasnienie, "zapis": klucz}
+        for w in wczytaj("trening").itertuples():
+            if pelne(w.zdanie, w.odpowiedz) == reszta:
+                return {"rodzaj": w.rodzaj, "tresc": w.zdanie, "dobrze": w.odpowiedz, "klucz": reszta, "pl": w.zdanie_pl,
+                        "czemu": w.wyjasnienie, "opcje": w.opcje, "zapis": klucz}
+        z = zadanie_z_bledu(f"zdania:{reszta}", m, los)
+        return z and z | {"zapis": klucz}
+    return None
+
+
+def z_bledow(klucze: list[str], m: dict[str, pd.DataFrame], los: random.Random, ile: int = ILE_BLEDOW) -> list[dict]:
+    """Do 10 zadań z listy błędów, w kolejności listy (najczęstsze i najnowsze na początku)."""
+    zadania = []
+    for k in klucze:
+        if len(zadania) == ile:
+            break
+        if (z := zadanie_z_bledu(k, m, los)) is not None:
+            zadania.append(z)
+    return zadania

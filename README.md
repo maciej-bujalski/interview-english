@@ -10,6 +10,8 @@ Trzy poziomy (A2, B1, B2), a w nich:
 - **Stałe menu**: na laptopie kolumna z lewej, na tablecie i telefonie pasek na górze; ekran „Wszystko” pokazuje wszystkie działy z opisem.
 - **Własne limity i Przerobione w każdym dziale**: Słówka, Zdania, każdy rozdział Kursu, Słowotwórstwo, Phrasal verbs i Pisownia
   mają swój dzienny limit nowych kart i przycisk „+10 nowych”; widok Przerobione pokazuje, co już umiem (zielone) i co do poprawy (czerwone).
+- **Popraw swoje błędy**: jeden przycisk układa do 10 zadań z tego, co było źle, ze wszystkich działów. Dobra odpowiedź
+  zdejmuje błąd z listy; krok jest też w planie dnia, gdy zbierze się co najmniej 5 błędów,
 - **Moje błędy**: wszystko, w czym się pomyliłem (słówka, phrasal verbs, słowotwórstwo, gramatyka, zdania), z poprawną odpowiedzią,
   znaczeniem i tłumaczeniem; w Kursie także błędy z wybranego rozdziału.
 - **Podręcznik** (42 lekcje od A2 do B2): rozdziały jak w książce, gramatyka, słownictwo, słowotwórstwo i phrasal verbs
@@ -70,9 +72,9 @@ Trzy poziomy (A2, B1, B2), a w nich:
 - **Literówka to nie błąd**: aplikacja zaznacza miejsce i pozwala poprawić bez straty punktu. Pomylony czas, zła forma
   albo inne istniejące słowo (work zamiast worked) to dalej błąd,
 - **Nowe słówka przed pytaniem**: lekcja najpierw pokazuje po pięć nowych słów z przykładem i odsłuchem, potem o nie pyta,
-- **Trening**: zestawy po 8 zadań z wyjaśnieniem: jaki czas, znajdź błąd (53 typowe błędy Polaków), ułóż zdanie, make czy do,
-  fałszywi przyjaciele; błędne zadania są pierwsze w następnym zestawie,
-- **Dialogi** (12 scenek, A2–B2): kawiarnia, hotel, lekarz, stand-up, rekrutacja, negocjacje. Wybieram najlepszą odpowiedź,
+- **Trening**: zestawy po 8 zadań z wyjaśnieniem: jaki czas, znajdź błąd (typowe błędy Polaków, 72 zdania), ułóż zdanie, make czy do,
+  liczby i wykresy, uprzejmy mail, fałszywi przyjaciele; błędne zadania są pierwsze w następnym zestawie,
+- **Dialogi** (20 scenek, A2–B2): kawiarnia, hotel, lekarz, stand-up, rekrutacja, negocjacje. Wybieram najlepszą odpowiedź,
   a przy słabszych jest wyjaśnienie, dlaczego brzmią niegrzecznie, niejasno albo mają błąd,
 - **Zrozum ze słuchu**: teksty z Czytania w wersji do słuchania, z pytaniami; tekst widać dopiero po sprawdzeniu odpowiedzi,
 - **Moje słówka**: notatnik na słowa z filmów i pracy (jedna linia: słowo - tłumaczenie); trafiają do tych samych fiszek

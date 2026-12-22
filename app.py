@@ -39,7 +39,7 @@ from interview_english import poziomujacy as tp
 from interview_english.b2first import SKRYPT_ZEGARA
 from interview_english.pamiec import Pamiec, Polaczenie
 from interview_english.literowki import ocen_tekst, zaznacz
-from interview_english.dzis import Zadanie, do_poznania, kolejka_poprawek, odznaki, poziom_gracza, uloz_lekcje, xp_za_lekcje, przyklad_z_tlumaczeniem
+from interview_english.dzis import Zadanie, do_poznania, kolejka_poprawek, odznaki, poziom_gracza, uloz_lekcje, xp_za_lekcje, przyklad_z_tlumaczeniem, odmien
 from interview_english.baza import prace, zapisz_prace, wypowiedzi, zapisz_wypowiedz
 from interview_english.baza import testy_poziomujace, zapisz_test_poziomujacy
 from interview_english.baza import kursor, moje_odpowiedzi, najlepsze, polacz, wyniki, zapisz_wynik, wczytaj_karty, zapisz_karte, zapisz_moja, zapisz_odpowiedz
@@ -335,7 +335,8 @@ st.markdown(f"""<style>
   .odp-prawie .dobra {{ font-family: Literata, Georgia, serif; font-size: 1.2rem; }}
   .odp-prawie .tu {{ color: {m["akcent"]}; border-bottom: 3px solid {m["akcent"]}; padding: 0 .1rem; }}
   .odp-prawie .czemu {{ color: {m["przygaszony"]}; }}
-  [class*="st-key-nowe_"] {{ flex-wrap: nowrap !important; }}
+  /* wiersz „tekst + przycisk”: przycisk zostaje z prawej, a zawija się tekst */
+  [class*="st-key-nowe_"], [class*="st-key-tr_karta_"], [class*="st-key-dl_karta_"], .st-key-tr_gora, .st-key-dl_gora {{ flex-wrap: nowrap !important; }}
   .st-key-l_poznane {{ margin-top: .8rem; }}
   .stApp .st-key-tr_cofnij button {{ padding: 0 .9rem; }}
   .przeglad.nowe {{ border-left-color: {m["akcent"]}; }}
@@ -359,7 +360,7 @@ st.markdown(f"""<style>
     .karta .en {{ font-size: 1.25rem; }}
     article.tekst {{ font-size: 1.05rem; }}
     [data-testid="stHorizontalBlock"]:has(.stButton) {{ flex-wrap: wrap; gap: .5rem; }}
-    [data-testid="stHorizontalBlock"]:has(.stButton) > div {{ flex: 1 1 calc(50% - .5rem) !important; min-width: calc(50% - .5rem) !important; }}
+    [data-testid="stHorizontalBlock"]:has(.stButton) > [data-testid="stColumn"] {{ flex: 1 1 calc(50% - .5rem) !important; min-width: calc(50% - .5rem) !important; }}
     .stButton button, [data-testid="stFormSubmitButton"] button {{ min-height: 3rem; }}
           .sciezka .punkt {{ padding-left: calc((var(--x) + 2) * 1.25rem); }}
   }}
@@ -693,9 +694,33 @@ def pokaz_literowke() -> None:
                     '<p class="czemu">Popraw zaznaczone miejsce i sprawdź jeszcze raz. To nie jest błąd.</p></div>', unsafe_allow_html=True)
 
 
+def zadania_z_bledow() -> list[dict]:
+    """Do 10 zadań z błędów z ostatnich 30 dni, które wciąż są do poprawy."""
+    b = moje_bledy(con, dzis, 30)
+    m = {"slowka": wszystkie_slowka, "phrasal": wszystkie_phrasal, "rodziny": wszystkie_rodziny,
+         "gramatyka": gramatyka, "zdania": wczytaj("zdania")}
+    return tr.z_bledow(list(b.loc[~b["poprawione"], "slowo"]), m, random.Random())
+
+
+def popraw_bledy() -> None:
+    nowy_trening(tr.MOJE_BLEDY)
+    idz_do("Trening")
+
+
 def nowy_trening(tryb: str) -> None:
-    st.session_state.tr = {"tryb": tryb, "zadania": tr.zestaw(con, tryb, poziom, zdania, random.Random()), "nr": 0, "dobre": 0,
+    losowe = random.Random()
+    zadania = zadania_z_bledow() if tryb == tr.MOJE_BLEDY else tr.zestaw(con, tryb, poziom, zdania, losowe)
+    st.session_state.tr = {"tryb": tryb, "zadania": zadania, "nr": 0, "dobre": 0,
                            "ostatnia": None, "ulozone": [], "xp": None, "ziarno": random.randrange(10**6)}
+
+
+def zapisz_zadanie(klucz: str, dobra: bool) -> None:
+    """Odpowiedź z treningu. Słówka, słowotwórstwo i phrasal verbs to te same karty SM-2 co w swoich działach."""
+    rodzaj = klucz.split(":")[0] if ":" in klucz else ""
+    if rodzaj in ("", "phrasal", "slowotw"):
+        ocen_karte_modulu(klucz, {"": "fiszki", "slowotw": "slowotworstwo"}.get(rodzaj, rodzaj), dobra)
+    else:
+        zapisz_odpowiedz(con, klucz, {"zdania": "lekcja_zdania"}.get(rodzaj, rodzaj), dobra)
 
 
 @st.fragment
@@ -710,6 +735,10 @@ def trening() -> None:
         return
     s = q.tr
     ile = len(s["zadania"])
+    if not ile:
+        st.markdown("Nie ma już błędów do poprawy. Tak trzymaj!")
+        st.button("Wybierz inne zadania", key="tr_inny", type="primary", width="stretch", on_click=q.pop, args=("tr", None))
+        return
     with st.container(key="tr_gora", horizontal=True, vertical_alignment="center"):
         st.progress(s["nr"] / ile, text=f'{s["tryb"]}: {min(s["nr"] + (s["ostatnia"] is None), ile)} z {ile}', width="stretch")
         st.button("Zakończ", key="tr_koniec", on_click=q.pop, args=("tr", None), width="content")
@@ -724,9 +753,11 @@ def trening() -> None:
     if s["nr"] >= ile:
         if s["xp"] is None:  # raz, także gdy ekran się odświeży
             s["xp"] = s["dobre"] * tr.XP_ZA_DOBRE + tr.XP_ZA_ZESTAW
-            zapisz_xp(con, "trening", s["xp"])
+            zapisz_xp(con, "poprawa" if s["tryb"] == tr.MOJE_BLEDY else "trening", s["xp"])
+        koniec = ("Dobre odpowiedzi zniknęły z listy do poprawy." if s["tryb"] == tr.MOJE_BLEDY
+                  else "Błędne zadania będą pierwsze w następnym zestawie.")
         st.markdown(f'<div class="karta"><span class="kat">Zestaw skończony</span><p class="pl">{s["dobre"]} / {ile}</p>'
-                    f'<p class="ex">+{s["xp"]} XP. Błędne zadania będą pierwsze w następnym zestawie.</p></div>', unsafe_allow_html=True)
+                    f'<p class="ex">+{s["xp"]} XP. {koniec}</p></div>', unsafe_allow_html=True)
         st.button("Następny zestaw", key="tr_nowy", type="primary", width="stretch", on_click=nowy_trening, args=(s["tryb"],))
         st.button("Inny rodzaj zadań", key="tr_inny", width="stretch", on_click=q.pop, args=("tr", None))
         return
@@ -735,8 +766,9 @@ def trening() -> None:
     los = random.Random(s["ziarno"] + s["nr"])  # ta sama kolejność opcji po każdym odświeżeniu
 
     def odpowiedz(dobra: bool, wpisane: str) -> None:
-        zapisz_odpowiedz(con, tr.PREFIKS + z["klucz"], "trening", dobra)
-        s["ostatnia"] = {"dobra": dobra, "tekst": z["klucz"], "wpisane": wpisane, "tl": z["pl"], "dlaczego": z["czemu"]}
+        zapisz_zadanie(z.get("zapis", tr.PREFIKS + z["klucz"]), dobra)
+        s["ostatnia"] = {"dobra": dobra, "tekst": z["klucz"], "wpisane": wpisane, "tl": z["pl"],
+                         "dlaczego": z.get("czemu_zle", {}).get(wpisane, z["czemu"])}
         s["dobre"] += dobra
         s["nr"] += 1
         s["ulozone"] = []
@@ -758,27 +790,32 @@ def trening() -> None:
         st.button("Cofnij słowo", key="tr_cofnij", type="tertiary", disabled=not s["ulozone"], on_click=s["ulozone"].pop if s["ulozone"] else None)
         return
 
-    if z["rodzaj"] == "bledy":
+    if z["rodzaj"] in ("bledy", "wpis"):
+        poprawianie = z["rodzaj"] == "bledy"
+        jak = z.get("jak", "forma")
         klucz = f'tr_odp_{s["ziarno"]}_{s["nr"]}'
 
         def wpisano() -> None:
             odp = q.get(klucz, "").strip()
-            if odp and not czy_literowka(odp, z["dobrze"], "forma"):
-                odpowiedz(ocen_tekst(odp, z["dobrze"], "forma") == "dobrze", odp)
+            if odp and not czy_literowka(odp, z["dobrze"], jak):
+                odpowiedz(ocen_tekst(odp, z["dobrze"], jak) == "dobrze", odp)
 
-        st.markdown(f'<div class="karta"><span class="kat">Znajdź i popraw błąd</span><p class="zdanie">{html.escape(z["tresc"])}</p>'
-                    f'<p class="ex">{html.escape(z["pl"])}</p></div>', unsafe_allow_html=True)
+        pl = f'<p class="ex">{html.escape(z["pl"])}</p>' if z["pl"] != z["tresc"] else ""
+        st.markdown(f'<div class="karta"><span class="kat">{html.escape(z.get("napis", "Znajdź i popraw błąd"))}</span>'
+                    f'<p class="zdanie">{html.escape(z["tresc"])}</p>{pl}</div>', unsafe_allow_html=True)
         pokaz_literowke()
         with st.form(f"f_{klucz}", border=False):
-            st.text_input("Popraw zdanie", value=z["tresc"], key=klucz, autocomplete="off")
+            st.text_input("Popraw zdanie" if poprawianie else "Twoja odpowiedź", value=z["tresc"] if poprawianie else "", key=klucz, autocomplete="off")
             st.form_submit_button("Sprawdź", width="stretch", on_click=wpisano)
         return
 
-    st.markdown(f'<div class="karta"><span class="kat">{html.escape(s["tryb"])}</span><p class="zdanie">{html.escape(z["tresc"])}</p>'
-                f'<p class="ex">{html.escape(z["pl"])}</p></div>', unsafe_allow_html=True)
+    # w dialogu tłumaczenie zdradzałoby odpowiedź, więc pokazuję je dopiero po wyborze
+    pl = f'<p class="ex">{html.escape(z["pl"])}</p>' if z["rodzaj"] != "dialog" else ""
+    st.markdown(f'<div class="karta"><span class="kat">{html.escape(z.get("napis", s["tryb"]))}</span>'
+                f'<p class="zdanie">{html.escape(z["tresc"])}</p>{pl}</div>', unsafe_allow_html=True)
     for i, o in enumerate(tr.opcje(z, los), 1):
         st.button(o, key=f'tr_o_{s["nr"]}_{i}', width="stretch", shortcut=str(i), on_click=odpowiedz,
-                  args=(o == z["dobrze"], tr.pelne(z["tresc"], o)))
+                  args=(o == z["dobrze"], o if z["rodzaj"] == "dialog" else tr.pelne(z["tresc"], o)))
 
 
 def lekcja_gramatyki() -> None:
@@ -1777,6 +1814,11 @@ def kroki_na_dzis() -> list[dict]:
         elif sekcja_k == "Podręcznik":
             tytul, akcja, args = napis, otworz_podrecznik, (lekcja_n,)
         kroki.append({"tytul": tytul, "opis": opis, "zrobiony": sekcja_k in zrobione, "akcja": akcja, "args": args})
+    # po lekcji dnia: krótka poprawa tego, co było źle; przy kilku błędach nie zawracam głowy
+    if "Moje błędy" in zrobione or len(zadania_z_bledow()) >= 5:
+        kroki.insert(next(i for i, k in enumerate(kroki) if k["tytul"] == "Lekcja dnia") + 1,
+                     {"tytul": "Popraw swoje błędy", "opis": "Do 10 zadań z tego, co ostatnio było źle, ze wszystkich działów.",
+                      "zrobiony": "Moje błędy" in zrobione, "akcja": popraw_bledy, "args": ()})
     # przed umówioną rozmową zamiast umiejętności dnia temat z planu przygotowań, i to na początku
     if (u := umowiona_rozmowa(con)) and (k := krok_do_rozmowy(dzis, u[0], u[1])):
         zostalo = (u[1] - dzis).days
@@ -1844,6 +1886,9 @@ def moje_bledy_ekran() -> None:
     do_poprawy = int((~b["poprawione"]).sum())
     st.markdown(f'<div class="kafle"><div><b>{do_poprawy}</b>do poprawy</div>'
                 f'<div><b>{len(b) - do_poprawy}</b>już poprawione</div></div>', unsafe_allow_html=True)
+    if n := len(zadania_z_bledow()):
+        st.button(f"Popraw błędy: {n} {odmien(n, 'zadanie', 'zadania', 'zadań')}", key="bl_popraw", type="primary", width="stretch",
+                  on_click=popraw_bledy)
     rodzaje = sorted({opis_bledu(k)[0] for k in b["slowo"]})
     wybor = st.pills("Rodzaj", rodzaje, selection_mode="multi", key="bl_rodzaje", label_visibility="collapsed")
     if wybor:

@@ -702,5 +702,453 @@
     ]
    }
   ]
+ },
+ {
+  "id": "taksowka",
+  "poziom": "A2",
+  "tytul": "W taksówce",
+  "rozmowca": "Kierowca",
+  "kwestie": [
+   {
+    "en": "Hello! Where are you going?",
+    "pl": "Dzień dobry! Dokąd jedziemy?",
+    "dobra": "To the airport, please. How long will it take?",
+    "dobra_pl": "Na lotnisko, proszę. Jak długo to potrwa?",
+    "zle": [
+     {
+      "en": "I go on airport.",
+      "czemu": "Na lotnisko to to the airport, a plan na teraz to I'm going."
+     },
+     {
+      "en": "Airport. Fast.",
+      "czemu": "Zrozumiałe, ale brzmi jak rozkaz. Dodaj please."
+     }
+    ]
+   },
+   {
+    "en": "About half an hour, if the traffic is OK.",
+    "pl": "Jakieś pół godziny, jeśli nie będzie korków.",
+    "dobra": "That's fine. My flight is at six.",
+    "dobra_pl": "W porządku. Mam lot o szóstej.",
+    "zle": [
+     {
+      "en": "OK, my fly is on six.",
+      "czemu": "Lot to flight, a o godzinie mówimy at."
+     },
+     {
+      "en": "It's fine. I fly in six.",
+      "czemu": "In six bez jednostki nic nie znaczy. Godzina: at six."
+     }
+    ]
+   },
+   {
+    "en": "Here we are. That's thirty euros.",
+    "pl": "Jesteśmy na miejscu. Trzydzieści euro.",
+    "dobra": "Here you are. Could I have a receipt, please?",
+    "dobra_pl": "Proszę bardzo. Czy mogę prosić o paragon?",
+    "zle": [
+     {
+      "en": "Take it. I want a bill of sale.",
+      "czemu": "Paragon za taksówkę to receipt, a take it brzmi niegrzecznie."
+     },
+     {
+      "en": "Please. Can I have recipe?",
+      "czemu": "Recipe to przepis kulinarny. Podając coś, mówimy here you are."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "droga",
+  "poziom": "A2",
+  "tytul": "Pytanie o drogę",
+  "rozmowca": "Przechodzień",
+  "kwestie": [
+   {
+    "en": "Hi, are you lost?",
+    "pl": "Cześć, zgubiłeś się?",
+    "dobra": "Yes, I am. Excuse me, how do I get to the train station?",
+    "dobra_pl": "Tak. Przepraszam, jak dojdę na dworzec?",
+    "zle": [
+     {
+      "en": "Yes. How I can go to station?",
+      "czemu": "W pytaniu szyk: how can I, a dworzec z przedimkiem the."
+     },
+     {
+      "en": "Yes, where is it the train station?",
+      "czemu": "Zbędne it: where is the train station."
+     }
+    ]
+   },
+   {
+    "en": "Go straight on and take the second left.",
+    "pl": "Idź prosto i skręć w drugą w lewo.",
+    "dobra": "Straight on, then the second left. Is it far?",
+    "dobra_pl": "Prosto, potem druga w lewo. Czy to daleko?",
+    "zle": [
+     {
+      "en": "OK. Is it long?",
+      "czemu": "Long mówi o długości lub czasie. O odległość pytamy is it far."
+     },
+     {
+      "en": "Second time left?",
+      "czemu": "Second left to druga ulica w lewo, a nie drugi raz."
+     }
+    ]
+   },
+   {
+    "en": "No, it's about ten minutes on foot.",
+    "pl": "Nie, jakieś dziesięć minut pieszo.",
+    "dobra": "Great, thanks a lot for your help.",
+    "dobra_pl": "Świetnie, bardzo dziękuję za pomoc.",
+    "zle": [
+     {
+      "en": "Thank you for help me.",
+      "czemu": "Thank you for helping me albo for your help."
+     },
+     {
+      "en": "Great, nothing for it.",
+      "czemu": "To kalka z „nie ma za co”, a dziękujesz Ty. Powiedz thanks a lot."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "telefon",
+  "poziom": "B1",
+  "tytul": "Rozmowa telefoniczna z biurem",
+  "rozmowca": "Asystentka",
+  "kwestie": [
+   {
+    "en": "Good morning, Brightline Analytics. How can I help you?",
+    "pl": "Dzień dobry, Brightline Analytics. W czym mogę pomóc?",
+    "dobra": "Good morning. This is Adam Nowak. Could I speak to Ms Reed, please?",
+    "dobra_pl": "Dzień dobry. Mówi Adam Nowak. Czy mogę rozmawiać z panią Reed?",
+    "zle": [
+     {
+      "en": "Good morning. I am Adam Nowak. Give me Ms Reed.",
+      "czemu": "Przez telefon mówimy this is, a give me brzmi jak rozkaz."
+     },
+     {
+      "en": "Hello, here is Adam Nowak. Is Ms Reed?",
+      "czemu": "Here is to kalka. Przez telefon: this is, a potem is Ms Reed available."
+     }
+    ]
+   },
+   {
+    "en": "I'm afraid she's in a meeting. Can I take a message?",
+    "pl": "Niestety jest na spotkaniu. Czy coś przekazać?",
+    "dobra": "Yes, please. Could you ask her to call me back this afternoon?",
+    "dobra_pl": "Tak, proszę. Czy może pani poprosić ją o telefon po południu?",
+    "zle": [
+     {
+      "en": "Yes. Tell her that she calls me.",
+      "czemu": "Prośba o przekazanie: ask her to call me."
+     },
+     {
+      "en": "No, I will wait on the line until the end.",
+      "czemu": "Spotkanie może trwać długo. Lepiej zostawić wiadomość."
+     }
+    ]
+   },
+   {
+    "en": "Certainly. Could you spell your surname, please?",
+    "pl": "Oczywiście. Czy może pan przeliterować nazwisko?",
+    "dobra": "Of course. It's N, O, W, A, K.",
+    "dobra_pl": "Oczywiście. N, O, W, A, K.",
+    "zle": [
+     {
+      "en": "Of course. It's Polish surname.",
+      "czemu": "Pytanie było o litery, a do tego brakuje a: a Polish surname."
+     },
+     {
+      "en": "Yes, I could.",
+      "czemu": "Could you to prośba, a nie pytanie o umiejętność."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "paczka",
+  "poziom": "B1",
+  "tytul": "Zagubiona paczka",
+  "rozmowca": "Konsultant",
+  "kwestie": [
+   {
+    "en": "Thank you for calling. What can I do for you?",
+    "pl": "Dziękujemy za telefon. W czym mogę pomóc?",
+    "dobra": "Hi, my parcel was supposed to arrive on Monday, but it hasn't come yet.",
+    "dobra_pl": "Dzień dobry, paczka miała przyjść w poniedziałek, ale jeszcze nie dotarła.",
+    "zle": [
+     {
+      "en": "Hi, my parcel had to come on Monday and it didn't come yet.",
+      "czemu": "Miała przyjść to was supposed to, a yet łączy się z Present Perfect."
+     },
+     {
+      "en": "Where is my parcel? You lost it.",
+      "czemu": "Oskarżenie na początku utrudnia pomoc. Najpierw opisz sytuację."
+     }
+    ]
+   },
+   {
+    "en": "I'm sorry about that. Do you have the tracking number?",
+    "pl": "Przykro mi. Czy ma pan numer śledzenia?",
+    "dobra": "Yes, just a moment. It ends in 4071.",
+    "dobra_pl": "Tak, chwileczkę. Kończy się na 4071.",
+    "zle": [
+     {
+      "en": "Yes, I have.",
+      "czemu": "Podaj numer albo powiedz yes, I do. Samo I have urywa zdanie."
+     },
+     {
+      "en": "Yes, wait. I search it.",
+      "czemu": "Szukam teraz: I'm looking for it, a wait bez please jest szorstkie."
+     }
+    ]
+   },
+   {
+    "en": "It's been delayed at the sorting centre. It should arrive tomorrow.",
+    "pl": "Utknęła w sortowni. Powinna dotrzeć jutro.",
+    "dobra": "I see. Could you text me when it's out for delivery?",
+    "dobra_pl": "Rozumiem. Czy może mi pan wysłać SMS, gdy będzie w doręczeniu?",
+    "zle": [
+     {
+      "en": "OK. Send me SMS when it will go.",
+      "czemu": "Po when nie ma will, a prośba brzmi lepiej z could you."
+     },
+     {
+      "en": "I hope so. Bye.",
+      "czemu": "Za krótko. Poproś o potwierdzenie, żeby mieć pewność."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pomoc",
+  "poziom": "B1",
+  "tytul": "Prośba o pomoc w zespole",
+  "rozmowca": "Koleżanka z zespołu",
+  "kwestie": [
+   {
+    "en": "Hey, you look busy. Is everything OK?",
+    "pl": "Hej, wyglądasz na zajętego. Wszystko w porządku?",
+    "dobra": "Not really. I'm stuck on a query. Do you have five minutes?",
+    "dobra_pl": "Nie do końca. Utknąłem na zapytaniu. Masz pięć minut?",
+    "zle": [
+     {
+      "en": "No. The query is not going to me.",
+      "czemu": "Kalka z „nie idzie mi”. Mówimy I'm stuck on."
+     },
+     {
+      "en": "Yes, everything is OK.",
+      "czemu": "Jeśli utknąłeś, powiedz o tym. Zespół tego oczekuje."
+     }
+    ]
+   },
+   {
+    "en": "Sure. What have you tried so far?",
+    "pl": "Jasne. Czego już próbowałeś?",
+    "dobra": "I've checked the joins, and I think the duplicates come from the orders table.",
+    "dobra_pl": "Sprawdziłem złączenia i myślę, że duplikaty pochodzą z tabeli zamówień.",
+    "zle": [
+     {
+      "en": "I tried everything.",
+      "czemu": "Nic nie mówi. Podaj, co konkretnie sprawdziłeś."
+     },
+     {
+      "en": "I have check the joins and there is duplicates.",
+      "czemu": "I've checked (trzecia forma), a duplikaty w liczbie mnogiej: there are."
+     }
+    ]
+   },
+   {
+    "en": "Ah, one order can have several payments. Try aggregating first.",
+    "pl": "A, jedno zamówienie może mieć kilka płatności. Najpierw zagreguj.",
+    "dobra": "That makes sense. Thanks, I'll give it a try.",
+    "dobra_pl": "To ma sens. Dzięki, spróbuję.",
+    "zle": [
+     {
+      "en": "It has sense. I will try it.",
+      "czemu": "Po angielsku it makes sense, nie has."
+     },
+     {
+      "en": "Really? I don't think so.",
+      "czemu": "Bez uzasadnienia brzmi, jakbyś lekceważył pomoc."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "code-review",
+  "poziom": "B2",
+  "tytul": "Uwagi w code review",
+  "rozmowca": "Starszy inżynier",
+  "kwestie": [
+   {
+    "en": "I left a few comments on your pull request.",
+    "pl": "Zostawiłem kilka uwag do twojego pull requesta.",
+    "dobra": "Thanks, I've just gone through them. Most of them make sense.",
+    "dobra_pl": "Dzięki, właśnie je przejrzałem. Większość ma sens.",
+    "zle": [
+     {
+      "en": "Why so many comments?",
+      "czemu": "Brzmi obronnie. Podziękuj i odnieś się do treści."
+     },
+     {
+      "en": "Thanks, I have just went through them.",
+      "czemu": "Trzecia forma od go to gone: I've just gone through them."
+     }
+    ]
+   },
+   {
+    "en": "Is there anything you disagree with?",
+    "pl": "Czy z czymś się nie zgadzasz?",
+    "dobra": "Just one thing: I'd rather keep the query as it is, because splitting it doubled the runtime.",
+    "dobra_pl": "Z jedną rzeczą: wolałbym zostawić to zapytanie, bo podzielenie dwukrotnie wydłużyło czas.",
+    "zle": [
+     {
+      "en": "Yes, your idea with the query is wrong.",
+      "czemu": "Oceniasz osobę i nie podajesz powodu. Podaj fakt i pomiar."
+     },
+     {
+      "en": "I'd rather to keep the query because it's faster.",
+      "czemu": "Po I'd rather czasownik bez to."
+     }
+    ]
+   },
+   {
+    "en": "Fair enough. Could you add a comment explaining that?",
+    "pl": "W porządku. Dodasz komentarz, który to wyjaśnia?",
+    "dobra": "Will do. I'll push the changes this afternoon.",
+    "dobra_pl": "Zrobię to. Wypchnę zmiany po południu.",
+    "zle": [
+     {
+      "en": "I do it at afternoon.",
+      "czemu": "Decyzja teraz: I'll do it, a po południu to in the afternoon."
+     },
+     {
+      "en": "The code is explaining itself.",
+      "czemu": "Prośba była rozsądna. Do tego poprawnie byłoby: the code is self-explanatory."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "trudne-pytanie",
+  "poziom": "B2",
+  "tytul": "Trudne pytanie na rozmowie",
+  "rozmowca": "Kierownik zespołu",
+  "kwestie": [
+   {
+    "en": "Tell me about a time when something went wrong.",
+    "pl": "Opowiedz o sytuacji, gdy coś poszło nie tak.",
+    "dobra": "Last year a report I'd built showed doubled revenue, and I found out only after it was sent.",
+    "dobra_pl": "W zeszłym roku mój raport pokazał podwójny przychód, a dowiedziałem się o tym dopiero po wysłaniu.",
+    "zle": [
+     {
+      "en": "I never make mistakes.",
+      "czemu": "Nikt w to nie uwierzy. Pytanie sprawdza, czy uczysz się na błędach."
+     },
+     {
+      "en": "It was the fault of my colleague.",
+      "czemu": "Szukanie winnych źle wygląda. Mów o swojej roli."
+     }
+    ]
+   },
+   {
+    "en": "What did you do?",
+    "pl": "Co zrobiłeś?",
+    "dobra": "I told my manager straight away, fixed the join and sent a corrected version within an hour.",
+    "dobra_pl": "Od razu powiedziałem przełożonemu, poprawiłem złączenie i w godzinę wysłałem poprawioną wersję.",
+    "zle": [
+     {
+      "en": "I have fixed it and nobody noticed.",
+      "czemu": "Skończona historia to Past Simple, a ukrywanie błędu budzi nieufność."
+     },
+     {
+      "en": "We tried to do something with that.",
+      "czemu": "Za ogólnie. Powiedz I i podaj konkretne kroki."
+     }
+    ]
+   },
+   {
+    "en": "And what did you learn from it?",
+    "pl": "A czego cię to nauczyło?",
+    "dobra": "Since then, I've added automatic checks that compare the totals before anything goes out.",
+    "dobra_pl": "Od tamtej pory mam automatyczne testy, które porównują sumy, zanim cokolwiek wyjdzie.",
+    "zle": [
+     {
+      "en": "I learnt to be more careful.",
+      "czemu": "Zbyt ogólne. Pokaż konkretną zmianę w sposobie pracy."
+     },
+     {
+      "en": "Since then I add automatic checks.",
+      "czemu": "Since then łączy się z Present Perfect: I've added."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "termin",
+  "poziom": "B2",
+  "tytul": "Nierealny termin",
+  "rozmowca": "Kierowniczka projektu",
+  "kwestie": [
+   {
+    "en": "Could you have the whole dashboard ready by tomorrow?",
+    "pl": "Czy cały dashboard może być gotowy na jutro?",
+    "dobra": "I'm afraid that's not realistic, but I could have the sales page ready by then.",
+    "dobra_pl": "Obawiam się, że to nierealne, ale mogę do tego czasu przygotować stronę sprzedaży.",
+    "zle": [
+     {
+      "en": "No, it's impossible.",
+      "czemu": "Sama odmowa. Dodaj, co możesz zrobić."
+     },
+     {
+      "en": "Yes, of course.",
+      "czemu": "Nie obiecuj terminu, którego nie dotrzymasz."
+     }
+    ]
+   },
+   {
+    "en": "Hmm, what about the rest?",
+    "pl": "Hm, a co z resztą?",
+    "dobra": "The rest would take until Thursday, unless we drop the regional view.",
+    "dobra_pl": "Reszta potrwa do czwartku, chyba że zrezygnujemy z widoku regionów.",
+    "zle": [
+     {
+      "en": "The rest will be later.",
+      "czemu": "Podaj konkretny dzień i od czego zależy."
+     },
+     {
+      "en": "The rest would take by Thursday.",
+      "czemu": "Czas trwania do momentu: until Thursday."
+     }
+    ]
+   },
+   {
+    "en": "Let's drop it for now, then.",
+    "pl": "To na razie z niego zrezygnujmy.",
+    "dobra": "Great. I'll confirm the new plan in an email so that we're all on the same page.",
+    "dobra_pl": "Świetnie. Potwierdzę nowy plan w mailu, żebyśmy wszyscy wiedzieli to samo.",
+    "zle": [
+     {
+      "en": "OK, I'll write mail that we are on the same side.",
+      "czemu": "To samo rozumienie to on the same page. On the same side znaczy po tej samej stronie sporu."
+     },
+     {
+      "en": "Good, less work.",
+      "czemu": "Szczere, ale nieprofesjonalne. Lepiej potwierdź ustalenia."
+     }
+    ]
+   }
+  ]
  }
 ]
