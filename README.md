@@ -54,7 +54,7 @@ Trzy poziomy (A2, B1, B2), a w nich:
   praca, finanse, phrasal verbs, technologia, społeczeństwo) i techniczna (10 rozdziałów: bazy danych, SQL, Python,
   statystyka, ML, inżynieria danych, BI, logistyka i e-commerce, praca w zespole IT, rekrutacja). Postęp każdego rozdziału,
   nauka fiszkami i test na zaliczenie (80%),
-- **Słówka** (1632, w każdym rozdziale kursu ponad 50): SQL, Python, ETL, BI, HR, praca, codzienne (phrasal verbs, łączniki), small talk,
+- **Słówka** (1732, w każdym rozdziale kursu ponad 50): SQL, Python, ETL, BI, HR, praca, codzienne (phrasal verbs, łączniki), small talk,
 - **Zdania** (120): całe zdania z rozmowy rekrutacyjnej, wyjaśnienia techniczne i życie codzienne, do powiedzenia na głos,
 - **Gramatyka** (16 tematów, 142 ćwiczenia): czasy, pytania, przedimki, stopniowanie, gerund/bezokolicznik, tryby warunkowe,
   strona bierna, mowa zależna, czasowniki modalne, przyimki, słowotwórstwo;
@@ -75,7 +75,8 @@ Trzy poziomy (A2, B1, B2), a w nich:
 - **Trening**: zestawy po 8 zadań z wyjaśnieniem: jaki czas, znajdź błąd (typowe błędy Polaków, 72 zdania), ułóż zdanie, make czy do,
   liczby i wykresy, uprzejmy mail, fałszywi przyjaciele; błędne zadania są pierwsze w następnym zestawie,
 - **Dialogi** (20 scenek, A2–B2): kawiarnia, hotel, lekarz, stand-up, rekrutacja, negocjacje. Wybieram najlepszą odpowiedź,
-  a przy słabszych jest wyjaśnienie, dlaczego brzmią niegrzecznie, niejasno albo mają błąd,
+  a przy słabszych jest wyjaśnienie, dlaczego brzmią niegrzecznie, niejasno albo mają błąd.
+  W trybie „Piszę z pamięci” sam układam swoje kwestie, a aplikacja podkreśla, czego zabrakło,
 - **Zrozum ze słuchu**: teksty z Czytania w wersji do słuchania, z pytaniami; tekst widać dopiero po sprawdzeniu odpowiedzi,
 - **Moje słówka**: notatnik na słowa z filmów i pracy (jedna linia: słowo - tłumaczenie); trafiają do tych samych fiszek
   i lekcji co reszta, a obok jest lista słówek z dzisiaj do przepisania albo pobrania,
@@ -86,7 +87,7 @@ Trzy poziomy (A2, B1, B2), a w nich:
 - **Wymowa i nagrania**: przycisk „Posłuchaj” przy słówkach, zdaniach, pytaniach i wzorach (synteza mowy przeglądarki,
   bez kosztów) oraz nagrywanie własnej odpowiedzi do odsłuchania.
 
-- **Zdania** i **gramatyka**: 269 zdań (praca, technika, rozmowa, codzienne) i 315 ćwiczeń, min. 15 na temat.
+- **Zdania** i **gramatyka**: 315 zdań (praca, technika, rozmowa, codzienne) i 315 ćwiczeń, min. 15 na temat.
 
 Słówka i zdania powtarzane są metodą SM-2 (spaced repetition).
 

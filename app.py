@@ -1534,20 +1534,24 @@ def zrozum_ze_sluchu() -> None:
     st.caption("Posłuchaj jeszcze raz, patrząc na tekst: wyłapiesz słowa, które wcześniej się zlały.")
 
 
-def nowy_dialog(d: dict) -> None:
-    st.session_state.dl = {"d": d, "nr": 0, "dobre": 0, "wybrana": None, "xp": None, "ziarno": random.randrange(10**6)}
+def nowy_dialog(d: dict, tryb: str) -> None:
+    st.session_state.dl = {"d": d, "tryb": tryb, "nr": 0, "dobre": 0, "wybrana": None, "xp": None, "ziarno": random.randrange(10**6)}
 
 
 @st.fragment
 def dialogi() -> None:
     q = st.session_state
     if "dl" not in q:
-        wyniki_dl = najlepsze(con, "dialog")
+        nazwa = st.segmented_control("Tryb", list(dl.TRYBY), default=list(dl.TRYBY)[0], key="dl_tryb", label_visibility="collapsed")
+        tryb = dl.TRYBY.get(nazwa, "dialog")
+        st.caption("Widzisz po polsku, co chcesz powiedzieć, i piszesz to po angielsku. Najlepiej po dialogu z wyborem odpowiedzi."
+                   if tryb == "dialog_pisanie" else "Trzy odpowiedzi do wyboru, po każdej wyjaśnienie.")
+        wyniki_dl = najlepsze(con, tryb)
         for d in dl.dla_poziomu(poziom):
             wynik = f', najlepiej {wyniki_dl[d["id"]]:.0%}' if d["id"] in wyniki_dl else ""
             with st.container(key=f'dl_karta_{d["id"]}', horizontal=True, vertical_alignment="center"):
                 st.markdown(f'**{d["tytul"]}**  \n{d["poziom"]}, rozmówca: {d["rozmowca"].lower()}{wynik}', width="stretch")
-                st.button("Zacznij", key=f'dl_start_{d["id"]}', on_click=nowy_dialog, args=(d,), width="content")
+                st.button("Zacznij", key=f'dl_start_{d["id"]}', on_click=nowy_dialog, args=(d, tryb), width="content")
         return
     s = q.dl
     d, ile = s["d"], len(s["d"]["kwestie"])
@@ -1567,7 +1571,7 @@ def dialogi() -> None:
         if s["xp"] is None:  # raz, także gdy ekran się odświeży
             s["xp"] = s["dobre"] * dl.XP_ZA_DOBRA + dl.XP_ZA_DIALOG
             zapisz_xp(con, "dialog", s["xp"])
-            zapisz_wynik(con, "dialog", d["id"], s["dobre"], ile)
+            zapisz_wynik(con, s["tryb"], d["id"], s["dobre"], ile)
         st.markdown(f'<div class="karta"><span class="kat">Koniec rozmowy</span><p class="pl">{s["dobre"]} / {ile}</p>'
                     f'<p class="ex">+{s["xp"]} XP. Teraz przeczytaj cały dialog na głos, najlepiej dwa razy.</p></div>', unsafe_allow_html=True)
         st.button("Wróć do listy", key="dl_lista", type="primary", width="stretch", on_click=q.pop, args=("dl", None))
@@ -1576,6 +1580,9 @@ def dialogi() -> None:
     k = d["kwestie"][s["nr"]]
     dymek(d["rozmowca"], k["en"], k["pl"] if s["wybrana"] else "")
     posluchaj(k["en"])
+    if s["tryb"] == "dialog_pisanie":
+        dialog_z_pamieci(s, k)
+        return
     if s["wybrana"]:
         dobra = s["wybrana"] == k["dobra"]
         czemu = next((z["czemu"] for z in k["zle"] if z["en"] == s["wybrana"]), "")
@@ -1596,6 +1603,49 @@ def dialogi() -> None:
     st.caption("Co odpowiesz? Wybierz zdanie, które brzmi najlepiej.")
     for i, o in enumerate(dl.odpowiedzi(k, random.Random(s["ziarno"] + s["nr"])), 1):
         st.button(o, key=f'dl_o_{s["nr"]}_{i}', width="stretch", shortcut=str(i), on_click=wybierz, args=(o,))
+
+
+def dialog_z_pamieci(s: dict, k: dict) -> None:
+    """Piszę swoją kwestię sam. Inna, ale poprawna wersja też się liczy, więc o tym decyduję ja, a nie porównanie ze wzorem."""
+    q = st.session_state
+
+    def dalej(dobra: bool) -> None:
+        zapisz_odpowiedz(con, f'dialog:{k["en"]} → {k["dobra"]}', "dialog", dobra)
+        s.update(nr=s["nr"] + 1, wybrana=None, dobre=s["dobre"] + dobra)
+
+    if s["wybrana"]:
+        nie_wiem = s["wybrana"] == dl.NIE_WIEM
+        stan, slowa = dl.ocen_wlasna(s["wybrana"], k["dobra"])
+        if stan == "dobrze" or nie_wiem:
+            pokaz_odpowiedz({"dobra": not nie_wiem, "tekst": k["dobra"], "wpisane": "", "tl": k["dobra_pl"], "dlaczego": ""})
+        else:
+            wzor, reszta = "", k["dobra"]
+            for w, ok in slowa:  # z oryginalną interpunkcją
+                przed, _, reszta = reszta.partition(w)
+                wzor += html.escape(przed) + (html.escape(w) if ok else f'<b class="tu">{html.escape(w)}</b>')
+            wzor += html.escape(reszta)
+            tytul = "Blisko, sprawdź podkreślone" if stan == "blisko" else "Porównaj ze wzorem"
+            st.markdown(f'<div class="odp-prawie"><p class="tytul">{tytul}</p><p>Ty: {html.escape(s["wybrana"])}</p>'
+                        f'<p class="dobra">{wzor}</p><p class="tlumaczenie">{html.escape(k["dobra_pl"])}</p></div>', unsafe_allow_html=True)
+        posluchaj(k["dobra"])
+        if stan == "dobrze" or nie_wiem:
+            st.button("Dalej", key="dl_dalej", type="primary", width="stretch", shortcut="Enter", on_click=dalej, args=(not nie_wiem,))
+        else:
+            st.button("Do powtórki", key="dl_dalej", type="primary", width="stretch", shortcut="Enter", on_click=dalej, args=(False,))
+            st.button("Moja wersja też jest poprawna", key="dl_tez", width="stretch", on_click=dalej, args=(True,))
+        return
+
+    klucz = f'dl_p_{s["ziarno"]}_{s["nr"]}'
+
+    def wpisano(nie_wiem: bool = False) -> None:
+        s["wybrana"] = dl.NIE_WIEM if nie_wiem else q.get(klucz, "").strip() or None
+
+    st.markdown(f'<div class="karta"><span class="kat">Powiedz po angielsku</span><p class="zdanie">{html.escape(k["dobra_pl"])}</p></div>',
+                unsafe_allow_html=True)
+    with st.form(f"f_{klucz}", border=False):
+        st.text_input("Twoja kwestia", key=klucz, autocomplete="off")
+        st.form_submit_button("Sprawdź", width="stretch", on_click=wpisano)
+        st.form_submit_button("Nie wiem", type="tertiary", width="stretch", on_click=wpisano, args=(True,))
 
 
 def egzamin() -> None:

@@ -24,3 +24,15 @@ def test_odpowiedzi_wymieszane_powtarzalnie():
     k = wczytaj_dialogi()[0]["kwestie"][0]
     o = odpowiedzi(k, random.Random(5))
     assert o == odpowiedzi(k, random.Random(5)) and k["dobra"] in o and len(o) == 3
+
+
+def test_wlasna_odpowiedz_porownana_ze_wzorem():
+    from interview_english.dialogi import ocen_wlasna
+
+    wzor = "Can I have a large coffee with milk, please?"
+    assert ocen_wlasna("can i have a large coffee with milk please", wzor)[0] == "dobrze"
+    assert ocen_wlasna("Can I have a large cofee with milk, please?", wzor)[0] == "dobrze"  # literówka nie psuje rozmowy
+    assert ocen_wlasna("Can I have large coffee with milk, please?", wzor)[0] == "blisko"  # brakuje przedimka
+    assert ocen_wlasna("I want coffee", wzor)[0] == "zle"
+    stan, slowa = ocen_wlasna("Can I have large coffee with milk, please?", wzor)
+    assert [s for s, ok in slowa if not ok] == ["a"]

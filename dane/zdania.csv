@@ -268,3 +268,49 @@ Różnica nie jest istotna statystycznie.,The difference is not statistically si
 "Ładujemy tylko zmienione wiersze, a nie całą tabelę.","We load only the changed rows, not the whole table.",techniczne,B2
 "Model działał dobrze w testach, ale gorzej na nowych danych.",The model did well in tests but worse on new data.,techniczne,B2
 "Uzgodniliśmy definicje metryk, zanim zbudowaliśmy dashboard.",We agreed on the metric definitions before we built the dashboard.,techniczne,B2
+Spóźnię się dziesięć minut.,I'll be ten minutes late.,codzienne,A2
+Co robisz w weekend?,What are you doing at the weekend?,codzienne,A2
+Mogę prosić o rachunek?,"Can I have the bill, please?",codzienne,A2
+Zapomniałem hasła.,I've forgotten my password.,codzienne,A2
+Nie zrozumiałem ostatniego słowa.,I didn't understand the last word.,codzienne,A2
+Jak się pisze twoje nazwisko?,How do you spell your surname?,codzienne,A2
+Szukam apteki.,I'm looking for a pharmacy.,codzienne,A2
+Moja córka chodzi do przedszkola.,My daughter goes to nursery school.,codzienne,A2
+Wczoraj położyłem się późno.,I went to bed late yesterday.,codzienne,A2
+"Czy masz coś przeciwko, żebym otworzył okno?",Do you mind if I open the window?,codzienne,B1
+"Nie jestem pewien, czy dobrze cię zrozumiałem.",I'm not sure I understood you correctly.,codzienne,B1
+"Mieszkam tu, odkąd skończyłem studia.",I've lived here since I finished university.,codzienne,B1
+"Daj mi znać, jak dotrzesz do domu.",Let me know when you get home.,codzienne,B1
+"Kiedyś dużo biegałem, ale przestałem.","I used to run a lot, but I stopped.",codzienne,B1
+"Zepsuł mi się telefon, więc piszę z laptopa.","My phone is broken, so I'm writing from my laptop.",codzienne,B1
+"Gdybym wiedział wcześniej, pomógłbym ci.","If I had known earlier, I would have helped you.",codzienne,B2
+"Żałuję, że nie zacząłem uczyć się wcześniej.",I wish I had started learning earlier.,codzienne,B2
+"Nie chodzi o cenę, tylko o jakość.","It's not about the price, it's about the quality.",codzienne,B2
+Wyślę ci plik po obiedzie.,I'll send you the file after lunch.,praca,A2
+Kto odpowiada za ten raport?,Who is responsible for this report?,praca,A2
+Pracuję z domu dwa dni w tygodniu.,I work from home two days a week.,praca,A2
+Czy możemy wrócić do tego jutro?,Can we come back to this tomorrow?,praca,B1
+Nadal czekam na odpowiedź klienta.,I'm still waiting for the client's reply.,praca,B1
+"Potrzebuję jeszcze jednego dnia, żeby to sprawdzić.",I need one more day to check it.,praca,B1
+Chciałbym zadać jedno pytanie.,I'd like to ask one question.,praca,B1
+Znalazłem błąd w danych z zeszłego tygodnia.,I found an error in last week's data.,praca,B1
+"Nie słyszę cię, chyba masz wyłączony mikrofon.","I can't hear you, I think you're on mute.",praca,B1
+"Podsumujmy, co ustaliliśmy.",Let's sum up what we agreed.,praca,B1
+"Zanim zaczniemy, upewnijmy się, że mamy ten sam cel.","Before we start, let's make sure we have the same goal.",praca,B2
+Warto byłoby to najpierw przetestować na małej próbce.,It would be worth testing it on a small sample first.,praca,B2
+"O ile wiem, nikt jeszcze tego nie sprawdził.","As far as I know, nobody has checked it yet.",praca,B2
+Raport nie działa od rana.,The report hasn't worked since this morning.,technika,A2
+Usunąłem duplikaty przed złączeniem tabel.,I removed the duplicates before joining the tables.,technika,B1
+"Zapytanie trwa zbyt długo, bo skanuje całą tabelę.",The query takes too long because it scans the whole table.,technika,B1
+Dane są aktualizowane co noc.,The data is updated every night.,technika,B1
+"Liczby różnią się, bo filtry są inne.",The numbers differ because the filters are different.,technika,B1
+Sprawdziłem wyniki ze źródłem i się zgadzają.,I checked the results against the source and they match.,technika,B1
+"Gdyby test nie przeszedł, dane nie trafiłyby do raportu.","If the test failed, the data wouldn't reach the report.",technika,B2
+"Model działa dobrze na danych treningowych, ale gorzej na nowych.",The model performs well on the training data but worse on new data.,technika,B2
+Dziękuję za zaproszenie na rozmowę.,Thank you for inviting me to the interview.,rozmowa,A2
+"Najbardziej lubię pracę, w której widać efekt.",I most enjoy work where I can see the result.,rozmowa,B1
+Szybko się uczę i lubię zadawać pytania.,I learn quickly and I like asking questions.,rozmowa,B1
+"Nie używałem tego narzędzia, ale znam podobne.","I haven't used this tool, but I know a similar one.",rozmowa,B1
+"Potrzebuję chwili, żeby się zastanowić.",I need a moment to think.,rozmowa,B1
+"Jestem najbardziej dumny z projektu, który skrócił raportowanie o połowę.",I'm most proud of a project that cut reporting time in half.,rozmowa,B2
+Jak wygląda ścieżka rozwoju na tym stanowisku?,What does the career path look like in this role?,rozmowa,B2
