@@ -122,10 +122,6 @@ def test_odblokowanie_lekcji():
     assert pd_.nastepna(lekcje, set(lekcje["lekcja"])) == "L5"
 
 
-def test_zaliczone_z_najlepszych_wynikow():
-    assert pd_.zaliczone({"L1": 0.9, "L2": 0.75, "L3": 0.8}) == {"L1", "L3"}
-
-
 def test_xp_za_test():
     assert pd_.xp_za_test(8, 8) > pd_.xp_za_test(7, 8) > pd_.xp_za_test(6, 8)
     assert pd_.xp_za_test(7, 8) - pd_.xp_za_test(6, 8) > pd_.xp_za_test(6, 8) - pd_.xp_za_test(5, 8)  # premia za zaliczenie
@@ -174,9 +170,33 @@ def test_okno_mapy_wokol_nastepnej_lekcji():
     assert [p["nr"] for p in okno(koniec, przed=2, po=3)] == [4, 5, 6, 7, 8, 9]  # przy końcu okno się nie kurczy
 
 
-def test_lekcja_slownictwa_zaliczona_testem_rozdzialu_w_kursie():
-    from interview_english.podrecznik import wczytaj_lekcje, zaliczone
+def test_zrobiona_lekcja_z_dowolnym_wynikiem_otwiera_nastepna():
+    lekcje = pd_.wczytaj_lekcje()
+    ids = list(lekcje["lekcja"])
+    zrobione = pd_.zrobione({ids[0]: 0.3}, lekcje)
+    assert zrobione == {ids[0]}
+    assert ids[1] in pd_.dostepne(lekcje, zrobione)
+    assert pd_.nastepna(lekcje, zrobione) == ids[1]
 
-    lekcje = wczytaj_lekcje()
-    assert "L02" in zaliczone({"L01": 0.9}, lekcje, {"O1": 0.85})
-    assert "L02" not in zaliczone({"L01": 0.9}, lekcje, {"O1": 0.5})
+
+def test_test_rozdzialu_z_dowolnym_wynikiem_tez_robi_lekcje_slownictwa():
+    lekcje = pd_.wczytaj_lekcje()
+    w = lekcje[lekcje["rodzaj"] == "slownictwo"].iloc[0]
+    assert w["lekcja"] in pd_.zrobione({}, lekcje, {w["zakres"]: 0.5})
+
+
+def test_slaba_powtorka_na_skroty_nie_otwiera_kolejnego_poziomu():
+    lekcje = pd_.wczytaj_lekcje()
+    ids = list(lekcje["lekcja"])
+    p = lekcje.loc[lekcje["rodzaj"] == "powtorka", "lekcja"].iloc[0]
+    przed = ids[ids.index(p) - 1]
+    assert p not in pd_.zrobione({p: 0.2}, lekcje)
+    assert p in pd_.zrobione({p: 0.8}, lekcje)
+    assert p in pd_.zrobione({przed: 0.2, p: 0.2}, lekcje)
+
+
+def test_kazda_lekcja_dnia_otwiera_jedna_lekcje_wiecej():
+    lekcje = pd_.wczytaj_lekcje()
+    ids = list(lekcje["lekcja"])
+    otwarte = pd_.dostepne(lekcje, set(ids[:3]), dodatkowe=1)
+    assert ids[4] in otwarte and ids[5] not in otwarte

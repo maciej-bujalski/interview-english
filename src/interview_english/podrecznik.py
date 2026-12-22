@@ -114,24 +114,29 @@ def sprawdz(z: Zadanie, odpowiedz: str) -> bool:
     return _sprawdz(odpowiedz, z.odpowiedz, literowki=z.rodzaj == "slowko")
 
 
-def zaliczone(najlepsze: dict[str, float], lekcje: pd.DataFrame | None = None,
-              rozdzialy: dict[str, float] | None = None) -> set[str]:
-    """Lekcje z co najmniej jednym testem na 80% (najlepsze wyniki z tabeli wyniki, rodzaj „podrecznik”).
+def zrobione(najlepsze: dict[str, float], lekcje: pd.DataFrame, rozdzialy: dict[str, float] | None = None) -> set[str]:
+    """Lekcje z dokończonym testem, bez względu na wynik (słownictwo także testem rozdziału w Kursie).
 
-    Lekcja słownictwa jest też zaliczona, gdy zdałem test tego samego rozdziału w Kursie (to te same słówka)."""
-    wynik = {lekcja for lekcja, w in najlepsze.items() if w >= ZALICZENIE}
-    if lekcje is not None and rozdzialy:
-        slow = lekcje[lekcje["rodzaj"] == "slownictwo"]
-        wynik |= {w.lekcja for w in slow.itertuples() if rozdzialy.get(w.zakres, 0) >= ZALICZENIE}
+    Wyjątek: powtórka poziomu zrobiona na skróty (bez lekcji przed nią) liczy się dopiero od 80%."""
+    rozdzialy = rozdzialy or {}
+    wynik, poprzednia = set(), None
+    for w in lekcje.itertuples():
+        na_skroty = w.rodzaj == "powtorka" and poprzednia not in wynik
+        if (w.lekcja in najlepsze and (not na_skroty or najlepsze[w.lekcja] >= ZALICZENIE)) or (
+                w.rodzaj == "slownictwo" and w.zakres in rozdzialy):
+            wynik.add(w.lekcja)
+        poprzednia = w.lekcja
     return wynik
 
 
-def dostepne(lekcje: pd.DataFrame, ukonczone: set[str]) -> set[str]:
-    """Otwarte lekcje: wszystkie do ostatniej zaliczonej i jedna za nią, plus każda powtórka (test na skróty)."""
+def dostepne(lekcje: pd.DataFrame, ukonczone: set[str], dodatkowe: int = 0) -> set[str]:
+    """Otwarte lekcje: wszystkie do ostatniej zrobionej i jedna za nią, plus każda powtórka (test na skróty).
+
+    dodatkowe: ile lekcji otworzyć ponad to (po jednej za każdą ukończoną lekcję dnia)."""
     ids = list(lekcje["lekcja"])
     ostatnia = max((i for i, l in enumerate(ids) if l in ukonczone), default=-1)
     powtorki = set(lekcje.loc[lekcje["rodzaj"] == "powtorka", "lekcja"])
-    return set(ids[: ostatnia + 2]) | powtorki
+    return set(ids[: ostatnia + 2 + dodatkowe]) | powtorki
 
 
 def nastepna(lekcje: pd.DataFrame, ukonczone: set[str]) -> str:

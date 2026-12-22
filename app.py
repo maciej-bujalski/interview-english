@@ -1413,31 +1413,30 @@ def otworz_podrecznik(lekcja: str) -> None:
     idz_do("Podręcznik")
 
 
-def nastepna_na_sciezce() -> tuple[str, str, str]:
-    """(id, napis na przycisk, co trzeba zrobić) dla pierwszej niezaliczonej lekcji ścieżki."""
+def postep_sciezki() -> tuple:
+    """(lekcje, zrobione, otwarte, następna): zrobiona lekcja otwiera kolejną bez progu, lekcja dnia też."""
     lekcje = pd_.wczytaj_lekcje()
-    ukonczone = pd_.zaliczone(najlepsze(con, "podrecznik"), lekcje, najlepsze(con, "rozdzial"))
-    lekcja = pd_.nastepna(lekcje, ukonczone)
+    zrobione = pd_.zrobione(najlepsze(con, "podrecznik"), lekcje, najlepsze(con, "rozdzial"))
+    return lekcje, zrobione, pd_.dostepne(lekcje, zrobione, liczba_lekcji(con)), pd_.nastepna(lekcje, zrobione)
+
+
+def nastepna_na_sciezce() -> tuple[str, str]:
+    """(id, napis na przycisk) dla pierwszej niezrobionej lekcji ścieżki."""
+    lekcje, _, _, lekcja = postep_sciezki()
     nr = list(lekcje["lekcja"]).index(lekcja) + 1
-    tytul = lekcje.set_index("lekcja").loc[lekcja, "tytul"]
-    if nr == len(lekcje):
-        warunek = f"Ostatnia lekcja: zdaj test lekcji {nr} na co najmniej 80 %."
-    else:
-        warunek = f"Żeby odblokować lekcję {nr + 1}, zdaj test lekcji {nr} na co najmniej 80 %."
-    return lekcja, f"Lekcja {nr} ze ścieżki: {tytul}", warunek
+    return lekcja, f"Lekcja {nr} ze ścieżki: {lekcje.set_index('lekcja').loc[lekcja, 'tytul']}"
 
 
 def sciezka_podrecznika() -> None:
     """Mapa postępu jak w Duolingo: kliknij kółko, żeby zobaczyć lekcję, ostatnie podejście i powtórzyć albo iść dalej."""
     q = st.session_state
-    lekcje = pd_.wczytaj_lekcje()
+    lekcje, ukonczone, otwarte, nastepna = postep_sciezki()
     info = lekcje.set_index("lekcja")
     ids = list(lekcje["lekcja"])
-    ukonczone = pd_.zaliczone(najlepsze(con, "podrecznik"), lekcje, najlepsze(con, "rozdzial"))
-    nastepna = pd_.nastepna(lekcje, ukonczone)
-    punkty = pd_.mapa(lekcje, ukonczone, pd_.dostepne(lekcje, ukonczone), nastepna)
+    punkty = pd_.mapa(lekcje, ukonczone, otwarte, nastepna)
     st.markdown(f"#### Twoja ścieżka · {len(ukonczone)} z {len(punkty)} lekcji")
-    st.caption("Kliknij kółko, żeby zobaczyć lekcję i swoje ostatnie odpowiedzi, powtórzyć ją albo przejść dalej.")
+    st.caption("Kliknij kółko, żeby zobaczyć lekcję i swoje ostatnie odpowiedzi, powtórzyć ją albo przejść dalej. "
+               "Każda zrobiona lekcja, także lekcja dnia, otwiera kolejną. Powtarzasz tylko, jeśli chcesz.")
     okno = pd_.okno(punkty, przed=2, po=4)
     st.markdown("<style>" + "".join(f'.st-key-pkt_{p["lekcja"]} {{ padding-left: calc(({p["przesuniecie"]} + 2) * 1.5rem); }}'
                                     for p in okno) + "</style>", unsafe_allow_html=True)
@@ -1445,8 +1444,7 @@ def sciezka_podrecznika() -> None:
     def wybierz(lekcja: str) -> None:
         q.sc_wybor = None if q.get("sc_wybor") == lekcja else lekcja
 
-    lekcja_n, napis, warunek = nastepna_na_sciezce()
-    st.markdown(f"{warunek} Lekcja dnia to osobny, mieszany trening i nie przesuwa ścieżki.")
+    lekcja_n, napis = nastepna_na_sciezce()
     st.button(napis, key="l_mapa", width="stretch", type="primary", on_click=otworz_podrecznik, args=(lekcja_n,))
 
     with st.container(key="sciezka_klik"):
@@ -1462,15 +1460,14 @@ def sciezka_podrecznika() -> None:
             if q.get("sc_wybor") == p["lekcja"]:
                 panel_lekcji(p, info, ids, otworz_podrecznik)
 
-    st.caption("Przy lekcjach słownictwa zamiast testu w Podręczniku wystarczy test rozdziału w Kursie, też na 80 %.")
 
 
 def panel_lekcji(p: dict, info, ids: list[str], otworz) -> None:
     """Po kliknięciu kółka: stan lekcji, ostatnie podejście z odpowiedziami i przyciski powtórz / dalej."""
     lekcja = p["lekcja"]
     w = info.loc[lekcja]
-    opis = {"zaliczona": "Zaliczona", "nastepna": "Do zrobienia teraz", "otwarta": "Otwarta",
-            "zamknieta": "Zamknięta: najpierw zalicz poprzednie lekcje"}[p["stan"]]
+    opis = {"zaliczona": "Zrobiona", "nastepna": "Do zrobienia teraz", "otwarta": "Otwarta",
+            "zamknieta": "Zamknięta: otworzy się po zrobieniu kolejnej lekcji"}[p["stan"]]
     with st.container(border=True):
         st.markdown(f"**{p['nr']}. {html.escape(w['tytul'])}** · {opis}")
         ostatnie = [x for x in przebiegi(con, 500)
@@ -1596,14 +1593,14 @@ def koniec_lekcji() -> None:
         st.markdown("Nowe odznaki: " + "".join(f'<span class="odznaka ma">{html.escape(o.nazwa)}</span> ' for o in nowe),
                     unsafe_allow_html=True)
     przeglad_lekcji(q.get("l_hist", []))
-    lekcja_n, napis, warunek = nastepna_na_sciezce()
+    lekcja_n, napis = nastepna_na_sciezce()
 
     def na_sciezke() -> None:
         for k in ("l_zadania", "l_ostatnia", "l_hist"):
             q.pop(k, None)
         otworz_podrecznik(lekcja_n)
 
-    st.markdown(f"To był codzienny trening, więc ścieżka się nie przesunęła. {warunek}")
+    st.markdown("Na ścieżce otworzyła się kolejna lekcja. Możesz iść dalej albo powtórzyć tę.")
     st.button(napis, key="l_na_sciezke", type="primary", width="stretch", on_click=na_sciezke)
     a, b = st.columns(2)
     if a.button("Jeszcze jedna lekcja dnia", key="l_nastepna", width="stretch"):
@@ -2011,35 +2008,34 @@ def phrasal_lista() -> None:
 
 
 def podrecznik() -> None:
-    """Podręcznik: lekcje po kolei od A2 do B2 (teoria → ćwiczenia → test), zaliczony test otwiera następną."""
+    """Podręcznik: lekcje po kolei od A2 do B2 (teoria → ćwiczenia → test), zrobiony test otwiera następną."""
     q = st.session_state
-    lekcje = pd_.wczytaj_lekcje()
+    lekcje, ukonczone, otwarte, nastepna = postep_sciezki()
     ids = list(lekcje["lekcja"])
     info = lekcje.set_index("lekcja")
-    wyniki_lekcji = najlepsze(con, "podrecznik")
-    ukonczone = pd_.zaliczone(wyniki_lekcji, lekcje, najlepsze(con, "rozdzial"))
-    otwarte = pd_.dostepne(lekcje, ukonczone)
-    nastepna = pd_.nastepna(lekcje, ukonczone)
+    rozdzialy = najlepsze(con, "rozdzial")  # słownictwo bez testu tutaj: wynik testu rozdziału z Kursu
+    wyniki_lekcji = {w.lekcja: rozdzialy[w.zakres] for w in lekcje.itertuples()
+                     if w.rodzaj == "slownictwo" and w.zakres in rozdzialy} | najlepsze(con, "podrecznik")
 
-    st.markdown(f'<div class="kafle"><div><b>{len(ukonczone)} / {len(ids)}</b>lekcji zaliczonych</div>'
+    st.markdown(f'<div class="kafle"><div><b>{len(ukonczone)} / {len(ids)}</b>lekcji zrobionych</div>'
                 f'<div><b>{info.loc[nastepna, "poziom"]}</b>Twój etap</div>'
                 f'<div><b>{ids.index(nastepna) + 1}</b>następna lekcja</div></div>', unsafe_allow_html=True)
     st.progress(len(ukonczone) / len(ids), text="Ścieżka od A2 do B2: teoria, ćwiczenia i test w każdej lekcji")
 
     def etykieta(lekcja: str) -> str:
         w = info.loc[lekcja]
-        zal = f"  ·  zaliczona ({wyniki_lekcji[lekcja]:.0%})".replace("%", " %") if lekcja in ukonczone else ""
+        zal = f"  ·  zrobiona ({wyniki_lekcji[lekcja]:.0%})".replace("%", " %") if lekcja in ukonczone else ""
         return f"{ids.index(lekcja) + 1}. {w['tytul']}{zal}"
 
     with st.expander("Spis treści"):
         st.markdown(spis_tresci(lekcje, ukonczone, otwarte, wyniki_lekcji), unsafe_allow_html=True)
-        st.caption("Zaliczony test (80 %) otwiera następną lekcję. Powtórka na końcu poziomu jest zawsze otwarta: "
-                   "jeśli znasz dany poziom, zalicz ją i przejdź dalej.")
+        st.caption("Zrobiony test otwiera następną lekcję, bez względu na wynik. Powtórka na końcu poziomu jest zawsze otwarta: "
+                   "jeśli znasz dany poziom, zdaj ją na 80 % i przejdź od razu do następnego.")
 
     wybor_otwarte = [i for i in ids if i in otwarte]
     if q.get("pd_wybor") not in wybor_otwarte:
         q.pd_wybor = nastepna
-    lekcja = st.selectbox("Lekcja (zaliczone możesz otworzyć jeszcze raz, żeby powtórzyć)", wybor_otwarte, key="pd_wybor", format_func=etykieta)
+    lekcja = st.selectbox("Lekcja (zrobione możesz otworzyć jeszcze raz, żeby powtórzyć)", wybor_otwarte, key="pd_wybor", format_func=etykieta)
     w = info.loc[lekcja].to_dict() | {"lekcja": lekcja}
 
     stan = q.get("pd_stan")
@@ -2074,7 +2070,7 @@ def podrecznik() -> None:
 
     if stan["etap"] == "cwiczenia":
         st.markdown(f'<div class="karta"><span class="kat">Ćwiczenia skończone</span><p class="pl">{stan["dobre"]} / {len(zadania)}</p>'
-                    f'<p class="ex">Teraz test: {len(stan["test"])} nowych pytań, do zaliczenia 80 %.</p></div>',
+                    f'<p class="ex">Teraz test: {len(stan["test"])} nowych pytań.</p></div>',
                     unsafe_allow_html=True)
         if st.button("Przejdź do testu", key="pd_test", width="stretch"):
             stan.update(etap="test", nr=0, dobre=0, ostatnia=None)
@@ -2168,10 +2164,14 @@ def koniec_testu(w: dict, stan: dict, lekcje) -> None:
         stan["zapisany"] = True
     ids = list(lekcje["lekcja"])
     dalej = ids[ids.index(w["lekcja"]) + 1] if w["lekcja"] != ids[-1] else None
+    otwarte = postep_sciezki()[2]
     if zaliczony:
-        opis = "Lekcja zaliczona." + (" Następna jest już otwarta." if dalej else " To była ostatnia lekcja podręcznika.")
+        opis = "Bardzo dobrze." + (" Następna lekcja jest już otwarta." if dalej else " To była ostatnia lekcja podręcznika.")
+    elif dalej in otwarte:
+        opis = "Lekcja zrobiona, następna jest już otwarta. Możesz iść dalej albo powtórzyć test: pytania będą inne."
     else:
-        opis = "Do zaliczenia potrzeba 80 %. Przeczytaj jeszcze raz teorię i spróbuj ponownie: pytania będą inne."
+        opis = "Możesz powtórzyć test: pytania będą inne." + (
+            " Żeby przeskoczyć poziom samą powtórką, potrzeba 80 %." if dalej else "")
     st.markdown(f'<div class="karta"><span class="kat">Wynik testu</span><p class="pl">{dobre} / {wszystkie}</p>'
                 f'<p class="ex">{opis} +{stan["xp"]} XP.</p></div>', unsafe_allow_html=True)
 
@@ -2179,7 +2179,7 @@ def koniec_testu(w: dict, stan: dict, lekcje) -> None:
         q.pd_wybor = lekcja
         q.pop("pd_stan", None)
 
-    if zaliczony and dalej:
+    if dalej in otwarte:
         st.button("Następna lekcja", key="pd_dalej", width="stretch", type="primary", on_click=przejdz, args=(dalej,))
     a, b = st.columns(2)
     if a.button("Powtórz test", key="pd_znowu", width="stretch"):

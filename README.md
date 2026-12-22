@@ -14,7 +14,7 @@ Trzy poziomy (A2, B1, B2), a w nich:
   znaczeniem i tłumaczeniem; w Kursie także błędy z wybranego rozdziału.
 - **Podręcznik** (42 lekcje od A2 do B2): rozdziały jak w książce, gramatyka, słownictwo, słowotwórstwo i phrasal verbs
   na przemian. W każdej lekcji teoria po polsku z przykładami i odsłuchem, typowy błąd Polaków, 6 ćwiczeń z odpowiedzią
-  od razu i test 8 pytań; zaliczenie (80 %) otwiera następną lekcję. Na końcu poziomu powtórka (12 pytań), zawsze otwarta
+  od razu i test 8 pytań; zrobiony test otwiera następną lekcję. Na końcu poziomu powtórka (12 pytań), zawsze otwarta
   jako test na skróty. Spis treści z wynikami, ukończone lekcje i XP zapisane w bazie,
 - **Słowotwórstwo** (167 rodzin słów, A2–B2): ćwiczenia jak w B2 First Part 3 (słowo-klucz wielkimi literami, zdanie
   z luką), powtórki SM-2, test 8 luk z wynikiem, rodziny słów z wyszukiwarką i 46 przedrostków i przyrostków z zasadami
