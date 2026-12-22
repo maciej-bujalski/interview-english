@@ -24,6 +24,8 @@ przeladuj_zmienione(dict(sys.modules), "interview_english.")
 
 from interview_english.fiszki import Karta, do_powtorki, ocen
 from interview_english.materialy import POZIOMY, TEMATY, cwiczenia, do_poziomu, postep_rozdzialow, wczytaj
+from interview_english.przygotowanie import krok_do_rozmowy
+from interview_english.baza import umowiona_rozmowa, zapisz_rozmowe
 from interview_english.baza import liczba_lekcji, suma_xp, xp_dnia, zapisz_xp
 from interview_english import slowotworstwo as sl
 from interview_english import phrasal as pv
@@ -43,7 +45,7 @@ from interview_english.wymowa import SKRYPT_ODSLUCHU, przycisk_bez_ramki
 from interview_english.nawigacja import GRUPY, NAWIGACJA, OPISY, OPISY_GRUP, do_adresu, grupa_sekcji, plan_dnia, z_adresu
 from interview_english import rekruter
 from interview_english.rozmowa import ocen_odpowiedz, ulozona_rozmowa
-from interview_english.statystyki import oznacz as oznacz_stan, przebiegi, zapisz_przebieg, zrobione_dzis
+from interview_english.statystyki import oznacz as oznacz_stan, przebiegi, zapisz_przebieg, tydzien, zrobione_dzis
 from interview_english.statystyki import dzienne, moje_bledy, nowe_dzisiaj, nowe_dzisiaj_z, stan_kluczy, podsumowanie, slabe, wyniki_gramatyki
 from interview_english.czytanie import oceniaj, podswietl, teksty_dla_poziomu, wczytaj_teksty
 from interview_english.dyktando import porownaj
@@ -399,10 +401,10 @@ def nowy_kursor(schemat: bool = False):
         return kursor(_glowne, _nazwa_bazy, schemat=schemat)
 
 
-if "schemat_ok" not in st.session_state:
+if "schemat_27" not in st.session_state:
     nowy_kursor(schemat=True)
     _pamiec.uniewaznij({"karty"})  # start sesji mógł przeliczyć karty
-    st.session_state.schemat_ok = True
+    st.session_state.schemat_27 = True
 con = Polaczenie(nowy_kursor, _pamiec)
 
 # bez poziomu w adresie (pierwsze wejście) poziom materiałów bierzemy z ostatniego testu poziomującego
@@ -771,8 +773,28 @@ def korekta_ai(pytanie: str) -> None:
     posluchaj(k.naturalniej)
 
 
+def termin_rozmowy() -> None:
+    """Umówiona rozmowa: po zapisaniu terminu plan dnia prowadzi przez przygotowania."""
+    u = umowiona_rozmowa(con)
+    aktywna = u is not None and u[1] >= dzis
+    napis = f"Rozmowa {u[1]:%d.%m.%Y}{f', {u[2]}' if u[2] else ''} (dni do rozmowy: {(u[1] - dzis).days})" if aktywna else "Mam umówioną rozmowę"
+    with st.expander(napis):
+        st.caption("Podaj termin, a na ekranie Dziś codziennie zobaczysz jeden temat do przygotowania. Dzień przed rozmową będzie próba.")
+        a, b = st.columns(2)
+        kiedy = a.date_input("Kiedy", value=u[1] if aktywna else dzis + timedelta(days=7), min_value=dzis, format="DD.MM.YYYY", key="tr_kiedy")
+        firma = b.text_input("Firma", value=u[2] if aktywna else "", key="tr_firma", autocomplete="off")
+        if st.button("Zapisz termin", key="tr_zapisz", type="primary", width="stretch"):
+            zapisz_rozmowe(con, kiedy, firma.strip())
+            st.rerun()
+        if aktywna and st.button("Odwołaj plan przygotowań", key="tr_usun", width="stretch"):
+            zapisz_rozmowe(con, None, "")
+            st.rerun()
+
+
 def probna_rozmowa() -> None:
     q = st.session_state
+    if "r_pytania" not in q:
+        termin_rozmowy()
     if "r_pytania" not in q:
         st.markdown("Kilka pytań w kolejności jak na prawdziwej rozmowie. Odpowiadaj pełnymi zdaniami, "
                     "najlepiej najpierw na głos, potem wpisz lub podyktuj (mikrofon na klawiaturze telefonu). "
@@ -1286,6 +1308,24 @@ def egzamin() -> None:
                     unsafe_allow_html=True)
 
 
+def podsumowanie_tygodnia() -> None:
+    """Co poszło lepiej, co kuleje i co z tym zrobić: ostatnie 7 dni na tle poprzednich 7."""
+    t = tydzien(con, dzis)
+    if not t["dzialy"]:
+        return
+    st.markdown("#### Ostatnie 7 dni")
+    st.markdown(f'Odpowiedzi: **{t["odpowiedzi"]}**, w poprzednich 7 dniach {t["poprzednio"]}.')
+    wiersze = ""
+    for dzial, (teraz, wtedy) in sorted(t["dzialy"].items(), key=lambda x: x[1][0]):
+        r = None if wtedy is None else round(teraz * 100) - round(wtedy * 100)
+        zmiana = "pierwszy pomiar" if r is None else "bez zmian" if r == 0 else f"{r:+d} pkt proc.".replace("-", "−")
+        wiersze += (f'<tr><td>{dzial}</td><td class="prawo">{teraz * 100:.0f} %</td><td class="prawo">{zmiana}</td></tr>')
+    st.markdown(f'<table class="lista"><tr><th>dział</th><th class="prawo">dobrze</th><th class="prawo">zmiana</th></tr>{wiersze}</table>',
+                unsafe_allow_html=True)
+    slaby = t["najslabszy"]
+    st.button(f"Poćwicz najsłabszy dział: {slaby}", key="tydz_slaby", type="primary", width="stretch", on_click=idz_do, args=(slaby,))
+
+
 def postepy(p: dict) -> None:
     cel = st.session_state.cel_dzienny
     skut = "–" if p["skutecznosc_7d"] is None else f'{p["skutecznosc_7d"]:.0%}'
@@ -1295,6 +1335,8 @@ def postepy(p: dict) -> None:
                 f'<div><b>{skut}</b>dobrych (7 dni)</div></div>', unsafe_allow_html=True)
     st.progress(min(1.0, p["dzis"] / cel), text="Cel na dziś osiągnięty!" if p["dzis"] >= cel else "Cel dzienny")
     st.markdown(f"Opanowane słówka: **{opanowane}** z {len(wczytaj('slowka'))}")
+
+    podsumowanie_tygodnia()
 
     d = dzienne(con, dzis, 30)
     d["dzien"] = d["dzien"].astype(str)
@@ -1423,6 +1465,13 @@ def kroki_na_dzis() -> list[dict]:
         elif sekcja_k == "Podręcznik":
             tytul, akcja, args = napis, otworz_podrecznik, (lekcja_n,)
         kroki.append({"tytul": tytul, "opis": opis, "zrobiony": sekcja_k in zrobione, "akcja": akcja, "args": args})
+    # przed umówioną rozmową zamiast umiejętności dnia temat z planu przygotowań, i to na początku
+    if (u := umowiona_rozmowa(con)) and (k := krok_do_rozmowy(dzis, u[0], u[1])):
+        zostalo = (u[1] - dzis).days
+        kiedy = {0: "Rozmowa dziś", 1: "Rozmowa jutro"}.get(zostalo, f"Rozmowa za {zostalo} dni")
+        kroki[-1] = {"tytul": k.tytul, "opis": f"{kiedy}{f' ({u[2]})' if u[2] else ''}. {k.opis}",
+                     "zrobiony": k.sekcja in zrobione, "akcja": idz_do, "args": (k.sekcja,)}
+        kroki.insert(0, kroki.pop())
     return kroki
 
 

@@ -9,7 +9,7 @@ import threading
 import time
 from typing import Any, Callable
 
-_TABELE = re.compile(r"\b(karty|odpowiedzi|wyniki|moje|xp|prace|wypowiedzi|przebiegi|poziom_testy)\b")
+_TABELE = re.compile(r"\b(karty|odpowiedzi|wyniki|moje|xp|prace|wypowiedzi|przebiegi|poziom_testy|rozmowy)\b")
 
 
 class Pamiec:

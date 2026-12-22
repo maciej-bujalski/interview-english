@@ -6,7 +6,7 @@ dzięki czemu telefon, tablet i komputer widzą te same postępy.
 
 import os
 from dataclasses import astuple
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 import duckdb
@@ -72,6 +72,11 @@ CREATE TABLE IF NOT EXISTS przebiegi (
     dobre INTEGER,
     wszystkie INTEGER,
     zadania VARCHAR    -- JSON: każde zadanie z moją odpowiedzią, do późniejszego podglądu
+);
+CREATE TABLE IF NOT EXISTS rozmowy (
+    czas TIMESTAMP,
+    termin DATE,       -- umówiona rozmowa; NULL = odwołana albo już po niej
+    firma VARCHAR
 );
 CREATE TABLE IF NOT EXISTS poziom_testy (
     czas TIMESTAMP,
@@ -215,3 +220,13 @@ def zapisz_test_poziomujacy(con: duckdb.DuckDBPyConnection, poziom: str, dobre: 
 def testy_poziomujace(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
     """Wszystkie testy poziomujące od najstarszego (kolejność do wykresu)."""
     return con.execute("SELECT * FROM poziom_testy ORDER BY czas").df()
+
+
+def zapisz_rozmowe(con: duckdb.DuckDBPyConnection, termin: date | None, firma: str, czas: datetime | None = None) -> None:
+    con.execute("INSERT INTO rozmowy VALUES (?, ?, ?)", [czas or datetime.now(), termin, firma])
+
+
+def umowiona_rozmowa(con: duckdb.DuckDBPyConnection) -> tuple[date, date, str] | None:
+    """(początek przygotowań, termin, firma) z ostatniego wpisu albo None."""
+    w = con.execute("SELECT CAST(czas AS DATE), termin, firma FROM rozmowy ORDER BY czas DESC LIMIT 1").fetchone()
+    return w if w and w[1] else None

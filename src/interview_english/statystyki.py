@@ -151,3 +151,35 @@ def zrobione_dzis(con: duckdb.DuckDBPyConnection, dzis: date) -> set[str]:
         UNION SELECT rodzaj FROM wyniki WHERE CAST(czas AS DATE) = ? AND rodzaj = 'czytanie'
         UNION SELECT tryb FROM odpowiedzi WHERE CAST(czas AS DATE) = ? AND tryb = 'rozmowa'""", [dzis] * 3).fetchall()
     return {_SLADY[w[0]] for w in wiersze if w[0] in _SLADY}
+
+
+_DZIALY = {"fiszki": "Słówka", "slowka": "Słówka", "kurs_slowka": "Słówka", "en_pl": "Słówka", "pl_en": "Słówka", "luki": "Słówka",
+           "test_rozdzialu": "Słówka", "gramatyka": "Gramatyka", "zdania": "Zdania", "lekcja_zdania": "Zdania",
+           "slowotworstwo": "Słowotwórstwo", "phrasal": "Phrasal verbs", "phrasal_zamiana": "Phrasal verbs",
+           "pisownia": "Pisownia", "pisownia_reg": "Pisownia", "pisanie": "Pisownia", "podrecznik": "Podręcznik",
+           "dyktando": "Słuchanie i wymowa", "wymowa": "Słuchanie i wymowa"}
+MIN_PROB = 5  # przy mniejszej liczbie odpowiedzi procent nic nie mówi
+
+
+def tydzien(con: duckdb.DuckDBPyConnection, dzis: date) -> dict:
+    """Ostatnie 7 dni na tle poprzednich 7: ile odpowiedzi, skuteczność działów (teraz, poprzednio) i najsłabszy dział."""
+    od, wczesniej = dzis - timedelta(days=6), dzis - timedelta(days=13)
+    wiersze = con.execute("""
+        SELECT tryb, CAST(czas AS DATE) >= ? AS teraz, COUNT(*) FILTER (WHERE dobra), COUNT(*)
+        FROM odpowiedzi WHERE CAST(czas AS DATE) BETWEEN ? AND ? AND tryb <> 'oznaczenie'
+        GROUP BY ALL""", [od, wczesniej, dzis]).fetchall()
+    suma = {True: 0, False: 0}
+    licz: dict[tuple[str, bool], list[int]] = {}
+    for tryb, teraz, dobre, ile in wiersze:
+        suma[teraz] += ile
+        if tryb in _DZIALY:
+            x = licz.setdefault((_DZIALY[tryb], teraz), [0, 0])
+            x[0], x[1] = x[0] + dobre, x[1] + ile
+
+    def odsetek(dzial: str, teraz: bool) -> float | None:
+        dobre, ile = licz.get((dzial, teraz), (0, 0))
+        return dobre / ile if ile >= MIN_PROB else None
+
+    dzialy = {d: (odsetek(d, True), odsetek(d, False)) for d in dict.fromkeys(_DZIALY.values()) if odsetek(d, True) is not None}
+    return {"odpowiedzi": suma[True], "poprzednio": suma[False], "dzialy": dzialy,
+            "najslabszy": min(dzialy, key=lambda d: dzialy[d][0]) if dzialy else None}
